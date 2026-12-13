@@ -11,7 +11,6 @@ import { HomePage } from './pages/HomePage'
 import { LetterPage } from './pages/LetterPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { StudyPage } from './pages/StudyPage'
-import { WelcomePage } from './pages/WelcomePage'
 
 export function App() {
   useAccountTheme()
@@ -19,7 +18,7 @@ export function App() {
     <CourseProvider>
       <Routes>
         <Route path="/" element={<Start />} />
-        <Route path="/entrar" element={<AuthPage key="login" mode="login" />} />
+        <Route path="/entrar" element={<Navigate to="/" replace />} />
         <Route path="/cadastrar" element={<AuthPage key="signup" mode="signup" />} />
         <Route element={<RequireUser />}>
           <Route path="/baralhos/:id" element={<DeckPage />} />
@@ -34,7 +33,7 @@ export function App() {
   )
 }
 
-/** The same address welcomes visitors and is home for who is logged in. */
+/** The same address asks visitors to log in and is home for who already did. */
 function Start() {
   const me = useMe()
   const t = useTexts()
@@ -43,5 +42,5 @@ function Start() {
     return <Notice action={{ label: t.retry, onClick: () => me.refetch() }}>{errorText(t, me.error)}</Notice>
   }
   if (me.data?.letter && !letterWasOpened()) return <Navigate to="/za-tebe" replace />
-  return me.data ? <HomePage /> : <WelcomePage />
+  return me.data ? <HomePage /> : <AuthPage mode="login" />
 }

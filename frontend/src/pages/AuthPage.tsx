@@ -4,6 +4,7 @@ import { Button } from '../components/Button'
 import { FlashCard } from '../components/FlashCard'
 import { Logo } from '../components/Logo'
 import { useEnter, useMe } from '../features/auth/useAuth'
+import { CoursePicker } from '../features/courses/CoursePicker'
 import { useCourse } from '../features/courses/CourseProvider'
 import { errorText } from '../i18n'
 import styles from './AuthPage.module.css'
@@ -47,13 +48,10 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
           <h1>{isSignup ? t.signup : t.login}</h1>
           <p className={styles.subtitle}>{isSignup ? t.signupSubtitle : t.loginSubtitle}</p>
 
-          {isSignup && course && (
-            <p className={styles.course}>
-              <span>
-                <strong>{course.name}</strong> {course.place}
-              </span>
-              <Link to="/">{t.changeCourse}</Link>
-            </p>
+          {isSignup && (
+            <div className={styles.course}>
+              <CoursePicker />
+            </div>
           )}
 
           <div className={styles.field}>
@@ -107,7 +105,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
 
           <p className={styles.switch}>
             {isSignup ? t.haveAccount : t.noAccount}{' '}
-            <Link to={isSignup ? '/entrar' : '/cadastrar'}>{isSignup ? t.login : t.signup}</Link>
+            <Link to={isSignup ? '/' : '/cadastrar'}>{isSignup ? t.login : t.signup}</Link>
           </p>
         </form>
       </main>
