@@ -42,6 +42,9 @@ func testPool(t *testing.T) *pgxpool.Pool {
 	if _, err := db.Migrate(t.Context(), pool); err != nil {
 		t.Fatal(err)
 	}
+	if err := db.SyncContent(t.Context(), pool); err != nil {
+		t.Fatal(err)
+	}
 	return pool
 }
 
@@ -136,7 +139,7 @@ func TestAccountFlow(t *testing.T) {
 		t.Errorf("email = %v", me["email"])
 	}
 	settings := me["settings"].(map[string]any)
-	if settings["language_code"] != "hr" || settings["new_per_day"] != 20.0 ||
+	if settings["course_code"] != "pt-hr" || settings["new_per_day"] != 20.0 ||
 		settings["show_profanity"] != false || settings["auto_speak"] != true || settings["speech_rate"] != 1.0 {
 		t.Errorf("unexpected defaults: %v", settings)
 	}
@@ -174,7 +177,7 @@ func TestSettings(t *testing.T) {
 	c.wantError("PATCH", "/api/me/settings", `{"new_per_day": -1}`, 422, "invalid_new_per_day")
 	c.wantError("PATCH", "/api/me/settings", `{"speech_rate": 3}`, 422, "invalid_speech_rate")
 	c.wantError("PATCH", "/api/me/settings", `{"theme": "roxo"}`, 422, "invalid_theme")
-	c.wantError("PATCH", "/api/me/settings", `{"language_code": "xx"}`, 422, "invalid_language")
+	c.wantError("PATCH", "/api/me/settings", `{"course_code": "xx"}`, 422, "unknown_course")
 	c.wantError("PATCH", "/api/me/settings", `{"nope": 1}`, 400, "invalid_json")
 	c.wantError("GET", "/api/nope", "", 404, "not_found")
 }
@@ -201,15 +204,76 @@ func TestCrossOriginIsBlocked(t *testing.T) {
 	}
 }
 
-func TestSeed(t *testing.T) {
+func TestCoursesAndDecks(t *testing.T) {
 	pool := testPool(t)
-	for slug, want := range map[string]int{"letras": 8, "cumprimentos": 22} {
-		var got int
-		err := pool.QueryRow(t.Context(), `SELECT count(*) FROM cards c JOIN decks d ON d.id = c.deck_id
-			WHERE d.owner_id IS NULL AND d.slug = $1 AND NOT c.native_reviewed`, slug).Scan(&got)
-		if err != nil || got != want {
-			t.Errorf("%s: %d cards, want %d (%v)", slug, got, want, err)
+	c := newClient(t, newServer(t, pool, 1000))
+
+	courses := c.do("GET", "/api/courses", "", 200)["courses"].([]any)
+	if len(courses) != 4 {
+		t.Fatalf("got %d courses, want 4", len(courses))
+	}
+	for _, raw := range courses {
+		if course := raw.(map[string]any); course["sample"] == nil || course["card_count"].(float64) < 100 {
+			t.Errorf("incomplete course: %v", course)
 		}
+	}
+
+	email := newEmail(t, pool)
+	c.wantError("GET", "/api/decks", "", 401, "unauthenticated")
+	c.wantError("POST", "/api/auth/signup", `{"email":"`+email+`","password":"senha-segura","course":"xx"}`, 422, "unknown_course")
+	me := c.do("POST", "/api/auth/signup", `{"email":"`+email+`","password":"senha-segura","course":"es-pt"}`, 201)
+	if me["settings"].(map[string]any)["course_code"] != "es-pt" {
+		t.Errorf("signup ignored the course: %v", me)
+	}
+
+	// Without ?course= the list follows the user's settings.
+	decks := c.do("GET", "/api/decks", "", 200)["decks"].([]any)
+	var swearing map[string]any
+	for _, raw := range decks {
+		if d := raw.(map[string]any); d["slug"] == "xingamentos" {
+			swearing = d
+		}
+	}
+	if swearing == nil || swearing["name"] != "Puteadas livianas" {
+		t.Fatalf("unexpected decks: %v", decks)
+	}
+
+	path := "/api/decks/" + swearing["id"].(string) + "/cards"
+	hidden := c.do("GET", path, "", 200)
+	if len(hidden["cards"].([]any)) != int(swearing["card_count"].(float64)) || hidden["hidden_count"] == 0.0 {
+		t.Errorf("swear words must be hidden by default: %v", hidden)
+	}
+	for _, raw := range hidden["cards"].([]any) {
+		if card := raw.(map[string]any); card["profanity_level"].(float64) >= 2 {
+			t.Errorf("leaked %v", card["front"])
+		}
+	}
+	c.do("PATCH", "/api/me/settings", `{"show_profanity": true}`, 200)
+	if all := c.do("GET", path, "", 200); all["hidden_count"] != 0.0 {
+		t.Errorf("hidden_count = %v after turning profanity on", all["hidden_count"])
+	}
+
+	c.wantError("GET", "/api/decks?course=xx", "", 422, "unknown_course")
+	c.wantError("GET", "/api/decks/nope/cards", "", 404, "deck_not_found")
+	c.wantError("GET", "/api/decks/"+uuid.NewString()+"/cards", "", 404, "deck_not_found")
+}
+
+// Syncing again must not touch anything, or cards would look edited.
+func TestSyncContentIsIdempotent(t *testing.T) {
+	pool := testPool(t)
+	snapshot := func() (n int, last string) {
+		err := pool.QueryRow(t.Context(), "SELECT count(*), max(updated_at)::text FROM cards").Scan(&n, &last)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return n, last
+	}
+	n, last := snapshot()
+	if err := db.SyncContent(t.Context(), pool); err != nil {
+		t.Fatal(err)
+	}
+	if n2, last2 := snapshot(); n2 != n || last2 != last {
+		t.Errorf("second sync changed cards: %d %s -> %d %s", n, last, n2, last2)
 	}
 }
 

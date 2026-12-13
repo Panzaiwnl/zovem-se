@@ -25,6 +25,9 @@ const (
 
 	MinPasswordLen = 8
 	MaxPasswordLen = 200
+
+	// DefaultCourse is used when signup does not say which one to study.
+	DefaultCourse = "pt-hr"
 )
 
 var (
@@ -33,6 +36,7 @@ var (
 	ErrPasswordTooLong    = errors.New("auth: password too long")
 	ErrEmailTaken         = errors.New("auth: email already registered")
 	ErrInvalidCredentials = errors.New("auth: invalid credentials")
+	ErrUnknownCourse      = errors.New("auth: unknown course")
 	ErrNoSession          = errors.New("auth: no valid session")
 )
 
@@ -59,8 +63,8 @@ func NewService(pool *pgxpool.Pool, secret []byte) *Service {
 	}
 }
 
-// Signup creates the account with default settings and logs it in.
-func (s *Service) Signup(ctx context.Context, email, password string) (store.User, Session, error) {
+// Signup creates the account, set to study the given course, and logs it in.
+func (s *Service) Signup(ctx context.Context, email, password, course string) (store.User, Session, error) {
 	email, err := normalizeEmail(email)
 	if err != nil {
 		return store.User{}, Session{}, err
@@ -70,6 +74,14 @@ func (s *Service) Signup(ctx context.Context, email, password string) (store.Use
 		return store.User{}, Session{}, ErrPasswordTooShort
 	case n > MaxPasswordLen:
 		return store.User{}, Session{}, ErrPasswordTooLong
+	}
+	if course == "" {
+		course = DefaultCourse
+	}
+	if ok, err := s.q.CourseExists(ctx, course); err != nil {
+		return store.User{}, Session{}, err
+	} else if !ok {
+		return store.User{}, Session{}, ErrUnknownCourse
 	}
 	hash := HashPassword(password)
 
@@ -82,7 +94,7 @@ func (s *Service) Signup(ctx context.Context, email, password string) (store.Use
 		if err != nil {
 			return err
 		}
-		if err := q.CreateUserSettings(ctx, user.ID); err != nil {
+		if err := q.CreateUserSettings(ctx, store.CreateUserSettingsParams{UserID: user.ID, CourseCode: course}); err != nil {
 			return err
 		}
 		session, err = s.createSession(ctx, q, user)

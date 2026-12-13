@@ -1,15 +1,15 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
-import { beforeEach, expect, test, vi } from 'vitest'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { App } from './App'
 
 const me = {
   id: '1',
   email: 'ana@exemplo.com',
   settings: {
-    language_code: 'hr',
+    course_code: 'pt-hr',
     new_per_day: 20,
     show_profanity: false,
     auto_speak: true,
@@ -18,22 +18,67 @@ const me = {
   },
 }
 
+const card = (front: string, extra = {}) => ({
+  id: front,
+  front,
+  pronunciation: 'pron',
+  translation: `translation of ${front}`,
+  street_equivalent: null,
+  cultural_note: null,
+  register: 'rua',
+  region: 'zagreb',
+  profanity_level: 0,
+  native_reviewed: false,
+  speak_text: null,
+  ...extra,
+})
+
+const course = (code: string, base: string, baseName: string, target: string, name: string, sample: string) => ({
+  code,
+  base_language: base,
+  base_language_name: baseName,
+  target_language: target,
+  name,
+  place: 'Place',
+  card_count: 22,
+  sample: card(sample),
+})
+
+const courses = [
+  course('pt-hr', 'pt-BR', 'Português', 'hr', 'Croata', 'Kak si, brate?'),
+  course('pt-es', 'pt-BR', 'Português', 'es-AR', 'Espanhol argentino', 'Che, ¿todo bien?'),
+  course('hr-pt', 'hr', 'Hrvatski', 'pt-BR', 'Brazilski portugalski', 'Fala, mermão!'),
+]
+
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status })
 const fail = (status: number, code: string, message: string) => json(status, { error: { code, message } })
 
 /** Answers each "METHOD /path" with the given response. */
-let routes: Record<string, () => Response>
+let routes: Record<string, (init?: RequestInit) => Response>
 const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
   const route = routes[`${init?.method} ${url}`]
   if (!route) throw new TypeError('network error')
-  return route()
+  return route(init)
 })
 
 beforeEach(() => {
+  vi.unstubAllGlobals()
+  localStorage.clear()
   fetchMock.mockClear()
   vi.stubGlobal('fetch', fetchMock)
-  routes = { 'GET /api/me': () => fail(401, 'unauthenticated', 'Entre na sua conta para continuar.') }
+  routes = {
+    'GET /api/me': () => fail(401, 'unauthenticated', 'Entre na sua conta para continuar.'),
+    'GET /api/courses': () => json(200, { courses }),
+    'GET /api/decks?course=pt-hr': () => json(200, { decks: [{ id: 'd1', name: 'Cumprimentos', card_count: 5, seen_count: 3, due_count: 2 }] }),
+    'GET /api/decks?course=pt-es': () => json(200, { decks: [{ id: 'd2', name: 'Gírias porteñas', card_count: 1, seen_count: 0, due_count: 0 }] }),
+  }
 })
+
+/** The JSON body of the last request to the given address. */
+function sentTo(url: string) {
+  const call = fetchMock.mock.calls.filter(([u]) => u === url).at(-1)
+  return JSON.parse(String(call?.[1]?.body))
+}
 
 function open(path: string) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
@@ -52,40 +97,250 @@ async function fillAndSubmit(button: string) {
   await userEvent.click(screen.getByRole('button', { name: button }))
 }
 
-test('sends visitors to the login screen', async () => {
-  open('/')
-  expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeInTheDocument()
-})
-
-test('signs up, applies the theme and logs out', async () => {
-  routes['POST /api/auth/signup'] = () => json(201, me)
+test('visitors choose what to learn and sign up for that course', async () => {
+  routes['POST /api/auth/signup'] = () => json(201, { ...me, settings: { ...me.settings, course_code: 'pt-es' } })
   routes['POST /api/auth/logout'] = () => new Response(null, { status: 204 })
-  open('/cadastrar')
+  open('/')
 
+  expect(await screen.findByText('Kak si, brate?')).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('radio', { name: /Espanhol argentino/ }))
+  expect(screen.getByText('Che, ¿todo bien?')).toBeInTheDocument()
+
+  await userEvent.click(screen.getByRole('link', { name: 'Começar' }))
   await fillAndSubmit('Criar conta')
-  expect(await screen.findByText('ana@exemplo.com')).toBeInTheDocument()
+  expect(await screen.findByText('Gírias porteñas')).toBeInTheDocument()
+  expect(sentTo('/api/auth/signup')).toEqual({ email: 'ana@exemplo.com', password: 'senha-segura', course: 'pt-es' })
   expect(document.documentElement.dataset.theme).toBe('dark')
-  const call = fetchMock.mock.calls.find(([url]) => url === '/api/auth/signup')
-  expect(JSON.parse(String(call?.[1]?.body))).toEqual({ email: 'ana@exemplo.com', password: 'senha-segura' })
 
   await userEvent.click(screen.getByRole('button', { name: 'Sair' }))
-  expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeInTheDocument()
+  expect(await screen.findByRole('link', { name: 'Começar' })).toBeInTheDocument()
   expect(document.documentElement.dataset.theme).toBeUndefined()
 })
 
-test('shows the error message from the API', async () => {
+test('the interface follows the language the person speaks', async () => {
   routes['POST /api/auth/login'] = () => fail(401, 'invalid_credentials', 'E-mail ou senha incorretos.')
-  open('/entrar')
-  await fillAndSubmit('Entrar')
-  expect(await screen.findByText('E-mail ou senha incorretos.')).toBeInTheDocument()
+  open('/')
+  await userEvent.click(await screen.findByRole('radio', { name: 'Hrvatski' }))
+  expect(screen.getByRole('heading', { name: 'Nauči govoriti kao domaći.' })).toBeInTheDocument()
+  expect(screen.getByText('Fala, mermão!')).toHaveAttribute('lang', 'pt-BR')
+  expect(document.documentElement.lang).toBe('hr')
+
+  await userEvent.click(screen.getByRole('link', { name: 'Prijava' }))
+  await userEvent.type(screen.getByLabelText('E-pošta'), 'ana@exemplo.com')
+  await userEvent.type(screen.getByLabelText('Lozinka'), 'senha-errada')
+  await userEvent.click(screen.getByRole('button', { name: 'Prijava' }))
+  expect(await screen.findByText('Pogrešna e-pošta ili lozinka.')).toBeInTheDocument()
+})
+
+test('a logged in user switches course from home', async () => {
+  let saved = me
+  routes['GET /api/me'] = () => json(200, saved)
+  routes['PATCH /api/me/settings'] = (init) => {
+    saved = { ...me, settings: { ...me.settings, ...JSON.parse(String(init?.body)) } }
+    return json(200, saved.settings)
+  }
+  open('/')
+  expect(await screen.findByText('Cumprimentos')).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('radio', { name: /Espanhol argentino/ }))
+  expect(await screen.findByText('Gírias porteñas')).toBeInTheDocument()
+  expect(sentTo('/api/me/settings')).toEqual({ course_code: 'pt-es' })
+})
+
+test('swear words stay hidden until the user asks for them', async () => {
+  let shown = false
+  routes['GET /api/me'] = () => json(200, me)
+  routes['PATCH /api/me/settings'] = () => {
+    shown = true
+    return json(200, { ...me.settings, show_profanity: true })
+  }
+  routes['GET /api/decks/d1/cards'] = () =>
+    json(200, {
+      id: 'd1',
+      name: 'Xingamentos leves',
+      target_language: 'hr',
+      cards: shown ? [card('Ma daj'), card('Jebiga', { profanity_level: 2 })] : [card('Ma daj')],
+      hidden_count: shown ? 0 : 1,
+    })
+  open('/baralhos/d1')
+
+  expect(await screen.findByText('1 ficha com palavrão está escondida.')).toBeInTheDocument()
+  expect(screen.queryByText('Jebiga')).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Mostrar palavrões' }))
+  expect(await screen.findByText('Jebiga')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Esconder palavrões' })).toBeInTheDocument()
+})
+
+test('sends visitors from private pages to the start', async () => {
+  open('/baralhos/d1')
+  expect(await screen.findByRole('link', { name: 'Começar' })).toBeInTheDocument()
 })
 
 test('explains when the server is unreachable and lets the user retry', async () => {
+  const working = routes
   routes = {}
   open('/')
   expect(await screen.findByText(/Sem conexão com o servidor/)).toBeInTheDocument()
 
-  routes['GET /api/me'] = () => json(200, me)
+  routes = { ...working, 'GET /api/me': () => json(200, me) }
   await userEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
   expect(await screen.findByText('ana@exemplo.com')).toBeInTheDocument()
+})
+
+describe('studying', () => {
+  const day = 86_400
+  const studyCard = (front: string, fresh = true) => ({
+    ...card(front),
+    new: fresh,
+    delays: [60, day, 3 * day, 61 * day],
+  })
+  const queueOf = (...cards: object[]) => ({ target_language: 'hr', cards, new_waiting: 0, next_due_at: null as string | null })
+  let queue: ReturnType<typeof queueOf>
+  let sent: { id: string; card_id: string; grade: number }[][]
+
+  beforeEach(() => {
+    queue = queueOf(studyCard('Bok', false), studyCard('Hvala'))
+    sent = []
+    routes['GET /api/me'] = () => json(200, me)
+    routes['GET /api/study/queue?deck=all'] = () => json(200, queue)
+    routes['POST /api/study/review'] = (init) => {
+      const { reviews } = JSON.parse(String(init?.body))
+      sent.push(reviews)
+      return json(200, { results: reviews.map((r: { card_id: string }) => ({ card_id: r.card_id, delays: [60, day, day, day] })) })
+    }
+  })
+
+  test('flips and grades with the keyboard until the day is done', async () => {
+    open('/estudar')
+    expect(await screen.findByText('Bok')).toBeInTheDocument()
+    expect(screen.getByText('1 para revisar')).toBeInTheDocument()
+    expect(screen.getByText('1 nova')).toBeInTheDocument()
+    expect(screen.queryByText('translation of Bok')).not.toBeInTheDocument()
+
+    await userEvent.keyboard('3') // ignored: the answer is still hidden
+    expect(screen.getByText('Bok')).toBeInTheDocument()
+
+    await userEvent.keyboard(' ')
+    expect(screen.getByText('translation of Bok')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Errei\s*1 min/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Fácil\s*2 meses/ })).toBeInTheDocument()
+
+    await userEvent.keyboard('1') // wrong: comes back after the other card
+    expect(screen.getByText('Hvala')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Virar ficha' }))
+    await userEvent.click(screen.getByRole('button', { name: /Bom/ }))
+    expect(screen.getByText('Bok')).toBeInTheDocument()
+
+    queue = { ...queueOf(), new_waiting: 4, next_due_at: '2030-01-02T12:00:00Z' }
+    await userEvent.keyboard(' 4')
+    expect(await screen.findByRole('heading', { name: 'Por hoje é só' })).toBeInTheDocument()
+    expect(screen.getByText(/A próxima revisão é .*2 de janeiro/)).toBeInTheDocument()
+    expect(screen.getByText(/4 fichas novas esperando/)).toBeInTheDocument()
+    expect(sent.flat().map((r) => [r.card_id, r.grade])).toEqual([
+      ['Bok', 1],
+      ['Hvala', 3],
+      ['Bok', 4],
+    ])
+  })
+
+  test('answers that fail to save are kept and sent again', async () => {
+    const save = routes['POST /api/study/review']
+    routes['POST /api/study/review'] = () => fail(500, 'internal', 'x')
+    open('/estudar')
+    await screen.findByText('Bok')
+    await userEvent.keyboard(' 3')
+    expect(await screen.findByText(/ainda não foram salvas/)).toBeInTheDocument()
+
+    routes['POST /api/study/review'] = save
+    await userEvent.keyboard(' 3')
+    expect(await screen.findByText('Bok')).toBeInTheDocument() // a fresh queue
+    expect(sent.flat().map((r) => r.card_id)).toEqual(['Bok', 'Hvala'])
+  })
+
+  test('restarting a deck asks first and loads the queue again', async () => {
+    let wasReset = false
+    routes['GET /api/study/queue?deck=d1'] = () => json(200, wasReset ? queueOf(studyCard('Novo')) : queueOf())
+    routes['POST /api/decks/d1/reset'] = () => {
+      wasReset = true
+      return new Response(null, { status: 204 })
+    }
+    open('/')
+    await userEvent.click(await screen.findByRole('link', { name: /^Cumprimentos/ }))
+    expect(await screen.findByRole('heading', { name: 'Por hoje é só' })).toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Recomeçar' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Cancelar' }))
+    expect(wasReset).toBe(false)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Recomeçar' }))
+    await userEvent.click(screen.getByRole('button', { name: /Zerar este baralho: Cumprimentos/ }))
+    expect(await screen.findByText('Novo')).toBeInTheDocument()
+  })
+
+  describe('with sound', () => {
+    let spoken: { text: string; rate: number }[]
+    const cancel = vi.fn()
+
+    beforeEach(() => {
+      spoken = []
+      cancel.mockClear()
+      vi.stubGlobal('SpeechSynthesisUtterance', class { rate = 1; constructor(readonly text: string) {} })
+      vi.stubGlobal('speechSynthesis', {
+        getVoices: () => [{ lang: 'hr-HR', name: 'Lana' }],
+        speak: (u: { text: string; rate: number }) => spoken.push({ text: u.text, rate: u.rate }),
+        cancel,
+      })
+      routes['PATCH /api/me/settings'] = () => json(200, me.settings)
+    })
+
+    test('plays the audio of the server', async () => {
+      const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
+      vi.spyOn(HTMLMediaElement.prototype, 'pause').mockReturnValue()
+      URL.createObjectURL = () => 'blob:sound'
+      URL.revokeObjectURL = () => {}
+      routes['GET /api/tts?card=Bok&rate=1'] = () => new Response('mp3')
+      // Only recorded at the natural speed: the player slows it down.
+      routes['GET /api/tts?card=Bok&rate=0.7'] = () => new Response('mp3', { headers: { 'X-Speech-Rate': '1' } })
+      routes['GET /api/tts?card=Hvala&rate=1'] = () => new Response('mp3')
+      open('/estudar')
+      await waitFor(() => expect(play).toHaveBeenCalledOnce())
+      // The next card is already on its way.
+      await waitFor(() => expect(fetchMock.mock.calls.map(([url]) => url)).toContain('/api/tts?card=Hvala&rate=1'))
+      expect(spoken).toEqual([])
+      expect(screen.getByText('Voz sintética')).toBeInTheDocument()
+      await userEvent.click(screen.getByRole('switch', { name: 'Devagar' }))
+      await waitFor(() => expect(play).toHaveBeenCalledTimes(2))
+      expect((play.mock.contexts[1] as HTMLMediaElement).playbackRate).toBe(0.7)
+      vi.restoreAllMocks()
+    })
+
+    test('falls back to the browser, repeats, slows down, stops and goes quiet', async () => {
+      queue.cards = [{ ...studyCard('Bok'), speak_text: 'bok, bok' }, studyCard('Hvala'), studyCard('Da')]
+      routes['GET /api/tts?card=Bok&rate=1'] = () => fail(503, 'tts_unavailable', 'x')
+      open('/estudar')
+      expect(await screen.findByText('Voz do navegador: Lana')).toBeInTheDocument()
+      expect(spoken).toEqual([{ text: 'bok, bok', rate: 1 }])
+
+      await userEvent.click(screen.getByRole('button', { name: 'Ouvir: Bok' }))
+      expect(screen.queryByText('translation of Bok')).not.toBeInTheDocument()
+      await userEvent.keyboard('o')
+      await waitFor(() => expect(spoken).toHaveLength(3))
+
+      await userEvent.click(screen.getByRole('switch', { name: 'Devagar' }))
+      await waitFor(() => expect(spoken.at(-1)).toEqual({ text: 'bok, bok', rate: 0.7 }))
+      expect(sentTo('/api/me/settings')).toEqual({ speech_rate: 0.7 })
+
+      await userEvent.keyboard(' 3')
+      await waitFor(() => expect(spoken.at(-1)).toEqual({ text: 'Hvala', rate: 0.7 }))
+
+      cancel.mockClear()
+      await userEvent.keyboard('{Escape}')
+      expect(cancel).toHaveBeenCalled()
+
+      await userEvent.click(screen.getByRole('switch', { name: 'Ler em voz alta' }))
+      const before = spoken.length
+      await userEvent.keyboard(' 3')
+      expect(await screen.findByText('Da')).toBeInTheDocument()
+      expect(spoken).toHaveLength(before)
+    })
+  })
 })

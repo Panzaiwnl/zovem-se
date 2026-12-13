@@ -1,0 +1,99 @@
+.main {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+.back {
+  display: inline-block;
+  padding: 10px 0;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.main h1 {
+  font-size: 2rem;
+}
+
+.reviewed {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+}
+
+.profanity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-top: 1.25rem;
+}
+
+.cards {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  list-style: none;
+}
+
+.cards > li {
+  display: grid;
+  gap: 0.75rem 2rem;
+  padding: 1.25rem 1.125rem;
+}
+
+.cards > li + li {
+  border-top: 1px solid var(--border);
+}
+
+.cards h2 {
+  font-size: 1.375rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.phrase {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+}
+
+.phrase > div {
+  min-width: 0;
+}
+
+.pronunciation {
+  margin-top: 0.125rem;
+  color: var(--link);
+}
+
+.meaning {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.label,
+.note {
+  color: var(--ink-soft);
+}
+
+.note {
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 720px) {
+  .cards > li {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    padding-inline: 1.5rem;
+  }
+}

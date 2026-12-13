@@ -9,3 +9,8 @@ test-results/
 playwright-report/
 .DS_Store
 *.log
+
+# Modelos de voz baixados
+tools/voice/models/
+.venv/
+__pycache__/

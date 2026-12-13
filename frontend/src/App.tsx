@@ -1,17 +1,41 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
-import { RequireUser } from './features/auth/RequireUser'
+import { Notice } from './components/Notice'
+import { RequireUser, useAccountTheme } from './features/auth/RequireUser'
+import { useMe } from './features/auth/useAuth'
+import { CourseProvider, useTexts } from './features/courses/CourseProvider'
+import { errorText } from './i18n'
 import { AuthPage } from './pages/AuthPage'
+import { DeckPage } from './pages/DeckPage'
 import { HomePage } from './pages/HomePage'
+import { StudyPage } from './pages/StudyPage'
+import { WelcomePage } from './pages/WelcomePage'
 
 export function App() {
+  useAccountTheme()
   return (
-    <Routes>
-      <Route path="/entrar" element={<AuthPage key="login" mode="login" />} />
-      <Route path="/cadastrar" element={<AuthPage key="signup" mode="signup" />} />
-      <Route element={<RequireUser />}>
-        <Route path="/" element={<HomePage />} />
-      </Route>
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <CourseProvider>
+      <Routes>
+        <Route path="/" element={<Start />} />
+        <Route path="/entrar" element={<AuthPage key="login" mode="login" />} />
+        <Route path="/cadastrar" element={<AuthPage key="signup" mode="signup" />} />
+        <Route element={<RequireUser />}>
+          <Route path="/baralhos/:id" element={<DeckPage />} />
+          <Route path="/estudar" element={<StudyPage />} />
+          <Route path="/estudar/:deck" element={<StudyPage />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </CourseProvider>
   )
+}
+
+/** The same address welcomes visitors and is home for who is logged in. */
+function Start() {
+  const me = useMe()
+  const t = useTexts()
+  if (me.isPending) return <Notice>{t.loading}</Notice>
+  if (me.data === undefined) {
+    return <Notice action={{ label: t.retry, onClick: () => me.refetch() }}>{errorText(t, me.error)}</Notice>
+  }
+  return me.data ? <HomePage /> : <WelcomePage />
 }

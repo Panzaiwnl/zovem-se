@@ -1,56 +1,94 @@
-.header {
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-}
-
-.header > div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: 0.625rem 1rem;
-}
-
-.account {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  min-width: 0;
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-}
-
-.account span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.account button {
-  flex: none;
-}
-
 .main {
   display: grid;
-  gap: 1.5rem;
-  max-width: 32rem;
+  gap: 2.5rem;
+  max-width: 68rem;
   margin: 0 auto;
-  padding: clamp(2rem, 8dvh, 5rem) 1rem 2rem;
+  padding: clamp(1.5rem, 5dvh, 3rem) 1rem 3rem;
 }
 
 .main h1 {
-  font-size: 1.75rem;
+  font-size: 1.875rem;
 }
 
-.intro {
-  margin-top: 0.5rem;
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.place {
+  margin-top: 0.25rem;
   color: var(--ink-soft);
 }
 
-@media (max-width: 479px) {
-  .account span {
-    display: none;
+.decks {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  list-style: none;
+}
+
+.decks:empty {
+  display: none;
+}
+
+.decks li {
+  display: flex;
+  align-items: stretch;
+}
+
+.decks li + li {
+  border-top: 1px solid var(--border);
+}
+
+.decks li:hover {
+  background: var(--bg);
+}
+
+.decks a:focus-visible {
+  outline-offset: -3px;
+}
+
+.deck {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1.125rem;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  text-decoration: none;
+}
+
+.deck span {
+  display: block;
+}
+
+.count {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.count strong {
+  color: var(--link);
+}
+
+.browse {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0 1.125rem;
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 900px) {
+  .main {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: 4rem;
+    align-items: start;
   }
 }

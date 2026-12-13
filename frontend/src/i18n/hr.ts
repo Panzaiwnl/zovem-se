@@ -1,0 +1,121 @@
+import type { Texts } from './pt'
+
+/** Croatian has three plural forms: 1 kartica, 2 kartice, 5 kartica. */
+function plural(n: number, one: string, few: string, many: string) {
+  const tens = n % 100
+  const units = n % 10
+  if (units === 1 && tens !== 11) return one
+  if (units >= 2 && units <= 4 && (tens < 12 || tens > 14)) return few
+  return many
+}
+
+/** Interface texts for people who speak Croatian. */
+export const hr: Texts = {
+  lang: 'hr',
+  slogan: 'kartice za jezike, dan po dan',
+  loading: 'Učitavanje…',
+  retry: 'Pokušaj ponovno',
+  login: 'Prijava',
+  logout: 'Odjava',
+  signup: 'Otvori račun',
+
+  headline: 'Nauči govoriti kao domaći.',
+  pitch: 'Sleng, pozdravi i poruke onako kako ljudi stvarno govore na ulici, s izgovorom zapisanim da ga lako pročitaš.',
+  iSpeak: 'Govorim',
+  iWantToLearn: 'Želim naučiti',
+  start: 'Počni',
+  cardCount: (n) => `${n} ${plural(n, 'kartica', 'kartice', 'kartica')}`,
+
+  loginSubtitle: 'Tvoje kartice čekaju tamo gdje si stao ili stala.',
+  signupSubtitle: 'Tvoj napredak ostaje spremljen i prati te na svakom uređaju.',
+  loggingIn: 'Prijava u tijeku…',
+  signingUp: 'Otvaranje računa…',
+  noAccount: 'Još nemaš račun?',
+  haveAccount: 'Već imaš račun?',
+  email: 'E-pošta',
+  password: 'Lozinka',
+  passwordHint: 'Najmanje 8 znakova.',
+  show: 'Prikaži',
+  hide: 'Sakrij',
+  showPassword: 'Prikaži lozinku',
+  hidePassword: 'Sakrij lozinku',
+  changeCourse: 'Promijeni jezik',
+
+  decks: 'Špilovi',
+  backToDecks: 'Natrag na špilove',
+  hiddenCards: (n) =>
+    `${n} ${plural(n, 'kartica s psovkama je skrivena', 'kartice s psovkama su skrivene', 'kartica s psovkama je skriveno')}.`,
+  showProfanity: 'Prikaži psovke',
+  hideProfanity: 'Sakrij psovke',
+  notReviewed: 'Ove kartice još nije pregledao izvorni govornik.',
+
+  study: 'Uči',
+  studyAll: 'Uči sve',
+  allDecks: 'Svi špilovi',
+  deck: 'Špil',
+  seeCards: 'Pogledaj kartice',
+  toReview: (n) => `${n} za ponavljanje`,
+  newCards: (n) => `${n} ${plural(n, 'nova', 'nove', 'novih')}`,
+  flip: 'Okreni karticu',
+  grades: ['Krivo', 'Teško', 'Dobro', 'Lako'],
+  delay: (n, unit) => {
+    const value = n.toLocaleString('hr')
+    if (unit === 'minute') return `${value} min`
+    if (unit === 'day') return `${value} d`
+    if (unit === 'month') return `${value} mj.`
+    return `${value} god.`
+  },
+  shortcuts: 'Razmaknica okreće karticu, tipke od 1 do 4 daju ocjenu, O ponavlja glas, a Esc ga zaustavlja.',
+  listen: 'Poslušaj',
+  autoRead: 'Čitaj naglas',
+  slow: 'Sporo',
+  syntheticVoice: 'Sintetički glas',
+  browserVoice: (name) => `Glas preglednika: ${name}`,
+  noVoice: 'Ovaj preglednik nema glas za taj jezik.',
+  doneTitle: 'To je sve za danas',
+  nothingToReview: 'Trenutačno nema ničega za ponavljanje.',
+  nextReview: (when) => `Sljedeće ponavljanje: ${when}.`,
+  newTomorrow: (n) => `Broj novih kartica koje još čekaju: ${n}. Sutra ih stiže još.`,
+  unsaved: 'Tvoji zadnji odgovori još nisu spremljeni.',
+  notReviewedShort: 'Nije pregledao izvorni govornik',
+
+  restart: 'Počni ispočetka',
+  restartTitle: 'Što želiš započeti ispočetka?',
+  undoToday: 'Poništi današnje učenje',
+  undoTodayHelp: 'Svaka kartica vraća se na stanje prije današnjeg dana, u svim jezicima.',
+  resetDeck: 'Resetiraj ovaj špil',
+  resetDeckHelp: 'Sve njegove kartice ponovno postaju nove i pojavljuju se odjednom, bez dnevnog ograničenja.',
+  resetDeckChoose: 'Za resetiranje prvo odaberi špil s popisa.',
+  cancel: 'Odustani',
+
+  translation: 'Prijevod',
+  onTheStreet: 'Na ulici',
+  registers: { rua: 'Sleng, među prijateljima', neutro: 'Za svakoga', formal: 'Formalno' },
+  moreCommonIn: (place) => `Tipično za: ${place}`,
+  regions: {
+    zagreb: 'Zagreb',
+    dalmacia: 'Dalmacija',
+    eslavonia: 'Slavonija',
+    'buenos-aires': 'Buenos Aires',
+    rio: 'Rio de Janeiro',
+  },
+  profanity: ['', 'Neformalno', 'Psovka', 'Uvredljivo'],
+
+  errors: {
+    offline: 'Nema veze s poslužiteljem. Provjeri internet i pokušaj ponovno.',
+    unknown: 'Poslužitelj nije odgovorio kako treba. Pokušaj ponovno za koji trenutak.',
+    internal: 'Nešto je pošlo po zlu kod nas. Pokušaj ponovno za koji trenutak.',
+    invalid_email: 'Provjeri e-poštu: čini se nepotpunom.',
+    password_too_short: 'Lozinka mora imati najmanje 8 znakova.',
+    password_too_long: 'Lozinka može imati najviše 200 znakova.',
+    email_taken: 'Račun s tom e-poštom već postoji. Pokušaj se prijaviti.',
+    invalid_credentials: 'Pogrešna e-pošta ili lozinka.',
+    rate_limited: 'Previše pokušaja zaredom. Pričekaj minutu i pokušaj ponovno.',
+    unauthenticated: 'Prijavi se za nastavak.',
+    unknown_course: 'Taj tečaj nije dostupan.',
+    card_not_found: 'Ta kartica ne postoji.',
+    invalid_grade: 'Ocjena mora biti od 1 do 4.',
+    invalid_reviews: 'Te odgovore nije bilo moguće spremiti.',
+    deck_not_found: 'Taj špil ne postoji.',
+  },
+}

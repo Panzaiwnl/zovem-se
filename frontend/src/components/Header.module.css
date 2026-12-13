@@ -1,0 +1,31 @@
+.header {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.header > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0.625rem 1rem;
+}
+
+.home {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}

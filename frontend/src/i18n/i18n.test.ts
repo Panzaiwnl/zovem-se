@@ -1,0 +1,32 @@
+import { expect, test } from 'vitest'
+import { errorText, textsFor } from '.'
+import { es } from './es'
+import { hr } from './hr'
+import { pt } from './pt'
+
+test('every language translates every error and region', () => {
+  for (const t of [hr, es]) {
+    expect(Object.keys(t.errors).sort()).toEqual(Object.keys(pt.errors).sort())
+    expect(Object.keys(t.regions).sort()).toEqual(Object.keys(pt.regions).sort())
+  }
+})
+
+test('Croatian plurals', () => {
+  expect([1, 2, 5, 11, 12, 21, 22, 114].map(hr.cardCount)).toEqual([
+    '1 kartica',
+    '2 kartice',
+    '5 kartica',
+    '11 kartica',
+    '12 kartica',
+    '21 kartica',
+    '22 kartice',
+    '114 kartica',
+  ])
+})
+
+test('falls back to Portuguese and to the server message', () => {
+  expect(textsFor('fr-FR')).toBe(pt)
+  expect(textsFor('es-AR')).toBe(es)
+  expect(errorText(pt, { code: 'brand_new', message: 'Mensagem do servidor' })).toBe('Mensagem do servidor')
+  expect(errorText(pt, null)).toBeUndefined()
+})

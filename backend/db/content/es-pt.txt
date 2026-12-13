@@ -1,0 +1,135 @@
+@ es-pt | es-AR | pt-BR | Portugués de Brasil | Río de Janeiro | Fala, mermão!
+
+# sons | alfabeto | Los sonidos de Río
+S final | sh | Al final de la palabra, la "s" suena como la "ll" porteña. Ej.: mais (más) | | neutro rio | | mais
+R inicial | j | Al principio de la palabra, la "r" suena como la "j". Ej.: Rio | | neutro rio | | Rio
+Ti ti | chi | Como "chi" en "chico". Ej.: tia (tía) | | neutro rio | | tia
+Di di | dchi | Como la "gi" italiana de "giro". Ej.: dia (día) | | neutro rio | | dia
+Ão ão | aun, por la nariz | No existe en español: "au" dicho por la nariz. Ej.: pão (pan) | | neutro padrao | | pão
+Lh lh | li | Parecido a "li" en "familia". Ej.: filho (hijo) | | neutro padrao | | filho
+Nh nh | ñ | Igual que la "ñ". Ej.: banho (baño) | | neutro padrao | | banho
+L final | u | Al final de la palabra, la "l" suena como "u". Ej.: Brasil | | neutro padrao | | Brasil
+J j | zh | Como la "ll" porteña, pero con vibración. Ej.: janela (ventana) | | neutro padrao | | janela
+
+# cumprimentos | cumprimentos | Saludos
+Oi | ói | Hola | | neutro padrao
+E aí? | i aí | ¿Qué tal? | ¿Qué onda? | rua padrao
+Coé? | kué | ¿Qué pasa? | ¿Qué hacés, che? | rua rio | Viene de "qual é". Es muy de Río.
+Fala, mermão! | fála, mermáun | ¡Hablá, hermano! | ¡Qué hacés, hermano! | rua rio
+Tudo bem? | túdu béin | ¿Todo bien? | | neutro padrao
+Tranquilo | trankuílu | Tranquilo | Todo piola | rua padrao
+Como é que tu tá? | kómu é ki tu tá | ¿Cómo estás? | ¿Cómo andás? | rua rio | En Río se dice "tu", pero con el verbo de "você".
+Tô bem | to béin | Estoy bien | | neutro padrao | "Tô" es la forma corta de "estou".
+Qual é a boa? | kuáu é a bóa | ¿Cuál es la buena? | ¿Qué sale hoy? | rua rio
+Valeu | valéu | Valió | ¡Gracias, che! | rua padrao | Es un "gracias" relajado, y también sirve para despedirse.
+Tamo junto | támu zhúntu | Estamos juntos | Contá conmigo | rua padrao
+Já é | zhá é | Ya es | ¡Dale! | rua rio
+Foi mal | fói máu | Estuvo mal | Uh, perdón | rua padrao
+Qual é o seu nome? | kuáu é u séu nómi | ¿Cómo te llamás? | | neutro padrao
+Eu me chamo Ana | éu mi shámu ána | Me llamo Ana | | neutro padrao
+Prazer | prazéj | Un gusto | | neutro padrao
+A gente se vê | a zhénchi si vé | Nos vemos | | neutro padrao | "A gente" parece "la gente", pero en el habla quiere decir "nosotros".
+Falou! | faló | ¡Habló! | ¡Chau, nos vemos! | rua padrao
+
+# girias | girias | Jerga carioca
+Maneiro | manéiru | Muy bueno | Copado | rua rio
+Caô | kaó | Mentira, verso | Chamuyo | rua rio
+Sem caô | séin kaó | Sin mentira | Posta | rua rio
+Papo reto | pápu jétu | Charla directa | Posta, sin vueltas | rua rio
+Sinistro | siníshtru | Siniestro | Zarpado | rua rio | Puede ser muy bueno o muy malo, según el tono.
+Bolado | boládu | Preocupado o enojado | Con bronca | rua rio
+Cara | kára | Cara | Chabón | rua padrao | Se usa como "chabón" o "che", para cualquiera.
+Mermão | mermáun | Hermano mío | Hermano | rua rio | Es "meu irmão" dicho de corrido.
+Parada | paráda | Cosa | Coso | rua padrao | Puede ser cualquier cosa: un objeto, un asunto o una situación.
+Mó calor | mó kalój | Muchísimo calor | Hace re calor | rua rio | "Mó" viene de "maior" y refuerza todo, como el "re" porteño.
+Partiu praia! | pajchíu práia | ¡Salió playa! | ¡Vamos a la playa! | rua rio
+Mete o pé | méchi u pé | Meté el pie | ¡Rajá! | rua rio 1
+Tô duro | to dúru | Estoy duro | No tengo un mango | rua padrao | Ojo: en Brasil "duro" es sin plata, no drogado.
+Busão | buzáun | Colectivo | Bondi | rua padrao
+Coroa | koróa | Corona | El viejo, la vieja | rua padrao | Se dice de una persona mayor o de los padres.
+Vacilão | vasiláun | El que se manda macanas | Gil | rua rio 1
+
+# bar-e-praia | bar | Bar y playa
+Me vê um chope, por favor | mi vé un shópi, puj favój | Una cerveza tirada, por favor | Tirame una birra | neutro padrao
+Desce mais uma | dési máiz úma | Bajá una más | ¡Otra ronda! | rua padrao
+Uma gelada | úma zheláda | Una helada | Una birra bien fría | rua padrao
+Saúde! | saúdchi | ¡Salud! | | neutro padrao
+É por minha conta | é puj míña kónta | Es por mi cuenta | Invito yo | neutro padrao
+A conta, por favor | a kónta, puj favój | La cuenta, por favor | | neutro padrao
+Quanto é? | kuántu é | ¿Cuánto es? | ¿Cuánto sale? | neutro padrao
+Fica com o troco | fíka kon u tróku | Quedate con el vuelto | | neutro padrao
+Mate com limão | máchi kon limáun | Té mate frío con limón | | neutro rio | No es el mate argentino: lo venden helado en la playa, en tambores de metal.
+Biscoito Globo | bishkóitu glóbu | Rosquitas livianas de almidón | | neutro rio | Con mate helado, es el clásico de la playa en Río.
+Canga | kánga | Pareo | | neutro padrao | En Río se usa para sentarse en la arena, en lugar de la toalla.
+Água de coco | água dchi kóku | Agua de coco | | neutro padrao
+
+# comida | comida | Comida
+Tô com fome | to kon fómi | Tengo hambre | | neutro padrao
+Tô morto de fome | to mójtu dchi fómi | Estoy muerto de hambre | Me muero de hambre | rua padrao | Una mujer dice "morta".
+Bora comer? | bóra koméj | ¿Vamos a comer? | ¿Vamos a morfar? | rua padrao
+Tá bom demais | tá bon dchimáish | Está demasiado bueno | Está buenísimo | rua padrao
+Churrasco | shujáshku | Asado | | neutro padrao
+Podrão | podráun | Hamburguesa de puesto callejero | | rua rio | Literalmente, "muy podrido". Se come de madrugada, después de salir.
+PF | pé éfi | Plato del día | | rua padrao | Es la sigla de "prato feito": arroz, porotos, carne y ensalada. | prato feito
+Pão de queijo | páun dchi kéizhu | Pancito de queso | Como el chipá | neutro padrao
+Açaí | asaí | Crema helada de açaí | | neutro padrao
+Sem carne, por favor | séin kájni, puj favój | Sin carne, por favor | | neutro padrao
+
+# whatsapp | whatsapp | WhatsApp
+blz | beléza | Belleza | Dale | rua padrao | Abreviatura de "beleza". | beleza
+vc | vosé | Vos | | rua padrao | Abreviatura de "você". | você
+tb | tambéin | También | tmb | rua padrao | Abreviatura de "também". | também
+pq | pujké | Por qué, porque | xq | rua padrao | Abreviatura de "por que" y "porque". | porque
+kkkk | kakaká | Jajaja | | rua padrao
+fds | fin dchi semána | Fin de semana | Finde | rua padrao | Ojo con el contexto: la misma sigla puede ser la puteada "foda-se". | fim de semana
+tmj | támu zhúntu | Estamos juntos | Contá conmigo | rua padrao | Abreviatura de "tamo junto". | tamo junto
+Tô chegando | to shegándu | Estoy llegando | | neutro padrao | En Río muchas veces quiere decir: recién salgo de casa.
+Me dá um toque | mi dá un tóki | Dame un toque | Avisame | rua padrao
+Manda a loc | mánda a lóki | Mandá la ubicación | | rua padrao
+Me deixou no vácuo | mi deshó nu vákuu | Me dejó en el vacío | Me clavó el visto | rua padrao
+
+# futebol | futebol | Fútbol
+Tu torce pra quem? | tu tójsi pra kéin | ¿Por quién hinchás? | ¿De qué cuadro sos? | rua rio
+Sou Flamengo | só flaméngu | Soy Flamengo | Soy hincha de Flamengo | neutro rio | Los cuatro grandes de Río son Flamengo, Fluminense, Vasco y Botafogo.
+Maraca | maráka | El estadio Maracaná | | rua rio | Es el apodo cariñoso.
+Pelada | peláda | Partido informal | Un picado | rua padrao | Ojo: también quiere decir "desnuda".
+Golaço! | golásu | ¡Golazo! | | neutro padrao
+Caneta | kanéta | Lapicera | Un caño | neutro padrao
+Tá quanto? | tá kuántu | ¿Cuánto van? | ¿Cómo van? | neutro padrao
+Frangou | frangó | Al arquero se le escapó | Se comió el gol | rua padrao | Viene de "frango", pollo.
+Pipoqueiro | pipokéiru | Vendedor de pochoclo | Pecho frío | rua padrao 1
+Juiz ladrão! | zhuísh ladráun | ¡Árbitro ladrón! | ¡Sos un chorro! | rua padrao 1
+
+# balada | balada | La noche
+Bora pra night? | bóra pra náichi | ¿Vamos a la noche? | ¿Salimos? | rua rio
+Dar um rolé | dáj un jolé | Dar una vuelta | | rua rio
+Cadê a galera? | kadé a galéra | ¿Dónde está el grupo? | ¿Y los pibes? | rua padrao
+Resenha | jezéña | Reseña | La juntada | rua padrao
+Esquenta | ishkénta | Precalentamiento | La previa | rua padrao
+Roda de samba | jóda dchi sámba | Ronda de samba | | neutro padrao | Los músicos tocan alrededor de una mesa y la gente canta y baila en torno a ellos.
+Baile funk | báili fánki | Fiesta de funk | | rua rio | No es el funk estadounidense, sino la música que nació en las favelas de Río.
+Tá bombando | tá bombándu | Está explotado | Está a full | rua padrao
+Tô bebaço | to bebásu | Estoy muy borracho | Estoy en pedo | rua padrao 1
+Tô de ressaca | to dchi jesáka | Estoy de resaca | | neutro padrao
+
+# paquera | paquera | El chamuyo
+Tô a fim de você | to a fin dchi vosé | Me gustás | | neutro padrao
+Tu é mó gata | tu é mó gáta | Sos muy linda | Sos re linda | rua rio | En Brasil "gata" es un piropo, sin el sentido que tiene "gato" en Argentina.
+Tô na pista | to na píshta | Estoy en la pista | Estoy soltero / soltera | rua rio
+Me passa o teu zap? | mi pása u téu zápi | ¿Me pasás tu WhatsApp? | | rua padrao
+Ficar | fikáj | Quedarse | Transar, chapar | neutro padrao | No es un noviazgo: puede ser una sola noche.
+Crush | kráshi | La persona que te gusta | | rua padrao
+Não tô a fim | náun to a fin | No tengo ganas | Ni ahí | neutro padrao
+Te amo | chi ámu | Te amo | | neutro padrao
+
+# xingamentos | xingamentos | Puteadas livianas
+Caraca! | karáka | ¡Uy! | ¡A la pelota! | rua rio | Es el reemplazo educado de "caralho". Se puede decir delante de cualquiera.
+Otário | otáriu | Tonto | Gil | rua padrao 1
+Tá de sacanagem? | tá dchi sakanázhein | ¿Es una broma? | ¿Me estás cargando? | rua padrao 1
+Tô nem aí | to néin aí | No me importa | Me resbala | rua padrao
+Porra! | pója | Semen | ¡La puta madre! | rua padrao 2 | En Río, entre amigos, es casi una muletilla. Evitala en el trabajo y con gente mayor.
+Caralho! | karáliu | Miembro masculino | ¡Carajo! | rua padrao 2 | Expresa admiración o bronca. Evitala con desconocidos.
+Que merda | ki méjda | Qué mierda | | rua padrao 2 | Evitala en el trabajo y con gente mayor.
+Babaca | babáka | Idiota | Pelotudo | rua padrao 2 | Dicho en serio, ofende. Usala solo en broma con amigos íntimos.
+Foda-se | fóda si | A la mierda | Me chupa un huevo | rua padrao 3 | Muy vulgar. Aprendela para reconocerla, no para decirla.
+Filho da puta | fíliu da púta | Hijo de puta | | rua padrao 3 | Ofende en serio. Aprendela para reconocerla, no para decirla.

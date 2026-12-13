@@ -39,11 +39,14 @@ type credentials struct {
 }
 
 func (s *server) signup(w http.ResponseWriter, r *http.Request) {
-	var in credentials
+	var in struct {
+		credentials
+		Course string `json:"course"`
+	}
 	if !readJSON(w, r, &in) {
 		return
 	}
-	user, session, err := s.auth.Signup(r.Context(), in.Email, in.Password)
+	user, session, err := s.auth.Signup(r.Context(), in.Email, in.Password, in.Course)
 	s.finishLogin(w, r, http.StatusCreated, user, session, err)
 }
 
@@ -66,6 +69,9 @@ func (s *server) finishLogin(w http.ResponseWriter, r *http.Request, status int,
 		return
 	case errors.Is(err, auth.ErrPasswordTooLong):
 		writeError(w, http.StatusUnprocessableEntity, "password_too_long", "A senha pode ter no máximo 200 caracteres.")
+		return
+	case errors.Is(err, auth.ErrUnknownCourse):
+		writeUnknownCourse(w)
 		return
 	case errors.Is(err, auth.ErrEmailTaken):
 		writeError(w, http.StatusConflict, "email_taken", "Já existe uma conta com esse e-mail. Tente entrar.")

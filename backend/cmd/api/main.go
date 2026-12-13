@@ -1,7 +1,7 @@
 // Command api runs the zovem se backend.
 //
 //	api          starts the HTTP server
-//	api migrate  applies pending database migrations and exits
+//	api migrate  applies pending migrations, updates the official content and exits
 package main
 
 import (
@@ -20,6 +20,7 @@ import (
 	"zovemse/backend/db"
 	"zovemse/backend/internal/config"
 	"zovemse/backend/internal/httpapi"
+	"zovemse/backend/internal/tts"
 )
 
 func main() {
@@ -55,6 +56,10 @@ func run(args []string) error {
 			return err
 		}
 		slog.Info("migrations applied", "count", n)
+		if err := db.SyncContent(ctx, pool); err != nil {
+			return err
+		}
+		slog.Info("official content up to date")
 		return nil
 	default:
 		return fmt.Errorf("unknown arguments: %q", args)
@@ -82,6 +87,17 @@ func connect(ctx context.Context, url string) (*pgxpool.Pool, error) {
 }
 
 func serve(ctx context.Context, cfg config.Config, pool *pgxpool.Pool) error {
+	var voice tts.Provider
+	if cfg.AzureSpeechKey != "" {
+		azure, err := tts.NewAzure(cfg.AzureSpeechKey, cfg.AzureSpeechRegion)
+		if err != nil {
+			return err
+		}
+		voice = azure
+	} else {
+		slog.Warn("AZURE_SPEECH_KEY is not set: cards are read by recordings or by the voice of each browser")
+	}
+
 	srv := &http.Server{
 		Addr: cfg.Addr,
 		Handler: httpapi.New(httpapi.Options{
@@ -89,6 +105,7 @@ func serve(ctx context.Context, cfg config.Config, pool *pgxpool.Pool) error {
 			SessionSecret: cfg.SessionSecret,
 			CookieSecure:  cfg.CookieSecure,
 			AuthRateLimit: 20,
+			Voice:         voice,
 		}),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       30 * time.Second,

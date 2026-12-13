@@ -1,0 +1,90 @@
+import { useQuery } from '@tanstack/react-query'
+import { Link, useParams } from 'react-router-dom'
+import { fetchDeckCards } from '../api/decks'
+import { AccountHeader } from '../components/AccountHeader'
+import { Button } from '../components/Button'
+import buttonStyles from '../components/Button.module.css'
+import { CardTags } from '../components/CardTags'
+import { useMe, useSaveSettings } from '../features/auth/useAuth'
+import { useTexts } from '../features/courses/CourseProvider'
+import { SpeakButton } from '../features/voice/SpeakButton'
+import { useSpeaker, useVoiceSettings } from '../features/voice/useVoice'
+import { VoiceNote } from '../features/voice/VoiceNote'
+import { errorText } from '../i18n'
+import styles from './DeckPage.module.css'
+
+export function DeckPage() {
+  const t = useTexts()
+  const { id = '' } = useParams()
+  const deck = useQuery({ queryKey: ['account', 'cards', id], queryFn: () => fetchDeckCards(id) })
+  const showProfanity = useMe().data?.settings.show_profanity ?? false
+  const save = useSaveSettings()
+  const voice = useVoiceSettings()
+  const speaker = useSpeaker(deck.data?.target_language ?? '')
+
+  const hidden = deck.data?.hidden_count ?? 0
+  const hasShownProfanity = showProfanity && deck.data?.cards.some((c) => c.profanity_level >= 2)
+
+  return (
+    <>
+      <AccountHeader />
+      <main className={styles.main}>
+        <Link to="/" className={styles.back}>
+          {t.backToDecks}
+        </Link>
+        {deck.isPending && <p role="status">{t.loading}</p>}
+        {deck.error && <p role="alert">{errorText(t, deck.error)}</p>}
+        {deck.data && (
+          <>
+            <div className={styles.title}>
+              <h1>{deck.data.name}</h1>
+              <Link to={`/estudar/${id}`} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
+                {t.study}
+              </Link>
+            </div>
+            {deck.data.cards.some((c) => !c.native_reviewed) && <p className={styles.reviewed}>{t.notReviewed}</p>}
+
+            {(hidden > 0 || hasShownProfanity) && (
+              <div className={styles.profanity}>
+                {hidden > 0 && <p>{t.hiddenCards(hidden)}</p>}
+                <Button
+                  variant="quiet"
+                  disabled={save.isPending}
+                  onClick={() => save.mutate({ show_profanity: !showProfanity })}
+                >
+                  {showProfanity ? t.hideProfanity : t.showProfanity}
+                </Button>
+                {save.error && <p role="alert">{errorText(t, save.error)}</p>}
+              </div>
+            )}
+
+            <ul className={styles.cards}>
+              {deck.data.cards.map((card) => (
+                <li key={card.id}>
+                  <div className={styles.phrase}>
+                    <SpeakButton phrase={card.front} onClick={() => void speaker.read(card, voice.rate)} />
+                    <div>
+                      <h2 lang={deck.data.target_language}>{card.front}</h2>
+                      <p className={styles.pronunciation}>{card.pronunciation}</p>
+                      {speaker.last?.card.id === card.id && <VoiceNote outcome={speaker.last.outcome} />}
+                    </div>
+                  </div>
+                  <div className={styles.meaning}>
+                    <p>{card.translation}</p>
+                    {card.street_equivalent && (
+                      <p>
+                        <span className={styles.label}>{t.onTheStreet}</span> <strong>{card.street_equivalent}</strong>
+                      </p>
+                    )}
+                    {card.cultural_note && <p className={styles.note}>{card.cultural_note}</p>}
+                    <CardTags card={card} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </main>
+    </>
+  )
+}

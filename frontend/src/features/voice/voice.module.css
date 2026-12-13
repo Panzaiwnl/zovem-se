@@ -1,0 +1,77 @@
+.speak {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--link);
+  cursor: pointer;
+}
+
+.speak:hover {
+  border-color: var(--border-strong);
+}
+
+.speak svg {
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.track {
+  flex: none;
+  width: 40px;
+  height: 24px;
+  border: 2px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: background-color 120ms;
+}
+
+.track::before {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 4px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  transition: transform 120ms;
+}
+
+.switch[aria-checked='true'] .track {
+  border-color: var(--brand);
+  background: var(--brand);
+}
+
+.switch[aria-checked='true'] .track::before {
+  transform: translateX(16px);
+  background: #fff;
+}
+
+.note {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .track::before {
+    transition: none;
+  }
+}

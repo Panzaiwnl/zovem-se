@@ -28,6 +28,16 @@ type Card struct {
 	UpdatedAt        time.Time
 }
 
+type Course struct {
+	Code           string
+	BaseLanguage   string
+	TargetLanguage string
+	Name           string
+	Place          string
+	SampleFront    string
+	Position       int32
+}
+
 type DailyCounter struct {
 	UserID  uuid.UUID
 	Day     pgtype.Date
@@ -35,14 +45,20 @@ type DailyCounter struct {
 }
 
 type Deck struct {
-	ID           uuid.UUID
-	LanguageCode string
-	OwnerID      *uuid.UUID
-	Name         string
-	Slug         string
-	Situation    string
-	Position     int32
-	CreatedAt    time.Time
+	ID         uuid.UUID
+	OwnerID    *uuid.UUID
+	Name       string
+	Slug       string
+	Situation  string
+	Position   int32
+	CreatedAt  time.Time
+	CourseCode string
+}
+
+type DeckUnlock struct {
+	UserID uuid.UUID
+	DeckID uuid.UUID
+	Day    pgtype.Date
 }
 
 type Language struct {
@@ -58,6 +74,7 @@ type ReviewLog struct {
 	Grade       int16
 	ReviewedAt  time.Time
 	StateBefore []byte
+	ClientID    *uuid.UUID
 }
 
 type ReviewsState struct {
@@ -82,8 +99,8 @@ type TtsCache struct {
 	TextHash  string
 	Voice     string
 	Rate      float64
-	AudioPath string
 	CreatedAt time.Time
+	Audio     []byte
 }
 
 type User struct {
@@ -95,10 +112,10 @@ type User struct {
 
 type UserSetting struct {
 	UserID        uuid.UUID
-	LanguageCode  string
 	NewPerDay     int32
 	ShowProfanity bool
 	AutoSpeak     bool
 	SpeechRate    float64
 	Theme         string
+	CourseCode    string
 }

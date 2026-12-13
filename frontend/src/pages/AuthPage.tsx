@@ -3,37 +3,20 @@ import { Link, Navigate } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { FlashCard } from '../components/FlashCard'
 import { Logo } from '../components/Logo'
-import { sampleCard } from '../components/sampleCard'
 import { useEnter, useMe } from '../features/auth/useAuth'
+import { useCourse } from '../features/courses/CourseProvider'
+import { errorText } from '../i18n'
 import styles from './AuthPage.module.css'
-
-const copy = {
-  login: {
-    title: 'Entrar',
-    subtitle: 'Suas fichas estão onde você parou.',
-    submit: 'Entrar',
-    pending: 'Entrando…',
-    question: 'Ainda não tem conta?',
-    other: { to: '/cadastrar', label: 'Criar conta' },
-  },
-  signup: {
-    title: 'Criar conta',
-    subtitle: 'Seu progresso fica salvo e vai com você para qualquer aparelho.',
-    submit: 'Criar conta',
-    pending: 'Criando conta…',
-    question: 'Já tem conta?',
-    other: { to: '/entrar', label: 'Entrar' },
-  },
-}
 
 export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   const id = useId()
   const me = useMe()
-  const enter = useEnter(mode)
+  const { code, course, t } = useCourse()
+  const enter = useEnter(mode, code)
+  const isSignup = mode === 'signup'
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
-  const text = copy[mode]
 
   if (me.data) return <Navigate to="/" replace />
 
@@ -45,23 +28,36 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   return (
     <div className={styles.page}>
       <aside className={styles.brand}>
-        <Logo onBrand />
+        <Link to="/" className={styles.home}>
+          <Logo onBrand />
+        </Link>
         <div className={styles.pitch}>
-          <p className={styles.headline}>Aprenda croata do jeito que se fala na rua.</p>
-          <div className={styles.sample}>
-            <FlashCard card={sampleCard} revealed />
-          </div>
+          <p className={styles.headline}>{t.headline}</p>
+          {course?.sample && (
+            <div className={styles.sample}>
+              <FlashCard card={course.sample} lang={course.target_language} />
+            </div>
+          )}
         </div>
-        <p className={styles.slogan}>fichas de idiomas, um dia de cada vez</p>
+        <p className={styles.slogan}>{t.slogan}</p>
       </aside>
 
       <main className={styles.main}>
         <form className={styles.form} onSubmit={submit}>
-          <h1>{text.title}</h1>
-          <p className={styles.subtitle}>{text.subtitle}</p>
+          <h1>{isSignup ? t.signup : t.login}</h1>
+          <p className={styles.subtitle}>{isSignup ? t.signupSubtitle : t.loginSubtitle}</p>
+
+          {isSignup && course && (
+            <p className={styles.course}>
+              <span>
+                <strong>{course.name}</strong> {course.place}
+              </span>
+              <Link to="/">{t.changeCourse}</Link>
+            </p>
+          )}
 
           <div className={styles.field}>
-            <label htmlFor={`${id}-email`}>E-mail</label>
+            <label htmlFor={`${id}-email`}>{t.email}</label>
             <input
               id={`${id}-email`}
               type="email"
@@ -73,14 +69,14 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
           </div>
 
           <div className={styles.field}>
-            <label htmlFor={`${id}-password`}>Senha</label>
+            <label htmlFor={`${id}-password`}>{t.password}</label>
             <div className={styles.password}>
               <input
                 id={`${id}-password`}
                 type={showPassword ? 'text' : 'password'}
-                autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                aria-describedby={mode === 'signup' ? `${id}-hint` : undefined}
-                minLength={mode === 'signup' ? 8 : undefined}
+                autoComplete={isSignup ? 'new-password' : 'current-password'}
+                aria-describedby={isSignup ? `${id}-hint` : undefined}
+                minLength={isSignup ? 8 : undefined}
                 maxLength={200}
                 required
                 value={password}
@@ -88,29 +84,30 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
               />
               <button
                 type="button"
-                aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                aria-label={showPassword ? t.hidePassword : t.showPassword}
                 onClick={() => setShowPassword(!showPassword)}
               >
-                {showPassword ? 'Ocultar' : 'Mostrar'}
+                {showPassword ? t.hide : t.show}
               </button>
             </div>
-            {mode === 'signup' && (
+            {isSignup && (
               <p id={`${id}-hint`} className={styles.hint}>
-                Use 8 caracteres ou mais.
+                {t.passwordHint}
               </p>
             )}
           </div>
 
           <div role="alert" className={styles.error}>
-            {enter.error?.message}
+            {errorText(t, enter.error)}
           </div>
 
           <Button type="submit" disabled={enter.isPending}>
-            {enter.isPending ? text.pending : text.submit}
+            {enter.isPending ? (isSignup ? t.signingUp : t.loggingIn) : isSignup ? t.signup : t.login}
           </Button>
 
           <p className={styles.switch}>
-            {text.question} <Link to={text.other.to}>{text.other.label}</Link>
+            {isSignup ? t.haveAccount : t.noAccount}{' '}
+            <Link to={isSignup ? '/entrar' : '/cadastrar'}>{isSignup ? t.login : t.signup}</Link>
           </p>
         </form>
       </main>

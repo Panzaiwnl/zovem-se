@@ -1,0 +1,101 @@
+import { ApiError } from '../../api/client'
+import type { Card } from '../../api/decks'
+import { fetchSpeech, type Speech } from '../../api/tts'
+
+export type Outcome =
+  | { by: 'server' }
+  /** Read by a voice of the browser. */
+  | { by: 'browser'; voice: string }
+  /** Neither the server nor the browser has a voice for the language. */
+  | { by: 'nobody' }
+  /** The browser waits for the person to touch the page first. */
+  | { by: 'blocked' }
+
+// One element for everything: browsers unlock sound for each element.
+let audio: HTMLAudioElement | undefined
+let current: AbortController | undefined
+
+/** Languages the server said it cannot read. Asked again on the next visit. */
+const withoutServerVoice = new Set<string>()
+
+export function stopSpeaking() {
+  current?.abort()
+  audio?.pause()
+  window.speechSynthesis?.cancel()
+}
+
+/** Reads the front of a card. Resolves to undefined if stopped before that. */
+export async function speak(card: Card, lang: string, rate: number): Promise<Outcome | undefined> {
+  stopSpeaking()
+  const { signal } = (current = new AbortController())
+
+  // Nothing may play before the first touch or key press.
+  if (navigator.userActivation?.hasBeenActive === false) return { by: 'blocked' }
+
+  if (!withoutServerVoice.has(lang)) {
+    try {
+      const speech = await fetchSpeech(card.id, rate, signal)
+      if (signal.aborted) return undefined
+      return await play(speech, signal)
+    } catch (error) {
+      if (signal.aborted) return undefined
+      if (error instanceof ApiError && error.code === 'tts_unavailable') withoutServerVoice.add(lang)
+    }
+  }
+
+  const voice = pickVoice(await browserVoices(), lang)
+  if (signal.aborted) return undefined
+  if (!voice) return { by: 'nobody' }
+  const utterance = new SpeechSynthesisUtterance(card.speak_text ?? card.front)
+  utterance.voice = voice
+  utterance.lang = voice.lang
+  utterance.rate = rate
+  window.speechSynthesis.speak(utterance)
+  return { by: 'browser', voice: voice.name }
+}
+
+/** Gets the audio of a card ready in the browser cache. */
+export function prepare(card: Card, lang: string, rate: number) {
+  if (!withoutServerVoice.has(lang)) fetchSpeech(card.id, rate).catch(() => {})
+}
+
+async function play({ sound, playbackRate }: Speech, signal: AbortSignal): Promise<Outcome | undefined> {
+  audio ??= new Audio()
+  const url = URL.createObjectURL(sound)
+  if (audio.src) URL.revokeObjectURL(audio.src)
+  audio.src = url
+  // Changing the source resets the speed to the default one.
+  audio.defaultPlaybackRate = playbackRate
+  audio.playbackRate = playbackRate
+  try {
+    await audio.play()
+    return { by: 'server' }
+  } catch (error) {
+    if (signal.aborted) return undefined
+    if (error instanceof DOMException && error.name === 'NotAllowedError') return { by: 'blocked' }
+    throw error
+  }
+}
+
+/** Prefers the exact accent, then any voice of the same language. */
+export function pickVoice(voices: SpeechSynthesisVoice[], lang: string) {
+  const tag = (value: string) => value.replace('_', '-').toLowerCase()
+  const language = (value: string) => tag(value).split('-')[0]
+  return (
+    voices.find((voice) => tag(voice.lang) === tag(lang)) ??
+    voices.find((voice) => language(voice.lang) === language(lang))
+  )
+}
+
+/** Some browsers only know their voices a moment after the page loads. */
+async function browserVoices() {
+  const synthesis = window.speechSynthesis
+  if (!synthesis) return []
+  if (synthesis.getVoices().length === 0) {
+    await new Promise((resolve) => {
+      synthesis.addEventListener('voiceschanged', resolve, { once: true })
+      setTimeout(resolve, 1000)
+    })
+  }
+  return synthesis.getVoices()
+}
