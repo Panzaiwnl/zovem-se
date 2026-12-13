@@ -313,6 +313,13 @@ describe('studying', () => {
       vi.restoreAllMocks()
     })
 
+    test('prefers a voice of the browser to a recording', async () => {
+      routes['GET /api/tts?card=Bok&rate=1'] = () => new Response('mp3', { headers: { 'X-Speech-Source': 'recording' } })
+      open('/estudar')
+      expect(await screen.findByText('Voz do navegador: Lana')).toBeInTheDocument()
+      expect(spoken).toEqual([{ text: 'Bok', rate: 1 }])
+    })
+
     test('falls back to the browser, repeats, slows down, stops and goes quiet', async () => {
       queue.cards = [{ ...studyCard('Bok'), speak_text: 'bok, bok' }, studyCard('Hvala'), studyCard('Da')]
       routes['GET /api/tts?card=Bok&rate=1'] = () => fail(503, 'tts_unavailable', 'x')

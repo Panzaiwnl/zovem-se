@@ -65,7 +65,7 @@ func TestSpeakWithoutProvider(t *testing.T) {
 		t.Errorf("got %v", err)
 	}
 	speech, err := s.Speak(t.Context(), "hr", "Bok", 70)
-	if err != nil || len(speech.MP3) < 1000 || speech.RatePercent != 100 {
+	if err != nil || len(speech.MP3) < 1000 || speech.RatePercent != 100 || !speech.Recorded {
 		t.Errorf("recording: %d bytes at %d%%, %v", len(speech.MP3), speech.RatePercent, err)
 	}
 }

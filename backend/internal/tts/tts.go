@@ -47,6 +47,9 @@ type Speech struct {
 	// RatePercent is the speed of the audio. It may not be the one asked for,
 	// and then the player has to speed it up or slow it down.
 	RatePercent int
+	// Recorded means the voice service did not read it. Players with a voice
+	// of their own for the language should prefer that one.
+	Recorded bool
 }
 
 // Speak reads the text with the voice service, or plays a recording when the
@@ -55,7 +58,7 @@ func (s *Service) Speak(ctx context.Context, language, text string, ratePercent 
 	ratePercent = min(max(ratePercent, MinRate), MaxRate)
 	audio, err := s.generate(ctx, language, text, ratePercent)
 	if err == nil {
-		return Speech{audio, ratePercent}, nil
+		return Speech{MP3: audio, RatePercent: ratePercent}, nil
 	}
 	recording, ok := Recording(language, text)
 	if !ok {
@@ -64,7 +67,7 @@ func (s *Service) Speak(ctx context.Context, language, text string, ratePercent 
 	if !errors.Is(err, ErrUnavailable) {
 		slog.ErrorContext(ctx, "voice service failed, using a recording", "error", err)
 	}
-	return Speech{recording, 100}, nil
+	return Speech{MP3: recording, RatePercent: 100, Recorded: true}, nil
 }
 
 // generate uses the voice service, at most once for each phrase.

@@ -35,8 +35,9 @@ export async function speak(card: Card, lang: string, rate: number): Promise<Out
   if (!withoutServerVoice.has(lang)) {
     try {
       const speech = await fetchSpeech(card.id, rate, signal)
+      const own = speech.recorded ? pickVoice(await browserVoices(), lang) : undefined
       if (signal.aborted) return undefined
-      return await play(speech, signal)
+      return own ? readWith(own, card, rate) : await play(speech, signal)
     } catch (error) {
       if (signal.aborted) return undefined
       if (error instanceof ApiError && error.code === 'tts_unavailable') withoutServerVoice.add(lang)
@@ -45,7 +46,10 @@ export async function speak(card: Card, lang: string, rate: number): Promise<Out
 
   const voice = pickVoice(await browserVoices(), lang)
   if (signal.aborted) return undefined
-  if (!voice) return { by: 'nobody' }
+  return voice ? readWith(voice, card, rate) : { by: 'nobody' }
+}
+
+function readWith(voice: SpeechSynthesisVoice, card: Card, rate: number): Outcome {
   const utterance = new SpeechSynthesisUtterance(card.speak_text ?? card.front)
   utterance.voice = voice
   utterance.lang = voice.lang
