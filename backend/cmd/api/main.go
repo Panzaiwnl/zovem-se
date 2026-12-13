@@ -15,6 +15,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"zovemse/backend/db"
@@ -66,6 +67,10 @@ func run(args []string) error {
 	}
 }
 
+// transactionPoolerPort is where Supabase serves its transaction pooler, made
+// for servers that start and stop all the time.
+const transactionPoolerPort = 6543
+
 func connect(ctx context.Context, url string) (*pgxpool.Pool, error) {
 	cfg, err := pgxpool.ParseConfig(url)
 	if err != nil {
@@ -73,6 +78,11 @@ func connect(ctx context.Context, url string) (*pgxpool.Pool, error) {
 	}
 	// The Supabase session pooler allows few clients at a time.
 	cfg.MaxConns = 5
+	if cfg.ConnConfig.Port == transactionPoolerPort {
+		// Each transaction may use another connection, where statements
+		// prepared before do not exist.
+		cfg.ConnConfig.DefaultQueryExecMode = pgx.QueryExecModeCacheDescribe
+	}
 	pool, err := pgxpool.NewWithConfig(ctx, cfg)
 	if err != nil {
 		return nil, err
@@ -101,11 +111,12 @@ func serve(ctx context.Context, cfg config.Config, pool *pgxpool.Pool) error {
 	srv := &http.Server{
 		Addr: cfg.Addr,
 		Handler: httpapi.New(httpapi.Options{
-			Pool:          pool,
-			SessionSecret: cfg.SessionSecret,
-			CookieSecure:  cfg.CookieSecure,
-			AuthRateLimit: 20,
-			Voice:         voice,
+			Pool:           pool,
+			SessionSecret:  cfg.SessionSecret,
+			CookieSecure:   cfg.CookieSecure,
+			AuthRateLimit:  20,
+			ClientIPHeader: cfg.ClientIPHeader,
+			Voice:          voice,
 		}),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       30 * time.Second,

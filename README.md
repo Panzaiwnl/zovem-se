@@ -41,6 +41,24 @@ Para ter a mesma voz em todos os aparelhos e idiomas, crie um recurso **Speech**
 
 Os testes que precisam de banco só rodam com `TEST_DATABASE_URL` preenchida. Use um segundo projeto do Supabase, nunca o banco do app.
 
+## Publicar no Vercel
+
+O [`vercel.json`](vercel.json) sobe o frontend e o backend no mesmo projeto e no mesmo endereço: `/api` vai para o Go e o resto vai para o site.
+
+1. No Vercel, importe o repositório. Deixe **Root Directory** vazio, na raiz do projeto.
+2. Em **Environment Variables**, preencha:
+
+   | Nome | Valor |
+   | --- | --- |
+   | `DATABASE_URL` | No Supabase, **Connect > Transaction pooler** (porta **6543**) |
+   | `SESSION_SECRET` | Um novo, só para produção: `openssl rand -hex 32` |
+   | `AZURE_SPEECH_KEY` e `AZURE_SPEECH_REGION` | Opcionais, para a voz da Azure |
+
+   Não crie `ADDR` nem `COOKIE_SECURE`: os valores padrão já são os certos.
+3. Publique e abra `/api/health` no endereço do site. A resposta deve ser `{"status":"ok"}`.
+
+O Vercel não aplica migrações nem atualiza as fichas. Faça isso do seu computador, com `make migrate`, antes de publicar uma versão que mude o banco.
+
 ## Onde fica cada coisa
 
 ```

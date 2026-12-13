@@ -26,6 +26,9 @@ type Options struct {
 	// AuthRateLimit is how many signup and login attempts one IP may make
 	// per minute.
 	AuthRateLimit int
+	// ClientIPHeader has the IP of the client when a proxy sits in front.
+	// The proxy must always overwrite it.
+	ClientIPHeader string
 	// Voice reads the cards aloud. Without one, browsers use their own.
 	Voice tts.Provider
 }
@@ -57,6 +60,11 @@ func New(opt Options) http.Handler {
 
 	r := chi.NewRouter()
 	r.Use(middleware.Recoverer)
+	if opt.ClientIPHeader != "" {
+		r.Use(middleware.ClientIPFromHeader(opt.ClientIPHeader))
+	} else {
+		r.Use(middleware.ClientIPFromRemoteAddr)
+	}
 	r.Use(middleware.Timeout(30 * time.Second))
 	r.Use(crossOrigin.Handler)
 	r.NotFound(func(w http.ResponseWriter, r *http.Request) {
@@ -72,7 +80,9 @@ func New(opt Options) http.Handler {
 
 		r.Group(func(r chi.Router) {
 			r.Use(httprate.Limit(opt.AuthRateLimit, time.Minute,
-				httprate.WithKeyByIP(),
+				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
+					return httprate.CanonicalizeIP(middleware.GetClientIP(r.Context())), nil
+				}),
 				httprate.WithLimitHandler(writeRateLimited)))
 			r.Post("/auth/signup", s.signup)
 			r.Post("/auth/login", s.login)

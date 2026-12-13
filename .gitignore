@@ -14,3 +14,6 @@ playwright-report/
 tools/voice/models/
 .venv/
 __pycache__/
+
+# Vercel
+.vercel/
