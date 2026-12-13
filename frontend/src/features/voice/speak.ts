@@ -18,6 +18,35 @@ let current: AbortController | undefined
 /** Languages the server said it cannot read. Asked again on the next visit. */
 const withoutServerVoice = new Set<string>()
 
+/** A hundredth of a second of silence. */
+const silence = 'data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=='
+
+/**
+ * iPhones only allow sound that starts during a touch, and ours starts later,
+ * once the audio arrives. Starting both players with nothing to hear on the
+ * first touch lets them play at any time from then on.
+ */
+export function unlockSoundOnFirstTouch() {
+  const unlock = () => {
+    window.removeEventListener('click', unlock, true)
+    window.removeEventListener('keydown', unlock, true)
+    audio ??= new Audio()
+    // Something may already be playing where sound was never locked.
+    if (audio.paused) {
+      audio.src = silence
+      audio.play().catch(() => {}) // a card may take its place right away
+    }
+    if (window.speechSynthesis && !window.speechSynthesis.speaking) {
+      const nothing = new SpeechSynthesisUtterance(' ')
+      nothing.volume = 0
+      window.speechSynthesis.speak(nothing)
+    }
+  }
+  // Capturing, to come before whatever the touch itself asks to hear.
+  window.addEventListener('click', unlock, true)
+  window.addEventListener('keydown', unlock, true)
+}
+
 export function stopSpeaking() {
   current?.abort()
   audio?.pause()
