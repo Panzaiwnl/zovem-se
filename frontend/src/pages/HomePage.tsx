@@ -1,40 +1,51 @@
-import { useState } from 'react'
-import { Button } from '../components/Button'
-import { FlashCard } from '../components/FlashCard'
-import { Logo } from '../components/Logo'
-import { sampleCard } from '../components/sampleCard'
-import { useLogout, useMe } from '../features/auth/useAuth'
+import { useQuery } from '@tanstack/react-query'
+import { Link } from 'react-router-dom'
+import { fetchDecks } from '../api/decks'
+import { AccountHeader } from '../components/AccountHeader'
+import buttonStyles from '../components/Button.module.css'
+import { CoursePicker } from '../features/courses/CoursePicker'
+import { useCourse } from '../features/courses/CourseProvider'
+import { errorText } from '../i18n'
 import styles from './HomePage.module.css'
 
-/** Placeholder until the study screen takes over the home route. */
 export function HomePage() {
-  const { data: me } = useMe()
-  const logout = useLogout()
-  const [revealed, setRevealed] = useState(false)
+  const { code, course, isSaving, t } = useCourse()
+  const decks = useQuery({ queryKey: ['account', 'decks', code], queryFn: () => fetchDecks(code) })
 
   return (
     <>
-      <header className={styles.header}>
-        <div>
-          <Logo />
-          <div className={styles.account}>
-            <span>{me?.email}</span>
-            <Button variant="quiet" disabled={logout.isPending} onClick={() => logout.mutate()}>
-              Sair
-            </Button>
-          </div>
-        </div>
-      </header>
+      <AccountHeader />
       <main className={styles.main}>
-        {logout.error && <p role="alert">{logout.error.message}</p>}
-        <div>
-          <h1>Sua conta está pronta</h1>
-          <p className={styles.intro}>A sessão de estudo é a próxima parte do app. Enquanto isso, veja como é uma ficha.</p>
-        </div>
-        <div aria-live="polite">
-          <FlashCard card={sampleCard} revealed={revealed} />
-        </div>
-        <Button onClick={() => setRevealed(!revealed)}>{revealed ? 'Esconder resposta' : 'Virar ficha'}</Button>
+        <CoursePicker />
+        <section aria-busy={isSaving || decks.isPending}>
+          <div className={styles.title}>
+            <div>
+              <h1>{course?.name}</h1>
+              <p className={styles.place}>{course?.place}</p>
+            </div>
+            <Link to="/estudar" className={`${buttonStyles.button} ${buttonStyles.primary}`}>
+              {t.studyAll}
+            </Link>
+          </div>
+          {decks.isPending && <p role="status">{t.loading}</p>}
+          {decks.error && <p role="alert">{errorText(t, decks.error)}</p>}
+          <ul className={styles.decks}>
+            {decks.data?.map((deck) => (
+              <li key={deck.id}>
+                <Link to={`/estudar/${deck.id}`} className={styles.deck}>
+                  <span>{deck.name}</span>
+                  <span className={styles.count}>
+                    {deck.due_count > 0 && <strong>{t.toReview(deck.due_count)}, </strong>}
+                    {t.newCards(deck.card_count - deck.seen_count)}
+                  </span>
+                </Link>
+                <Link to={`/baralhos/${deck.id}`} className={styles.browse} aria-label={`${t.seeCards}: ${deck.name}`}>
+                  {t.seeCards}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
     </>
   )

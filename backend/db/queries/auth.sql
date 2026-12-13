@@ -3,7 +3,7 @@ INSERT INTO users (email, password_hash) VALUES ($1, $2)
 RETURNING *;
 
 -- name: CreateUserSettings :exec
-INSERT INTO user_settings (user_id) VALUES ($1);
+INSERT INTO user_settings (user_id, course_code) VALUES ($1, $2);
 
 -- name: GetUserByEmail :one
 SELECT * FROM users WHERE lower(email) = lower(sqlc.arg(email));

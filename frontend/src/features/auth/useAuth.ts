@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { fetchMe, login, logout, signup } from '../../api/me'
+import { type Credentials, fetchMe, login, logout, type Me, patchSettings, signup } from '../../api/me'
 
 const meKey = ['me']
 
@@ -7,10 +7,11 @@ export function useMe() {
   return useQuery({ queryKey: meKey, queryFn: fetchMe, staleTime: 5 * 60_000 })
 }
 
-export function useEnter(mode: 'login' | 'signup') {
+/** Logs in, or signs up to study the given course. */
+export function useEnter(mode: 'login' | 'signup', course: string) {
   const client = useQueryClient()
   return useMutation({
-    mutationFn: mode === 'login' ? login : signup,
+    mutationFn: (c: Credentials) => (mode === 'login' ? login(c) : signup({ ...c, course })),
     onSuccess: (me) => client.setQueryData(meKey, me),
   })
 }
@@ -21,8 +22,20 @@ export function useLogout() {
     mutationFn: logout,
     onSuccess: () => {
       // Nothing from this account may stay around for the next one.
-      client.removeQueries({ predicate: (query) => query.queryKey[0] !== meKey[0] })
+      client.removeQueries({ queryKey: ['account'] })
       client.setQueryData(meKey, null)
+    },
+  })
+}
+
+/** Saves settings. Everything under the 'account' key depends on them. */
+export function useSaveSettings() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: patchSettings,
+    onSuccess: (settings) => {
+      client.setQueryData<Me | null>(meKey, (me) => me && { ...me, settings })
+      return client.invalidateQueries({ queryKey: ['account'] })
     },
   })
 }

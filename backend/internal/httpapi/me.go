@@ -15,7 +15,7 @@ type meResponse struct {
 }
 
 type settingsResponse struct {
-	LanguageCode  string  `json:"language_code"`
+	CourseCode    string  `json:"course_code"`
 	NewPerDay     int32   `json:"new_per_day"`
 	ShowProfanity bool    `json:"show_profanity"`
 	AutoSpeak     bool    `json:"auto_speak"`
@@ -23,9 +23,13 @@ type settingsResponse struct {
 	Theme         string  `json:"theme"`
 }
 
+func writeInvalidSpeechRate(w http.ResponseWriter) {
+	writeError(w, http.StatusUnprocessableEntity, "invalid_speech_rate", "A velocidade da voz vai de 0,5 a 1,5.")
+}
+
 func newSettingsResponse(st store.UserSetting) settingsResponse {
 	return settingsResponse{
-		LanguageCode:  st.LanguageCode,
+		CourseCode:    st.CourseCode,
 		NewPerDay:     st.NewPerDay,
 		ShowProfanity: st.ShowProfanity,
 		AutoSpeak:     st.AutoSpeak,
@@ -51,7 +55,7 @@ func (s *server) getMe(w http.ResponseWriter, r *http.Request) {
 // patchSettings changes only the fields present in the body.
 func (s *server) patchSettings(w http.ResponseWriter, r *http.Request) {
 	var in struct {
-		LanguageCode  *string  `json:"language_code"`
+		CourseCode    *string  `json:"course_code"`
 		NewPerDay     *int32   `json:"new_per_day"`
 		ShowProfanity *bool    `json:"show_profanity"`
 		AutoSpeak     *bool    `json:"auto_speak"`
@@ -66,28 +70,28 @@ func (s *server) patchSettings(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if v := in.SpeechRate; v != nil && (*v < 0.5 || *v > 1.5) {
-		writeError(w, http.StatusUnprocessableEntity, "invalid_speech_rate", "A velocidade da voz vai de 0,5 a 1,5.")
+		writeInvalidSpeechRate(w)
 		return
 	}
 	if v := in.Theme; v != nil && *v != "system" && *v != "light" && *v != "dark" {
 		writeError(w, http.StatusUnprocessableEntity, "invalid_theme", "Escolha o tema claro, escuro ou o do sistema.")
 		return
 	}
-	if in.LanguageCode != nil {
-		ok, err := s.q.LanguageExists(r.Context(), *in.LanguageCode)
+	if in.CourseCode != nil {
+		ok, err := s.q.CourseExists(r.Context(), *in.CourseCode)
 		if err != nil {
 			internalError(w, r, err)
 			return
 		}
 		if !ok {
-			writeError(w, http.StatusUnprocessableEntity, "invalid_language", "Esse idioma ainda não está disponível.")
+			writeUnknownCourse(w)
 			return
 		}
 	}
 
 	settings, err := s.q.UpdateSettings(r.Context(), store.UpdateSettingsParams{
 		UserID:        currentUser(r).ID,
-		LanguageCode:  in.LanguageCode,
+		CourseCode:    in.CourseCode,
 		NewPerDay:     in.NewPerDay,
 		ShowProfanity: in.ShowProfanity,
 		AutoSpeak:     in.AutoSpeak,

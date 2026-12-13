@@ -1,0 +1,11 @@
+.email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 479px) {
+  .email {
+    display: none;
+  }
+}

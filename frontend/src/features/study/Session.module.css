@@ -1,0 +1,97 @@
+.counters {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.region {
+  outline: none;
+}
+
+.unsaved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: 8px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* Both take the same room, so nothing moves when the card flips. */
+.flip,
+.grades {
+  display: grid;
+  gap: 0.5rem;
+  min-height: 64px;
+  margin-top: 1rem;
+}
+
+.grades {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grades button {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.grades button:hover {
+  border-color: currentColor;
+}
+
+.grades small {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.grades .again {
+  background: var(--tag-red);
+  color: var(--tag-red-ink);
+}
+
+.grades .good {
+  background: var(--brand);
+  color: #fff;
+}
+
+.grades .easy {
+  background: #cfe9f7;
+  color: #10213f;
+}
+
+.voice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.shortcuts {
+  display: none;
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+/* Only where there is likely a keyboard. */
+@media (hover: hover) and (pointer: fine) {
+  .shortcuts {
+    display: block;
+  }
+}

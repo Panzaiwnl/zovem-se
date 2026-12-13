@@ -75,3 +75,13 @@ func TestEaseStaysExact(t *testing.T) {
 		t.Errorf("ease = %v, want 2.4", s.Ease)
 	}
 }
+
+func TestDelays(t *testing.T) {
+	const day = 24 * time.Hour
+	if got, want := Delays(New(now), now), [4]time.Duration{time.Minute, day, day, 4 * day}; got != want {
+		t.Errorf("new card: got %v, want %v", got, want)
+	}
+	if got, want := Delays(State{10, 2.5, 3, now}, now), [4]time.Duration{time.Minute, 12 * day, 25 * day, 780 * time.Hour}; got != want {
+		t.Errorf("known card: got %v, want %v", got, want)
+	}
+}

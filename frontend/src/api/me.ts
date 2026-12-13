@@ -3,7 +3,7 @@ import { ApiError, request } from './client'
 export type Theme = 'system' | 'light' | 'dark'
 
 export interface Settings {
-  language_code: string
+  course_code: string
   new_per_day: number
   show_profanity: boolean
   auto_speak: boolean
@@ -33,5 +33,6 @@ export async function fetchMe(): Promise<Me | null> {
 }
 
 export const login = (c: Credentials) => request<Me>('POST', '/auth/login', c)
-export const signup = (c: Credentials) => request<Me>('POST', '/auth/signup', c)
+export const signup = (c: Credentials & { course: string }) => request<Me>('POST', '/auth/signup', c)
 export const logout = () => request<void>('POST', '/auth/logout')
+export const patchSettings = (changes: Partial<Settings>) => request<Settings>('PATCH', '/me/settings', changes)

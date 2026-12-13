@@ -2,10 +2,6 @@
 .card {
   position: relative;
   overflow: hidden;
-  /* Same height on both sides, so the buttons below stay put. */
-  display: grid;
-  align-content: center;
-  min-height: 23.5rem;
   padding: 2rem 1.5rem 1.75rem 2.75rem;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -34,7 +30,7 @@
   font-size: 1.125rem;
 }
 
-.back dl {
+.card dl {
   display: grid;
   gap: 1rem;
   margin: 1.5rem 0;
@@ -42,43 +38,60 @@
   border-top: 1px solid var(--border);
 }
 
-.back dt {
+.card dt {
   color: var(--ink-soft);
   font-size: 0.875rem;
 }
 
-.back dd {
+.card dd {
   margin: 0;
   font-size: 1.125rem;
 }
 
-.back .equivalent {
+.card .equivalent {
   font-size: 1.25rem;
   font-weight: 650;
 }
 
-.tags {
+.note {
+  margin: -0.25rem 0 1.25rem;
+  color: var(--ink-soft);
+}
+
+.spoken {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
-.tags li {
-  padding: 0.2rem 0.6rem;
-  border-radius: 6px;
+.spoken > p {
+  min-width: 0;
+}
+
+.study {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 24rem;
+  animation: flip 180ms ease-out;
+}
+
+.unreviewed {
+  margin-top: 1rem;
+  color: var(--ink-soft);
   font-size: 0.875rem;
-  font-weight: 600;
 }
 
-.tags .street {
-  background: var(--tag-red);
-  color: var(--tag-red-ink);
+@keyframes flip {
+  from {
+    opacity: 0.4;
+    transform: perspective(60rem) rotateY(-35deg);
+  }
 }
 
-.tags .region {
-  background: var(--tag-blue);
-  color: var(--tag-blue-ink);
+@media (prefers-reduced-motion: reduce) {
+  .study {
+    animation: none;
+  }
 }

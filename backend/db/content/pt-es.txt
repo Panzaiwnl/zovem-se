@@ -1,0 +1,152 @@
+@ pt-es | pt-BR | es-AR | Espanhol argentino | Buenos Aires | Che, ¿todo bien?
+
+# sons | alfabeto | Sons de Buenos Aires
+LL ll | sh | Como em "show". É a marca do sotaque porteño. Ex.: calle (rua) | | neutro buenos-aires | | calle
+Y y | sh | Antes de vogal, também soa como em "show". Ex.: yo (eu) | | neutro buenos-aires | | yo
+J j | rr | Como o "rr" carioca de "carro". Ex.: joven (jovem) | | neutro padrao | | joven
+Ge, gi | rre, rri | Antes de "e" e "i", o "g" soa como o "rr" carioca. Ex.: gente | | neutro padrao | | gente
+Ñ ñ | nh | Como em "ninho". Ex.: mañana (amanhã) | | neutro padrao | | mañana
+Ch ch | tch | Como em "tchau". Ex.: noche (noite) | | neutro padrao | | noche
+Z z | ss | Soa como "ss", nunca como o "z" do português. Ex.: zapato (sapato) | | neutro padrao | | zapato
+V v | b | Soa igual ao "b". Ex.: vino (vinho) | | neutro padrao | | vino
+RR rr | r vibrado | Com a língua vibrando atrás dos dentes. Ex.: perro (cachorro) | | neutro padrao | | perro
+
+# cumprimentos | cumprimentos | Cumprimentos
+Hola | Óla | Oi | | neutro padrao
+Che | Tché | Ei | Coé / Pô | rua padrao | Chama a atenção de alguém ou abre uma frase. É a palavra mais argentina que existe.
+Che, ¿todo bien? | Tché, tôdo bién | Ei, tudo bem? | Coé, tranquilo? | rua padrao
+¿Cómo andás? | Kómo andás | Como você anda? | Como é que tu tá? | neutro padrao
+¿Qué hacés? | Ké assés | O que você faz? | Coé, qual é a boa? | rua buenos-aires | Como cumprimento é só um "e aí". Ninguém espera uma resposta detalhada.
+¿Qué onda? | Ké ônda | Que onda? | Qual é a boa? | rua padrao
+Todo piola | Tôdo pióla | Tudo tranquilo | Tudo na paz | rua buenos-aires
+Todo tranqui | Tôdo tránki | Tudo tranquilo | Suave | rua padrao
+Acá andamos | Aká andámos | Aqui vamos andando | Levando | neutro padrao
+¿Y vos? | I bós | E você? | E tu? | neutro padrao | Na Argentina se usa "vos" no lugar de "tú".
+¿De dónde sos? | De dónde sós | De onde você é? | Tu é de onde? | neutro padrao
+Soy de Brasil | Sói de Brassíl | Eu sou do Brasil | | neutro padrao
+¿Cómo te llamás? | Kómo te shamás | Como você se chama? | Qual é o teu nome? | neutro buenos-aires
+Me llamo Pedro | Me shámo Pédro | Eu me chamo Pedro | | neutro buenos-aires
+Un gusto | Un gústo | Prazer em conhecer | Prazer! | neutro padrao
+Buen día | Buén día | Bom dia | | neutro padrao | Na Argentina se diz no singular, e não "buenos días".
+Gracias | Grássias | Obrigado | Valeu | neutro padrao
+No hay drama | No ái dráma | Não tem problema | Tranquilo, sem estresse | rua padrao
+Disculpá | Diskulpá | Desculpa | Foi mal | neutro padrao
+Chau | Tcháu | Tchau | | neutro padrao
+Nos vemos | Nos bémos | Nós nos vemos | A gente se vê | neutro padrao
+Dale, nos vemos | Dále, nos bémos | Combinado, nos vemos | Já é, valeu! | rua padrao
+
+# girias | girias | Gírias porteñas
+Boludo | Bolúdo | Bobo | Mermão / Otário | rua padrao 1 | Entre amigos é só "cara". Com um desconhecido, vira xingamento.
+Pibe | Píbe | Garoto | Moleque | rua buenos-aires
+Chabón | Tchabón | Cara, sujeito | Maluco | rua buenos-aires
+Guita | Guíta | Dinheiro | Grana | rua buenos-aires
+No tengo un mango | No têngo un mángo | Não tenho um tostão | Tô duro | rua buenos-aires
+Laburo | Labúro | Trabalho | O batente | rua buenos-aires
+Quilombo | Kilómbo | Bagunça, confusão | Zona | rua padrao 1 | Em Buenos Aires quer dizer bagunça, sem o sentido histórico que a palavra tem no Brasil.
+Posta | Pósta | De verdade | Papo reto | rua padrao
+Chamuyo | Tchamúsho | Conversa fiada | Caô | rua buenos-aires
+Re lindo | Ré líndo | Muito bonito | Mó bonito | rua padrao | O "re" reforça quase tudo: re bueno, re lejos, re caro.
+¡Qué copado! | Ké kopádo | Que legal! | Que maneiro! | rua padrao
+Zarpado | Sarpádo | Exagerado | Sinistro | rua buenos-aires | Pode ser elogio ou crítica, conforme o tom.
+Una bocha | Úna bótcha | Uma grande quantidade | Um montão | rua padrao
+Bondi | Bóndi | Ônibus | Busão | rua buenos-aires | Vem do português "bonde".
+Me da fiaca | Me da fiáka | Me dá preguiça | Mó preguiça | rua padrao
+Al toque | Al tóke | Imediatamente | Rapidinho | rua padrao
+Trucho | Trútcho | Falsificado | Pirata | rua padrao
+Ni en pedo | Ni en pédo | Nem bêbado | Nem ferrando | rua padrao 1
+Gil | Rríl | Tonto | Vacilão | rua buenos-aires 1
+
+# bar | bar | No bar e no café
+¿Tomamos una birra? | Tomámos úna bírra | Tomamos uma cerveja? | Bora tomar uma gelada? | rua padrao
+¿Tomamos unos mates? | Tomámos únos mátes | Tomamos uns mates? | Bora tomar um mate? | neutro padrao | A cuia passa de mão em mão. Só diga "gracias" quando não quiser mais.
+Un cortado, por favor | Un kortádo, por fabór | Um café com um pouco de leite, por favor | | neutro padrao
+Fernet con coca | Férnet kon kóka | Fernet com Coca-Cola | | neutro padrao | É o drinque nacional, bem amargo para quem prova pela primeira vez.
+¡Salud! | Salúd | Saúde! | | neutro padrao
+Otra ronda | Ótra rónda | Outra rodada | Desce mais uma | rua padrao
+Invito yo | Imbíto shó | Eu convido | É por minha conta | neutro buenos-aires
+Mozo | Mósso | Garçom | | neutro padrao | Em Buenos Aires quase ninguém diz "camarero".
+¿Me traés la cuenta? | Me traés la kuénta | Você me traz a conta? | Fecha a conta aí? | neutro padrao
+¿Cuánto es? | Kuánto és | Quanto é? | Deu quanto? | neutro padrao
+Quedate con el vuelto | Kedáte kon el buélto | Fique com o troco | Pode ficar com o troco | neutro padrao
+Una mesa para dos | Úna méssa pára dós | Uma mesa para dois | | neutro padrao
+
+# comida | comida | Comida
+Morfar | Morfár | Comer | Rangar | rua buenos-aires
+Tengo hambre | Têngo ámbre | Estou com fome | Tô varado de fome | neutro padrao
+Me muero de hambre | Me muéro de ámbre | Estou morrendo de fome | Tô morto de fome | rua padrao
+Asado | Assádo | Churrasco | Churras | neutro padrao | É um evento de horas. No fim, todos pedem "un aplauso para el asador".
+Choripán | Tchoripán | Pão com linguiça | | neutro padrao | Clássico de rua e de estádio, com chimichurri.
+Medialunas | Medialúnas | Croissants pequenos | | neutro padrao | Acompanham o café da manhã e o lanche da tarde.
+Facturas | Faktúras | Doces de padaria | | neutro padrao | A mesma palavra também quer dizer nota fiscal.
+Una porción de muzza | Úna porssión de mússa | Uma fatia de pizza de muçarela | | rua buenos-aires
+¡Qué rico! | Ké ríko | Que gostoso! | Bom demais! | neutro padrao
+Frutilla | Frutísha | Morango | | neutro padrao | Em outros países de língua espanhola é "fresa".
+Palta | Pálta | Abacate | | neutro padrao | Em outros países é "aguacate".
+Sin carne, por favor | Sin kárne, por fabór | Sem carne, por favor | | neutro padrao
+
+# whatsapp | whatsapp | WhatsApp
+q onda? | ké ônda | Que onda? | coé? | rua padrao | No chat, "qué" vira "q". | ¿qué onda?
+tmb | tambiên | Também | tb | rua padrao | Abreviação de "también". | también
+xq | porké | Por que, porque | pq | rua padrao | O "x" se lê "por". | por qué
+tqm | te kiéro mútcho | Gosto muito de você | | rua padrao | Abreviação de "te quiero mucho". Muito usada entre amigos. | te quiero mucho
+jaja | rrarrá | Haha | kkkk | rua padrao
+finde | fínde | Fim de semana | fds | rua padrao
+Dale | Dále | Combinado | Já é! | rua padrao | Serve para "ok", "vamos" e "continua".
+¿En qué andás? | En ké andás | Em que você anda? | Tá fazendo o quê? | rua padrao
+Estoy llegando | Estói shegándo | Estou chegando | Tô chegando | neutro buenos-aires
+Avisame | Abissáme | Me avise | Me dá um toque | neutro padrao | Com "vos" a força vai para o "sa", e não há acento escrito: avisame, e não "avísame".
+Pasame la ubicación | Passáme la ubikassión | Me passe a localização | Manda a loc aí | neutro padrao
+Me clavó el visto | Me klabó el bísto | Visualizou e não respondeu | Me deixou no vácuo | rua padrao
+Colgué | Kolgué | Eu me distraí | Viajei, foi mal | rua padrao
+
+# futebol | futebol | Futebol
+¿De qué cuadro sos? | De ké kuádro sós | De que time você é? | Tu torce pra quem? | neutro padrao
+Soy hincha de Boca | Sói íntcha de Bóka | Sou torcedor do Boca | Sou Boca | neutro buenos-aires | Boca e River têm a maior rivalidade do país. Pergunte antes de elogiar um deles.
+La hinchada | La intcháda | A torcida | | neutro padrao
+¡Aguante! | Aguánte | Força! | Tamo junto! | rua padrao | Vem antes do nome do time ou da pessoa que você apoia.
+Un picado | Un pikádo | Um jogo informal | Uma pelada | rua padrao
+El potrero | El potréro | O campinho de terra | O campinho da pelada | neutro padrao
+¡Qué golazo! | Ké golásso | Que golaço! | | neutro padrao
+Un caño | Un kánho | Bola por entre as pernas | Uma caneta | neutro padrao
+Pecho frío | Pétcho frío | Peito frio | Pipoqueiro | rua padrao 1 | É quem some nos jogos decisivos.
+¿Cómo salió el partido? | Kómo salió el partído | Como terminou o jogo? | Ficou quanto o jogo? | neutro padrao
+La Scaloneta | La Skalonéta | A seleção do técnico Scaloni | | rua padrao | Apelido carinhoso da seleção campeã do mundo em 2022.
+¡Vamos, carajo! | Bámos, karárro | Vamos, caralho! | Vamo, caralho! | rua padrao 2 | É grito de torcida. Fora do estádio ou da festa, soa agressivo.
+
+# balada | balada | Balada
+¿Salimos hoy? | Salímos ói | Vamos sair hoje? | Bora pra night? | rua padrao
+El boliche | El bolítche | A casa noturna | A night | neutro padrao | Falso amigo: o jogo de pinos se chama "bowling".
+La previa | La prébia | A festa antes da festa | O esquenta | rua padrao | Tudo começa tarde: muita gente só entra na balada depois das 2h.
+La juntada | La rruntáda | A reunião de amigos | A resenha | rua padrao
+La joda | La rróda | A farra | A zoeira | rua padrao 1 | "Es joda" também quer dizer "é brincadeira".
+¿Cuánto sale la entrada? | Kuánto sále la entráda | Quanto custa a entrada? | Tá quanto a entrada? | neutro padrao
+Está a full | Está a ful | Está cheio, a toda | Tá bombando | rua padrao
+Estoy en pedo | Estói en pédo | Estou bêbado | Tô bebaço | rua padrao 1
+Estoy de resaca | Estói de ressáka | Estou de ressaca | Tô na maior ressaca | neutro padrao
+Me voy al sobre | Me bói al sóbre | Vou para o envelope | Vou capotar | rua padrao | O "envelope" é a cama.
+
+# paquera | paquera | Paquera
+Me gustás | Me gustás | Eu gosto de você | Tô a fim de você | neutro padrao
+¿Estás en pareja? | Estás en parérra | Você está em um relacionamento? | Tá namorando? | neutro padrao
+¿Tenés novio? | Tenés nóbio | Você tem namorado? | | neutro padrao
+¿Me pasás tu número? | Me passás tu número | Você me passa seu número? | Me passa o teu zap? | neutro padrao
+¿Te invito algo? | Te imbíto álgo | Posso te oferecer uma bebida? | Posso te pagar uma? | neutro padrao
+Sos re linda | Sós ré línda | Você é muito bonita | Tu é mó gata | rua padrao
+Chamuyero | Tchamushéro | Galanteador cheio de conversa | Caozeiro | rua buenos-aires
+Chapar | Tchapár | Beijar na boca | Dar uns pegas | rua buenos-aires
+Transar | Transár | Beijar, ficar com alguém | Ficar | rua padrao 1 | Falso amigo: na Argentina não quer dizer sexo.
+Te quiero | Te kiéro | Gosto muito de você | | neutro padrao | Mais leve que "te amo". Serve para amigos e família.
+No, gracias, estoy bien | No, grássias, estói bién | Não, obrigado, estou bem | Não tô a fim, valeu | neutro padrao
+
+# xingamentos | xingamentos | Xingamentos leves
+¿Me estás cargando? | Me estás kargándo | Você está zombando de mim? | Tá de sacanagem? | rua padrao
+¡Qué quilombo! | Ké kilómbo | Que confusão! | Que zona! | rua padrao 1
+¡Qué boludez! | Ké boludés | Que bobagem! | Que palhaçada! | rua padrao 1
+Rajá de acá | Rarrá de aká | Saia daqui | Mete o pé! | rua buenos-aires 1
+Pelotudo | Pelotúdo | Idiota | Babaca | rua padrao 2 | Mais pesado que "boludo". Pode ofender até entre amigos.
+Forro | Fórro | Camisinha | Babaca | rua padrao 2 | Como xingamento, é alguém que agiu mal. Evite com quem você não conhece.
+Andá a cagar | Andá a kagár | Vai cagar | Vai à merda | rua padrao 2 | Entre amigos pode ser brincadeira. Com estranhos, é briga.
+Me chupa un huevo | Me tchúpa un uébo | Não me importo nem um pouco | Tô cagando pra isso | rua padrao 2 | Vulgar. Evite no trabalho e com pessoas mais velhas.
+No me rompas las bolas | No me rómpas las bólas | Não me encha | Não enche o saco | rua padrao 2 | Grosseiro fora de um grupo de amigos.
+La concha de la lora | La kóntcha de la lóra | Desabafo sem tradução literal | Puta que pariu! | rua padrao 3 | Muito vulgar, embora comum na rua. Aprenda para reconhecer, não para dizer.
+Hijo de puta | Írro de púta | Filho da puta | | rua padrao 3 | Ofende de verdade. Aprenda para reconhecer, não para dizer.

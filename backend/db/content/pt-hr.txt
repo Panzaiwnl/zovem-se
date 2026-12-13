@@ -1,0 +1,152 @@
+@ pt-hr | pt-BR | hr | Croata | Zagreb e litoral | Kak si, brate?
+
+# letras | alfabeto | Letras que não existem em português
+Č č | tch forte | Como em "tchau", com a língua mais para trás. Ex.: čaj (chá) | | neutro padrao | | čaj
+Ć ć | tch suave | Como o "ti" carioca de "tia". Ex.: kuća (casa) | | neutro padrao | | kuća
+Dž dž | dj forte | Como no inglês "jungle"; conta como uma letra só. Ex.: džep (bolso) | | neutro padrao | | džep
+Đ đ | dj suave | Como o "di" carioca de "dia". Ex.: đak (aluno) | | neutro padrao | | đak
+Lj lj | lh | Como em "filho"; conta como uma letra só. Ex.: ljubav (amor) | | neutro padrao | | ljubav
+Nj nj | nh | Como em "ninho"; conta como uma letra só. Ex.: konj (cavalo) | | neutro padrao | | konj
+Š š | x / ch | Como em "chave". Ex.: škola (escola) | | neutro padrao | | škola
+Ž ž | j | Como em "janela". Ex.: žena (mulher) | | neutro padrao | | žena
+
+# cumprimentos | cumprimentos | Cumprimentos
+Bok | Bók | Oi / Tchau | | neutro padrao | Serve tanto para chegar quanto para ir embora.
+Ej | Êi | E aí! | Coé! | rua padrao
+Kako si? | Káko si | Como você está? | Como é que tu tá? | neutro padrao
+Kak si? | Kák si | Como você está? | Como é que tu tá? | rua zagreb
+Dobro sam | Dóbro sam | Estou bem | Tô tranquilo | neutro padrao
+Dobro | Dóbro | Bem | | neutro padrao
+Evo, dobro | Évo, dóbro | Olha, bem | Tô suave | rua padrao
+A ti? | A tí | E você? | E tu? | neutro padrao
+Ma super | Ma súper | Ah, ótimo | Tô ótimo, pô! | rua padrao
+Što ima? | Shto íma | O que há? | Coé, qual é a boa? | rua padrao
+Kaj ima? | Kái íma | O que há? | Qual é a boa? | rua zagreb
+Di si, šta ima? | Dí si, shta íma | Cadê você, o que há? | Coé, sumido! | rua dalmacia
+Brate | Bráte | Irmão | Mermão | rua padrao
+Kak si, brate? | Kák si, bráte | Como você está, irmão? | Coé, mermão, tranquilo? | rua zagreb
+Stari moj | Stári mói | Meu velho | Meu camarada | rua padrao
+Da | Dá | Sim | | neutro padrao
+Ajde | Áide | Vamos | Bora / Valeu | rua padrao
+Ajmo | Áimo | Vamos | Vambora | rua padrao
+Vidimo se | Vídimo se | Nós nos vemos | A gente se vê | neutro padrao
+Ajde, vidimo se | Áide, vídimo se | Vamos, nos vemos | Valeu, a gente se esbarra! | rua padrao
+Kako se zoveš? | Káko se zóvesh | Como você se chama? | Qual é o teu nome? | neutro padrao
+Zovem se Pedro | Zóvem se Pédro | Eu me chamo Pedro | | neutro padrao
+Drago mi je | Drágo mi ie | Prazer em conhecer | Prazer! | neutro padrao
+Odakle si? | Ódakle si | De onde você é? | Tu é de onde? | neutro padrao
+Ja sam iz Brazila | Iá sam iz Brazíla | Eu sou do Brasil | | neutro padrao
+Hvala | Hvála | Obrigado | Valeu | neutro padrao
+Nema na čemu | Néma na tchému | Não há de quê | Tranquilo | neutro padrao
+Molim | Mólim | De nada / Por favor | | neutro padrao
+Oprosti | Oprósti | Desculpa | Foi mal | neutro padrao | É para quem você trata de "ti". Com desconhecidos, diga "oprostite".
+Dobro jutro | Dóbro iútro | Bom dia | | neutro padrao | Só de manhã cedo.
+Dobar dan | Dóbar dan | Boa tarde | | neutro padrao | Serve do meio da manhã até o fim da tarde. É o cumprimento seguro com desconhecidos.
+Dobra večer | Dóbra vétcher | Boa noite, ao chegar | | neutro padrao
+Laku noć | Láku notch | Boa noite, ao ir dormir | | neutro padrao
+
+# girias | girias | Gírias do dia a dia
+Fakat | Fákat | De verdade | Papo reto | rua padrao
+Vrh! | Vrh | Topo! | Maneiro demais! | rua padrao
+Kul | Kúl | Legal | Maneiro | rua padrao
+Nema frke | Néma frrke | Sem confusão | Tranquilo, sem estresse | rua padrao
+Lova | Lóva | Dinheiro | Grana | rua padrao
+Nemam love | Némam lóve | Não tenho dinheiro | Tô duro | rua padrao
+Moji starci | Mói stártsi | Meus velhos | Meus coroas | rua padrao
+Šljaka | Shlháka | Trabalho | O batente | rua padrao
+Pun mi je kufer | Pun mi ie kúfer | Minha mala está cheia | Tô de saco cheio | rua padrao
+Pomalo | Pómalo | Devagar | Relaxa, sem pressa | rua dalmacia | No litoral é quase uma filosofia de vida.
+Fjaka | Fiáka | Preguiça boa | Aquela moleza de depois da praia | rua dalmacia
+Purger | Púrguer | Zagrebense de raiz | | rua zagreb
+
+# bar | bar | No bar (kafić)
+Idemo na kavu? | Ídemo na kávu | Vamos tomar um café? | Bora tomar um café? | neutro padrao | É um convite para sentar e conversar por horas. Quase nunca é um café rápido.
+Jednu kavu, molim | Iédnu kávu, mólim | Um café, por favor | Me vê um café? | neutro padrao
+Jedno pivo, molim | Iédno pívo, mólim | Uma cerveja, por favor | Me vê uma gelada? | neutro padrao
+Veliko ili malo? | Véliko íli málo | Grande ou pequena? | | neutro padrao | É o que o garçom pergunta sobre a cerveja: meio litro ou 300 ml.
+Ajmo na pivu | Áimo na pívu | Vamos tomar uma cerveja | Bora tomar uma gelada | rua zagreb
+Živjeli! | Jívieli | Saúde! | | neutro padrao | Olhe nos olhos de cada um ao brindar.
+Još jednu rundu | Iósh iédnu rúndu | Mais uma rodada | Desce mais uma | rua padrao
+Ja častim | Iá tchástim | Eu ofereço | É por minha conta | neutro padrao
+Račun, molim | Rátchun, mólim | A conta, por favor | Fecha a conta aí? | neutro padrao
+U redu je | U rédu ie | Está certo | Pode ficar com o troco | neutro padrao | Diga na hora de pagar, para deixar o troco de gorjeta.
+Gemišt | Guémisht | Vinho branco com água com gás | | neutro padrao
+Bevanda | Bévanda | Vinho tinto com água | | neutro dalmacia
+Rakija | Rákia | Aguardente | A cachaça deles | neutro padrao | Costuma ser oferecida a quem chega de visita.
+
+# comida | comida | Comida
+Gladan sam | Gládan sam | Estou com fome (homem) | Tô varado de fome | neutro padrao
+Gladna sam | Gládna sam | Estou com fome (mulher) | Tô varada de fome | neutro padrao
+Umirem od gladi | Úmirem od gládi | Estou morrendo de fome | Tô morto de fome | rua padrao
+Jesi gladan? | Iéssi gládan | Você está com fome? | Tá com fome? | rua padrao | Para uma mulher, diga "jesi gladna?".
+Ajmo nešto pojest | Áimo néshto póiest | Vamos comer alguma coisa | Bora comer alguma parada | rua padrao
+Dobar tek | Dóbar tek | Bom apetite | | neutro padrao
+Fino je | Fíno ie | Está gostoso | Tá bom demais | neutro padrao
+Bez mesa, molim | Bez méssa, mólim | Sem carne, por favor | | neutro padrao
+Ćevapi | Tchevápi | Rolinhos de carne grelhada no pão | | neutro padrao | Vêm com cebola crua e ajvar, uma pasta de pimentão.
+Burek | Búrek | Torta folhada de carne ou queijo | | neutro padrao | Faz o papel do nosso podrão: é o lanche da madrugada.
+Gablec | Gáblets | Almoço barato de dia útil | O PF deles | rua zagreb
+Marenda | Márenda | Refeição do meio da manhã | | neutro dalmacia
+
+# whatsapp | whatsapp | WhatsApp
+nzm | né znam | Não sei | sei lá | rua padrao | Abreviação de "ne znam". | ne znam
+nmg | né mógu | Não posso | não vai dar | rua padrao | Abreviação de "ne mogu". | ne mogu
+bzvz | bézveze | Sem graça, à toa | nada a ver | rua padrao | Abreviação de "bezveze". | bezveze
+pozz | pózdrav | Saudações | abs | rua padrao | Abreviação de "pozdrav". | pozdrav
+lp | liép pózdrav | Um abraço, atenciosamente | | neutro padrao | Abreviação de "lijep pozdrav". Fecha e-mails e mensagens. | lijep pozdrav
+Može | Móje | Pode ser | Já é! | rua padrao
+Nema šanse | Néma shánse | Sem chance | Nem ferrando | rua padrao
+Javi se | Iávi se | Dê notícias | Me dá um toque | neutro padrao
+Čujemo se | Tchúiemo se | A gente se fala | Depois a gente se fala | neutro padrao
+Stižem | Stíjem | Estou chegando | Tô chegando | neutro padrao
+Kasnim pet minuta | Kásnim pet minúta | Estou cinco minutos atrasado | Segura aí que eu tô chegando | neutro padrao
+Pošalji lokaciju | Póshalhi lokátsiu | Mande a localização | Manda a loc aí | neutro padrao
+
+# futebol | futebol | Futebol
+Za koga navijaš? | Za kóga naví-iash | Para quem você torce? | Tu torce pra quem? | neutro padrao
+Navijam za Hajduk | Naví-iam za Háiduk | Torço para o Hajduk | Sou Hajduk | neutro padrao | Hajduk é de Split e Dinamo é de Zagreb. A rivalidade é séria.
+Torcida | Tórtsida | Torcida organizada do Hajduk | | neutro dalmacia | O nome vem do português, inspirado na torcida brasileira da Copa de 1950.
+Ajmo, naši! | Áimo, náshi | Vamos, nossos! | Bora, time! | rua padrao
+Kakva utakmica! | Kákva útakmitsa | Que partida! | Que jogão! | neutro padrao
+Koliko je? | Kóliko ie | Quanto está? | Tá quanto? | neutro padrao | Também serve para perguntar o preço.
+Sudac je slijep | Súdats ie sliép | O juiz é cego | Tá cego, juiz? | rua padrao
+Izgubili smo | Izgúbili smo | Perdemos | Deu ruim, perdemos | neutro padrao
+Vatreni | Vátreni | Os de fogo | | neutro padrao | Apelido da seleção masculina da Croácia.
+Kockasti | Kótskasti | Os quadriculados | | rua padrao | Outro apelido da seleção, por causa do xadrez da camisa.
+
+# balada | balada | Balada
+Idemo van? | Ídemo van | Vamos sair? | Bora pra night? | rua padrao
+Ajmo u grad | Áimo u grad | Vamos para a cidade | Bora dar um rolé | rua padrao
+Di je ekipa? | Dí ie ékipa | Onde está a turma? | Cadê a galera? | rua padrao
+Tulum | Túlum | Festa em casa | Resenha | rua padrao
+Cuga | Tsúga | Bebida alcoólica | Goró | rua padrao
+Ludnica! | Lúdnitsa | Hospício! | Sinistro! | rua padrao | Elogia uma festa ou situação muito animada.
+Ajmo, gas! | Áimo, gas | Vamos, acelera! | Bora com tudo! | rua padrao
+Pijan sam ko čep | Pí-ian sam ko tchép | Estou bêbado como uma rolha | Tô bebaço | rua padrao 1
+Mamuran sam | Mámuran sam | Estou de ressaca | Tô na maior ressaca | neutro padrao
+
+# paquera | paquera | Paquera
+Sviđaš mi se | Svídjash mi se | Eu gosto de você | Tô a fim de você | neutro padrao
+Jesi za piće? | Iéssi za pítche | Aceita uma bebida? | Bora tomar uma? | rua padrao
+Daš mi broj? | Dash mi brói | Você me dá seu número? | Me passa o teu zap? | rua padrao
+Slobodan sam | Slóbodan sam | Estou livre (homem) | Tô na pista | neutro padrao | Uma mulher diz "slobodna sam".
+Imaš dečka? | Ímash détchka | Você tem namorado? | | neutro padrao
+Imaš curu? | Ímash tsúru | Você tem namorada? | | rua padrao
+Dobro izgledaš | Dóbro ízgledash | Você está bonito | Tá gato, hein | neutro padrao | Serve para homem e mulher.
+Baš si slatka | Básh si slátka | Você é muito fofa | | neutro padrao
+Ljubim te | Lhúbim te | Beijo você | Beijo! | neutro padrao | Fecha ligações entre pessoas próximas. Não é "eu te amo", que é "volim te".
+Volim te | Vólim te | Eu te amo | | neutro padrao | Também se diz para a família e para amigos próximos.
+Nisam zainteresirana | Níssam zainteressírana | Não estou interessada | Não tô a fim | neutro padrao | Um homem diz "nisam zainteresiran".
+
+# xingamentos | xingamentos | Xingamentos leves
+Ma daj | Ma dái | Ah, vai! | Qual é, pô! | rua padrao
+Kvragu | Kvrágu | Que diabo! | Droga! | rua padrao 1
+Budalo | Búdalo | Bobo! | Otário! | rua padrao 1
+Zezaš me? | Zézash me | Você está brincando comigo? | Tá de zoeira? | rua padrao 1
+Boli me briga | Bóli me bríga | Não me importo | Tô nem aí | rua padrao 1
+Jebiga | Iébiga | Que se dane | Fodeu, paciência | rua padrao 2 | Entre amigos quer dizer "fazer o quê". Evite com desconhecidos e no trabalho.
+Sranje | Sránhe | Merda | Que merda | rua padrao 2 | Evite no trabalho e com pessoas mais velhas.
+Kreten | Kréten | Cretino | Babaca | rua padrao 2 | Dito na cara, ofende. Só use de brincadeira com amigos íntimos.
+Zajebavaš me? | Zaiebávash me | Você está me sacaneando? | Tá de sacanagem comigo? | rua padrao 2 | Só entre amigos. A versão leve é "zezaš me?".
+Boli me kurac | Bóli me kúrats | Não dou a mínima | Tô pouco me fodendo | rua padrao 3 | Muito vulgar. Aprenda para reconhecer, não para dizer.
+Odjebi | Ódiebi | Suma daqui | Vai se foder | rua padrao 3 | Ofende de verdade e pode dar briga. Aprenda para reconhecer, não para dizer.

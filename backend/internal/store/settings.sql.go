@@ -12,7 +12,7 @@ import (
 )
 
 const getSettings = `-- name: GetSettings :one
-SELECT user_id, language_code, new_per_day, show_profanity, auto_speak, speech_rate, theme FROM user_settings WHERE user_id = $1
+SELECT user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code FROM user_settings WHERE user_id = $1
 `
 
 func (q *Queries) GetSettings(ctx context.Context, userID uuid.UUID) (UserSetting, error) {
@@ -20,41 +20,30 @@ func (q *Queries) GetSettings(ctx context.Context, userID uuid.UUID) (UserSettin
 	var i UserSetting
 	err := row.Scan(
 		&i.UserID,
-		&i.LanguageCode,
 		&i.NewPerDay,
 		&i.ShowProfanity,
 		&i.AutoSpeak,
 		&i.SpeechRate,
 		&i.Theme,
+		&i.CourseCode,
 	)
 	return i, err
 }
 
-const languageExists = `-- name: LanguageExists :one
-SELECT EXISTS (SELECT 1 FROM languages WHERE code = $1)
-`
-
-func (q *Queries) LanguageExists(ctx context.Context, code string) (bool, error) {
-	row := q.db.QueryRow(ctx, languageExists, code)
-	var exists bool
-	err := row.Scan(&exists)
-	return exists, err
-}
-
 const updateSettings = `-- name: UpdateSettings :one
 UPDATE user_settings SET
-    language_code  = coalesce($1, language_code),
+    course_code    = coalesce($1, course_code),
     new_per_day    = coalesce($2, new_per_day),
     show_profanity = coalesce($3, show_profanity),
     auto_speak     = coalesce($4, auto_speak),
     speech_rate    = coalesce($5, speech_rate),
     theme          = coalesce($6, theme)
 WHERE user_id = $7
-RETURNING user_id, language_code, new_per_day, show_profanity, auto_speak, speech_rate, theme
+RETURNING user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code
 `
 
 type UpdateSettingsParams struct {
-	LanguageCode  *string
+	CourseCode    *string
 	NewPerDay     *int32
 	ShowProfanity *bool
 	AutoSpeak     *bool
@@ -65,7 +54,7 @@ type UpdateSettingsParams struct {
 
 func (q *Queries) UpdateSettings(ctx context.Context, arg UpdateSettingsParams) (UserSetting, error) {
 	row := q.db.QueryRow(ctx, updateSettings,
-		arg.LanguageCode,
+		arg.CourseCode,
 		arg.NewPerDay,
 		arg.ShowProfanity,
 		arg.AutoSpeak,
@@ -76,12 +65,12 @@ func (q *Queries) UpdateSettings(ctx context.Context, arg UpdateSettingsParams) 
 	var i UserSetting
 	err := row.Scan(
 		&i.UserID,
-		&i.LanguageCode,
 		&i.NewPerDay,
 		&i.ShowProfanity,
 		&i.AutoSpeak,
 		&i.SpeechRate,
 		&i.Theme,
+		&i.CourseCode,
 	)
 	return i, err
 }

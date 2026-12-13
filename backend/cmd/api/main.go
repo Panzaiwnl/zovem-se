@@ -1,7 +1,7 @@
 // Command api runs the zovem se backend.
 //
 //	api          starts the HTTP server
-//	api migrate  applies pending database migrations and exits
+//	api migrate  applies pending migrations, updates the official content and exits
 package main
 
 import (
@@ -15,11 +15,13 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"zovemse/backend/db"
 	"zovemse/backend/internal/config"
 	"zovemse/backend/internal/httpapi"
+	"zovemse/backend/internal/tts"
 )
 
 func main() {
@@ -55,11 +57,19 @@ func run(args []string) error {
 			return err
 		}
 		slog.Info("migrations applied", "count", n)
+		if err := db.SyncContent(ctx, pool); err != nil {
+			return err
+		}
+		slog.Info("official content up to date")
 		return nil
 	default:
 		return fmt.Errorf("unknown arguments: %q", args)
 	}
 }
+
+// transactionPoolerPort is where Supabase serves its transaction pooler, made
+// for servers that start and stop all the time.
+const transactionPoolerPort = 6543
 
 func connect(ctx context.Context, url string) (*pgxpool.Pool, error) {
 	cfg, err := pgxpool.ParseConfig(url)
@@ -68,6 +78,11 @@ func connect(ctx context.Context, url string) (*pgxpool.Pool, error) {
 	}
 	// The Supabase session pooler allows few clients at a time.
 	cfg.MaxConns = 5
+	if cfg.ConnConfig.Port == transactionPoolerPort {
+		// Each transaction may use another connection, where statements
+		// prepared before do not exist.
+		cfg.ConnConfig.DefaultQueryExecMode = pgx.QueryExecModeCacheDescribe
+	}
 	pool, err := pgxpool.NewWithConfig(ctx, cfg)
 	if err != nil {
 		return nil, err
@@ -82,13 +97,26 @@ func connect(ctx context.Context, url string) (*pgxpool.Pool, error) {
 }
 
 func serve(ctx context.Context, cfg config.Config, pool *pgxpool.Pool) error {
+	var voice tts.Provider
+	if cfg.AzureSpeechKey != "" {
+		azure, err := tts.NewAzure(cfg.AzureSpeechKey, cfg.AzureSpeechRegion)
+		if err != nil {
+			return err
+		}
+		voice = azure
+	} else {
+		slog.Warn("AZURE_SPEECH_KEY is not set: cards are read by recordings or by the voice of each browser")
+	}
+
 	srv := &http.Server{
 		Addr: cfg.Addr,
 		Handler: httpapi.New(httpapi.Options{
-			Pool:          pool,
-			SessionSecret: cfg.SessionSecret,
-			CookieSecure:  cfg.CookieSecure,
-			AuthRateLimit: 20,
+			Pool:           pool,
+			SessionSecret:  cfg.SessionSecret,
+			CookieSecure:   cfg.CookieSecure,
+			AuthRateLimit:  20,
+			ClientIPHeader: cfg.ClientIPHeader,
+			Voice:          voice,
 		}),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       30 * time.Second,

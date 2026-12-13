@@ -1,0 +1,135 @@
+@ hr-pt | hr | pt-BR | Brazilski portugalski | Rio de Janeiro | Fala, mermão!
+
+# sons | alfabeto | Zvukovi Rija
+S final | š | Na kraju riječi "s" zvuči kao "š". Npr. mais (više) | | neutro rio | | mais
+R inicial | h | Na početku riječi "r" zvuči kao "h". Npr. Rio | | neutro rio | | Rio
+Ti ti | ći | Kao "ći" u "kući". Npr. tia (teta) | | neutro rio | | tia
+Di di | đi | Kao "đi" u "dođi". Npr. dia (dan) | | neutro rio | | dia
+Ão ão | aun, kroz nos | Nema ga u hrvatskom: "au" izgovoreno kroz nos. Npr. pão (kruh) | | neutro padrao | | pão
+Lh lh | lj | Isto kao hrvatsko "lj". Npr. filho (sin) | | neutro padrao | | filho
+Nh nh | nj | Isto kao hrvatsko "nj". Npr. banho (kupanje) | | neutro padrao | | banho
+L final | u | Na kraju riječi "l" zvuči kao "u". Npr. Brasil | | neutro padrao | | Brasil
+J j | ž | Isto kao hrvatsko "ž". Npr. janela (prozor) | | neutro padrao | | janela
+
+# cumprimentos | cumprimentos | Pozdravi
+Oi | oj | Bok | | neutro padrao
+E aí? | i aí | I, što ima? | Kaj ima? | rua padrao
+Coé? | kué | Što ima? | E, di si? | rua rio | Skraćeno od "qual é". Tipično za Rio.
+Fala, mermão! | fála, mermáun | Govori, brate! | Di si, brate! | rua rio
+Tudo bem? | túdu bejn | Je li sve dobro? | Sve pet? | neutro padrao
+Tranquilo | trankuílu | Mirno, u redu | Sve pet | rua padrao
+Como é que tu tá? | kómu e ki tu ta | Kako si? | Kak si? | rua rio | U Riju se kaže "tu", ali glagol ostaje kao za "você".
+Tô bem | to bejn | Dobro sam | | neutro padrao | "Tô" je skraćeno od "estou".
+Qual é a boa? | kuáu e a bóa | Koja je dobra? | Kakav je plan? | rua rio
+Valeu | valéu | Vrijedilo je | Hvala! | rua padrao | Opušteno "hvala", često i umjesto pozdrava na odlasku.
+Tamo junto | támu žúntu | Zajedno smo | Tu sam za tebe | rua padrao
+Já é | ža e | Već jest | Može! | rua rio
+Foi mal | foj máu | Bilo je loše | Sorry, moja greška | rua padrao
+Qual é o seu nome? | kuáu e u séu nómi | Kako se zoveš? | | neutro padrao
+Eu me chamo Ana | éu mi šámu ána | Zovem se Ana | | neutro padrao
+Prazer | prazéh | Drago mi je | | neutro padrao
+A gente se vê | a žénći si ve | Vidimo se | | neutro padrao | "A gente" je "ljudi", ali u govoru znači "mi".
+Falou! | faló | Rekao si! | Ajde, bok! | rua padrao
+
+# girias | girias | Rijski sleng
+Maneiro | manéjru | Super | Vrh | rua rio
+Caô | kaó | Laž, prazna priča | Muljaža | rua rio
+Sem caô | sejn kaó | Bez laži | Fakat | rua rio
+Papo reto | pápu hétu | Ravan razgovor | Iskreno, bez muljanja | rua rio
+Sinistro | siníštru | Zlokoban | Ludilo! | rua rio | Može značiti jako dobro ili jako loše, ovisno o tonu.
+Bolado | boládu | Zabrinut ili ljut | Živčan | rua rio
+Cara | kára | Lice | Stari | rua padrao | Koristi se kao "stari" ili "čovječe", za bilo koga.
+Mermão | mermáun | Brate moj | Brate | rua rio | Izgovoreno "meu irmão", sve u jednoj riječi.
+Parada | paráda | Stvar | Ono nešto | rua padrao | Može značiti bilo što: predmet, posao ili situaciju.
+Mó calor | mo kalóh | Velika vrućina | Ful je vruće | rua rio | "Mó" je skraćeno od "maior" i pojačava sve.
+Partiu praia! | pahćíu prája | Krenulo na plažu! | Ajmo na plažu! | rua rio
+Mete o pé | méći u pe | Stavi nogu | Briši! | rua rio 1
+Tô duro | to dúru | Tvrd sam | Nemam love | rua padrao
+Busão | buzáun | Autobus | Bus | rua padrao
+Coroa | koróa | Kruna | Stari, stara | rua padrao | Tako se zove starija osoba ili roditelj.
+Vacilão | vasiláun | Onaj koji griješi | Papak | rua rio 1
+
+# bar-e-praia | bar | Bar i plaža
+Me vê um chope, por favor | mi ve un šópi, puh favóh | Jedno točeno pivo, molim | Daj jedno točeno | neutro padrao
+Desce mais uma | dési majz úma | Spusti još jednu | Još jednu rundu! | rua padrao
+Uma gelada | úma želáda | Jedna ledena | Hladna piva | rua padrao
+Saúde! | saúđi | Živjeli! | | neutro padrao
+É por minha conta | e puh mínja kónta | Na moj račun | Ja častim | neutro padrao
+A conta, por favor | a kónta, puh favóh | Račun, molim | | neutro padrao
+Quanto é? | kuántu e | Koliko košta? | | neutro padrao
+Fica com o troco | fíka kon u tróku | Zadrži ostatak | U redu je | neutro padrao
+Mate com limão | máći kon limáun | Hladni mate čaj s limunom | | neutro rio | Prodavači ga nose po plaži u metalnim bačvicama.
+Biscoito Globo | biškójtu glóbu | Hrskavi kolutići od škroba | | neutro rio | Uz hladni mate, klasik svake plaže u Riju.
+Canga | kánga | Marama za plažu | | neutro padrao | U Riju se sjedi na njoj, a ne na ručniku.
+Água de coco | água đi kóku | Kokosova voda | | neutro padrao
+
+# comida | comida | Hrana
+Tô com fome | to kon fómi | Gladan sam / Gladna sam | | neutro padrao
+Tô morto de fome | to móhtu đi fómi | Mrtav sam od gladi | Umirem od gladi | rua padrao | Žena kaže "morta".
+Bora comer? | bóra kuméh | Idemo jesti? | Ajmo nešto pojest? | rua padrao
+Tá bom demais | ta bon đimájš | Previše je dobro | Ful je fino | rua padrao
+Churrasco | šuhášku | Roštilj | | neutro padrao
+Podrão | podráun | Burger s uličnog štanda | | rua rio | Doslovno "jako pokvaren". Jede se kasno noću, nakon izlaska.
+PF | pe éfi | Gotov ručak na tanjuru | Gablec | rua padrao | Kratica od "prato feito": riža, grah, meso i salata. | prato feito
+Pão de queijo | páun đi kéjžu | Pecivo od sira | | neutro padrao
+Açaí | asaí | Ledeni krem od voća açaí | | neutro padrao
+Sem carne, por favor | sejn káhni, puh favóh | Bez mesa, molim | | neutro padrao
+
+# whatsapp | whatsapp | WhatsApp
+blz | beléza | Ljepota | Može | rua padrao | Kratica od "beleza". | beleza
+vc | vosé | Ti | | rua padrao | Kratica od "você". | você
+tb | tambéjn | Također | | rua padrao | Kratica od "também". | também
+pq | puhké | Zašto, jer | | rua padrao | Kratica od "por que" i "porque". | porque
+kkkk | kakaká | Hahaha | | rua padrao
+fds | fin đi semána | Vikend | | rua padrao | Pazi na ton: ista kratica može značiti i psovku "foda-se". | fim de semana
+tmj | támu žúntu | Zajedno smo | Tu sam za tebe | rua padrao | Kratica od "tamo junto". | tamo junto
+Tô chegando | to šegándu | Stižem | | neutro padrao | U Riju često znači: tek izlazim iz kuće.
+Me dá um toque | mi da un tóki | Daj mi dodir | Javi se | rua padrao
+Manda a loc | mánda a lóki | Pošalji lokaciju | | rua padrao
+Me deixou no vácuo | mi dešó nu vákuu | Ostavio me u vakuumu | Vidio poruku i nije odgovorio | rua padrao
+
+# futebol | futebol | Nogomet
+Tu torce pra quem? | tu tóhsi pra kejn | Za koga navijaš? | | rua rio
+Sou Flamengo | so flaméngu | Ja sam Flamengo | Navijam za Flamengo | neutro rio | Četiri velika kluba Rija su Flamengo, Fluminense, Vasco i Botafogo.
+Maraca | maráka | Stadion Maracanã | | rua rio | Nadimak od milja.
+Pelada | peláda | Rekreativni nogomet | Mali nogomet s ekipom | rua padrao | Pazi: "pelada" znači i "gola".
+Golaço! | golásu | Golčina! | | neutro padrao
+Caneta | kanéta | Kemijska olovka | Lopta kroz noge | neutro padrao
+Tá quanto? | ta kuántu | Koliko je? | | neutro padrao
+Frangou | frangó | Vratar je primio smiješan gol | | rua padrao | Od "frango", pile.
+Pipoqueiro | pipokéjru | Prodavač kokica | Nestane kad je važno | rua padrao 1 | Igrač koji se sakrije u velikim utakmicama.
+Juiz ladrão! | žuíž ladráun | Sudac je lopov! | Lopove! | rua padrao 1
+
+# balada | balada | Izlazak
+Bora pra night? | bóra pra nájći | Idemo u noć? | Idemo van? | rua rio
+Dar um rolé | dah un holé | Napraviti krug | Otići đir | rua rio
+Cadê a galera? | kadé a galéra | Gdje je društvo? | Di je ekipa? | rua padrao
+Resenha | hezénja | Osvrt, recenzija | Druženje kod nekoga | rua padrao
+Esquenta | iškénta | Zagrijavanje prije izlaska | Zagrijavanje | rua padrao
+Roda de samba | hóda đi sámba | Samba u krugu | | neutro padrao | Glazbenici sjede oko stola, a publika pjeva i pleše oko njih.
+Baile funk | bájli fánki | Funk zabava | | rua rio | To nije američki funk, nego glazba nastala u favelama Rija.
+Tá bombando | ta bombándu | Eksplodira od ljudi | Ludnica! | rua padrao
+Tô bebaço | to bebásu | Jako sam pijan | Pijan sam ko čep | rua padrao 1
+Tô de ressaca | to đi hesáka | Mamuran sam | | neutro padrao
+
+# paquera | paquera | Flert
+Tô a fim de você | to a fin đi vosé | Sviđaš mi se | | neutro padrao
+Tu é mó gata | tu e mo gáta | Ti si prava mačka | Baš si zgodna | rua rio | Muškarcu se kaže "gato".
+Tô na pista | to na píšta | Na podiju sam | Slobodan sam / Slobodna sam | rua rio
+Me passa o teu zap? | mi pása u téu zápi | Daš mi svoj WhatsApp? | Daš mi broj? | rua padrao
+Ficar | fikáh | Ostati | Ljubiti se bez obaveza | neutro padrao | Nije veza: može biti samo jedna večer.
+Crush | kráši | Simpatija | | rua padrao
+Não tô a fim | naun to a fin | Nisam zainteresiran / Nisam zainteresirana | Ne da mi se | neutro padrao
+Te amo | ći ámu | Volim te | | neutro padrao
+
+# xingamentos | xingamentos | Blage psovke
+Caraca! | karáka | Opa! | Ajme! | rua rio | Pristojna zamjena za "caralho". Može se reći pred svima.
+Otário | otáriu | Naivčina | Papak | rua padrao 1
+Tá de sacanagem? | ta đi sakanážejn | Šališ se? | Zezaš me? | rua padrao 1
+Tô nem aí | to nejn aí | Nije me briga | Boli me briga | rua padrao
+Porra! | póha | Sperma | Jebote! | rua padrao 2 | U Riju je među prijateljima gotovo poštapalica. Izbjegavaj je na poslu i sa starijima.
+Caralho! | karálju | Muški ud | Jebote! | rua padrao 2 | Izražava i divljenje i ljutnju. Izbjegavaj s nepoznatima.
+Que merda | ki méhda | Kakvo sranje | | rua padrao 2 | Izbjegavaj na poslu i sa starijima.
+Babaca | babáka | Budala | Kreten | rua padrao 2 | Vrijeđa ako se kaže ozbiljno. Koristi samo u šali s bliskim prijateljima.
+Foda-se | fóda si | Jebeš to | Boli me kurac | rua padrao 3 | Vrlo vulgarno. Nauči da bi prepoznao, a ne da bi govorio.
+Filho da puta | fílju da púta | Kurvin sin | | rua padrao 3 | Ozbiljno vrijeđa. Nauči da bi prepoznao, a ne da bi govorio.

@@ -87,6 +87,19 @@ func Next(s State, g Grade, now time.Time) (State, error) {
 	}, nil
 }
 
+// Delays returns how long each grade, in button order, would put the card off.
+func Delays(s State, now time.Time) [len(Grades)]time.Duration {
+	var out [len(Grades)]time.Duration
+	for i, g := range Grades {
+		next, err := Next(s, g, now)
+		if err != nil {
+			panic(err) // Grades only holds valid grades
+		}
+		out[i] = next.DueAt.Sub(now)
+	}
+	return out
+}
+
 // clampEase applies the minimum and drops floating point noise: ease only
 // ever moves in steps of 0.05, so two decimals are exact.
 func clampEase(e float64) float64 {

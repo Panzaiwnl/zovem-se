@@ -16,6 +16,12 @@ type Config struct {
 	SessionSecret []byte
 	CookieSecure  bool
 	Addr          string
+	// ClientIPHeader is a header with the IP of the client, always set by a
+	// trusted proxy. Empty when clients connect directly.
+	ClientIPHeader string
+	// Optional: without them, browsers read the cards with their own voices.
+	AzureSpeechKey    string
+	AzureSpeechRegion string
 }
 
 // LoadDotEnv loads the closest .env found in the working directory or one of
@@ -44,13 +50,25 @@ func LoadDotEnv() error {
 
 func Load() (Config, error) {
 	cfg := Config{
-		DatabaseURL:   os.Getenv("DATABASE_URL"),
-		SessionSecret: []byte(os.Getenv("SESSION_SECRET")),
-		CookieSecure:  true,
-		Addr:          os.Getenv("ADDR"),
+		DatabaseURL:    os.Getenv("DATABASE_URL"),
+		SessionSecret:  []byte(os.Getenv("SESSION_SECRET")),
+		CookieSecure:   true,
+		Addr:           os.Getenv("ADDR"),
+		ClientIPHeader: os.Getenv("CLIENT_IP_HEADER"),
+
+		AzureSpeechKey:    os.Getenv("AZURE_SPEECH_KEY"),
+		AzureSpeechRegion: os.Getenv("AZURE_SPEECH_REGION"),
 	}
 	if cfg.Addr == "" {
 		cfg.Addr = "127.0.0.1:8080"
+		// Hosting services choose the port.
+		if port := os.Getenv("PORT"); port != "" {
+			cfg.Addr = ":" + port
+		}
+	}
+	if cfg.ClientIPHeader == "" && os.Getenv("VERCEL") != "" {
+		// Vercel overwrites this header, so clients cannot forge it.
+		cfg.ClientIPHeader = "X-Vercel-Forwarded-For"
 	}
 
 	var errs []error
