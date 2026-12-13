@@ -33,6 +33,8 @@ export function useSaveSettings() {
   const client = useQueryClient()
   return useMutation({
     mutationFn: patchSettings,
+    // One at a time, so that an old answer never lands on top of a new one.
+    scope: { id: 'settings' },
     onSuccess: (settings) => {
       client.setQueryData<Me | null>(meKey, (me) => me && { ...me, settings })
       return client.invalidateQueries({ queryKey: ['account'] })

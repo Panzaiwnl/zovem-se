@@ -146,6 +146,26 @@ test('a logged in user switches course from home', async () => {
   expect(sentTo('/api/me/settings')).toEqual({ course_code: 'pt-es' })
 })
 
+test('settings are saved as soon as they are chosen', async () => {
+  let saved = me
+  routes['GET /api/me'] = () => json(200, saved)
+  routes['PATCH /api/me/settings'] = (init) => {
+    saved = { ...me, settings: { ...saved.settings, ...JSON.parse(String(init?.body)) } }
+    return json(200, saved.settings)
+  }
+  open('/')
+  await userEvent.click(await screen.findByRole('link', { name: 'Configurações' }))
+  expect(screen.getByRole('radio', { name: '20' })).toBeChecked()
+
+  await userEvent.click(screen.getByRole('radio', { name: '10' }))
+  expect(await screen.findByText('Configurações salvas.')).toBeInTheDocument()
+  expect(sentTo('/api/me/settings')).toEqual({ new_per_day: 10 })
+  expect(screen.getByRole('radio', { name: '10' })).toBeChecked()
+
+  await userEvent.click(screen.getByRole('radio', { name: 'Claro' }))
+  await waitFor(() => expect(document.documentElement.dataset.theme).toBe('light'))
+})
+
 test('swear words stay hidden until the user asks for them', async () => {
   let shown = false
   routes['GET /api/me'] = () => json(200, me)
@@ -256,6 +276,18 @@ describe('studying', () => {
     expect(sent.flat().map((r) => r.card_id)).toEqual(['Bok', 'Hvala'])
   })
 
+  test('home sums up the day', async () => {
+    open('/')
+    expect(await screen.findByText('Hoje: 1 para revisar, 1 nova')).toBeInTheDocument()
+    expect(screen.getByText('3 de 5 fichas vistas')).toBeInTheDocument()
+  })
+
+  test('home says when there is nothing left today', async () => {
+    queue = queueOf()
+    open('/')
+    expect(await screen.findByText('Tudo em dia por hoje.')).toBeInTheDocument()
+  })
+
   test('restarting a deck asks first and loads the queue again', async () => {
     let wasReset = false
     routes['GET /api/study/queue?deck=d1'] = () => json(200, wasReset ? queueOf(studyCard('Novo')) : queueOf())
@@ -273,6 +305,9 @@ describe('studying', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Recomeçar' }))
     await userEvent.click(screen.getByRole('button', { name: /Zerar este baralho: Cumprimentos/ }))
+    expect(screen.getByRole('heading', { name: 'Zerar “Cumprimentos”?' })).toBeInTheDocument()
+    expect(wasReset).toBe(false)
+    await userEvent.click(screen.getByRole('button', { name: 'Zerar baralho' }))
     expect(await screen.findByText('Novo')).toBeInTheDocument()
   })
 

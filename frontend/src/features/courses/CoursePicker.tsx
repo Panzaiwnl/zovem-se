@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { Choices } from '../../components/Choices'
 import { errorText } from '../../i18n'
 import styles from './CoursePicker.module.css'
 import { useCourse } from './CourseProvider'
@@ -14,20 +15,15 @@ export function CoursePicker() {
 
   return (
     <div className={styles.picker}>
-      <fieldset className={styles.bases}>
-        <legend>{t.iSpeak}</legend>
-        {bases.map((base) => (
-          <label key={base.base_language} lang={base.base_language}>
-            <input
-              type="radio"
-              name={`${id}-base`}
-              checked={base.base_language === course?.base_language}
-              onChange={() => choose(base.code)}
-            />
-            {base.base_language_name}
-          </label>
-        ))}
-      </fieldset>
+      <Choices
+        legend={t.iSpeak}
+        value={course?.base_language}
+        options={bases.map((b) => ({ value: b.base_language, label: b.base_language_name, lang: b.base_language }))}
+        onChange={(language) => {
+          const base = bases.find((b) => b.base_language === language)
+          if (base) choose(base.code)
+        }}
+      />
 
       <fieldset className={styles.courses}>
         <legend>{t.iWantToLearn}</legend>
