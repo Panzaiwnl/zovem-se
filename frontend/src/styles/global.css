@@ -1,0 +1,120 @@
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --border: #dbe2ea;
+  --border-strong: #8794a6;
+  --shadow: 0 1px 2px rgb(16 33 63 / 0.06), 0 12px 32px rgb(16 33 63 / 0.08);
+
+  /* Text */
+  --ink: #10213f;
+  --ink-soft: #52607a;
+
+  /* Brand */
+  --brand: #0e4f8a;
+  --brand-deep: #0a3d6d;
+  --link: #0e4f8a;
+  --red: #d7262e;
+  --red-hover: #b81d25;
+  --danger: #b81d25;
+  --danger-bg: #fdeeee;
+  --tag-red: #fbe6e7;
+  --tag-red-ink: #a3181f;
+  --tag-blue: #e3eef8;
+  --tag-blue-ink: #0b4278;
+
+  --font-title: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-ui: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+}
+
+/* Keep both dark blocks identical: one follows the system, one the setting. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #08192b;
+  --surface: #0f263d;
+  --border: #21405f;
+  --border-strong: #6583a1;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.28);
+  --ink: #eef4fa;
+  --ink-soft: #a3b8cd;
+  --brand: #0b3a66;
+  --brand-deep: #08294a;
+  --link: #8cc4f2;
+  --danger: #ffa9ad;
+  --danger-bg: #3d1c28;
+  --tag-red: #4a2030;
+  --tag-red-ink: #ffb9bc;
+  --tag-blue: #17395a;
+  --tag-blue-ink: #b5daf7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #08192b;
+    --surface: #0f263d;
+    --border: #21405f;
+    --border-strong: #6583a1;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.28);
+    --ink: #eef4fa;
+    --ink-soft: #a3b8cd;
+    --brand: #0b3a66;
+    --brand-deep: #08294a;
+    --link: #8cc4f2;
+    --danger: #ffa9ad;
+    --danger-bg: #3d1c28;
+    --tag-red: #4a2030;
+    --tag-red-ink: #ffb9bc;
+    --tag-blue: #17395a;
+    --tag-blue-ink: #b5daf7;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: var(--link);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}

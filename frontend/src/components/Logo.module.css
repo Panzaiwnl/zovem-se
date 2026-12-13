@@ -1,0 +1,34 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--ink);
+  font: 700 1.375rem/1 var(--font-title);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.logo svg {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.bubble {
+  fill: var(--red);
+}
+
+.checks {
+  fill: #fff;
+}
+
+.onBrand {
+  color: #fff;
+}
+
+.onBrand .bubble {
+  fill: #fff;
+}
+
+.onBrand .checks {
+  fill: var(--red);
+}

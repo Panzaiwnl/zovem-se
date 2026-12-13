@@ -1,0 +1,33 @@
+.button {
+  min-height: 44px;
+  padding: 0 1.125rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+
+.button:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.primary {
+  background: var(--red);
+  color: #fff;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--red-hover);
+}
+
+.quiet {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.quiet:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}

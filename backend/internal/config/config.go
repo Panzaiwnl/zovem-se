@@ -1,0 +1,72 @@
+// Package config reads the app configuration from environment variables.
+package config
+
+import (
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strconv"
+
+	"github.com/joho/godotenv"
+)
+
+type Config struct {
+	DatabaseURL   string
+	SessionSecret []byte
+	CookieSecure  bool
+	Addr          string
+}
+
+// LoadDotEnv loads the closest .env found in the working directory or one of
+// its parents. Variables already set win, and a missing file is fine.
+func LoadDotEnv() error {
+	dir, err := os.Getwd()
+	if err != nil {
+		return err
+	}
+	for {
+		path := filepath.Join(dir, ".env")
+		if _, err := os.Stat(path); err == nil {
+			if err := godotenv.Load(path); err != nil {
+				// The parser error may quote the file, so it is not included.
+				return fmt.Errorf("could not parse %s", path)
+			}
+			return nil
+		}
+		parent := filepath.Dir(dir)
+		if parent == dir {
+			return nil
+		}
+		dir = parent
+	}
+}
+
+func Load() (Config, error) {
+	cfg := Config{
+		DatabaseURL:   os.Getenv("DATABASE_URL"),
+		SessionSecret: []byte(os.Getenv("SESSION_SECRET")),
+		CookieSecure:  true,
+		Addr:          os.Getenv("ADDR"),
+	}
+	if cfg.Addr == "" {
+		cfg.Addr = "127.0.0.1:8080"
+	}
+
+	var errs []error
+	if cfg.DatabaseURL == "" {
+		errs = append(errs, errors.New("DATABASE_URL is required"))
+	}
+	if len(cfg.SessionSecret) < 32 {
+		errs = append(errs, errors.New("SESSION_SECRET must have at least 32 characters"))
+	}
+	if v := os.Getenv("COOKIE_SECURE"); v != "" {
+		secure, err := strconv.ParseBool(v)
+		if err != nil {
+			errs = append(errs, errors.New("COOKIE_SECURE must be true or false"))
+		} else {
+			cfg.CookieSecure = secure
+		}
+	}
+	return cfg, errors.Join(errs...)
+}

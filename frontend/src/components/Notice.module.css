@@ -1,0 +1,9 @@
+.notice {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: 25dvh 1rem 2rem;
+  text-align: center;
+}
