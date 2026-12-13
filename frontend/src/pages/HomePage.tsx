@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { fetchDecks } from '../api/decks'
+import { fetchQueue } from '../api/study'
 import { AccountHeader } from '../components/AccountHeader'
 import buttonStyles from '../components/Button.module.css'
 import { CoursePicker } from '../features/courses/CoursePicker'
@@ -11,6 +12,16 @@ import styles from './HomePage.module.css'
 export function HomePage() {
   const { code, course, isSaving, t } = useCourse()
   const decks = useQuery({ queryKey: ['account', 'decks', code], queryFn: () => fetchDecks(code) })
+  // The server only knows the new course after saving it.
+  const today = useQuery({ queryKey: ['account', 'today', code], queryFn: () => fetchQueue('all'), enabled: !isSaving })
+
+  const fresh = today.data?.cards.filter((c) => c.new).length ?? 0
+  const due = (today.data?.cards.length ?? 0) - fresh
+  const tasks = [due > 0 && t.toReview(due), fresh > 0 && t.newCards(fresh)].filter(Boolean).join(', ')
+  const done = today.data !== undefined && !tasks
+
+  const seen = decks.data?.reduce((sum, deck) => sum + deck.seen_count, 0) ?? 0
+  const total = decks.data?.reduce((sum, deck) => sum + deck.card_count, 0) ?? 0
 
   return (
     <>
@@ -22,11 +33,18 @@ export function HomePage() {
             <div>
               <h1>{course?.name}</h1>
               <p className={styles.place}>{course?.place}</p>
+              <p className={styles.today}>{today.data && (done ? t.todayDone : `${t.today}: ${tasks}`)}</p>
             </div>
-            <Link to="/estudar" className={`${buttonStyles.button} ${buttonStyles.primary}`}>
+            <Link to="/estudar" className={`${buttonStyles.button} ${done ? buttonStyles.quiet : buttonStyles.primary}`}>
               {t.studyAll}
             </Link>
           </div>
+          {total > 0 && (
+            <div className={styles.progress}>
+              <progress value={seen} max={total} aria-hidden="true" />
+              <p>{t.seenCards(seen, total)}</p>
+            </div>
+          )}
           {decks.isPending && <p role="status">{t.loading}</p>}
           {decks.error && <p role="alert">{errorText(t, decks.error)}</p>}
           <ul className={styles.decks}>

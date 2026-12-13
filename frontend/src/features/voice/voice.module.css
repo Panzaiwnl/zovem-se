@@ -55,8 +55,8 @@
 }
 
 .switch[aria-checked='true'] .track {
-  border-color: var(--brand);
-  background: var(--brand);
+  border-color: var(--selected);
+  background: var(--selected);
 }
 
 .switch[aria-checked='true'] .track::before {

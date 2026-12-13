@@ -13,7 +13,7 @@ export function useVoiceSettings() {
   const settings = useMe().data?.settings
   const { mutate } = useMutation({
     mutationFn: patchSettings,
-    scope: { id: 'voice-settings' },
+    scope: { id: 'settings' },
     onMutate: (changes: Partial<Settings>) =>
       client.setQueryData<Me | null>(['me'], (me) => me && { ...me, settings: { ...me.settings, ...changes } }),
     onError: () => client.invalidateQueries({ queryKey: ['me'] }),

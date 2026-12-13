@@ -16,6 +16,8 @@
   --brand: #0e4f8a;
   --brand-deep: #0a3d6d;
   --link: #0e4f8a;
+  /* Fill of what is chosen or turned on: stands out from the surface and holds white text. */
+  --selected: #0e4f8a;
   --red: #d7262e;
   --red-hover: #b81d25;
   --danger: #b81d25;
@@ -42,6 +44,7 @@
   --brand: #0b3a66;
   --brand-deep: #08294a;
   --link: #8cc4f2;
+  --selected: #2f78b7;
   --danger: #ffa9ad;
   --danger-bg: #3d1c28;
   --tag-red: #4a2030;
@@ -63,6 +66,7 @@
     --brand: #0b3a66;
     --brand-deep: #08294a;
     --link: #8cc4f2;
+    --selected: #2f78b7;
     --danger: #ffa9ad;
     --danger-bg: #3d1c28;
     --tag-red: #4a2030;

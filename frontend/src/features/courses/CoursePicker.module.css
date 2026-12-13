@@ -33,33 +33,6 @@
   outline-offset: 2px;
 }
 
-.bases {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.bases legend {
-  width: 100%;
-}
-
-.bases label {
-  display: grid;
-  place-items: center;
-  min-height: 44px;
-  padding: 0 1rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
-}
-
-.bases label:has(:checked) {
-  border-color: var(--brand);
-  background: var(--brand);
-  color: #fff;
-  font-weight: 600;
-}
-
 .courses {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
@@ -80,7 +53,6 @@
   box-shadow: inset 0 0 0 1px var(--link);
 }
 
-.bases label:hover,
 .courses label:not(:has(:checked)):hover {
   border-color: var(--border-strong);
 }

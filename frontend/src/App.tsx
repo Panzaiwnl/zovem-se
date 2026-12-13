@@ -7,6 +7,7 @@ import { errorText } from './i18n'
 import { AuthPage } from './pages/AuthPage'
 import { DeckPage } from './pages/DeckPage'
 import { HomePage } from './pages/HomePage'
+import { SettingsPage } from './pages/SettingsPage'
 import { StudyPage } from './pages/StudyPage'
 import { WelcomePage } from './pages/WelcomePage'
 
@@ -20,6 +21,7 @@ export function App() {
         <Route path="/cadastrar" element={<AuthPage key="signup" mode="signup" />} />
         <Route element={<RequireUser />}>
           <Route path="/baralhos/:id" element={<DeckPage />} />
+          <Route path="/configuracoes" element={<SettingsPage />} />
           <Route path="/estudar" element={<StudyPage />} />
           <Route path="/estudar/:deck" element={<StudyPage />} />
         </Route>

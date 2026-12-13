@@ -64,7 +64,7 @@
 }
 
 .grades .good {
-  background: var(--brand);
+  background: var(--selected);
   color: #fff;
 }
 
