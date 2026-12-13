@@ -64,6 +64,7 @@ const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
 beforeEach(() => {
   vi.unstubAllGlobals()
   localStorage.clear()
+  sessionStorage.clear()
   fetchMock.mockClear()
   vi.stubGlobal('fetch', fetchMock)
   routes = {
@@ -164,6 +165,31 @@ test('settings are saved as soon as they are chosen', async () => {
 
   await userEvent.click(screen.getByRole('radio', { name: 'Claro' }))
   await waitFor(() => expect(document.documentElement.dataset.theme).toBe('light'))
+})
+
+test('one account gets a letter after logging in', async () => {
+  routes['POST /api/auth/login'] = () => json(200, { ...me, letter: true })
+  routes['GET /api/letter'] = () =>
+    json(200, {
+      name: 'Ana',
+      title: 'Samo za tebe',
+      text: ['Bok'],
+      intro: 'Okreni',
+      cards: [{ front: 'Saudade', pronunciation: 'pron', meaning: 'Nedostaješ mi' }],
+      closing: 'Kraj',
+      signature: 'P',
+      continue: 'Idemo',
+    })
+  open('/entrar')
+  await fillAndSubmit('Entrar')
+  expect(await screen.findByRole('heading', { name: 'Samo za tebe' })).toBeInTheDocument()
+  expect(screen.queryByText('Nedostaješ mi')).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: /Saudade/ }))
+  expect(screen.getByText('Nedostaješ mi')).toBeInTheDocument()
+
+  await userEvent.click(screen.getByRole('link', { name: 'Idemo' }))
+  expect(await screen.findByText('Cumprimentos')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Za tebe' })).toBeInTheDocument()
 })
 
 test('swear words stay hidden until the user asks for them', async () => {

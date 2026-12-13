@@ -10,7 +10,8 @@
   }
 }
 
-.settings {
+.settings,
+.letter {
   flex: none;
   display: grid;
   place-items: center;
@@ -20,7 +21,8 @@
   color: var(--ink);
 }
 
-.settings:hover {
+.settings:hover,
+.letter:hover {
   background: var(--bg);
 }
 
@@ -29,4 +31,8 @@
   stroke: currentColor;
   stroke-width: 1.75;
   stroke-linecap: round;
+}
+
+.letter svg {
+  fill: var(--red);
 }

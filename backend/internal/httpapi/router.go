@@ -92,6 +92,7 @@ func New(opt Options) http.Handler {
 		r.Group(func(r chi.Router) {
 			r.Use(s.requireUser)
 			r.Get("/me", s.getMe)
+			r.Get("/letter", s.getLetter)
 			r.Patch("/me/settings", s.patchSettings)
 			r.Get("/decks", s.listDecks)
 			r.Get("/decks/{id}/cards", s.listCards)

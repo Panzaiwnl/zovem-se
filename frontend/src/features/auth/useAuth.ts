@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { type Credentials, fetchMe, login, logout, type Me, patchSettings, signup } from '../../api/me'
+import { forgetLetter } from '../letter/opened'
 
 const meKey = ['me']
 
@@ -12,7 +13,10 @@ export function useEnter(mode: 'login' | 'signup', course: string) {
   const client = useQueryClient()
   return useMutation({
     mutationFn: (c: Credentials) => (mode === 'login' ? login(c) : signup({ ...c, course })),
-    onSuccess: (me) => client.setQueryData(meKey, me),
+    onSuccess: (me) => {
+      forgetLetter()
+      client.setQueryData(meKey, me)
+    },
   })
 }
 
