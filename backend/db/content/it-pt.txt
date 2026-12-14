@@ -1,0 +1,83 @@
+@ it-pt | it | pt-BR | Portoghese del Brasile | Rio de Janeiro | E aí, beleza?
+
+# primo-incontro | il_primo_incontro | 1. Il primo incontro
+Oi! Precisa de uma ajuda? | Ói! Presísa gi úma ajúda? | Ciao! Ti serve una mano? |  | neutro padrao
+Sim, valeu! Eu me chamo Julian. E você? | Sin, valéu! Éu mi sciàmu Júlian. I vossê? | Sì, grazie! Mi chiamo Julian. E tu? |  | rua padrao | “Valeu” è un grazie informale.
+Sou a Maggie. Prazer! | Sôu a Méggui. Prazêr! | Sono Maggie. Piacere! |  | neutro padrao
+Prazer! Sou brasileiro. | Prazêr! Sôu brazilêiru. | Piacere mio! Sono brasiliano. |  | neutro padrao
+Como se diz “ciao” em português? | Cômu si gisc «ciao» ein portughêisc? | Come si dice “ciao” in portoghese? |  | neutro padrao
+A gente diz “oi”. | A jênci gisc «ói». | Si dice “oi”. |  | neutro padrao | “A gente” vuol dire “noi” nel parlato.
+Oi, Julian! | Ói, Júlian! | Oi, Julian! |  | neutro padrao
+
+# scambio | lo_scambio | 2. Uno scambio tra amici
+De onde você é? | Gi óngi vossê é? | Di dove sei? |  | neutro padrao
+Sou italiana, meus pais são egípcios. Sou atriz. | Sôu italiâna, mêusc páisc sãu ejípsiusc. Sôu atrísc. | Sono italiana, i miei genitori sono egiziani. Faccio l’attrice. |  | neutro padrao
+E você, de onde é? | I vossê, gi óngi é? | E tu, di dove sei? |  | neutro padrao
+Sou do Rio de Janeiro. | Sôu du Híu gi Janêiru. | Sono di Rio de Janeiro. |  | neutro padrao
+Você me ajuda com o italiano? | Vossê mi ajúda con u italiânu? | Mi aiuti con l’italiano? |  | neutro padrao
+Você me ajuda com o português? | Vossê mi ajúda con u portughêisc? | Mi aiuti con il portoghese? |  | neutro padrao
+Fechado! | Fesciàdu! | Affare fatto! |  | rua padrao | Vuol dire “affare fatto”.
+
+# caffe | un_caffe | 3. Ci prendiamo un caffè?
+Bora tomar um café? | Bóra tomàr un caffé? | Ti va un caffè? |  | rua padrao | “Bora” viene da “vamos embora”. Più neutro: “Vamos tomar um café?”.
+Bora! Um café, por favor. | Bóra! Un caffé, pur favôr. | Volentieri! Un caffè, per favore. |  | rua padrao
+Quanto custa? | Cuântu cústa? | Quanto costa? |  | neutro padrao
+Quer um café? | Kér un caffé? | Vuoi un caffè? |  | neutro padrao
+Bora tomar um café! | Bóra tomàr un caffé! | Andiamo a prendere un caffè! |  | rua padrao | Più neutro: “Vamos tomar um café!”.
+Valeu! | Valéu! | Grazie! |  | rua padrao | Grazie informale. Più neutro: “Obrigado!” o “Obrigada!”.
+
+# teatro | verso_il_teatro | 4. Verso il teatro
+Desculpa, onde fica o teatro? | Gisscúlpa, óngi fíca u ciàtru? | Scusa, dov’è il teatro? |  | neutro padrao
+Vai reto, depois vira à esquerda. | Vái hétu, depóisc víra a isschêrda. | Vai dritto, poi gira a sinistra. |  | neutro padrao
+É longe? | É lónji? | È lontano? |  | neutro padrao
+Não, é aqui perto. | Nãu, é akí pértu. | No, è qui vicino. |  | neutro padrao
+Segue reto. | Ségui hétu. | Vai sempre dritto. |  | neutro padrao
+É aqui perto? | É akí pértu? | È qui vicino? |  | neutro padrao
+
+# prove | le_prove | 5. Dietro le quinte
+Repete depois de mim. | Hepéci depóisc gi min. | Ripeti dopo di me. |  | neutro padrao
+Pode falar mais devagar? | Pógi falár máisc givagár? | Puoi parlare più piano? |  | neutro padrao
+Claro. Não se preocupa! | Cláru. Nãu si preocúpa! | Certo. Non ti preoccupare! |  | rua padrao | Parlato. Più neutro: “Não se preocupe!”.
+Tenta de novo. | Tênta gi nôvu. | Prova ancora. |  | neutro padrao
+Não entendi. | Nãu entengí. | Non ho capito. |  | neutro padrao
+Vai com calma, tu consegue! | Vái con cáuma, tu consségui! | Con calma, ce la fai! |  | rua rio | “Tu” con il verbo alla terza persona è tipico del Rio. Più neutro: “você consegue”.
+
+# improvvisazione | improvvisazione | 6. Improvvisazione in due lingue
+E aí, beleza? | I aí, beléza? | Ehi, tutto bene? |  | rua padrao | Saluto informale, come “ehi, tutto bene?”.
+Tudo tranquilo. E tu? | Túdu trancuílu. I tu? | Tutto a posto. E tu? |  | rua rio | “E tu?” si sente molto al Rio. Più neutro: “E você?”.
+O que você vai fazer hoje? | U ki vossê vái fazêr ôji? | Che fai oggi? |  | neutro padrao
+Tenho ensaio. E você? | Tégnu ensáiu. I vossê? | Ho le prove. E tu? |  | neutro padrao
+Ainda não sei. | Aínda nãu sêi. | Non lo so ancora. |  | neutro padrao
+Pode repetir? | Pógi hepecír? | Puoi ripetere? |  | neutro padrao
+
+# mercato | il_mercato | 7. Un giro al mercato
+Quanto custam essas maçãs? | Cuântu cústãu éssasc massãsc? | Quanto costano queste mele? |  | neutro padrao
+Pergunta também o preço por quilo. | Pergúnta tambêin u préssu pur kílu. | Chiedi anche il prezzo al chilo. |  | neutro padrao
+Queria duas, por favor. | Kería dúasc, pur favôr. | Ne vorrei due, per favore. |  | neutro padrao
+Quanto custa? | Cuântu cústa? | Quanto costa? |  | neutro padrao
+Queria um quilo. | Kería un kílu. | Vorrei un chilo. |  | neutro padrao
+Tá bom, valeu! | Tá bon, valéu! | Va bene, grazie! |  | rua padrao | “Tá” è la forma parlata di “está”.
+
+# aperitivo | aperitivo | 8. Un aperitivo insieme
+Tá a fim de sair hoje à noite? | Tá a fin gi saír ôji a nôici? | Ti va di uscire stasera? |  | rua padrao | “Estar a fim de” vuol dire avere voglia di qualcosa.
+Bora! Que horas? | Bóra! Ki órasc? | Volentieri! A che ora? |  | rua padrao
+Às sete, pode ser? | Ásc séci, pógi sêr? | Alle sette, va bene? |  | neutro padrao
+Demorou! | Gemorôu! | Va bene! |  | rua rio | Gergo: vuol dire “va bene, d’accordo”. Più neutro: “Combinado!”.
+A gente se vê às sete. | A jênci si vê ásc séci. | Ci vediamo alle sette. |  | neutro padrao
+Perfeito, até mais tarde! | Perféitu, até máisc tárgi! | Perfetto, a dopo! |  | neutro padrao
+
+# spettacolo | lo_spettacolo | 9. La grande serata
+Boa sorte! | Bôa sórci! | In bocca al lupo! |  | neutro padrao
+Obrigada! Estou um pouco nervosa. | Obrigáda! Isstôu un pôucu nervósa. | Grazie! Sono un po’ agitata. |  | neutro padrao | Chi parla al femminile dice “obrigada”, al maschile “obrigado”.
+Você mandou muito bem! | Vossê mandôu múintu bêin! | Sei stata bravissima! |  | rua padrao | Informale: “hai fatto benissimo”.
+Tu mandou bem demais! | Tu mandôu bêin gimáisc! | Sei stata grande! |  | rua rio | Molto carioca. Più neutro: “Você foi ótima!”.
+Valeu por ter vindo! | Valéu pur têr víndu! | Grazie di essere venuto! |  | rua padrao
+Tamo junto! | Tâmu júntu! | Ci sono per te! |  | rua padrao | Gergo: “ci sono per te”. Più neutro: “Pode contar comigo!”.
+
+# a-presto | a_presto | 10. A presto, Torino
+Quando você volta pra Itália? | Cuându vossê vóuta pra Itália? | Quando torni in Italia? |  | neutro padrao | “Pra” è la forma parlata di “para”.
+Espero que em breve! Você vem ao Rio? | Isspéru ki ein brévi! Vossê vêin au Híu? | Spero presto! Vieni a Rio? |  | neutro padrao
+Quero conhecer o Rio! | Kéru cognessêr u Híu! | Voglio conoscere Rio! |  | neutro padrao
+A gente se fala! | A jênci si fála! | Ci sentiamo! |  | neutro padrao
+Boa viagem! Até breve! | Bôa viájein! Até brévi! | Buon viaggio! A presto! |  | neutro padrao
+Valeu por tudo! | Valéu pur túdu! | Grazie di tutto! |  | rua padrao

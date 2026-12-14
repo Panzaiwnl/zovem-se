@@ -4,6 +4,7 @@ import { Button } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { useEnter, useMe } from '../features/auth/useAuth'
 import { Duo } from '../features/characters/Character'
+import { castOf } from '../features/characters/interactions'
 import { speakerOf } from '../features/characters/characters'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
 import { CoursePicker } from '../features/courses/CoursePicker'
@@ -49,7 +50,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
               />
             </div>
           )}
-          <Duo state="greeting" className={styles.duo} />
+          <Duo cast={castOf(course)} state="greeting" className={styles.duo} />
         </div>
       </aside>
 

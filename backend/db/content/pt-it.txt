@@ -1,0 +1,82 @@
+@ pt-it | pt-BR | it | Italiano | Turim | Ciao! Ti serve una mano?
+
+# primeiro-encontro | il_primo_incontro | 1. O primeiro encontro
+Ciao! Ti serve una mano? | Tchau! Ti sérve úna máno? | Oi! Precisa de uma ajuda? |  | neutro padrao | Literalmente: “te serve uma mão?”.
+Sì, grazie! Mi chiamo Julian. E tu? | Si, grátsie! Mi kiámo Júlian. E tu? | Sim, valeu! Eu me chamo Julian. E você? |  | neutro padrao
+Sono Maggie. Piacere! | Sôno Méggui. Piatchêre! | Sou a Maggie. Prazer! |  | neutro padrao
+Piacere mio! Sono brasiliano. | Piatchêre mío! Sôno brazilíano. | Prazer! Sou brasileiro. |  | neutro padrao
+Come si dice “ciao” in portoghese? | Kôme si dítche tchau in portoguêze? | Como se diz “ciao” em português? |  | neutro padrao
+Si dice “oi”. | Si dítche ói. | A gente diz “oi”. |  | neutro padrao
+
+# troca | lo_scambio | 2. Um acordo entre amigos
+Di dove sei? | Di dôve sêi? | De onde você é? |  | neutro padrao
+Sono italiana, i miei genitori sono egiziani. Faccio l’attrice. | Sôno italiána, i miéi djenitóri sôno edjitsiáni. Fátcho latrítche. | Sou italiana, meus pais são egípcios. Sou atriz. |  | neutro padrao | “Faccio l’attrice” é o jeito comum de dizer a profissão: “trabalho como atriz”.
+E tu, di dove sei? | E tu, di dôve sêi? | E você, de onde é? |  | neutro padrao
+Sono di Rio de Janeiro. | Sôno di Río de Janêiro. | Sou do Rio de Janeiro. |  | neutro padrao
+Mi aiuti con l’italiano? | Mi aiúti kon litaliáno? | Você me ajuda com o italiano? |  | neutro padrao
+Mi aiuti con il portoghese? | Mi aiúti kon il portoguêze? | Você me ajuda com o português? |  | neutro padrao
+Affare fatto! | Affáre fátto! | Fechado! |  | neutro padrao | Literalmente: “negócio feito”.
+
+# cafe | un_caffe | 3. Bora tomar um café?
+Ti va un caffè? | Ti va un kaffé? | Bora tomar um café? |  | neutro padrao
+Volentieri! Un caffè, per favore. | Volentiéri! Un kaffé, per favôre. | Bora! Um café, por favor. |  | neutro padrao | Na Itália, “un caffè” é um expresso.
+Quanto costa? | Kuánto kósta? | Quanto custa? |  | neutro padrao
+Vuoi un caffè? | Vuói un kaffé? | Quer um café? |  | neutro padrao
+Andiamo a prendere un caffè! | Andiámo a préndere un kaffé! | Bora tomar um café! |  | neutro padrao
+Grazie! | Grátsie! | Valeu! |  | neutro padrao
+
+# teatro | verso_il_teatro | 4. A caminho do teatro
+Scusa, dov’è il teatro? | Skúza, dové il teátro? | Desculpa, onde fica o teatro? |  | neutro padrao
+Vai dritto, poi gira a sinistra. | Vái dritto, pói djíra a sinístra. | Vai reto, depois vira à esquerda. |  | neutro padrao
+È lontano? | É lontáno? | É longe? |  | neutro padrao
+No, è qui vicino. | Nó, é kui vitchíno. | Não, é aqui perto. |  | neutro padrao
+Vai sempre dritto. | Vái sémpre dritto. | Segue reto. |  | neutro padrao
+È qui vicino? | É kui vitchíno? | É aqui perto? |  | neutro padrao
+
+# ensaio | le_prove | 5. Nos bastidores
+Ripeti dopo di me. | Ripéti dôpo di mé. | Repete depois de mim. |  | neutro padrao
+Puoi parlare più piano? | Puói parláre piú piáno? | Pode falar mais devagar? |  | neutro padrao
+Certo. Non ti preoccupare! | Tchérto. Non ti preokkupáre! | Claro. Não se preocupa! |  | neutro padrao
+Prova ancora. | Próva ankôra. | Tenta de novo. |  | neutro padrao
+Non ho capito. | Non ó kapíto. | Não entendi. |  | neutro padrao | O “h” de “ho” não se pronuncia.
+Con calma, ce la fai! | Kon kálma, tche la fái! | Vai com calma, tu consegue! |  | neutro padrao
+
+# improviso | improvvisazione | 6. Improviso em dois idiomas
+Ehi, tutto bene? | Éi, tútto béne? | E aí, beleza? |  | neutro padrao
+Tutto a posto. E tu? | Tútto a pôsto. E tu? | Tudo tranquilo. E tu? |  | neutro padrao
+Che fai oggi? | Ke fái ódji? | O que você vai fazer hoje? |  | neutro padrao
+Ho le prove. E tu? | Ó le próve. E tu? | Tenho ensaio. E você? |  | neutro padrao | “Le prove” são os ensaios de uma peça.
+Non lo so ancora. | Non lo só ankôra. | Ainda não sei. |  | neutro padrao
+Puoi ripetere? | Puói ripétere? | Pode repetir? |  | neutro padrao
+
+# mercado | il_mercato | 7. Um passeio pelo mercado
+Quanto costano queste mele? | Kuánto kóstano kuéste méle? | Quanto custam essas maçãs? |  | neutro padrao
+Chiedi anche il prezzo al chilo. | Kiédi ánke il préttso al kílo. | Pergunta também o preço por quilo. |  | neutro padrao
+Ne vorrei due, per favore. | Ne vorréi dúe, per favôre. | Queria duas, por favor. |  | neutro padrao | “Ne” quer dizer “disso”: “queria duas delas”.
+Quanto costa? | Kuánto kósta? | Quanto custa? |  | neutro padrao
+Vorrei un chilo. | Vorréi un kílo. | Queria um quilo. |  | neutro padrao
+Va bene, grazie! | Va béne, grátsie! | Tá bom, valeu! |  | neutro padrao
+
+# aperitivo | aperitivo | 8. Um fim de tarde italiano
+Ti va di uscire stasera? | Ti va di uchíre stasséra? | Tá a fim de sair hoje à noite? |  | neutro padrao
+Volentieri! A che ora? | Volentiéri! A ke ôra? | Bora! Que horas? |  | neutro padrao
+Alle sette, va bene? | Álle sétte, va béne? | Às sete, pode ser? |  | neutro padrao
+Va bene! | Va béne! | Demorou! |  | neutro padrao
+Ci vediamo alle sette. | Tchi vediámo álle sétte. | A gente se vê às sete. |  | neutro padrao
+Perfetto, a dopo! | Perfétto, a dôpo! | Perfeito, até mais tarde! |  | neutro padrao
+
+# apresentacao | lo_spettacolo | 9. A grande apresentação
+In bocca al lupo! | In bókka al lúpo! | Boa sorte! |  | neutro padrao | É o “boa sorte” de antes de uma prova ou de uma estreia. Quem ouve costuma responder “Crepi!”.
+Grazie! Sono un po’ agitata. | Grátsie! Sôno un pó adjitáta. | Obrigada! Estou um pouco nervosa. |  | neutro padrao
+Sei stata bravissima! | Séi státa bravíssima! | Você mandou muito bem! |  | neutro padrao
+Sei stata grande! | Séi státa gránde! | Tu mandou bem demais! |  | neutro padrao
+Grazie di essere venuto! | Grátsie di éssere venúto! | Valeu por ter vindo! |  | neutro padrao
+Ci sono per te! | Tchi sôno per té! | Tamo junto! |  | neutro padrao
+
+# despedida | a_presto | 10. Até a próxima, Turim
+Quando torni in Italia? | Kuándo tórni in Itália? | Quando você volta pra Itália? |  | neutro padrao
+Spero presto! Vieni a Rio? | Spéro présto! Viéni a Río? | Espero que em breve! Você vem ao Rio? |  | neutro padrao
+Voglio conoscere Rio! | Vólho konóchere Río! | Quero conhecer o Rio! |  | neutro padrao
+Ci sentiamo! | Tchi sentiámo! | A gente se fala! |  | neutro padrao
+Buon viaggio! A presto! | Buón viádjo! A présto! | Boa viagem! Até breve! |  | neutro padrao
+Grazie di tutto! | Grátsie di tútto! | Valeu por tudo! |  | neutro padrao

@@ -1,0 +1,134 @@
+{
+  "version": "3.0",
+  "pair": [
+    "julian",
+    "kat"
+  ],
+  "animations": [
+    {
+      "id": "conversation",
+      "descriptionPt": "Conversa",
+      "gif": "/characters/interactions/kat/julian_kat_conversation.gif",
+      "webp": "/characters/interactions/kat/julian_kat_conversation.webp",
+      "poster": "/characters/interactions/kat/julian_kat_conversation_poster.png",
+      "width": 307,
+      "height": 309,
+      "nominalFps": 25,
+      "originalFrames": 16,
+      "originalDurationMs": 1120,
+      "hasSourceAlpha": false,
+      "interpolated": true,
+      "suggestedLoop": true,
+      "encoded": {
+        "gif": {
+          "frames": 28,
+          "durationMs": 1120
+        },
+        "webp": {
+          "frames": 28,
+          "durationMs": 1120
+        }
+      }
+    },
+    {
+      "id": "greeting",
+      "descriptionPt": "Cumprimento",
+      "gif": "/characters/interactions/kat/julian_kat_greeting.gif",
+      "webp": "/characters/interactions/kat/julian_kat_greeting.webp",
+      "poster": "/characters/interactions/kat/julian_kat_greeting_poster.png",
+      "width": 309,
+      "height": 309,
+      "nominalFps": 25,
+      "originalFrames": 16,
+      "originalDurationMs": 1120,
+      "hasSourceAlpha": false,
+      "interpolated": true,
+      "suggestedLoop": false,
+      "encoded": {
+        "gif": {
+          "frames": 28,
+          "durationMs": 1120
+        },
+        "webp": {
+          "frames": 28,
+          "durationMs": 1120
+        }
+      }
+    },
+    {
+      "id": "high_five",
+      "descriptionPt": "Comemoração",
+      "gif": "/characters/interactions/kat/julian_kat_high_five.gif",
+      "webp": "/characters/interactions/kat/julian_kat_high_five.webp",
+      "poster": "/characters/interactions/kat/julian_kat_high_five_poster.png",
+      "width": 309,
+      "height": 304,
+      "nominalFps": 25,
+      "originalFrames": 16,
+      "originalDurationMs": 1120,
+      "hasSourceAlpha": false,
+      "interpolated": true,
+      "suggestedLoop": false,
+      "encoded": {
+        "gif": {
+          "frames": 28,
+          "durationMs": 1120
+        },
+        "webp": {
+          "frames": 28,
+          "durationMs": 1120
+        }
+      }
+    },
+    {
+      "id": "pronunciation",
+      "descriptionPt": "Explicação e tentativa de pronúncia",
+      "gif": "/characters/interactions/kat/julian_kat_pronunciation.gif",
+      "webp": "/characters/interactions/kat/julian_kat_pronunciation.webp",
+      "poster": "/characters/interactions/kat/julian_kat_pronunciation_poster.png",
+      "width": 309,
+      "height": 309,
+      "nominalFps": 25,
+      "originalFrames": 16,
+      "originalDurationMs": 1120,
+      "hasSourceAlpha": false,
+      "interpolated": true,
+      "suggestedLoop": false,
+      "encoded": {
+        "gif": {
+          "frames": 28,
+          "durationMs": 1120
+        },
+        "webp": {
+          "frames": 28,
+          "durationMs": 1120
+        }
+      }
+    },
+    {
+      "id": "reading",
+      "descriptionPt": "Estudo com livro",
+      "gif": "/characters/interactions/kat/julian_kat_reading.gif",
+      "webp": "/characters/interactions/kat/julian_kat_reading.webp",
+      "poster": "/characters/interactions/kat/julian_kat_reading_poster.png",
+      "width": 306,
+      "height": 307,
+      "nominalFps": 25,
+      "originalFrames": 16,
+      "originalDurationMs": 1120,
+      "hasSourceAlpha": false,
+      "interpolated": true,
+      "suggestedLoop": true,
+      "encoded": {
+        "gif": {
+          "frames": 28,
+          "durationMs": 1120
+        },
+        "webp": {
+          "frames": 28,
+          "durationMs": 1120
+        }
+      }
+    }
+  ]
+}

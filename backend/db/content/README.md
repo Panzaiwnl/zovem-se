@@ -17,3 +17,5 @@ frente | pronúncia | tradução | na rua | etiquetas | nota | texto para a voz
 - **Nota:** no máximo duas frases. As últimas colunas podem ficar de fora.
 
 Todas as fichas entram como não revisadas por nativo.
+
+`pt-it` e `it-pt` têm as falas da temporada de Turim, um baralho por episódio. A coluna de situação liga o baralho ao episódio em `frontend/src/features/story/content/torino-maggie.story.json`.

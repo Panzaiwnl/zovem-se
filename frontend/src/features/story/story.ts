@@ -1,19 +1,32 @@
 import type { Card } from '../../api/decks'
 import type { Grade } from '../../api/study'
-import { clipOf, type Cue, julianAndKat, sayingMs } from '../characters/interactions'
+import { type Cast, clipOf, type Cue, sayingMs } from '../characters/interactions'
 import { croatia } from './content/croatia'
 import { rio } from './content/rio'
+import { torino } from './content/torino'
 import type { Choice, Episode, Localized, Season, Step } from './types'
 
-export const seasons: Season[] = [croatia, rio]
+export const seasons: Season[] = [croatia, rio, torino]
 
 export const seasonOf = (course: string) => seasons.find((season) => season.courses.includes(course))
 
 export const inLanguage = (text: Localized, language: string) => text[language as keyof Localized] ?? ''
 
+/** The steps that whoever studies this course goes through. */
+export const stepsFor = (episode: Episode, course: string) =>
+  episode.steps.filter((step) => !step.courses || step.courses.includes(course))
+
 /** A step that was renamed or removed sends the person back to the beginning. */
-export const positionOf = (episode: Episode, step: string | undefined) =>
-  Math.max(0, episode.steps.findIndex((s) => s.id === step))
+export const positionOf = (steps: Step[], step: string | undefined) =>
+  Math.max(0, steps.findIndex((s) => s.id === step))
+
+/** Where progress is kept. Seasons with one course keep the key they always had. */
+export const progressKey = (season: Season, course: string, episode: Pick<Episode, 'id'>) =>
+  season.progressByCourse ? `${course}/${episode.id}` : episode.id
+
+/** The episode after this one, if there is one. */
+export const nextEpisode = (season: Season, episode: Episode) =>
+  season.episodes[season.episodes.findIndex((e) => e.id === episode.id) + 1]
 
 export const isSolved = (choice: Choice, picked: number[]) => picked.some((i) => choice.options[i]?.right)
 
@@ -21,7 +34,7 @@ export const isSolved = (choice: Choice, picked: number[]) => picked.some((i) =>
 export const gradeOf = (choice: Choice, firstPick: number): Grade => (choice.options[firstPick]?.right ? 3 : 1)
 
 /** What the characters do at each moment. Without a step, the episode is over. */
-export function cueOf(step: Step | undefined, picked: number[], isFirst: boolean, text = ''): Cue {
+export function cueOf(cast: Cast, step: Step | undefined, picked: number[], isFirst: boolean, text = ''): Cue {
   const id = `${step?.id} ${picked.length}`
   if (!step) return { id, state: 'high_five', rest: 'idle' }
   if (step.interaction) return { id, state: step.interaction }
@@ -32,7 +45,7 @@ export function cueOf(step: Step | undefined, picked: number[], isFirst: boolean
       return { id, state: 'explaining' }
     case 'line': {
       const state = step.speaker === 'julian' ? 'julian_talking' : 'conversation'
-      const ms = sayingMs(clipOf(julianAndKat, state), text)
+      const ms = sayingMs(clipOf(cast, state), text)
       return { id, state, ms, rest: step.speaker === 'julian' ? 'kat_listening' : 'idle' }
     }
     case 'choice':

@@ -1,3 +1,6 @@
+/** Only the first letter: names of countries keep theirs. */
+export const lower = (name: string) => name.charAt(0).toLowerCase() + name.slice(1)
+
 export type DelayUnit = 'minute' | 'day' | 'month' | 'year'
 
 /** Interface texts for people who speak Brazilian Portuguese. */
@@ -115,7 +118,7 @@ export const pt = {
   themes: { system: 'Igual ao aparelho', light: 'Claro', dark: 'Escuro' },
   voice: 'Voz',
   characters: 'Personagens',
-  animate: 'Animar o Julian e a Kat',
+  animate: 'Animar os personagens',
   animateHelp: 'Vale só neste aparelho. Se ele estiver configurado para reduzir movimento, os dois ficam parados.',
   content: 'Conteúdo',
   photos: 'Fotos (redimensionadas)',
@@ -149,6 +152,9 @@ export const pt = {
     almost: 'Quase!',
     done: 'Episódio concluído!',
     nextSoon: 'O próximo está sendo escrito. As palavras deste já estão nos seus baralhos.',
+    nextReady: 'O próximo episódio já está esperando. As palavras deste já estão nos seus baralhos.',
+    nextEpisode: 'Próximo episódio',
+    inTarget: (language: string) => `Em ${lower(language)}`,
     vocabulary: 'O que apareceu neste episódio',
     practise: 'Praticar com as fichas',
     notReviewed: 'Este episódio ainda não foi revisado por quem nasceu lá.',

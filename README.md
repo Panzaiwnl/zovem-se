@@ -8,6 +8,8 @@ Fichas de idiomas, um dia de cada vez. Um app de flashcards para aprender a lín
 | Português | Espanhol argentino | Buenos Aires |
 | Croata | Português | Rio de Janeiro |
 | Espanhol | Português | Rio de Janeiro |
+| Português | Italiano | Turim |
+| Italiano | Português | Rio de Janeiro |
 
 A interface aparece na língua de quem estuda. As fichas oficiais ficam em [`backend/db/content`](backend/db/content/README.md), em arquivos de texto fáceis de corrigir.
 

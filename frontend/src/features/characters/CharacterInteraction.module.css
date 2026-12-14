@@ -14,6 +14,15 @@
   transition: opacity 160ms ease-out;
 }
 
+/* The new drawings come with their own background: they show as a picture. */
+.picture {
+  width: auto;
+  max-width: none;
+  border: 2px solid var(--outline);
+  border-radius: 20px;
+  object-fit: contain;
+}
+
 /* The old drawing only goes once the new one is there, so that the city never
    shows through both. */
 .drawing + .drawing {

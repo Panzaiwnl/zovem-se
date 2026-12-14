@@ -1,36 +1,40 @@
-import { useState } from 'react'
-import { Choices } from '../../components/Choices'
-import { Character, Duo } from './Character'
+import { Duo } from './Character'
 import { CharacterInteraction } from './CharacterInteraction'
-import { characterStates, type CharacterState } from './characters'
 import styles from './Gallery.module.css'
-import { type InteractionState, julianAndKat } from './interactions'
+import { type Cast, type InteractionState, julianAndKat, julianAndMaggie } from './interactions'
+import { julianAndKatV2 } from './interactionsV2'
 
-/** Every state side by side. Only opens while developing. */
+const casts: [string, Cast][] = [
+  ['Julian e Kat', julianAndKat],
+  ['Julian e Maggie', julianAndMaggie],
+  ['Julian e Kat, desenhos antigos', julianAndKatV2],
+]
+
+/** Every state of every cast, the old drawings included. Only opens while developing. */
 export function Gallery() {
-  const [state, setState] = useState<CharacterState>('idle')
   return (
     <main className={styles.page}>
-      <h1>Julian e Kat</h1>
-      <Choices
-        legend="Estado"
-        value={state}
-        options={characterStates.map((value) => ({ value, label: value }))}
-        onChange={setState}
-      />
-      <div className={styles.stage}>
-        <Character id="julian" state={state} className={styles.figure} />
-        <Character id="kat" state={state} className={styles.figure} />
-        <Duo state={state} className={styles.figure} />
-      </div>
-      <div className={styles.clips}>
-        {(Object.keys(julianAndKat.clips) as InteractionState[]).map((name) => (
-          <figure key={name}>
-            <CharacterInteraction cue={{ id: name, state: name }} className={styles.clip} />
-            <figcaption>{name}</figcaption>
-          </figure>
-        ))}
-      </div>
+      {casts.map(([name, cast]) => (
+        <section key={name}>
+          <h1>{name}</h1>
+          {cast !== julianAndKatV2 && (
+            <div className={styles.stage}>
+              <Duo cast={cast} className={styles.figure} />
+              <Duo cast={cast} state="high_five" className={styles.figure} />
+            </div>
+          )}
+          <div className={styles.clips}>
+            {(Object.keys(cast.clips) as InteractionState[]).map((state) => (
+              <figure key={state}>
+                <CharacterInteraction cast={cast} cue={{ id: state, state }} className={styles.clip} />
+                <figcaption>
+                  {state} ({cast.clips[state]?.kind})
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
     </main>
   )
 }

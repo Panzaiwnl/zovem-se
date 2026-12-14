@@ -2,7 +2,7 @@ import { act, render } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { studyCue } from '../study/companions'
 import { CharacterInteraction } from './CharacterInteraction'
-import { type Cue, julianAndKat, sayingMs } from './interactions'
+import { castOf, type Cue, julianAndKat, julianAndMaggie, sayingMs } from './interactions'
 
 let asked: string[]
 
@@ -65,28 +65,51 @@ test('a loop goes on between cues and an event starts over', async () => {
   const loop = drawing()
   change({ id: 'b', state: 'idle' })
   expect(drawing()).toBe(loop)
-  change({ id: 'c', state: 'thinking' })
+  change({ id: 'c', state: 'greeting' })
   await pass(20)
   const event = drawing()
-  change({ id: 'd', state: 'thinking' })
+  change({ id: 'd', state: 'greeting' })
   await pass(0)
   expect(drawing()).not.toBe(event)
 })
 
+const src = (drawing: HTMLElement) => drawing.getAttribute('src')
+
 test('nothing moves when the person or the system asks for it', async () => {
   const moving = await show({ id: 'a', state: 'conversation' })
-  expect(moving.drawing().className).toMatch(/loop/)
+  expect(src(moving.drawing())).toMatch(/conversation\.webp$/)
   moving.unmount()
 
   localStorage.setItem('zovemse.motion', 'off')
   const off = await show({ id: 'a', state: 'conversation' })
-  expect(off.drawing().className).not.toMatch(/loop|once|calm/)
+  expect(src(off.drawing())).toMatch(/conversation_poster\.png$/)
+  expect(asked.some((url) => url.endsWith('.webp'))).toBe(true) // only from the first one
   off.unmount()
 
   localStorage.clear()
+  asked = []
   vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: () => {}, removeEventListener: () => {} }))
   const reduced = await show({ id: 'a', state: 'conversation' })
-  expect(reduced.drawing().className).not.toMatch(/loop|once|calm/)
+  expect(src(reduced.drawing())).toMatch(/_poster\.png$/)
+  expect(asked.filter((url) => url.endsWith('.webp'))).toEqual([])
+})
+
+test('a drawing that plays once stops on its poster', async () => {
+  const { drawing } = await show({ id: 'a', state: 'greeting' })
+  expect(src(drawing())).toMatch(/greeting\.webp$/)
+  await pass(julianAndKat.clips.greeting!.durationMs)
+  expect(src(drawing())).toMatch(/greeting_poster\.png$/)
+})
+
+test('Maggie only comes with Italian, and Kat never does', () => {
+  expect(castOf({ base_language: 'pt-BR', target_language: 'it' })).toBe(julianAndMaggie)
+  expect(castOf({ base_language: 'it', target_language: 'pt-BR' })).toBe(julianAndMaggie)
+  for (const [base, target] of [['pt-BR', 'hr'], ['hr', 'pt-BR'], ['pt-BR', 'es-AR'], ['es-AR', 'pt-BR']]) {
+    expect(castOf({ base_language: base, target_language: target })).toBe(julianAndKat)
+  }
+  const images = (cast: typeof julianAndKat) => Object.values(cast.clips).flatMap((clip) => [clip.image, clip.poster])
+  expect(images(julianAndKat).every((url) => url?.startsWith('/characters/interactions/kat/'))).toBe(true)
+  expect(images(julianAndMaggie).every((url) => url?.startsWith('/characters/interactions/maggie/'))).toBe(true)
 })
 
 test('a drawing that fails to load does not stop the rest', async () => {
@@ -104,10 +127,11 @@ test('longer texts take longer to say, in whole turns', () => {
 })
 
 test('while studying they think, talk with the voice and react to the answer', () => {
-  const card = { turn: 1, grade: undefined, revealed: false, speaking: false, lead: 'kat' as const }
+  const card = { turn: 1, grade: undefined, revealed: false, speaking: false, lead: 'kat' as const, cast: julianAndKat }
   expect(studyCue(card).state).toBe('thinking')
   expect(studyCue({ ...card, speaking: true }).state).toBe('conversation')
-  expect(studyCue({ ...card, speaking: true, lead: 'julian' }).state).toBe('julian_talking')
+  expect(studyCue({ ...card, speaking: true, lead: 'julian' }).state).toBe('conversation')
+  expect(studyCue({ ...card, speaking: true, lead: 'maggie', cast: julianAndMaggie }).state).toBe('conversation')
   expect(studyCue({ ...card, revealed: true }).state).toBe('idle')
   expect(studyCue({ ...card, grade: 1 })).toMatchObject({ state: 'encouragement', rest: 'thinking' })
   expect(studyCue({ ...card, grade: 2 }).state).toBe('thinking')

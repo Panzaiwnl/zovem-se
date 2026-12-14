@@ -8,26 +8,17 @@
   width: auto;
   max-width: none;
   height: 100%;
+  border: 2px solid var(--outline);
+  border-radius: 24px;
   /* The feet stay on the floor. */
   transform-origin: 50% 100%;
   animation: breathe 4s ease-in-out infinite;
 }
 
-.body[data-state='talking'] {
-  animation: talk 1.6s ease-in-out infinite;
-}
-
-.body[data-state='correct'],
 .body[data-state='high_five'] {
   animation:
     hop 600ms ease-out,
     breathe 4s ease-in-out 600ms infinite;
-}
-
-.body[data-state='incorrect'] {
-  animation:
-    lean 900ms ease-in-out,
-    breathe 4s ease-in-out 900ms infinite;
 }
 
 @keyframes arrive {
@@ -43,16 +34,6 @@
   }
 }
 
-@keyframes talk {
-  25% {
-    transform: rotate(-0.5deg) scaleY(1.006);
-  }
-
-  75% {
-    transform: rotate(0.5deg) scaleY(1.006);
-  }
-}
-
 @keyframes hop {
   20% {
     transform: scale(1.02, 0.97);
@@ -60,13 +41,6 @@
 
   55% {
     transform: translateY(-4%) scale(0.99, 1.015);
-  }
-}
-
-@keyframes lean {
-  40%,
-  60% {
-    transform: rotate(-2deg);
   }
 }
 

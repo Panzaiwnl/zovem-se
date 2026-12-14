@@ -209,11 +209,12 @@ func TestCoursesAndDecks(t *testing.T) {
 	c := newClient(t, newServer(t, pool, 1000))
 
 	courses := c.do("GET", "/api/courses", "", 200)["courses"].([]any)
-	if len(courses) != 4 {
-		t.Fatalf("got %d courses, want 4", len(courses))
+	if len(courses) != 6 {
+		t.Fatalf("got %d courses, want 6", len(courses))
 	}
+	// The courses of Turin only have the phrases of their story so far.
 	for _, raw := range courses {
-		if course := raw.(map[string]any); course["sample"] == nil || course["card_count"].(float64) < 100 {
+		if course := raw.(map[string]any); course["sample"] == nil || course["card_count"].(float64) < 50 {
 			t.Errorf("incomplete course: %v", course)
 		}
 	}

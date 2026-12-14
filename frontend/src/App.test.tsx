@@ -48,6 +48,8 @@ const courses = [
   course('pt-hr', 'pt-BR', 'Português', 'hr', 'Croata', 'Kak si, brate?'),
   course('pt-es', 'pt-BR', 'Português', 'es-AR', 'Espanhol argentino', 'Che, ¿todo bien?'),
   course('hr-pt', 'hr', 'Hrvatski', 'pt-BR', 'Brazilski portugalski', 'Fala, mermão!'),
+  course('pt-it', 'pt-BR', 'Português', 'it', 'Italiano', 'Ciao! Ti serve una mano?'),
+  course('it-pt', 'it', 'Italiano', 'pt-BR', 'Portoghese del Brasile', 'E aí, beleza?'),
 ]
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status })
@@ -388,6 +390,74 @@ describe('the story', () => {
     open('/historia/rio-01')
     expect(await screen.findByText('Eu me chamo Kat.')).toHaveAttribute('lang', 'pt-BR')
     expect(screen.getByText('Kat i Julian u Riju')).toBeInTheDocument()
+  })
+
+  describe('in Turin', () => {
+    const atCourse = (course: string) => {
+      routes['GET /api/me'] = () => json(200, { ...me, settings: { ...me.settings, course_code: course } })
+      routes[`GET /api/decks?course=${course}`] = () =>
+        json(200, { decks: [{ id: 't1', name: 'Encontro', official: true, situation: 'il_primo_incontro', card_count: 7, seen_count: 0, due_count: 0 }] })
+      routes['GET /api/decks/t1/cards'] = () =>
+        json(200, {
+          id: 't1',
+          name: 'Encontro',
+          official: true,
+          target_language: course === 'pt-it' ? 'it' : 'pt-BR',
+          cards: ['Ciao! Ti serve una mano?', 'Si dice “oi”.', 'Sou a Maggie. Prazer!'].map((front) => card(front)),
+          hidden_count: 0,
+        })
+    }
+
+    test('Julian tells it to who learns Italian, and says in Portuguese what he says in Portuguese', async () => {
+      atCourse('pt-it')
+      open('/historia/torino-01')
+      expect(await screen.findByText(/^Cheguei a Turim/)).toBeInTheDocument()
+      expect(screen.getByText('Julian')).toBeInTheDocument()
+      expect(screen.getByText('Piazza Castello')).toBeInTheDocument()
+      await next()
+      expect(screen.getByText('Ciao! Ti serve una mano?')).toHaveAttribute('lang', 'it')
+      expect(await screen.findByRole('button', { name: 'Ouvir: Ciao! Ti serve una mano?' })).toBeInTheDocument()
+      for (let i = 0; i < 5; i++) await next()
+      // Said in Portuguese: the Italian is shown as its equivalent, never as what he said.
+      expect(screen.getByText('A gente diz “oi”.')).toHaveAttribute('lang', 'pt-BR')
+      expect(screen.getByText('Em italiano:')).toBeInTheDocument()
+      expect(screen.getByText('Si dice “oi”.')).toHaveAttribute('lang', 'it')
+      expect(screen.queryByRole('button', { name: 'Tradução' })).not.toBeInTheDocument()
+      await next()
+      await next()
+
+      // Only the question of this direction, asked in Portuguese and answered in Italian.
+      expect(screen.getByRole('heading', { name: 'Como se diz isso em italiano?' })).toBeInTheDocument()
+      expect(screen.getByText('Oi! Precisa de uma ajuda?')).toHaveAttribute('lang', 'pt-BR')
+      await userEvent.click(screen.getByRole('button', { name: 'Sono Maggie. Piacere!' }))
+      expect(screen.getByText(/“Sono Maggie. Piacere!” quer dizer “Sou a Maggie. Prazer!”/)).toBeInTheDocument()
+      await userEvent.click(screen.getByRole('button', { name: 'Ciao! Ti serve una mano?' }))
+      await waitFor(() => expect(sent.map((r) => [r.card_id, r.grade])).toEqual([['Ciao! Ti serve una mano?', 1]]))
+      await next()
+      expect(screen.getByRole('heading', { name: 'Episódio concluído!' })).toBeInTheDocument()
+      expect(screen.getByRole('link', { name: 'Próximo episódio' })).toHaveAttribute('href', '/historia/torino-02')
+
+      // The other direction did not move.
+      const saved = JSON.parse(localStorage.getItem('zovemse.story.1') ?? '{}')
+      expect(saved['pt-it/torino-01']).toMatchObject({ finished: true })
+      expect(saved['it-pt/torino-01']).toBeUndefined()
+    })
+
+    test('Maggie tells it in Italian to who learns Portuguese', async () => {
+      atCourse('it-pt')
+      localStorage.setItem('zovemse.story.1', JSON.stringify({ 'pt-it/torino-01': { finished: true } }))
+      open('/historia/torino-01')
+      expect(await screen.findByText(/^Stavo andando alle prove/)).toBeInTheDocument()
+      expect(screen.getByText('Maggie')).toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: /Episodio 1: Il primo incontro/ })).toBeInTheDocument()
+      await userEvent.click(screen.getByRole('button', { name: 'Continua' }))
+      expect(screen.getByText('Oi! Precisa de uma ajuda?')).toHaveAttribute('lang', 'pt-BR')
+      for (let i = 0; i < 7; i++) await userEvent.click(screen.getByRole('button', { name: 'Continua' }))
+      expect(screen.getByRole('heading', { name: 'Come si dice in portoghese?' })).toBeInTheDocument()
+      expect(screen.getByText('Sono Maggie. Piacere!')).toHaveAttribute('lang', 'it')
+      expect(screen.queryByText('torino-01-pt-BR_to_it-q1')).not.toBeInTheDocument()
+      expect(screen.getAllByRole('button', { name: /Prazer|ajuda|chamo/ })).toHaveLength(3)
+    })
   })
 
   test('courses without a story go home', async () => {
