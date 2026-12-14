@@ -1,13 +1,19 @@
 package httpapi
 
 import (
+	"context"
 	"net/http"
 	"strings"
+
+	"zovemse/backend/internal/store"
 )
 
 // letterEmail is the only account that gets the letter. Both stay on the
 // server, because anyone can read the code of the site.
 const letterEmail = "anaklaric@panza.com"
+
+// letterCourse is the one for who speaks Croatian.
+const letterCourse = "hr-pt"
 
 type letterResponse struct {
 	Name     string       `json:"name"`
@@ -44,6 +50,17 @@ var letter = letterResponse{
 }
 
 func hasLetter(email string) bool { return strings.EqualFold(email, letterEmail) }
+
+// settingsOf returns the settings of a user. The account with the letter always
+// studies in Croatian, whatever was chosen when signing up.
+func (s *server) settingsOf(ctx context.Context, user store.User) (store.UserSetting, error) {
+	settings, err := s.q.GetSettings(ctx, user.ID)
+	if err != nil || !hasLetter(user.Email) || settings.CourseCode == letterCourse {
+		return settings, err
+	}
+	course := letterCourse
+	return s.q.UpdateSettings(ctx, store.UpdateSettingsParams{UserID: user.ID, CourseCode: &course})
+}
 
 // getLetter looks like a missing page to everybody else.
 func (s *server) getLetter(w http.ResponseWriter, r *http.Request) {

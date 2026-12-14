@@ -46,7 +46,7 @@ func newMeResponse(u store.User, st store.UserSetting) meResponse {
 
 func (s *server) getMe(w http.ResponseWriter, r *http.Request) {
 	user := currentUser(r)
-	settings, err := s.q.GetSettings(r.Context(), user.ID)
+	settings, err := s.settingsOf(r.Context(), user)
 	if err != nil {
 		internalError(w, r, err)
 		return

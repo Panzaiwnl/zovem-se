@@ -170,6 +170,7 @@ test('settings are saved as soon as they are chosen', async () => {
 })
 
 test('one account gets a letter after logging in', async () => {
+  routes['GET /api/decks?course=hr-pt'] = () => json(200, { decks: [{ id: 'd3', name: 'Pozdravi', card_count: 5, seen_count: 0, due_count: 0 }] })
   routes['POST /api/auth/login'] = () => json(200, { ...me, letter: true })
   routes['GET /api/letter'] = () =>
     json(200, {
@@ -188,7 +189,10 @@ test('one account gets a letter after logging in', async () => {
   expect(screen.getByText('Nedostaješ mi')).toBeInTheDocument()
 
   await userEvent.click(screen.getByRole('link', { name: 'Idemo' }))
-  expect(await screen.findByText('Cumprimentos')).toBeInTheDocument()
+  // The app is in Croatian, even for an account made in Portuguese.
+  expect(await screen.findByText('Pozdravi')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Odjava' })).toBeInTheDocument()
+  expect(screen.queryByRole('radio', { name: 'Português' })).not.toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Za tebe' })).toBeInTheDocument()
 })
 

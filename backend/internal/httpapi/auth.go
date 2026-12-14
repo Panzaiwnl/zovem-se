@@ -84,7 +84,7 @@ func (s *server) finishLogin(w http.ResponseWriter, r *http.Request, status int,
 		return
 	}
 
-	settings, err := s.q.GetSettings(r.Context(), user.ID)
+	settings, err := s.settingsOf(r.Context(), user)
 	if err != nil {
 		internalError(w, r, err)
 		return

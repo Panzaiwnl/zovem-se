@@ -15,15 +15,17 @@ export function CoursePicker() {
 
   return (
     <div className={styles.picker}>
-      <Choices
-        legend={t.iSpeak}
-        value={course?.base_language}
-        options={bases.map((b) => ({ value: b.base_language, label: b.base_language_name, lang: b.base_language }))}
-        onChange={(language) => {
-          const base = bases.find((b) => b.base_language === language)
-          if (base) choose(base.code)
-        }}
-      />
+      {bases.length > 1 && (
+        <Choices
+          legend={t.iSpeak}
+          value={course?.base_language}
+          options={bases.map((b) => ({ value: b.base_language, label: b.base_language_name, lang: b.base_language }))}
+          onChange={(language) => {
+            const base = bases.find((b) => b.base_language === language)
+            if (base) choose(base.code)
+          }}
+        />
+      )}
 
       <fieldset className={styles.courses}>
         <legend>{t.iWantToLearn}</legend>

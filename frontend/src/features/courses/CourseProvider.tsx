@@ -37,7 +37,8 @@ export function CourseProvider({ children }: { children: ReactNode }) {
   const [local, setLocal] = useState(initialCourse)
   const list = useQuery({ queryKey: ['courses'], queryFn: fetchCourses, staleTime: Infinity })
 
-  const courses = list.data ?? []
+  // The account with the letter only sees the app in Croatian.
+  const courses = (list.data ?? []).filter((c) => !me?.letter || c.base_language === 'hr')
   const pending = save.isPending ? save.variables?.course_code : undefined
   const wanted = pending ?? me?.settings.course_code ?? local
   // A course saved on this device may no longer exist.
