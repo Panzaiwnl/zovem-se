@@ -1,9 +1,12 @@
 import { type FormEvent, useId, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { Button } from '../components/Button'
-import { FlashCard } from '../components/FlashCard'
+import { CityPattern } from '../components/CityPattern'
 import { Logo } from '../components/Logo'
 import { useEnter, useMe } from '../features/auth/useAuth'
+import { Duo } from '../features/characters/Character'
+import { speakerOf } from '../features/characters/characters'
+import { DialogueBubble } from '../features/characters/DialogueBubble'
 import { CoursePicker } from '../features/courses/CoursePicker'
 import { useCourse } from '../features/courses/CourseProvider'
 import { errorText } from '../i18n'
@@ -19,6 +22,8 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
 
+  const speaker = speakerOf(course?.target_language)
+
   if (me.data) return <Navigate to="/" replace />
 
   function submit(event: FormEvent) {
@@ -29,18 +34,24 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   return (
     <div className={styles.page}>
       <aside className={styles.brand}>
+        <CityPattern className={styles.pattern} />
         <Link to="/" className={styles.home}>
           <Logo onBrand />
         </Link>
-        <div className={styles.pitch}>
-          <p className={styles.headline}>{t.headline}</p>
+        <p className={styles.headline}>{t.headline}</p>
+        <div className={styles.stage}>
           {course?.sample && (
-            <div className={styles.sample}>
-              <FlashCard card={course.sample} lang={course.target_language} />
+            <div className={styles.sample} data-speaker={speaker}>
+              <DialogueBubble
+                speaker={speaker}
+                text={course.sample.front}
+                lang={course.target_language}
+                translation={course.sample.translation}
+              />
             </div>
           )}
+          <Duo state="greeting" className={styles.duo} />
         </div>
-        <p className={styles.slogan}>{t.slogan}</p>
       </aside>
 
       <main className={styles.main}>

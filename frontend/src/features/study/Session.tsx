@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
+import type { Deck } from '../../api/decks'
 import type { Grade, StudyQueue } from '../../api/study'
 import { Button } from '../../components/Button'
 import { StudyCard } from '../../components/FlashCard'
@@ -10,6 +11,7 @@ import { useSpeaker, useVoiceSettings } from '../voice/useVoice'
 import { VoiceNote } from '../voice/VoiceNote'
 import styles from './Session.module.css'
 import { answerFirst, applyResults, readableDelay, type SessionCard } from './cards'
+import type { StudyMode } from './mode'
 import { useAnswers } from './useAnswers'
 
 const grades: Grade[] = [1, 2, 3, 4]
@@ -17,15 +19,22 @@ const tones = [styles.again, styles.hard, styles.good, styles.easy]
 
 interface Props {
   queue: StudyQueue
+  /** Undefined while they load. */
+  decks: Deck[] | undefined
+  mode: StudyMode
   /** Called once every card is done and every answer is saved. */
   onFinish: () => void
 }
 
-export function Session({ queue, onFinish }: Props) {
+export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
   const t = useTexts()
   const client = useQueryClient()
   const [cards, setCards] = useState<SessionCard[]>(queue.cards)
   const [revealed, setRevealed] = useState(false)
+  const card = cards[0]
+  const deck = decks?.find((d) => d.id === card?.deck_id)
+  // What a letter sounds like cannot be asked the other way around.
+  const mode = deck?.situation === 'alfabeto' ? 'read' : chosenMode
   const region = useRef<HTMLDivElement>(null)
   // Counts the cards shown, because the same one may come twice in a row.
   const [turn, setTurn] = useState(0)
@@ -39,30 +48,42 @@ export function Session({ queue, onFinish }: Props) {
     void client.invalidateQueries({ queryKey: ['account', 'decks'], refetchType: 'none' })
   })
 
-  const card = cards[0]
+  // Another way of studying asks the same card again.
+  const [askedAs, setAskedAs] = useState(chosenMode)
+  if (askedAs !== chosenMode) {
+    setAskedAs(chosenMode)
+    setRevealed(false)
+  }
+
+  // A card that nobody can read aloud is shown instead.
+  const isSilent = speaker.last?.card.id === card?.id && speaker.last?.outcome.by === 'nobody'
+  const asks = mode === 'listen' && isSilent ? 'read' : mode
   const finished = !card && answers.status === 'idle'
   useEffect(() => {
     if (finished) onFinish()
   }, [finished, onFinish])
 
   const listen = (rate = voice.rate) => {
-    if (card) void speaker.read(card, rate)
+    // Hearing the phrase would give away the answer.
+    if (card && (mode !== 'speak' || revealed)) void speaker.read(card, rate)
   }
 
   // Runs once for each card shown, with the settings of that moment.
   const onShow = useRef(() => {})
   onShow.current = async () => {
-    if (!card || !voice.auto) return
+    if (!card) return
+    if (mode === 'speak' || (mode === 'read' && !voice.auto)) return
     const outcome = await speaker.read(card, voice.rate)
     if (outcome?.by === 'server' && cards[1]) prepare(cards[1], lang, voice.rate)
   }
   useEffect(() => {
     onShow.current()
     return stopSpeaking
-  }, [turn])
+  }, [turn, mode])
 
   function reveal() {
     setRevealed(true)
+    if (card && mode === 'speak' && voice.auto) void speaker.read(card, voice.rate)
     region.current?.focus()
   }
 
@@ -80,7 +101,7 @@ export function Session({ queue, onFinish }: Props) {
       if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
       const target = event.target as HTMLElement
       if (event.key === 'Escape') stopSpeaking()
-      if (target.closest('dialog, select, input, textarea')) return
+      if (target.closest('dialog, select, textarea, input:not([type=radio])')) return
       if (event.key === ' ') {
         // On a button or link, space already does what it says.
         if (target.closest('button, a')) return
@@ -117,7 +138,7 @@ export function Session({ queue, onFinish }: Props) {
         <>
           {/* Focus moves here on every step, so screen readers read the card. */}
           <div ref={region} tabIndex={-1} className={styles.region} onClick={revealed ? undefined : reveal}>
-            <StudyCard card={card} lang={lang} revealed={revealed} onSpeak={() => listen()} />
+            <StudyCard card={card} lang={lang} mode={asks} revealed={revealed} isOwn={deck?.official === false} onSpeak={() => listen()} />
           </div>
           {revealed ? (
             <div className={styles.grades}>
@@ -134,15 +155,17 @@ export function Session({ queue, onFinish }: Props) {
             </div>
           )}
           <div className={styles.voice}>
-            <Switch
-              label={t.autoRead}
-              checked={voice.auto}
-              onChange={(auto) => {
-                voice.setAuto(auto)
-                if (auto) listen()
-                else stopSpeaking()
-              }}
-            />
+            {mode !== 'listen' && (
+              <Switch
+                label={t.autoRead}
+                checked={voice.auto}
+                onChange={(auto) => {
+                  voice.setAuto(auto)
+                  if (auto) listen()
+                  else stopSpeaking()
+                }}
+              />
+            )}
             <Switch label={t.slow} checked={voice.slow} onChange={(slow) => listen(voice.setSlow(slow))} />
             <VoiceNote outcome={speaker.last?.outcome} />
           </div>

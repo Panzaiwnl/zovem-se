@@ -4,12 +4,14 @@
   justify-content: center;
   min-height: 44px;
   padding: 0 1.125rem;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  font-weight: 600;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 120ms;
+  transition:
+    background-color 200ms,
+    border-color 200ms;
 }
 
 .button:disabled {
@@ -18,20 +20,21 @@
 }
 
 .primary {
-  background: var(--red);
+  border-color: var(--outline);
+  background: var(--primary);
   color: #fff;
 }
 
 .primary:hover:not(:disabled) {
-  background: var(--red-hover);
+  background: var(--primary-hover);
 }
 
 .quiet {
-  border-color: var(--border);
+  border-color: var(--border-strong);
   background: var(--surface);
   color: var(--ink);
 }
 
 .quiet:hover:not(:disabled) {
-  border-color: var(--border-strong);
+  border-color: var(--outline);
 }

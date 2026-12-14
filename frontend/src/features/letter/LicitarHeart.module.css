@@ -3,13 +3,13 @@
   width: 100%;
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 14px 22px rgb(60 0 6 / 0.45));
 }
 
 .dough {
-  fill: #d7262e;
-  stroke: #b3151d;
-  stroke-width: 3;
+  fill: #e0303d;
+  stroke: #202322;
+  stroke-width: 5;
+  stroke-linejoin: round;
 }
 
 .dots,

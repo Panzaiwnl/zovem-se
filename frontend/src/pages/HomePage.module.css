@@ -7,15 +7,53 @@
 }
 
 .main h1 {
-  font-size: 1.875rem;
+  font-size: clamp(1.875rem, 5vw, 2.5rem);
 }
 
+/* Whoever speaks the language waits in the city. */
 .title {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1rem;
+  min-height: 15rem;
+  padding: 1.5rem;
+  border: 2px solid var(--outline);
+  border-radius: 24px;
+  background: var(--city-bg);
+}
+
+.title > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  /* Room for the drawing. */
+  padding-right: 7rem;
+}
+
+.title a {
+  margin-top: auto;
+}
+
+.pattern {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 5.5rem;
+}
+
+.character {
+  position: absolute;
+  top: 1.25rem;
+  right: 0.25rem;
+  width: auto;
+  height: 21rem;
+}
+
+.title p:has(svg) {
+  margin-bottom: 1rem;
 }
 
 .place {
@@ -25,7 +63,7 @@
 
 .today {
   min-height: 1.75rem;
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
   font-size: 1.125rem;
   font-weight: 600;
 }
@@ -64,8 +102,8 @@
   margin: 1.25rem 0 0;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 2px solid var(--border);
+  border-radius: 20px;
   background: var(--surface);
   list-style: none;
 }
@@ -97,6 +135,7 @@
   padding: 0.75rem 1.125rem;
   color: var(--ink);
   font-size: 1.0625rem;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -120,6 +159,42 @@
   place-items: center;
   padding: 0 1.125rem;
   font-size: 0.9375rem;
+}
+
+.create {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+}
+
+.create a {
+  flex: none;
+}
+
+.create span {
+  flex: 1 1 16rem;
+}
+
+@media (min-width: 600px) {
+  .title {
+    padding: 2rem;
+  }
+
+  .title > div {
+    padding-right: 13rem;
+  }
+
+  .pattern {
+    width: 11rem;
+  }
+
+  .character {
+    right: 1.75rem;
+    height: 32rem;
+  }
 }
 
 @media (min-width: 900px) {

@@ -1,5 +1,5 @@
-import '@fontsource-variable/bricolage-grotesque'
-import '@fontsource-variable/atkinson-hyperlegible-next'
+import '@fontsource-variable/space-grotesk'
+import '@fontsource-variable/plus-jakarta-sans'
 import './styles/global.css'
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'

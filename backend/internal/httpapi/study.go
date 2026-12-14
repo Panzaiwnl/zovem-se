@@ -171,3 +171,18 @@ func (s *server) resetDeck(w http.ResponseWriter, r *http.Request) {
 	}
 	w.WriteHeader(http.StatusNoContent)
 }
+
+// studyStats has the streak and the answers of the day.
+func (s *server) studyStats(w http.ResponseWriter, r *http.Request) {
+	stats, err := s.review.Stats(r.Context(), currentUser(r).ID, userNow(r))
+	if err != nil {
+		s.studyError(w, r, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"streak":        stats.Streak,
+		"studied_today": stats.StudiedToday,
+		"answers_today": stats.AnswersToday,
+		"right_today":   stats.RightToday,
+	})
+}

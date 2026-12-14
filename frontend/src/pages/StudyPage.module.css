@@ -29,8 +29,8 @@
   min-width: 0;
   height: 44px;
   padding: 0 0.75rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
+  border: 2px solid var(--border-strong);
+  border-radius: 14px;
   background: var(--surface);
   color: var(--ink);
   font: inherit;
@@ -39,6 +39,25 @@
 
 .toolbar button {
   flex: none;
+}
+
+/* One row of equal options. The card below says what each one does. */
+.mode {
+  margin-bottom: 1rem;
+}
+
+.mode fieldset {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mode legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .error,
@@ -50,9 +69,10 @@
 
 .done {
   padding: 1.75rem 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  border: 2px solid var(--outline);
+  border-radius: 20px;
   background: var(--surface);
+  box-shadow: 6px 6px 0 var(--city);
 }
 
 .done h1 {

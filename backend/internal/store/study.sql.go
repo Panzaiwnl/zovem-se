@@ -338,7 +338,7 @@ WHERE NOT EXISTS (SELECT 1 FROM reviews_state s WHERE s.user_id = $1 AND s.card_
     AND d.course_code = $3 AND (d.owner_id IS NULL OR d.owner_id = $1)
     AND ($4::uuid IS NULL OR d.id = $4)
     AND (k.profanity_level < 2 OR $5::bool)
-ORDER BY (d.owner_id IS NULL) DESC, d.position, d.created_at, k.position, k.id
+ORDER BY (d.owner_id IS NULL), d.position, d.created_at, k.position, k.id
 `
 
 type ListNewCardsParams struct {
@@ -481,4 +481,60 @@ type UnlockDeckParams struct {
 func (q *Queries) UnlockDeck(ctx context.Context, arg UnlockDeckParams) error {
 	_, err := q.db.Exec(ctx, unlockDeck, arg.UserID, arg.DeckID, arg.Day)
 	return err
+}
+
+const countAnswersBetween = `-- name: CountAnswersBetween :one
+SELECT count(*) AS answers, count(*) FILTER (WHERE grade > 1) AS right_answers
+FROM review_log
+WHERE user_id = $1 AND reviewed_at >= $2 AND reviewed_at < $3
+`
+
+type CountAnswersBetweenParams struct {
+	UserID uuid.UUID
+	Since  time.Time
+	Until  time.Time
+}
+
+type CountAnswersBetweenRow struct {
+	Answers      int64
+	RightAnswers int64
+}
+
+func (q *Queries) CountAnswersBetween(ctx context.Context, arg CountAnswersBetweenParams) (CountAnswersBetweenRow, error) {
+	row := q.db.QueryRow(ctx, countAnswersBetween, arg.UserID, arg.Since, arg.Until)
+	var i CountAnswersBetweenRow
+	err := row.Scan(&i.Answers, &i.RightAnswers)
+	return i, err
+}
+
+const listStudyDays = `-- name: ListStudyDays :many
+SELECT DISTINCT (reviewed_at AT TIME ZONE $1::text)::date AS day
+FROM review_log WHERE user_id = $2
+ORDER BY day DESC
+`
+
+type ListStudyDaysParams struct {
+	TimeZone string
+	UserID   uuid.UUID
+}
+
+// Calendar days with at least one answer, latest first.
+func (q *Queries) ListStudyDays(ctx context.Context, arg ListStudyDaysParams) ([]pgtype.Date, error) {
+	rows, err := q.db.Query(ctx, listStudyDays, arg.TimeZone, arg.UserID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []pgtype.Date
+	for rows.Next() {
+		var day pgtype.Date
+		if err := rows.Scan(&day); err != nil {
+			return nil, err
+		}
+		items = append(items, day)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }

@@ -12,14 +12,13 @@ function plural(n: number, one: string, few: string, many: string) {
 /** Interface texts for people who speak Croatian. */
 export const hr: Texts = {
   lang: 'hr',
-  slogan: 'kartice za jezike, dan po dan',
   loading: 'Učitavanje…',
   retry: 'Pokušaj ponovno',
   login: 'Prijava',
   logout: 'Odjava',
   signup: 'Otvori račun',
 
-  headline: 'Nauči govoriti kao domaći.',
+  headline: 'Govori kao domaći.',
   iSpeak: 'Govorim',
   iWantToLearn: 'Želim naučiti',
   cardCount: (n) => `${n} ${plural(n, 'kartica', 'kartice', 'kartica')}`,
@@ -93,6 +92,29 @@ export const hr: Texts = {
 
   today: 'Danas',
   todayDone: 'Za danas je sve gotovo.',
+  streak: (n) => (n === 1 ? '1 dan učenja' : `${n} ${plural(n, 'dan', 'dana', 'dana')} zaredom`),
+  keepStreak: 'Uči i danas da se niz ne prekine.',
+  daySummary: (answers, right) => `Današnji odgovori: ${answers}. Točnih: ${Math.round((100 * right) / answers)} %.`,
+
+  studyMode: 'Način učenja',
+  modes: { read: 'Čitanje', listen: 'Slušanje', speak: 'Govor' },
+  listenPrompt: 'Poslušaj i pokušaj razumjeti.',
+  speakPrompt: 'Kako se to kaže?',
+
+  createCard: 'Nova kartica',
+  createCardHelp: 'Čuješ nešto novo? Spremi ovdje i kartica ulazi u tvoje učenje.',
+  editCard: 'Uredi karticu',
+  edit: 'Uredi',
+  cardFront: (course) => `Riječ ili rečenica (${course})`,
+  pronunciation: 'Izgovor',
+  cardNote: 'Bilješka',
+  optional: 'neobavezno',
+  whenToUse: 'Kada se koristi',
+  saveCard: 'Spremi karticu',
+  cardSaved: (front) => `Kartica „${front}” je spremljena. Možeš upisati sljedeću.`,
+  deleteCard: 'Izbriši karticu',
+  confirmDeleteCard: 'Izbrisati ovu karticu i njezin napredak? To se ne može vratiti.',
+  noOwnCards: 'Ovdje još nemaš kartica.',
   seenCards: (seen, total) => `Viđene kartice: ${seen} od ${total}`,
 
   settings: 'Postavke',
@@ -117,6 +139,27 @@ export const hr: Texts = {
   },
   profanity: ['', 'Neformalno', 'Psovka', 'Uvredljivo'],
 
+  story: {
+    mode: 'Priča',
+    episode: (n) => `${n}. epizoda`,
+    start: 'Počni',
+    resume: 'Nastavi',
+    replay: 'Pogledaj ponovno',
+    finished: 'završeno',
+    progress: 'Napredak u epizodi',
+    leave: 'Izađi iz priče',
+    back: 'Natrag',
+    next: 'Nastavi',
+    note: 'Kako se tamo govori',
+    right: 'Tako je!',
+    almost: 'Skoro!',
+    done: 'Epizoda je završena!',
+    nextSoon: 'Sljedeća se još piše. Riječi iz ove već su u tvojim špilovima.',
+    vocabulary: 'Što se pojavilo u ovoj epizodi',
+    practise: 'Vježbaj s karticama',
+    notReviewed: 'Ovu epizodu još nije pregledao izvorni govornik.',
+  },
+
   errors: {
     offline: 'Nema veze s poslužiteljem. Provjeri internet i pokušaj ponovno.',
     unknown: 'Poslužitelj nije odgovorio kako treba. Pokušaj ponovno za koji trenutak.',
@@ -133,5 +176,7 @@ export const hr: Texts = {
     invalid_grade: 'Ocjena mora biti od 1 do 4.',
     invalid_reviews: 'Te odgovore nije bilo moguće spremiti.',
     deck_not_found: 'Taj špil ne postoji.',
+    invalid_card: 'Upiši rečenicu i prijevod, i neka budu kraći.',
+    card_exists: 'Već imaš karticu s tom rečenicom.',
   },
 }

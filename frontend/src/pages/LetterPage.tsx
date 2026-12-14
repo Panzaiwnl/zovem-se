@@ -2,6 +2,8 @@ import { useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { fetchLetter } from '../api/letter'
+import buttonStyles from '../components/Button.module.css'
+import { CityPattern } from '../components/CityPattern'
 import { Notice } from '../components/Notice'
 import { useTexts } from '../features/courses/CourseProvider'
 import { LicitarHeart } from '../features/letter/LicitarHeart'
@@ -17,15 +19,16 @@ export function LetterPage() {
   if (!letter) return <Notice>{t.loading}</Notice>
   return (
     <main className={styles.page} lang="hr">
-      <div className={styles.letter}>
-        <div className={styles.heart}>
-          <LicitarHeart name={letter.name} />
-        </div>
+      <div className={styles.letter} data-city="zagreb">
+        <CityPattern className={styles.pattern} />
         <div className={styles.words}>
           <h1>{letter.title}</h1>
           {letter.text.map((line) => (
             <p key={line}>{line}</p>
           ))}
+        </div>
+        <div className={styles.heart}>
+          <LicitarHeart name={letter.name} />
         </div>
       </div>
 
@@ -38,11 +41,10 @@ export function LetterPage() {
             </li>
           ))}
         </ul>
+        <Link to="/" className={`${buttonStyles.button} ${buttonStyles.primary}`}>
+          {letter.continue}
+        </Link>
       </section>
-
-      <Link to="/" className={styles.continue}>
-        {letter.continue}
-      </Link>
     </main>
   )
 }

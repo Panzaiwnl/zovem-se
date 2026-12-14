@@ -1,6 +1,8 @@
 import { useId } from 'react'
+import { CityPattern } from '../../components/CityPattern'
 import { Choices } from '../../components/Choices'
 import { errorText } from '../../i18n'
+import { cityOf } from './city'
 import styles from './CoursePicker.module.css'
 import { useCourse } from './CourseProvider'
 
@@ -30,13 +32,14 @@ export function CoursePicker() {
       <fieldset className={styles.courses}>
         <legend>{t.iWantToLearn}</legend>
         {options.map((option) => (
-          <label key={option.code}>
+          <label key={option.code} data-city={cityOf(option.target_language)}>
             <input
               type="radio"
               name={`${id}-course`}
               checked={option.code === code}
               onChange={() => choose(option.code)}
             />
+            <CityPattern className={styles.city} />
             <span className={styles.name}>{option.name}</span>
             <span className={styles.detail}>
               {option.place}, {t.cardCount(option.card_count)}

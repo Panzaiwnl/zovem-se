@@ -39,6 +39,7 @@ type deckResponse struct {
 
 type cardResponse struct {
 	ID               uuid.UUID `json:"id"`
+	DeckID           uuid.UUID `json:"deck_id"`
 	Front            string    `json:"front"`
 	Pronunciation    string    `json:"pronunciation"`
 	Translation      string    `json:"translation"`
@@ -55,6 +56,7 @@ type cardResponse struct {
 func newCardResponse(c store.Card) cardResponse {
 	return cardResponse{
 		ID:               c.ID,
+		DeckID:           c.DeckID,
 		Front:            c.Front,
 		Pronunciation:    c.Pronunciation,
 		Translation:      c.Translation,
@@ -193,6 +195,7 @@ func (s *server) listCards(w http.ResponseWriter, r *http.Request) {
 		"name":            deck.Name,
 		"course_code":     deck.CourseCode,
 		"target_language": deck.TargetLanguage,
+		"official":        deck.Official,
 		"cards":           visible,
 		"hidden_count":    len(cards) - len(visible),
 	})

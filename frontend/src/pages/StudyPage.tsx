@@ -2,13 +2,16 @@ import { useQuery } from '@tanstack/react-query'
 import { useCallback, useEffect, useId } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { fetchDecks } from '../api/decks'
-import { fetchQueue, type StudyQueue } from '../api/study'
+import { fetchQueue, fetchStats, type StudyQueue } from '../api/study'
 import { AccountHeader } from '../components/AccountHeader'
 import { Button } from '../components/Button'
 import buttonStyles from '../components/Button.module.css'
+import { Choices } from '../components/Choices'
 import { useCourse, useTexts } from '../features/courses/CourseProvider'
+import { studyModes, useStudyMode } from '../features/study/mode'
 import { RestartDialog } from '../features/study/RestartDialog'
 import { Session } from '../features/study/Session'
+import { Streak } from '../features/study/Streak'
 import { errorText } from '../i18n'
 import styles from './StudyPage.module.css'
 
@@ -17,6 +20,7 @@ export function StudyPage() {
   const navigate = useNavigate()
   const { deck = 'all' } = useParams()
   const { code, t } = useCourse()
+  const [mode, setMode] = useStudyMode()
 
   const decks = useQuery({ queryKey: ['account', 'decks', code], queryFn: () => fetchDecks(code), staleTime: Infinity })
   // Loaded once per session: refreshing halfway would shuffle the cards.
@@ -53,7 +57,7 @@ export function StudyPage() {
           <RestartDialog deck={decks.data?.find((d) => d.id === deck)} onRestart={reload} />
         </div>
 
-        {queue.isPending && <p role="status">{t.loading}</p>}
+        {(queue.isPending || decks.isPending) && <p role="status">{t.loading}</p>}
         {queue.error && (
           <div role="alert" className={styles.error}>
             <p>{errorText(t, queue.error)}</p>
@@ -62,8 +66,19 @@ export function StudyPage() {
         )}
         {queue.data &&
           !queue.error &&
+          !decks.isPending &&
           (queue.data.cards.length > 0 ? (
-            <Session key={`${deck} ${queue.dataUpdatedAt}`} queue={queue.data} onFinish={reload} />
+            <>
+              <div className={styles.mode}>
+                <Choices
+                  legend={t.studyMode}
+                  value={mode}
+                  options={studyModes.map((m) => ({ value: m, label: t.modes[m] }))}
+                  onChange={setMode}
+                />
+              </div>
+              <Session key={`${deck} ${queue.dataUpdatedAt}`} queue={queue.data} decks={decks.data} mode={mode} onFinish={reload} />
+            </>
           ) : (
             <Done queue={queue.data} onDue={reload} />
           ))}
@@ -74,6 +89,7 @@ export function StudyPage() {
 
 function Done({ queue, onDue }: { queue: StudyQueue; onDue: () => void }) {
   const t = useTexts()
+  const stats = useQuery({ queryKey: ['account', 'stats'], queryFn: fetchStats }).data
   const next = queue.next_due_at ? new Date(queue.next_due_at) : null
 
   // Cards coming back within the hour show up by themselves.
@@ -87,6 +103,8 @@ function Done({ queue, onDue }: { queue: StudyQueue; onDue: () => void }) {
   return (
     <section className={styles.done}>
       <h1>{t.doneTitle}</h1>
+      <Streak stats={stats} />
+      {stats && stats.answers_today > 0 && <p>{t.daySummary(stats.answers_today, stats.right_today)}</p>}
       <p>{t.nothingToReview}</p>
       {next && (
         <p>

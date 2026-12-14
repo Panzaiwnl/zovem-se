@@ -1,0 +1,95 @@
+.main {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+.main h1 {
+  margin-top: 0.75rem;
+  font-size: 2rem;
+}
+
+.back {
+  display: inline-block;
+  padding: 10px 0;
+}
+
+.help {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.form div > label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+}
+
+.optional {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.form div > input,
+.form textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.625rem 0.875rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form div > input:focus-visible,
+.form textarea:focus-visible {
+  border-color: var(--link);
+  outline-width: 2px;
+  outline-offset: 0;
+}
+
+.form > button {
+  justify-self: start;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.error:empty {
+  display: none;
+}
+
+.saved {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.remove {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

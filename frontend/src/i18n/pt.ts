@@ -3,14 +3,13 @@ export type DelayUnit = 'minute' | 'day' | 'month' | 'year'
 /** Interface texts for people who speak Brazilian Portuguese. */
 export const pt = {
   lang: 'pt-BR',
-  slogan: 'fichas de idiomas, um dia de cada vez',
   loading: 'Carregando…',
   retry: 'Tentar de novo',
   login: 'Entrar',
   logout: 'Sair',
   signup: 'Criar conta',
 
-  headline: 'Aprenda a falar como quem é de lá.',
+  headline: 'Fale como quem é de lá.',
   iSpeak: 'Eu falo',
   iWantToLearn: 'Quero aprender',
   cardCount: (n: number) => (n === 1 ? '1 ficha' : `${n} fichas`),
@@ -86,6 +85,30 @@ export const pt = {
 
   today: 'Hoje',
   todayDone: 'Tudo em dia por hoje.',
+  streak: (n: number) => (n === 1 ? '1 dia de estudo' : `${n} dias seguidos`),
+  keepStreak: 'Estude hoje para não perder a sequência.',
+  daySummary: (answers: number, right: number) =>
+    `Hoje você deu ${answers === 1 ? '1 resposta' : `${answers} respostas`} e acertou ${Math.round((100 * right) / answers)}%.`,
+
+  studyMode: 'Como estudar',
+  modes: { read: 'Ler', listen: 'Ouvir', speak: 'Falar' },
+  listenPrompt: 'Ouça e tente entender.',
+  speakPrompt: 'Como se diz?',
+
+  createCard: 'Criar ficha',
+  createCardHelp: 'Ouviu algo novo? Guarde aqui e a ficha entra no seu estudo.',
+  editCard: 'Editar ficha',
+  edit: 'Editar',
+  cardFront: (course: string) => `Palavra ou frase (${course})`,
+  pronunciation: 'Pronúncia',
+  cardNote: 'Observação',
+  optional: 'opcional',
+  whenToUse: 'Quando usar',
+  saveCard: 'Salvar ficha',
+  cardSaved: (front: string) => `“${front}” foi salva. Pode escrever a próxima.`,
+  deleteCard: 'Excluir ficha',
+  confirmDeleteCard: 'Excluir esta ficha e o progresso dela? Não dá para voltar atrás.',
+  noOwnCards: 'Você ainda não tem fichas aqui.',
   seenCards: (seen: number, total: number) => `${seen} de ${total} fichas vistas`,
 
   settings: 'Configurações',
@@ -110,6 +133,27 @@ export const pt = {
   } as Record<string, string>,
   profanity: ['', 'Informal', 'Palavrão', 'Ofensivo'],
 
+  story: {
+    mode: 'Modo História',
+    episode: (n: number) => `Episódio ${n}`,
+    start: 'Começar',
+    resume: 'Continuar',
+    replay: 'Ver de novo',
+    finished: 'concluído',
+    progress: 'Progresso do episódio',
+    leave: 'Sair da história',
+    back: 'Voltar',
+    next: 'Continuar',
+    note: 'Como se fala lá',
+    right: 'Isso aí!',
+    almost: 'Quase!',
+    done: 'Episódio concluído!',
+    nextSoon: 'O próximo está sendo escrito. As palavras deste já estão nos seus baralhos.',
+    vocabulary: 'O que apareceu neste episódio',
+    practise: 'Praticar com as fichas',
+    notReviewed: 'Este episódio ainda não foi revisado por quem nasceu lá.',
+  },
+
   errors: {
     offline: 'Sem conexão com o servidor. Confira sua internet e tente de novo.',
     unknown: 'O servidor não respondeu como esperado. Tente de novo em instantes.',
@@ -126,6 +170,8 @@ export const pt = {
     invalid_grade: 'A nota precisa ser de 1 a 4.',
     invalid_reviews: 'Não foi possível salvar essas respostas.',
     deck_not_found: 'Esse baralho não existe.',
+    invalid_card: 'Preencha a frase e a tradução com textos mais curtos.',
+    card_exists: 'Você já tem uma ficha com essa frase.',
   } as Record<string, string>,
 }
 

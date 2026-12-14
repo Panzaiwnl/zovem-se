@@ -26,10 +26,10 @@ LEFT JOIN cards k ON k.deck_id = d.id AND (k.profanity_level < 2 OR sqlc.arg(sho
 LEFT JOIN reviews_state s ON s.card_id = k.id AND s.user_id = sqlc.arg(user_id)::uuid
 WHERE d.course_code = sqlc.arg(course_code) AND (d.owner_id IS NULL OR d.owner_id = sqlc.arg(user_id)::uuid)
 GROUP BY d.id
-ORDER BY (d.owner_id IS NULL) DESC, d.position, d.created_at;
+ORDER BY (d.owner_id IS NULL), d.position, d.created_at;
 
 -- name: GetVisibleDeck :one
-SELECT d.id, d.name, d.course_code, c.target_language FROM decks d
+SELECT d.id, d.name, d.course_code, c.target_language, (d.owner_id IS NULL)::bool AS official FROM decks d
 JOIN courses c ON c.code = d.course_code
 WHERE d.id = sqlc.arg(id) AND (d.owner_id IS NULL OR d.owner_id = sqlc.arg(user_id)::uuid);
 

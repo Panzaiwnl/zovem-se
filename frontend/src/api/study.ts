@@ -31,6 +31,16 @@ export interface ReviewResult {
   delays: number[]
 }
 
+export interface StudyStats {
+  /** Days in a row with at least one answer. */
+  streak: number
+  studied_today: boolean
+  answers_today: number
+  right_today: number
+}
+
+export const fetchStats = () => request<StudyStats>('GET', '/study/stats')
+
 export const fetchQueue = (deck: string) =>
   request<StudyQueue>('GET', `/study/queue?deck=${encodeURIComponent(deck)}`)
 

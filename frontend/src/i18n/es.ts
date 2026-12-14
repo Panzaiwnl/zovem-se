@@ -3,14 +3,13 @@ import type { Texts } from './pt'
 /** Interface texts for people who speak Argentine Spanish, using "vos". */
 export const es: Texts = {
   lang: 'es-AR',
-  slogan: 'tarjetas de idiomas, un día a la vez',
   loading: 'Cargando…',
   retry: 'Probar de nuevo',
   login: 'Entrar',
   logout: 'Salir',
   signup: 'Crear cuenta',
 
-  headline: 'Aprendé a hablar como la gente de allá.',
+  headline: 'Hablá como la gente de allá.',
   iSpeak: 'Hablo',
   iWantToLearn: 'Quiero aprender',
   cardCount: (n) => (n === 1 ? '1 tarjeta' : `${n} tarjetas`),
@@ -85,6 +84,30 @@ export const es: Texts = {
 
   today: 'Hoy',
   todayDone: 'Estás al día por hoy.',
+  streak: (n) => (n === 1 ? '1 día de estudio' : `${n} días seguidos`),
+  keepStreak: 'Estudiá hoy para no perder la racha.',
+  daySummary: (answers, right) =>
+    `Hoy diste ${answers === 1 ? '1 respuesta' : `${answers} respuestas`} y acertaste el ${Math.round((100 * right) / answers)}%.`,
+
+  studyMode: 'Cómo estudiar',
+  modes: { read: 'Leer', listen: 'Escuchar', speak: 'Hablar' },
+  listenPrompt: 'Escuchá y tratá de entender.',
+  speakPrompt: '¿Cómo se dice?',
+
+  createCard: 'Crear tarjeta',
+  createCardHelp: '¿Escuchaste algo nuevo? Guardalo acá y la tarjeta entra en tu estudio.',
+  editCard: 'Editar tarjeta',
+  edit: 'Editar',
+  cardFront: (course) => `Palabra o frase (${course})`,
+  pronunciation: 'Pronunciación',
+  cardNote: 'Nota',
+  optional: 'opcional',
+  whenToUse: 'Cuándo usarla',
+  saveCard: 'Guardar tarjeta',
+  cardSaved: (front) => `Se guardó “${front}”. Ya podés escribir la próxima.`,
+  deleteCard: 'Eliminar tarjeta',
+  confirmDeleteCard: '¿Eliminar esta tarjeta y su progreso? No se puede volver atrás.',
+  noOwnCards: 'Todavía no tenés tarjetas acá.',
   seenCards: (seen, total) => `${seen} de ${total} tarjetas vistas`,
 
   settings: 'Configuración',
@@ -109,6 +132,27 @@ export const es: Texts = {
   },
   profanity: ['', 'Informal', 'Mala palabra', 'Ofensivo'],
 
+  story: {
+    mode: 'Modo Historia',
+    episode: (n) => `Episodio ${n}`,
+    start: 'Empezar',
+    resume: 'Seguir',
+    replay: 'Ver de nuevo',
+    finished: 'terminado',
+    progress: 'Progreso del episodio',
+    leave: 'Salir de la historia',
+    back: 'Volver',
+    next: 'Seguir',
+    note: 'Cómo se habla allá',
+    right: '¡Eso es!',
+    almost: '¡Casi!',
+    done: '¡Episodio terminado!',
+    nextSoon: 'El próximo se está escribiendo. Las palabras de este ya están en tus mazos.',
+    vocabulary: 'Lo que apareció en este episodio',
+    practise: 'Practicar con las tarjetas',
+    notReviewed: 'Este episodio todavía no fue revisado por alguien de allá.',
+  },
+
   errors: {
     offline: 'No hay conexión con el servidor. Revisá tu internet y probá de nuevo.',
     unknown: 'El servidor no respondió como esperábamos. Probá de nuevo en un rato.',
@@ -125,5 +169,7 @@ export const es: Texts = {
     invalid_grade: 'La nota tiene que ser del 1 al 4.',
     invalid_reviews: 'No se pudieron guardar esas respuestas.',
     deck_not_found: 'Ese mazo no existe.',
+    invalid_card: 'Completá la frase y la traducción con textos más cortos.',
+    card_exists: 'Ya tenés una tarjeta con esa frase.',
   },
 }

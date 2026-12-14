@@ -1,4 +1,5 @@
 import type { Card } from '../api/decks'
+import type { StudyMode } from '../features/study/mode'
 import { useTexts } from '../features/courses/CourseProvider'
 import { SpeakButton } from '../features/voice/SpeakButton'
 import { CardTags } from './CardTags'
@@ -20,20 +21,37 @@ export function FlashCard({ card, lang }: Props) {
   )
 }
 
+interface StudyProps extends Props {
+  /** What the person sees, or only hears, before the answer. */
+  mode: StudyMode
+  revealed: boolean
+  /** Written by the person who studies it. */
+  isOwn: boolean
+  onSpeak: () => void
+}
+
 /** A card under study: same size on both sides, with the answer on demand. */
-export function StudyCard({ card, lang, revealed, onSpeak }: Props & { revealed: boolean; onSpeak: () => void }) {
+export function StudyCard({ card, lang, mode, revealed, isOwn, onSpeak }: StudyProps) {
   const t = useTexts()
+  const asks = revealed ? 'read' : mode
   return (
     // The key restarts the animation on every flip and every card.
     <article key={`${card.id} ${revealed}`} className={`${styles.card} ${styles.study}`}>
       <div className={styles.spoken}>
-        <CardFront card={card} lang={lang} />
-        <SpeakButton phrase={card.front} onClick={onSpeak} />
+        {asks === 'read' && <CardFront card={card} lang={lang} />}
+        {asks === 'listen' && <p className={styles.prompt}>{t.listenPrompt}</p>}
+        {asks === 'speak' && (
+          <div>
+            <p className={styles.prompt}>{t.speakPrompt}</p>
+            <p className={styles.front}>{card.translation}</p>
+          </div>
+        )}
+        {asks !== 'speak' && <SpeakButton phrase={asks === 'read' ? card.front : undefined} onClick={onSpeak} />}
       </div>
       {revealed && (
         <>
           <CardBack card={card} />
-          {!card.native_reviewed && <p className={styles.unreviewed}>{t.notReviewedShort}</p>}
+          {!isOwn && !card.native_reviewed && <p className={styles.unreviewed}>{t.notReviewedShort}</p>}
         </>
       )}
     </article>
@@ -52,7 +70,7 @@ function CardBack({ card }: { card: Card }) {
   const t = useTexts()
   return (
     <>
-      <p className={styles.pronunciation}>{card.pronunciation}</p>
+      {card.pronunciation && <p className={styles.pronunciation}>{card.pronunciation}</p>}
       <dl>
         <div>
           <dt>{t.translation}</dt>

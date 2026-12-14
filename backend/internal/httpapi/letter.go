@@ -43,7 +43,7 @@ var letter = letterResponse{
 		{"Saudade", "saudádži", "Kad mi nedostaješ, a tek smo se vidjeli."},
 		{"Cafuné", "kafuné", "Kad ti prstima nježno prolazim kroz kosu."},
 		{"Sorriso", "sohízu", "Osmijeh. Tvoj mi popravi dan."},
-		{"Saideira", "sajdéjra", "Zadnje piće koje nikad nije zadnje."},
+		{"Abraço", "abrásu", "Zagrljaj. Onaj dugi, bez žurbe."},
 		{"Gata", "gáta", "Doslovno „mačka”. U Riju: prelijepa djevojka."},
 	},
 	Continue: "Idemo učiti",
