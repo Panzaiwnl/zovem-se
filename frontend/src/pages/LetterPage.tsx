@@ -40,13 +40,9 @@ export function LetterPage() {
         </ul>
       </section>
 
-      <footer className={styles.end}>
-        <p>
-          {letter.closing}
-          <strong>{letter.signature}</strong>
-        </p>
-        <Link to="/">{letter.continue}</Link>
-      </footer>
+      <Link to="/" className={styles.continue}>
+        {letter.continue}
+      </Link>
     </main>
   )
 }

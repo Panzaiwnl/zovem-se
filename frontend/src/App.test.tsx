@@ -178,8 +178,6 @@ test('one account gets a letter after logging in', async () => {
       text: ['Bok'],
       intro: 'Okreni',
       cards: [{ front: 'Saudade', pronunciation: 'pron', meaning: 'Nedostaješ mi' }],
-      closing: 'Kraj',
-      signature: 'P',
       continue: 'Idemo',
     })
   open('/entrar')

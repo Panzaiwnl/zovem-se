@@ -10,14 +10,12 @@ import (
 const letterEmail = "anaklaric@panza.com"
 
 type letterResponse struct {
-	Name      string       `json:"name"`
-	Title     string       `json:"title"`
-	Text      []string     `json:"text"`
-	Intro     string       `json:"intro"`
-	Cards     []letterCard `json:"cards"`
-	Closing   string       `json:"closing"`
-	Signature string       `json:"signature"`
-	Continue  string       `json:"continue"`
+	Name     string       `json:"name"`
+	Title    string       `json:"title"`
+	Text     []string     `json:"text"`
+	Intro    string       `json:"intro"`
+	Cards    []letterCard `json:"cards"`
+	Continue string       `json:"continue"`
 }
 
 // letterCard teaches a Portuguese word to whoever speaks Croatian.
@@ -39,12 +37,10 @@ var letter = letterResponse{
 		{"Saudade", "saudádži", "Kad mi nedostaješ, a tek smo se vidjeli."},
 		{"Cafuné", "kafuné", "Kad ti prstima nježno prolazim kroz kosu."},
 		{"Sorriso", "sohízu", "Osmijeh. Tvoj mi popravi dan."},
-		{"Xodó", "šodó", "Netko tko ti je posebno drag. Meni si to ti."},
+		{"Saideira", "sajdéjra", "Zadnje piće koje nikad nije zadnje."},
 		{"Gata", "gáta", "Doslovno „mačka”. U Riju: prelijepa djevojka."},
 	},
-	Closing:   "Drago mi je što si tu.",
-	Signature: "Pedro",
-	Continue:  "Idemo učiti",
+	Continue: "Idemo učiti",
 }
 
 func hasLetter(email string) bool { return strings.EqualFold(email, letterEmail) }

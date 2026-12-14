@@ -7,8 +7,6 @@ export interface Letter {
   text: string[]
   intro: string
   cards: { front: string; pronunciation: string; meaning: string }[]
-  closing: string
-  signature: string
   continue: string
 }
 
