@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import hrPt from '../../../../backend/db/content/hr-pt.txt?raw'
 import ptHr from '../../../../backend/db/content/pt-hr.txt?raw'
-import { cueOf, gradeOf, isSolved, named, positionOf, seasons } from './story'
+import { cueOf, gradeOf, isSolved, positionOf, seasons } from './story'
 import type { Choice, Localized } from './types'
 
 /** The decks of each course with a story, as the server imports them. */
@@ -81,12 +81,4 @@ test('a step that no longer exists starts the episode over', () => {
   expect(positionOf(episode, episode.steps[2].id)).toBe(2)
   expect(positionOf(episode, 'removed')).toBe(0)
   expect(positionOf(episode, undefined)).toBe(0)
-})
-
-test('Kat goes by another name everywhere in the story', () => {
-  const [, rio] = seasons
-  const text = JSON.stringify(named(rio, 'Iva'))
-  expect(text).not.toMatch(/\{kat\}|Kat/)
-  expect(text).toContain('Eu me chamo Iva.')
-  expect(JSON.stringify(rio)).toContain('{kat}')
 })

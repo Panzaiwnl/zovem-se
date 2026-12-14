@@ -3,18 +3,17 @@ import buttonStyles from '../../components/Button.module.css'
 import { useMe } from '../auth/useAuth'
 import { useCourse } from '../courses/CourseProvider'
 import { useStoryProgress } from './progress'
-import { inLanguage } from './story'
-import { useSeason } from './useSeason'
+import { inLanguage, seasonOf } from './story'
 import styles from './StoryCard.module.css'
 
 /** The way into the story from home. Courses without one show nothing. */
 export function StoryCard() {
   const { code, course, t } = useCourse()
   const { progress } = useStoryProgress(useMe().data?.id ?? '')
-  const { season, isPending } = useSeason(code)
+  const season = seasonOf(code)
   // The one to play now, or the last one to see again.
   const episode = season?.episodes.find((e) => !progress[e.id]?.finished) ?? season?.episodes.at(-1)
-  if (!season || !episode || !course || isPending) return null
+  if (!season || !episode || !course) return null
   const { step, finished } = progress[episode.id] ?? {}
   return (
     <section className={styles.card}>

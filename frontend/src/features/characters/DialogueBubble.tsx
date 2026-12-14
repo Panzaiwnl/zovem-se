@@ -3,8 +3,6 @@ import styles from './DialogueBubble.module.css'
 
 interface Props {
   speaker: CharacterId
-  /** When it is not the usual one. */
-  name?: string
   text: string
   /** Language of the text. */
   lang: string
@@ -13,10 +11,10 @@ interface Props {
 }
 
 /** What a character says, to place above the two: Julian on the left, Kat on the right. */
-export function DialogueBubble({ speaker, name = characters[speaker].name, text, lang, translation }: Props) {
+export function DialogueBubble({ speaker, text, lang, translation }: Props) {
   return (
     <figure className={styles.bubble} data-speaker={speaker}>
-      <figcaption className={styles.speaker}>{name}</figcaption>
+      <figcaption className={styles.speaker}>{characters[speaker].name}</figcaption>
       <p className={styles.text} lang={lang}>
         {text}
       </p>

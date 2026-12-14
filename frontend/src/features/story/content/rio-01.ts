@@ -1,9 +1,6 @@
 import type { Episode } from '../types'
 
-/**
- * A draft: a native speaker still has to review the Croatian. The name in
- * {kat} may change, so keep it in the nominative.
- */
+/** A draft: a native speaker still has to review the Croatian. */
 export const firstDay: Episode = {
   id: 'rio-01',
   number: 1,
@@ -16,7 +13,7 @@ export const firstDay: Episode = {
     {
       type: 'narration',
       id: 'arrival',
-      text: { hr: '{kat} je upravo stigla u Rio de Janeiro. Zna tek nekoliko portugalskih riječi, ali odlučila je: danas govori samo portugalski.' },
+      text: { hr: 'Kat je upravo stigla u Rio de Janeiro. Zna tek nekoliko portugalskih riječi, ali odlučila je: danas govori samo portugalski.' },
     },
     {
       type: 'narration',
@@ -78,7 +75,7 @@ export const firstDay: Episode = {
           text: { 'pt-BR': 'Obrigada!', hr: 'Hvala!' },
           why: { hr: '„Obrigada” znači hvala. Julian je pitao za ime.' },
         },
-        { text: { 'pt-BR': 'Eu me chamo {kat}.', hr: 'Zovem se {kat}.' }, right: true },
+        { text: { 'pt-BR': 'Eu me chamo Kat.', hr: 'Zovem se Kat.' }, right: true },
         {
           text: { 'pt-BR': 'A gente se vê!', hr: 'Vidimo se!' },
           why: { hr: '„A gente se vê” kažeš na odlasku. Julian je pitao za ime.' },
@@ -90,7 +87,7 @@ export const firstDay: Episode = {
       type: 'line',
       id: 'kat',
       speaker: 'kat',
-      text: { 'pt-BR': 'Eu me chamo {kat}.', hr: 'Zovem se {kat}.' },
+      text: { 'pt-BR': 'Eu me chamo Kat.', hr: 'Zovem se Kat.' },
     },
     {
       type: 'choice',
