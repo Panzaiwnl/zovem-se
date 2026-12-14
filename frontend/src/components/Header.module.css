@@ -4,6 +4,7 @@
 }
 
 .header > div {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -38,5 +39,11 @@
 
   .actions {
     gap: 0;
+  }
+}
+
+@media (max-width: 374px) {
+  .header > div {
+    padding-inline: 0.75rem;
   }
 }

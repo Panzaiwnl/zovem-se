@@ -156,6 +156,13 @@ export const es: Texts = {
     notReviewed: 'Este episodio todavía no fue revisado por alguien de allá.',
   },
 
+  /** The page for who logged in. */
+  home: {
+    path: 'Tu camino',
+    changeCourse: 'Cambiar de idioma',
+    upToDate: 'Al día',
+  },
+
   /** The page for visitors. */
   landing: {
     learn: (name: string) => `Aprendé ${lower(name)} como se habla allá.`,

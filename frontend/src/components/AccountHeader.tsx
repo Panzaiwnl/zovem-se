@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTexts } from '../features/courses/CourseProvider'
+import { CourseMenu } from '../features/courses/CourseMenu'
 import { useLogout, useMe } from '../features/auth/useAuth'
 import styles from './AccountHeader.module.css'
 import { Button } from './Button'
@@ -12,6 +13,7 @@ export function AccountHeader() {
   return (
     <Header>
       <span className={styles.email}>{me?.email}</span>
+      <CourseMenu />
       {me?.letter && (
         <Link to="/za-tebe" className={styles.letter} aria-label="Za tebe" lang="hr">
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">

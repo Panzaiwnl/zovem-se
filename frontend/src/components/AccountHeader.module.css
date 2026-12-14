@@ -4,7 +4,7 @@
   white-space: nowrap;
 }
 
-@media (max-width: 479px) {
+@media (max-width: 599px) {
   .email {
     display: none;
   }

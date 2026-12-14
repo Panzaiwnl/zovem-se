@@ -164,6 +164,13 @@ export const hr: Texts = {
     notReviewed: 'Ovu epizodu još nije pregledao izvorni govornik.',
   },
 
+  /** The page for who logged in. */
+  home: {
+    path: 'Tvoj put',
+    changeCourse: 'Promijeni jezik',
+    upToDate: 'Sve ponovljeno',
+  },
+
   /** The page for visitors. */
   landing: {
     learn: (name: string) => `Nauči ${lower(name)} kako se stvarno govori.`,

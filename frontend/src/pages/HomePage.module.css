@@ -1,90 +1,142 @@
-.main {
-  display: grid;
-  gap: 2.5rem;
-  max-width: 68rem;
-  margin: 0 auto;
-  padding: clamp(1.5rem, 5dvh, 3rem) 1rem 3rem;
+.page {
+  --side: max(1rem, calc((100% - 66rem) / 2));
 }
 
-.main h1 {
-  font-size: clamp(1.875rem, 5vw, 2.5rem);
-}
-
-/* Whoever speaks the language waits in the city. */
-.title {
+/* The same orange of the door, so that entering feels like arriving. */
+.hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  display: flex;
-  min-height: 15rem;
-  padding: 1.5rem;
-  border: 2px solid var(--outline);
-  border-radius: 24px;
-  /* The words stay on a plain color and the photo opens up towards the drawing. */
-  background:
-    linear-gradient(90deg, var(--city-bg) 50%, transparent 95%),
-    var(--city-photo) center / cover;
+  border-bottom: 2px solid var(--outline);
+  background: var(--brand);
+  color: var(--brand-ink);
 }
 
-.title > div {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
-  /* Room for the drawing, as wide as it is. */
-  padding-right: 8.5rem;
+.photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--city-photo) center / cover;
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: soft-light;
+  opacity: 0.75;
 }
 
-.title a {
-  margin-top: auto;
+.hero :focus-visible {
+  outline-color: var(--brand-ink);
+}
+
+.inside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 0 var(--side);
+}
+
+.today {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding: 1.5rem 0;
+}
+
+.today h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.tasks {
+  min-height: 1.75rem;
+  margin: 1.25rem 0 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.go {
+  min-height: 52px;
+  padding: 0 1.75rem;
+  font-size: 1.0625rem;
+}
+
+/* The orange cuts the drawing at the bottom. */
+.stage {
+  position: relative;
+  width: 8rem;
+  height: 15.5rem;
+}
+
+.says {
+  display: none;
 }
 
 .character {
   position: absolute;
   top: 1.25rem;
-  /* The card cuts the edge of the hair or the bag, never the face. */
-  right: -2rem;
-  width: auto;
-  height: 15rem;
+  left: 50%;
+  height: 20rem;
+  translate: -50%;
 }
 
-.title p:has(svg) {
-  margin-bottom: 1rem;
+.body {
+  display: grid;
+  gap: 1.75rem;
+  padding: 1.5rem var(--side) 3rem;
 }
 
-.place {
-  margin-top: 0.25rem;
-  color: var(--ink-soft);
+.trail {
+  min-width: 0;
 }
 
-.today {
-  min-height: 1.75rem;
-  margin-top: 0.75rem;
-  font-size: 1.125rem;
-  font-weight: 600;
+.trail > h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+}
+
+/* On a phone the days in a row come first and the rest after the path. */
+.side {
+  display: contents;
+}
+
+.soFar {
+  order: -1;
+}
+
+.side > section {
+  padding: 1.25rem;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.side h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.1875rem;
 }
 
 .progress {
-  margin-top: 1.25rem;
   color: var(--ink-soft);
   font-size: 0.9375rem;
+}
+
+.progress:not(:first-child) {
+  margin-top: 1rem;
 }
 
 .progress progress {
   display: block;
   width: 100%;
-  height: 8px;
-  margin-bottom: 0.375rem;
+  height: 12px;
+  margin-bottom: 0.5rem;
   overflow: hidden;
-  border: 0;
-  border-radius: 4px;
+  border: 2px solid var(--outline);
+  border-radius: 6px;
   appearance: none;
-  background: var(--track);
+  background: var(--surface);
 }
 
 .progress progress::-webkit-progress-bar {
-  background: var(--track);
+  background: var(--surface);
 }
 
 .progress progress::-webkit-progress-value {
@@ -95,105 +147,124 @@
   background: var(--selected);
 }
 
-.decks {
-  margin: 1.25rem 0 0;
-  padding: 0;
-  overflow: hidden;
-  border: 2px solid var(--border);
-  border-radius: 20px;
-  background: var(--surface);
-  list-style: none;
-}
-
-.decks:empty {
-  display: none;
-}
-
-.decks li {
-  display: flex;
-  align-items: stretch;
-}
-
-.decks li + li {
-  border-top: 1px solid var(--border);
-}
-
-.decks li:hover {
-  background: var(--bg);
-}
-
-.decks a:focus-visible {
-  outline-offset: -3px;
-}
-
-.deck {
-  flex: 1;
-  min-width: 0;
-  padding: 0.75rem 1.125rem;
-  color: var(--ink);
-  font-size: 1.0625rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.deck span {
-  display: block;
-}
-
-.count {
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-  font-weight: 400;
-}
-
-.count strong {
-  color: var(--link);
-}
-
-.browse {
-  flex: none;
+.modes {
   display: grid;
-  place-items: center;
-  padding: 0 1.125rem;
-  font-size: 0.9375rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
 }
 
-.create {
+.modes button {
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  padding: 0.75rem 0.25rem 0.625rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modes button:hover {
+  border-color: var(--outline);
+  background: var(--city-bg);
+}
+
+.modes .line {
+  fill: none;
+}
+
+.modes svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  fill: var(--brand);
+  stroke: var(--outline);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.own {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1rem;
-  margin-top: 1.25rem;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.help {
+  margin-bottom: 0.875rem;
   color: var(--ink-soft);
-}
-
-.create a {
-  flex: none;
-}
-
-.create span {
-  flex: 1 1 16rem;
-}
-
-@media (min-width: 600px) {
-  .title {
-    padding: 2rem;
-  }
-
-  .title > div {
-    padding-right: 16rem;
-  }
-
-  .character {
-    right: 0.5rem;
-    height: 22rem;
-  }
+  font-size: 0.9375rem;
 }
 
 @media (min-width: 900px) {
-  .main {
-    grid-template-columns: 20rem minmax(0, 1fr);
-    gap: 4rem;
-    align-items: start;
+  .inside {
+    grid-template-columns: minmax(0, 1fr) 35rem;
+    gap: 2rem;
+  }
+
+  .today {
+    padding: 2.5rem 0;
+  }
+
+  .stage {
+    width: auto;
+    height: 19rem;
+  }
+
+  /* Over the empty edges of the drawing, which would take the clicks. */
+  .says {
+    position: absolute;
+    z-index: 1;
+    top: 2rem;
+    left: 0;
+    display: block;
+    width: 18rem;
+  }
+
+  /* The tail leaves from the side, towards who is at the right. */
+  .says figure {
+    padding-right: 3.75rem;
+  }
+
+  .says figure::after {
+    --tail: calc(100% - 9px);
+    top: 3.25rem;
+    bottom: auto;
+    border-width: 2px 2px 0 0;
+    border-radius: 0 5px 0 0;
+  }
+
+  .says button {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .character {
+    right: 0;
+    left: auto;
+    height: 28rem;
+    translate: none;
+  }
+
+  .soFar {
+    order: 0;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: 3.5rem;
+    padding-top: 2.5rem;
+  }
+
+  .side {
+    display: grid;
+    align-content: start;
+    gap: 1.75rem;
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
   }
 }

@@ -156,6 +156,13 @@ export const it: Texts = {
     notReviewed: 'Questo episodio non è ancora stato rivisto da un madrelingua.',
   },
 
+  /** The page for who logged in. */
+  home: {
+    path: 'Il tuo percorso',
+    changeCourse: 'Cambia lingua',
+    upToDate: 'Tutto ripassato',
+  },
+
   /** The page for visitors. */
   landing: {
     learn: (name: string) => `Impara il ${lower(name)} come si parla davvero.`,

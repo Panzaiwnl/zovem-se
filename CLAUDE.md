@@ -71,6 +71,8 @@ Cada personagem tem a sua: Julian masculina, Kat e Maggie femininas. O site diz 
 - **TanStack Query**: o que depende da conta fica sob a chave `['account', ...]`, apagada ao sair e invalidada ao salvar configurações.
 - **Curso e textos**: `useCourse()` e `useTexts()`, do `CourseProvider`. Nada de texto fixo nas telas: ele vai em `i18n/pt.ts` (que define o tipo `Texts`), `hr.ts`, `es.ts` e `it.ts`.
 - **Entrada**: `/` é a página inicial para visitantes (`LandingPage`) e os baralhos para quem já entrou; o login fica em `/entrar`. Ela só mostra dados reais do curso escolhido, e as frases que toca são cópias em `assets/voices`, porque `/api/tts` exige conta.
+- **Tela depois de entrar** (`HomePage`): os baralhos são paradas de um caminho (`features/path`), cada uma com o episódio da história que tem a mesma `situation`. Baralho novo precisa de um desenho em `StopIcon.tsx` e, se houver episódio, da mesma `situation`.
+- **Trocar de idioma**: `CourseMenu`, no cabeçalho de todas as telas de quem entrou. Trocar leva aos baralhos, porque fichas e episódios são de um curso só.
 - **Cores e foto da cidade**: variáveis em `styles/global.css`, trocadas por `data-city`. As fotos exigem crédito (`features/courses/city.ts`).
 - **Bandeiras**: `components/Flag.tsx`, pela língua. São os arquivos oficiais do Wikimedia Commons, em domínio público; não corte nem mude a proporção.
 - **Estudo**: três modos (ler, ouvir, falar). `useAnswers` envia em segundo plano e mantém em memória o que falhou, até a próxima tentativa.
