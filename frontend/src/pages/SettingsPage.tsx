@@ -12,7 +12,6 @@ import { errorText } from '../i18n'
 import styles from './SettingsPage.module.css'
 
 const themes: Theme[] = ['system', 'light', 'dark']
-const amounts = [5, 10, 20, 30, 50]
 
 /** Every change is saved right away. */
 export function SettingsPage() {
@@ -25,7 +24,6 @@ export function SettingsPage() {
 
   // What was just chosen shows up before the server answers.
   const settings = { ...me.settings, ...(save.isPending ? save.variables : undefined) }
-  const perDay = [...new Set([...amounts, settings.new_per_day])].sort((a, b) => a - b)
 
   return (
     <>
@@ -38,13 +36,6 @@ export function SettingsPage() {
         <p className={styles.email}>{me.email}</p>
 
         <div className={styles.groups}>
-          <Choices
-            legend={t.newPerDay}
-            hint={t.newPerDayHelp}
-            value={settings.new_per_day}
-            options={perDay.map((n) => ({ value: n, label: String(n) }))}
-            onChange={(new_per_day) => save.mutate({ new_per_day })}
-          />
           <Choices
             legend={t.appearance}
             value={settings.theme}

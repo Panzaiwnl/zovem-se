@@ -48,14 +48,12 @@ type Item struct {
 type Queue struct {
 	TargetLanguage string
 	Items          []Item
-	// NewWaiting counts the new cards left out by the daily limit.
-	NewWaiting int
 	// NextDue is when the next card already studied comes back, if any.
 	NextDue *time.Time
 }
 
 // Queue returns today's session for the user's current course: overdue cards
-// first, oldest first, then new ones up to the daily limit. deck may be nil.
+// first, oldest first, then every new one. deck may be nil.
 func (s *Service) Queue(ctx context.Context, user uuid.UUID, deck *uuid.UUID, now time.Time) (Queue, error) {
 	if deck != nil {
 		if err := s.checkDeck(ctx, user, *deck); err != nil {
@@ -103,15 +101,7 @@ func (s *Service) Queue(ctx context.Context, user uuid.UUID, deck *uuid.UUID, no
 		st := srs.State{Interval: row.ReviewsState.Interval, Ease: row.ReviewsState.Ease, Reps: int(row.ReviewsState.Reps)}
 		out.Items = append(out.Items, Item{Card: row.Card, Delays: srs.Delays(st, now)})
 	}
-	allowance := int(settings.NewPerDay - info.NewSeen)
 	for _, row := range fresh {
-		if !row.Unlocked {
-			if allowance <= 0 {
-				out.NewWaiting++
-				continue
-			}
-			allowance--
-		}
 		out.Items = append(out.Items, Item{Card: row.Card, New: true, Delays: srs.Delays(srs.New(now), now)})
 	}
 	return out, nil
