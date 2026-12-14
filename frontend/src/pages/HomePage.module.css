@@ -32,7 +32,7 @@
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  /* Room for the drawing. */
+  /* Room for the drawing, as wide as it is. */
   padding-right: 8.5rem;
 }
 
@@ -45,7 +45,7 @@
   top: 1.25rem;
   right: 0;
   width: auto;
-  height: 19rem;
+  height: 17rem;
 }
 
 .title p:has(svg) {
@@ -180,12 +180,12 @@
   }
 
   .title > div {
-    padding-right: 13rem;
+    padding-right: 14rem;
   }
 
   .character {
     right: 1.75rem;
-    height: 28rem;
+    height: 26rem;
   }
 }
 

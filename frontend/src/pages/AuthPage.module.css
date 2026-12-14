@@ -13,7 +13,7 @@
   align-content: center;
   gap: 0.625rem;
   min-height: 10.5rem;
-  padding: 1.25rem 12rem 1.25rem 1.25rem;
+  padding: 1.25rem 8.5rem 1.25rem 1.25rem;
   border-bottom: 2px solid var(--outline);
   background: var(--brand);
   color: var(--brand-ink);
@@ -53,7 +53,7 @@
 }
 
 .duo {
-  height: 11rem;
+  height: 13rem;
 }
 
 .sample {
@@ -195,14 +195,9 @@
     height: 0;
   }
 
-  /* As wide as the stage. */
+  /* Whoever speaks the language, on the right of the stage. */
   .duo {
-    height: auto;
-  }
-
-  .duo img {
-    width: 62%;
-    height: auto;
+    height: 30rem;
     margin-left: auto;
   }
 

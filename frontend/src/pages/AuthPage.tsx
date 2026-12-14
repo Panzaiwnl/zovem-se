@@ -3,7 +3,7 @@ import { Link, Navigate } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { useEnter, useMe } from '../features/auth/useAuth'
-import { Duo } from '../features/characters/Character'
+import { Solo } from '../features/characters/Character'
 import { castOf } from '../features/characters/interactions'
 import { speakerOf } from '../features/characters/characters'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
@@ -50,7 +50,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
               />
             </div>
           )}
-          <Duo cast={castOf(course)} state="greeting" className={styles.duo} />
+          <Solo cast={castOf(course)} who={speaker === 'julian' ? 'left' : 'right'} className={styles.duo} />
         </div>
       </aside>
 
