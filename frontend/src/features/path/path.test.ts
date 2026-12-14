@@ -1,0 +1,30 @@
+import { expect, test } from 'vitest'
+import { seasons } from '../story/story'
+import { hasIcon } from './StopIcon'
+
+const contents = import.meta.glob('../../../../backend/db/content/*.txt', { query: '?raw', import: 'default', eager: true })
+
+/** What each official deck is about, by course. */
+const situations = Object.entries(contents)
+  .filter(([file]) => /[a-z]{2}-[a-z]{2}\.txt$/.test(file))
+  .map(([file, text]) => ({
+    course: file.split('/').at(-1)!.replace('.txt', ''),
+    situations: [...String(text).matchAll(/^#[^|]*\|([^|]*)\|/gm)].map((m) => m[1].trim()),
+  }))
+
+test('every official deck has its own drawing on the path', () => {
+  expect(situations).toHaveLength(6)
+  for (const { situations: all } of situations) {
+    expect(all).toHaveLength(10)
+    expect(all.filter((situation) => !hasIcon(situation))).toEqual([])
+  }
+})
+
+test('every episode is reached from a stop of the path', () => {
+  for (const season of seasons) {
+    for (const code of season.courses) {
+      const stops = situations.find((s) => s.course === code)!.situations
+      for (const episode of season.episodes) expect(stops).toContain(episode.situation)
+    }
+  }
+})

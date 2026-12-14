@@ -160,6 +160,13 @@ export const pt = {
     notReviewed: 'Este episódio ainda não foi revisado por quem nasceu lá.',
   },
 
+  /** The page for who logged in. */
+  home: {
+    path: 'Seu caminho',
+    changeCourse: 'Trocar de idioma',
+    upToDate: 'Em dia',
+  },
+
   /** The page for visitors. */
   landing: {
     learn: (name: string) => `Aprenda ${lower(name)} como se fala lá.`,

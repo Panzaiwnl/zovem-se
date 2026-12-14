@@ -1,0 +1,175 @@
+import type { ReactNode } from 'react'
+import styles from './StopIcon.module.css'
+
+const { brand, city, plain, thin } = styles
+
+/** Drawn with the same ink line as the logo, by what the deck is about. */
+const icons: Record<string, ReactNode> = {
+  // Letters of the alphabet
+  alfabeto: (
+    <>
+      <rect className={brand} x="6" y="12" width="20" height="24" rx="4" />
+      <rect className={plain} x="22" y="8" width="20" height="24" rx="4" />
+      <path className={thin} d="M27.500 26 32 14l4.500 12M29 22h6" />
+    </>
+  ),
+  // A waving hand
+  cumprimentos: (
+    <>
+      <path
+        className={brand}
+        d="M15 27V15a3 3 0 0 1 6 0v8-12a3 3 0 0 1 6 0v12-10a3 3 0 0 1 6 0v17c0 7-4 12-11 12-6 0-9-3-12-9l-3-6c-1-3 3-5 5-2z"
+      />
+      <path className={thin} d="M38 11c2 2 3 4 3 7M37 5c4 2 7 6 8 11" />
+    </>
+  ),
+  // Something shouted
+  girias: (
+    <>
+      <path className={city} d="M14 19 34 9v26L14 27z" />
+      <path className={brand} d="M8 19h8v9H8a3 3 0 0 1-3-3v-3a3 3 0 0 1 3-3zM12 28h7l2 11h-6z" />
+      <path className={thin} d="M39 17c2 3 2 7 0 10" />
+    </>
+  ),
+  // A glass of beer
+  bar: (
+    <>
+      <path className={plain} d="M32 20h5a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-5" />
+      <path className={brand} d="M11 17h21v21a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3z" />
+      <path className={plain} d="M11 20c-5 0-5-8 1-8 1-6 10-7 12-2 5-2 10 1 9 6 0 3-2 4-4 4z" />
+      <path className={thin} d="M18 26v9M25 26v9" />
+    </>
+  ),
+  // A dish under its cover
+  comida: (
+    <>
+      <path className={brand} d="M8 31a16 16 0 0 1 32 0z" />
+      <rect className={plain} x="4" y="31" width="40" height="7" rx="3.500" />
+      <circle className={city} cx="24" cy="12" r="3" />
+    </>
+  ),
+  // A phone with a message
+  whatsapp: (
+    <>
+      <rect className={plain} x="9" y="5" width="21" height="38" rx="4" />
+      <path className={brand} d="M20 14h19a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H29l-6 5v-5h-3a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z" />
+      <path className={thin} d="M23 22h.01M29.500 22h.01M36 22h.01" />
+    </>
+  ),
+  // A ball
+  futebol: (
+    <>
+      <circle className={plain} cx="24" cy="24" r="18" />
+      <path className={city} d="m24 16 8 6-3 9H19l-3-9z" />
+      <path className={thin} d="M24 16V6M32 22l9-3M29 31l6 8M19 31l-6 8M16 22l-9-3" />
+    </>
+  ),
+  // A mirror ball
+  balada: (
+    <>
+      <path className={thin} d="M24 3v8" />
+      <circle className={brand} cx="24" cy="26" r="15" />
+      <path className={thin} d="M10 21h28M10 31h28M24 11c-8 8-8 22 0 30M24 11c8 8 8 22 0 30" />
+    </>
+  ),
+  // A heart in a message
+  paquera: (
+    <>
+      <path className={plain} d="M11 7h26a5 5 0 0 1 5 5v19a5 5 0 0 1-5 5H24l-9 7v-7h-4a5 5 0 0 1-5-5V12a5 5 0 0 1 5-5z" />
+      <path className={city} d="M24 30c-6-4-9-7-9-11a4.500 4.500 0 0 1 9-1.500 4.500 4.500 0 0 1 9 1.500c0 4-3 7-9 11z" />
+    </>
+  ),
+  // What cannot be written
+  xingamentos: (
+    <>
+      <path className={city} d="m24 3 5 8 9-4-1 10 9 4-8 6 5 9-10-1-3 10-6-8-8 6-1-10-10-1 6-8-7-7 10-2-1-10 9 5z" />
+      <path className={plain} d="M22 14h5l-1 12h-3zM24.500 30a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z" />
+    </>
+  ),
+  // A map with a place marked
+  il_primo_incontro: (
+    <>
+      <path className={plain} d="m5 15 12-5 14 5 12-5v26l-12 5-14-5-12 5z" />
+      <path className={thin} d="M17 10v26M31 15v26" />
+      <path className={brand} d="M24 33c-6-7-9-11-9-16a9 9 0 0 1 18 0c0 5-3 9-9 16z" />
+      <circle className={plain} cx="24" cy="17" r="3" />
+    </>
+  ),
+  // One gives, the other gives back
+  lo_scambio: (
+    <>
+      <path className={brand} d="M6 14h22V7l14 11-14 11v-7H6z" />
+      <path className={city} d="M42 30H24v-5L12 34l12 9v-5h18z" />
+    </>
+  ),
+  // A cup of coffee
+  un_caffe: (
+    <>
+      <path className={plain} d="M33 21h3a5.500 5.500 0 0 1 0 11h-4" />
+      <path className={brand} d="M9 18h25v10a10 10 0 0 1-10 10h-5A10 10 0 0 1 9 28z" />
+      <path className={thin} d="M5 42h33M17 12c-2-3 2-4 0-7M26 12c-2-3 2-4 0-7" />
+    </>
+  ),
+  // The two masks
+  verso_il_teatro: (
+    <>
+      <path className={city} d="M21 16h22v12c0 8-5 13-11 13s-11-5-11-13z" />
+      <path className={brand} d="M5 7h24v13c0 9-6 14-12 14S5 29 5 20z" />
+      <path className={thin} d="M11 16h3M20 16h3M11 23c3 5 9 5 12 0M35 25h3M30 35c2-2 5-2 7 0" />
+    </>
+  ),
+  // The script
+  le_prove: (
+    <>
+      <rect className={plain} x="9" y="5" width="28" height="38" rx="3" />
+      <path className={thin} d="M16 14h14M16 21h14M16 28h7" />
+      <path className={brand} d="m25 39 2-8 13-13 6 6-13 13z" />
+    </>
+  ),
+  // Two people talking, as in the logo
+  improvvisazione: (
+    <>
+      <path className={brand} d="M25 18h15a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-1v6l-7-6h-7a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z" />
+      <path className={city} d="M9 6h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H18l-7 6v-6H9a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5z" />
+    </>
+  ),
+  // An apple
+  il_mercato: (
+    <>
+      <path className={city} d="M24 16c-9-6-18 0-17 10 1 9 7 16 12 16 2 0 3-1 5-1s3 1 5 1c5 0 11-7 12-16 1-10-8-16-17-10z" />
+      <path className={brand} d="M25 12c0-5 4-8 10-8 0 6-4 9-10 8z" />
+      <path className={thin} d="M24 16c0-4-1-6-3-8" />
+    </>
+  ),
+  // A glass with a slice of orange
+  aperitivo: (
+    <>
+      <circle className={brand} cx="34" cy="13" r="8" />
+      <path className={plain} d="M9 12h26c0 11-5 17-13 17S9 23 9 12z" />
+      <path className={city} d="M10 18h24c-1 7-6 11-12 11s-11-4-12-11z" />
+      <path className={thin} d="M22 29v12M14 42h16" />
+    </>
+  ),
+  // The star of the night
+  lo_spettacolo: (
+    <path className={brand} d="m24 4 6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 19l14-2z" />
+  ),
+  // A suitcase
+  a_presto: (
+    <>
+      <path className={plain} d="M17 14V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6" />
+      <rect className={brand} x="6" y="14" width="36" height="26" rx="5" />
+      <path className={city} d="M14 14h6v26h-6zM28 14h6v26h-6z" />
+    </>
+  ),
+}
+
+export function StopIcon({ situation }: { situation: string }) {
+  return (
+    <svg viewBox="0 0 48 48" className={styles.icon} aria-hidden="true">
+      {icons[situation] ?? icons.improvvisazione}
+    </svg>
+  )
+}
+
+export const hasIcon = (situation: string) => situation in icons

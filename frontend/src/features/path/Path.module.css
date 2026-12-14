@@ -1,0 +1,239 @@
+.path {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop {
+  --medal: 4.5rem;
+  --ring: var(--border);
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: center;
+  padding: 0.75rem 0;
+}
+
+/* Paved with the pattern of the city, in full color up to where the person is. */
+.street {
+  --city-pattern-size: 16px 16px;
+  position: absolute;
+  inset: 0 auto 0 calc(3.25rem - 8px);
+  width: 16px;
+  opacity: 0.28;
+}
+
+.stop[data-walked] .street {
+  opacity: 1;
+}
+
+.stop:first-child .street {
+  top: 50%;
+}
+
+.stop:last-child .street {
+  bottom: 50%;
+}
+
+/* The ring around the drawing fills up with the cards seen. */
+.medal {
+  position: relative;
+  justify-self: center;
+  width: var(--medal);
+  height: var(--medal);
+  padding: 5px;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+  background: conic-gradient(var(--selected) var(--seen), var(--ring) 0);
+}
+
+.medal > span {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 100%;
+  padding: 13%;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+  /* Light in the dark theme too: the drawings have dark lines. */
+  background: color-mix(in srgb, var(--city) 12%, #fff);
+}
+
+.check {
+  position: absolute;
+  right: -6px;
+  bottom: -4px;
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+  background: var(--selected);
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.about {
+  /* Over the street. */
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding-left: 0.5rem;
+}
+
+.deck {
+  display: block;
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.deck span {
+  display: block;
+}
+
+.deck .name {
+  font: 700 1.1875rem/1.25 var(--font-title);
+  letter-spacing: -0.015em;
+}
+
+.deck:hover .name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.deck .count {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.count strong {
+  color: var(--link);
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+}
+
+.browse {
+  padding: 0.375rem 0;
+  font-size: 0.9375rem;
+}
+
+/* Where the person is: the one stop with a card around it. */
+.here {
+  --medal: 6rem;
+  align-items: start;
+  margin: 0.5rem 0;
+  padding: 1.25rem 1.25rem 1.25rem 0;
+  border: 2px solid var(--outline);
+  border-radius: 24px;
+  background: var(--city-bg);
+  box-shadow: 5px 6px 0 var(--city);
+}
+
+.here .street {
+  left: calc(3.25rem - 10px);
+  z-index: 0;
+}
+
+.here .medal {
+  z-index: 1;
+}
+
+.here .medal > span {
+  padding: 0;
+  background: var(--brand);
+}
+
+.here .name {
+  font-size: 1.5rem;
+}
+
+.here .more {
+  margin-top: 0.75rem;
+}
+
+/* Only the face of who is waiting. */
+.face {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  height: 290%;
+  translate: -50%;
+}
+
+.story {
+  display: grid;
+  overflow: hidden;
+  margin-top: 1.25rem;
+  border: 2px solid var(--outline);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.story img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 11rem;
+  max-height: 15rem;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.story > div {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding: 1rem 1.125rem 1.125rem;
+}
+
+.story p {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.story h3 {
+  margin: 0 0 0.75rem;
+  font: 700 1.125rem/1.25 var(--font-title);
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 599px) {
+  .stop {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+  }
+
+  .street,
+  .here .street {
+    left: calc(2.75rem - 8px);
+  }
+
+  .here {
+    --medal: 5rem;
+    padding-right: 1rem;
+  }
+
+  .here .street {
+    left: calc(2.75rem - 10px);
+  }
+
+  /* The picture needs the whole card, under the drawing of the stop. */
+  .story {
+    margin-left: -4.75rem;
+  }
+}
+
+@media (min-width: 600px) {
+  .story:has(img) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}

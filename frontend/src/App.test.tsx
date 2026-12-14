@@ -158,8 +158,11 @@ test('a logged in user switches course from home', async () => {
   }
   open('/')
   expect(await screen.findByText('Cumprimentos')).toBeInTheDocument()
+  expect(screen.queryByRole('radio')).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Trocar de idioma: Croata' }))
   await userEvent.click(screen.getByRole('radio', { name: /Espanhol argentino/ }))
   expect(await screen.findByText('Gírias porteñas')).toBeInTheDocument()
+  expect(screen.queryByRole('radio')).not.toBeInTheDocument()
   expect(sentTo('/api/me/settings')).toEqual({ course_code: 'pt-es' })
 })
 
