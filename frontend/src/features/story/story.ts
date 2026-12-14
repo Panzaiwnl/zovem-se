@@ -9,10 +9,6 @@ export const seasons: Season[] = [croatia, rio]
 
 export const seasonOf = (course: string) => seasons.find((season) => season.courses.includes(course))
 
-/** Puts the name of Kat where the texts leave room for it. */
-export const named = (season: Season, kat: string): Season =>
-  JSON.parse(JSON.stringify(season), (_, value) => (typeof value === 'string' ? value.replaceAll('{kat}', kat) : value))
-
 export const inLanguage = (text: Localized, language: string) => text[language as keyof Localized] ?? ''
 
 /** A step that was renamed or removed sends the person back to the beginning. */

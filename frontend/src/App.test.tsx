@@ -383,27 +383,13 @@ describe('the story', () => {
     expect(sent).toEqual([])
   })
 
-  describe('from Croatian', () => {
-    beforeEach(() => {
-      routes['GET /api/me'] = () => json(200, { ...me, settings: { ...me.settings, course_code: 'hr-pt' } })
-      routes['GET /api/decks?course=hr-pt'] = () => json(200, { decks: [] })
-      localStorage.setItem('zovemse.story.1', JSON.stringify({ 'rio-01': { step: 'kat' } }))
-    })
-
-    test('Kat is the one who learns', async () => {
-      open('/historia/rio-01')
-      expect(await screen.findByText('Eu me chamo Kat.')).toHaveAttribute('lang', 'pt-BR')
-      expect(screen.getByText('Kat i Julian u Riju')).toBeInTheDocument()
-    })
-
-    test('the account with the letter is in the story by name', async () => {
-      routes['GET /api/me'] = () => json(200, { ...me, letter: true, settings: { ...me.settings, course_code: 'hr-pt' } })
-      routes['GET /api/letter'] = () => json(200, { name: 'Iva', title: '', text: [], intro: '', cards: [], continue: '' })
-      open('/historia/rio-01')
-      expect(await screen.findByText('Eu me chamo Iva.')).toBeInTheDocument()
-      expect(screen.getByText('Iva', { selector: 'figcaption' })).toBeInTheDocument()
-      expect(screen.queryByText(/Kat/)).not.toBeInTheDocument()
-    })
+  test('from Croatian, Kat is the one who learns', async () => {
+    routes['GET /api/me'] = () => json(200, { ...me, letter: true, settings: { ...me.settings, course_code: 'hr-pt' } })
+    routes['GET /api/decks?course=hr-pt'] = () => json(200, { decks: [] })
+    localStorage.setItem('zovemse.story.1', JSON.stringify({ 'rio-01': { step: 'kat' } }))
+    open('/historia/rio-01')
+    expect(await screen.findByText('Eu me chamo Kat.')).toHaveAttribute('lang', 'pt-BR')
+    expect(screen.getByText('Kat i Julian u Riju')).toBeInTheDocument()
   })
 
   test('courses without a story go home', async () => {
