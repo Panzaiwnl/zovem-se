@@ -159,14 +159,12 @@ test('settings are saved as soon as they are chosen', async () => {
   }
   open('/')
   await userEvent.click(await screen.findByRole('link', { name: 'Configurações' }))
-  expect(screen.getByRole('radio', { name: '20' })).toBeChecked()
+  expect(screen.queryByText('Fichas novas por dia')).not.toBeInTheDocument()
 
-  await userEvent.click(screen.getByRole('radio', { name: '10' }))
+  await userEvent.click(await screen.findByRole('radio', { name: 'Claro' }))
   expect(await screen.findByText('Configurações salvas.')).toBeInTheDocument()
-  expect(sentTo('/api/me/settings')).toEqual({ new_per_day: 10 })
-  expect(screen.getByRole('radio', { name: '10' })).toBeChecked()
-
-  await userEvent.click(screen.getByRole('radio', { name: 'Claro' }))
+  expect(sentTo('/api/me/settings')).toEqual({ theme: 'light' })
+  expect(screen.getByRole('radio', { name: 'Claro' })).toBeChecked()
   await waitFor(() => expect(document.documentElement.dataset.theme).toBe('light'))
 })
 
@@ -407,7 +405,7 @@ describe('studying', () => {
     new: fresh,
     delays: [60, day, 3 * day, 61 * day],
   })
-  const queueOf = (...cards: object[]) => ({ target_language: 'hr', cards, new_waiting: 0, next_due_at: null as string | null })
+  const queueOf = (...cards: object[]) => ({ target_language: 'hr', cards, next_due_at: null as string | null })
   let queue: ReturnType<typeof queueOf>
   let sent: { id: string; card_id: string; grade: number }[][]
 
@@ -444,11 +442,10 @@ describe('studying', () => {
     await userEvent.click(screen.getByRole('button', { name: /Bom/ }))
     expect(screen.getByText('Bok')).toBeInTheDocument()
 
-    queue = { ...queueOf(), new_waiting: 4, next_due_at: '2030-01-02T12:00:00Z' }
+    queue = { ...queueOf(), next_due_at: '2030-01-02T12:00:00Z' }
     await userEvent.keyboard(' 4')
     expect(await screen.findByRole('heading', { name: 'Por hoje é só' })).toBeInTheDocument()
     expect(screen.getByText(/A próxima revisão é .*2 de janeiro/)).toBeInTheDocument()
-    expect(screen.getByText(/4 fichas novas esperando/)).toBeInTheDocument()
     expect(sent.flat().map((r) => [r.card_id, r.grade])).toEqual([
       ['Bok', 1],
       ['Hvala', 3],

@@ -65,11 +65,11 @@ func (c *client) deckID(slug string) string {
 
 func TestStudySession(t *testing.T) {
 	c := newStudent(t)
-	c.do("PATCH", "/api/me/settings", `{"new_per_day": 5}`, 200)
 
-	cards, fresh, raw := c.queue("all")
-	if len(cards) != 5 || fresh != 5 || raw["new_waiting"].(float64) < 100 || raw["next_due_at"] != nil {
-		t.Fatalf("first queue: %d cards, %d new, %v waiting, next %v", len(cards), fresh, raw["new_waiting"], raw["next_due_at"])
+	// There is no daily limit: every new card comes at once.
+	cards, total, raw := c.queue("all")
+	if len(cards) < 100 || total != len(cards) || raw["next_due_at"] != nil {
+		t.Fatalf("first queue: %d cards, %d new, next %v", len(cards), total, raw["next_due_at"])
 	}
 	if got, _ := json.Marshal(cards[0]["delays"]); string(got) != "[60,86400,86400,345600]" {
 		t.Errorf("delays = %s", got)
@@ -87,8 +87,8 @@ func TestStudySession(t *testing.T) {
 	if queue[0]["id"] != cards[0]["id"] || queue[0]["new"] != false {
 		t.Errorf("the overdue card must come first: %v", queue[0])
 	}
-	if fresh != 5 {
-		t.Errorf("answers from another day used up today's limit: %d new", fresh)
+	if fresh != total-2 {
+		t.Errorf("%d new cards, want %d", fresh, total-2)
 	}
 	if raw["next_due_at"] == nil {
 		t.Error("next_due_at is missing")
@@ -105,8 +105,8 @@ func TestStudySession(t *testing.T) {
 	if failed["reps"] != 0.0 || failed["ease"] != 2.3 {
 		t.Errorf("unexpected state after failing: %v", failed)
 	}
-	if _, fresh, _ = c.queue("all"); fresh != 4 {
-		t.Errorf("%d new cards left, want 4", fresh)
+	if _, fresh, _ = c.queue("all"); fresh != total-3 {
+		t.Errorf("%d new cards left, want %d", fresh, total-3)
 	}
 
 	c.wantError("POST", "/api/study/review", `{"reviews":[]}`, 422, "invalid_reviews")
@@ -121,20 +121,20 @@ func TestStudySession(t *testing.T) {
 
 func TestResetToday(t *testing.T) {
 	c := newStudent(t)
-	cards, _, _ := c.queue("all")
+	cards, total, _ := c.queue("all")
 	c.submit(newAnswer(cards[0], 3, time.Now().Add(-48*time.Hour)))
 
 	// Answer the known card twice and a new one once, all today.
 	c.submit(newAnswer(cards[0], 1, time.Now()), newAnswer(cards[1], 3, time.Now()))
 	c.submit(newAnswer(cards[0], 4, time.Now()))
-	if _, fresh, _ := c.queue("all"); fresh != 19 {
-		t.Fatalf("%d new cards, want 19", fresh)
+	if _, fresh, _ := c.queue("all"); fresh != total-2 {
+		t.Fatalf("%d new cards, want %d", fresh, total-2)
 	}
 
 	c.do("POST", "/api/study/reset-today", "", 204)
 	queue, fresh, _ := c.queue("all")
-	if fresh != 20 {
-		t.Errorf("%d new cards after undoing, want 20", fresh)
+	if fresh != total-1 {
+		t.Errorf("%d new cards after undoing, want %d", fresh, total-1)
 	}
 	if queue[0]["id"] != cards[0]["id"] || queue[0]["new"] != false {
 		t.Fatalf("the card from before today must be due again: %v", queue[0])
@@ -147,23 +147,22 @@ func TestResetToday(t *testing.T) {
 
 func TestResetDeck(t *testing.T) {
 	c := newStudent(t)
-	c.do("PATCH", "/api/me/settings", `{"new_per_day": 3}`, 200)
 	deck := c.deckID("cumprimentos")
 	cards, _, _ := c.queue(deck)
-	if len(cards) != 3 {
-		t.Fatalf("%d cards, want the daily limit of 3", len(cards))
+	if len(cards) < 20 {
+		t.Fatalf("%d cards, want the whole deck", len(cards))
 	}
 	for _, card := range cards {
-		c.submit(newAnswer(card, 3, time.Now()))
+		c.submit(newAnswer(card, 4, time.Now()))
 	}
 	if left, _, _ := c.queue(deck); len(left) != 0 {
-		t.Fatalf("%d cards left after the limit", len(left))
+		t.Fatalf("%d cards left after answering the whole deck", len(left))
 	}
 
 	c.do("POST", "/api/decks/"+deck+"/reset", "", 204)
-	all, fresh, raw := c.queue(deck)
-	if len(all) < 20 || fresh != len(all) || raw["new_waiting"] != 0.0 {
-		t.Errorf("after restarting: %d cards, %d new, %v waiting", len(all), fresh, raw["new_waiting"])
+	all, fresh, _ := c.queue(deck)
+	if len(all) != len(cards) || fresh != len(all) {
+		t.Errorf("after restarting: %d cards, %d new", len(all), fresh)
 	}
 
 	// Undoing the day must not bring back what the restart erased.

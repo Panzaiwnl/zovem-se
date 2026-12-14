@@ -13,8 +13,6 @@ export interface StudyCardData extends Card {
 export interface StudyQueue {
   target_language: string
   cards: StudyCardData[]
-  /** New cards held back by the daily limit. */
-  new_waiting: number
   next_due_at: string | null
 }
 
