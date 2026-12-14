@@ -12,6 +12,8 @@ type meResponse struct {
 	ID       uuid.UUID        `json:"id"`
 	Email    string           `json:"email"`
 	Settings settingsResponse `json:"settings"`
+	// Letter says that there is a page only for this account.
+	Letter bool `json:"letter,omitempty"`
 }
 
 type settingsResponse struct {
@@ -39,7 +41,7 @@ func newSettingsResponse(st store.UserSetting) settingsResponse {
 }
 
 func newMeResponse(u store.User, st store.UserSetting) meResponse {
-	return meResponse{ID: u.ID, Email: u.Email, Settings: newSettingsResponse(st)}
+	return meResponse{ID: u.ID, Email: u.Email, Settings: newSettingsResponse(st), Letter: hasLetter(u.Email)}
 }
 
 func (s *server) getMe(w http.ResponseWriter, r *http.Request) {

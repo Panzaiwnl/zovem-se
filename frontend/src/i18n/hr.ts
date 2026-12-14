@@ -20,10 +20,8 @@ export const hr: Texts = {
   signup: 'Otvori račun',
 
   headline: 'Nauči govoriti kao domaći.',
-  pitch: 'Sleng, pozdravi i poruke onako kako ljudi stvarno govore na ulici, s izgovorom zapisanim da ga lako pročitaš.',
   iSpeak: 'Govorim',
   iWantToLearn: 'Želim naučiti',
-  start: 'Počni',
   cardCount: (n) => `${n} ${plural(n, 'kartica', 'kartice', 'kartica')}`,
 
   loginSubtitle: 'Tvoje kartice čekaju tamo gdje si stao ili stala.',
@@ -39,7 +37,6 @@ export const hr: Texts = {
   hide: 'Sakrij',
   showPassword: 'Prikaži lozinku',
   hidePassword: 'Sakrij lozinku',
-  changeCourse: 'Promijeni jezik',
 
   decks: 'Špilovi',
   backToDecks: 'Natrag na špilove',

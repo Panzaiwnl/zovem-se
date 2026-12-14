@@ -68,24 +68,7 @@
 }
 
 .course {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 1rem;
   margin-bottom: 1.5rem;
-  padding: 0.5rem 0.875rem;
-  border-left: 4px solid var(--red);
-  background: var(--bg);
-  color: var(--ink-soft);
-}
-
-.course strong {
-  color: var(--ink);
-}
-
-.course a {
-  padding: 8px 0;
 }
 
 .field {

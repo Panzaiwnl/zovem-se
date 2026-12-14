@@ -15,6 +15,8 @@ export interface Me {
   id: string
   email: string
   settings: Settings
+  /** There is a page only for this account. */
+  letter?: boolean
 }
 
 export interface Credentials {

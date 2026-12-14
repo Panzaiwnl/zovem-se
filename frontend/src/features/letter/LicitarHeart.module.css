@@ -1,0 +1,77 @@
+.heart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 14px 22px rgb(60 0 6 / 0.45));
+}
+
+.dough {
+  fill: #d7262e;
+  stroke: #b3151d;
+  stroke-width: 3;
+}
+
+.dots,
+.icing,
+.vine {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+}
+
+/* Dashes with no length and round ends are drops of icing. */
+.dots {
+  stroke-width: 5;
+  stroke-dasharray: 0 10;
+}
+
+.icing {
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  animation: pipe 1.8s ease-in-out backwards;
+}
+
+.vine {
+  stroke: #9ed08a;
+  stroke-width: 2.5;
+}
+
+.petal {
+  fill: #fff;
+}
+
+.center {
+  fill: #ffd34e;
+}
+
+.heart text {
+  fill: #fff;
+  font: 700 40px var(--font-title);
+  letter-spacing: -0.02em;
+}
+
+.details,
+.dots {
+  animation: appear 600ms ease-out 1.4s backwards;
+}
+
+@keyframes pipe {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icing,
+  .details,
+  .dots {
+    animation: none;
+  }
+}

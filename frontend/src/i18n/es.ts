@@ -11,10 +11,8 @@ export const es: Texts = {
   signup: 'Crear cuenta',
 
   headline: 'Aprendé a hablar como la gente de allá.',
-  pitch: 'Jerga, saludos y mensajes tal como se habla en la calle, con la pronunciación escrita para que la leas fácil.',
   iSpeak: 'Hablo',
   iWantToLearn: 'Quiero aprender',
-  start: 'Empezar',
   cardCount: (n) => (n === 1 ? '1 tarjeta' : `${n} tarjetas`),
 
   loginSubtitle: 'Tus tarjetas están donde las dejaste.',
@@ -30,7 +28,6 @@ export const es: Texts = {
   hide: 'Ocultar',
   showPassword: 'Mostrar la contraseña',
   hidePassword: 'Ocultar la contraseña',
-  changeCourse: 'Cambiar de idioma',
 
   decks: 'Mazos',
   backToDecks: 'Volver a los mazos',

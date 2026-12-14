@@ -64,6 +64,7 @@ const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
 beforeEach(() => {
   vi.unstubAllGlobals()
   localStorage.clear()
+  sessionStorage.clear()
   fetchMock.mockClear()
   vi.stubGlobal('fetch', fetchMock)
   routes = {
@@ -102,26 +103,28 @@ test('visitors choose what to learn and sign up for that course', async () => {
   routes['POST /api/auth/logout'] = () => new Response(null, { status: 204 })
   open('/')
 
+  expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeInTheDocument()
+  expect(screen.queryByRole('radio')).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('link', { name: 'Criar conta' }))
   expect(await screen.findByText('Kak si, brate?')).toBeInTheDocument()
   await userEvent.click(screen.getByRole('radio', { name: /Espanhol argentino/ }))
   expect(screen.getByText('Che, ¿todo bien?')).toBeInTheDocument()
 
-  await userEvent.click(screen.getByRole('link', { name: 'Começar' }))
   await fillAndSubmit('Criar conta')
   expect(await screen.findByText('Gírias porteñas')).toBeInTheDocument()
   expect(sentTo('/api/auth/signup')).toEqual({ email: 'ana@exemplo.com', password: 'senha-segura', course: 'pt-es' })
   expect(document.documentElement.dataset.theme).toBe('dark')
 
   await userEvent.click(screen.getByRole('button', { name: 'Sair' }))
-  expect(await screen.findByRole('link', { name: 'Começar' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeInTheDocument()
   expect(document.documentElement.dataset.theme).toBeUndefined()
 })
 
 test('the interface follows the language the person speaks', async () => {
   routes['POST /api/auth/login'] = () => fail(401, 'invalid_credentials', 'E-mail ou senha incorretos.')
-  open('/')
+  open('/cadastrar')
   await userEvent.click(await screen.findByRole('radio', { name: 'Hrvatski' }))
-  expect(screen.getByRole('heading', { name: 'Nauči govoriti kao domaći.' })).toBeInTheDocument()
+  expect(screen.getByText('Nauči govoriti kao domaći.')).toBeInTheDocument()
   expect(screen.getByText('Fala, mermão!')).toHaveAttribute('lang', 'pt-BR')
   expect(document.documentElement.lang).toBe('hr')
 
@@ -166,6 +169,31 @@ test('settings are saved as soon as they are chosen', async () => {
   await waitFor(() => expect(document.documentElement.dataset.theme).toBe('light'))
 })
 
+test('one account gets a letter after logging in', async () => {
+  routes['POST /api/auth/login'] = () => json(200, { ...me, letter: true })
+  routes['GET /api/letter'] = () =>
+    json(200, {
+      name: 'Ana',
+      title: 'Samo za tebe',
+      text: ['Bok'],
+      intro: 'Okreni',
+      cards: [{ front: 'Saudade', pronunciation: 'pron', meaning: 'Nedostaješ mi' }],
+      closing: 'Kraj',
+      signature: 'P',
+      continue: 'Idemo',
+    })
+  open('/entrar')
+  await fillAndSubmit('Entrar')
+  expect(await screen.findByRole('heading', { name: 'Samo za tebe' })).toBeInTheDocument()
+  expect(screen.queryByText('Nedostaješ mi')).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: /Saudade/ }))
+  expect(screen.getByText('Nedostaješ mi')).toBeInTheDocument()
+
+  await userEvent.click(screen.getByRole('link', { name: 'Idemo' }))
+  expect(await screen.findByText('Cumprimentos')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Za tebe' })).toBeInTheDocument()
+})
+
 test('swear words stay hidden until the user asks for them', async () => {
   let shown = false
   routes['GET /api/me'] = () => json(200, me)
@@ -192,7 +220,7 @@ test('swear words stay hidden until the user asks for them', async () => {
 
 test('sends visitors from private pages to the start', async () => {
   open('/baralhos/d1')
-  expect(await screen.findByRole('link', { name: 'Começar' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeInTheDocument()
 })
 
 test('explains when the server is unreachable and lets the user retry', async () => {

@@ -53,10 +53,10 @@ export function useSpeaker(lang: string) {
   useEffect(() => {
     if (!waiting) return
     const start = () => void read(waiting.card, waiting.rate)
-    window.addEventListener('pointerup', start, { once: true })
+    window.addEventListener('click', start, { once: true })
     window.addEventListener('keyup', start, { once: true })
     return () => {
-      window.removeEventListener('pointerup', start)
+      window.removeEventListener('click', start)
       window.removeEventListener('keyup', start)
     }
   }, [waiting, read])

@@ -11,10 +11,8 @@ export const pt = {
   signup: 'Criar conta',
 
   headline: 'Aprenda a falar como quem é de lá.',
-  pitch: 'Gírias, cumprimentos e mensagens do jeito que as pessoas falam na rua, com pronúncia escrita para você ler.',
   iSpeak: 'Eu falo',
   iWantToLearn: 'Quero aprender',
-  start: 'Começar',
   cardCount: (n: number) => (n === 1 ? '1 ficha' : `${n} fichas`),
 
   loginSubtitle: 'Suas fichas estão onde você parou.',
@@ -30,7 +28,6 @@ export const pt = {
   hide: 'Ocultar',
   showPassword: 'Mostrar a senha',
   hidePassword: 'Ocultar a senha',
-  changeCourse: 'Trocar de idioma',
 
   decks: 'Baralhos',
   backToDecks: 'Voltar aos baralhos',
