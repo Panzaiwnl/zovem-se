@@ -2,11 +2,16 @@ import type { Card } from '../../api/decks'
 import type { Grade } from '../../api/study'
 import { clipOf, type Cue, julianAndKat, sayingMs } from '../characters/interactions'
 import { croatia } from './content/croatia'
+import { rio } from './content/rio'
 import type { Choice, Episode, Localized, Season, Step } from './types'
 
-export const seasons: Season[] = [croatia]
+export const seasons: Season[] = [croatia, rio]
 
 export const seasonOf = (course: string) => seasons.find((season) => season.courses.includes(course))
+
+/** Puts the name of Kat where the texts leave room for it. */
+export const named = (season: Season, kat: string): Season =>
+  JSON.parse(JSON.stringify(season), (_, value) => (typeof value === 'string' ? value.replaceAll('{kat}', kat) : value))
 
 export const inLanguage = (text: Localized, language: string) => text[language as keyof Localized] ?? ''
 

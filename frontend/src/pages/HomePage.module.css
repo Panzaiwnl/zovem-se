@@ -22,7 +22,7 @@
   border-radius: 24px;
   /* The words stay on a plain color and the photo opens up towards the drawing. */
   background:
-    linear-gradient(90deg, var(--city-bg) 35%, transparent),
+    linear-gradient(90deg, var(--city-bg) 50%, transparent 95%),
     var(--city-photo) center / cover;
 }
 

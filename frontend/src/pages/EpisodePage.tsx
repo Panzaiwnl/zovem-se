@@ -14,8 +14,9 @@ import { useCourse, useTexts } from '../features/courses/CourseProvider'
 import { useStoryProgress } from '../features/story/progress'
 import { Question } from '../features/story/Question'
 import { Stage } from '../features/story/Stage'
-import { cardsNamed, cueOf, gradeOf, inLanguage, isSolved, positionOf, seasonOf } from '../features/story/story'
+import { cardsNamed, cueOf, gradeOf, inLanguage, isSolved, positionOf } from '../features/story/story'
 import type { Episode, Localized, Season } from '../features/story/types'
+import { useSeason } from '../features/story/useSeason'
 import { Vocabulary } from '../features/story/Vocabulary'
 import { useAnswers } from '../features/study/useAnswers'
 import { useSpeaker, useSpeaking, useVoiceSettings } from '../features/voice/useVoice'
@@ -25,11 +26,11 @@ export function EpisodePage() {
   const { episode: id } = useParams()
   const { code, course, error, t } = useCourse()
   const user = useMe().data?.id
-  const season = seasonOf(code)
+  const { season, kat, isPending } = useSeason(code)
   const episode = season?.episodes.find((e) => e.id === id)
   if (!season || !episode || error) return <Navigate to="/" replace />
-  if (!course || !user) return <Notice>{t.loading}</Notice>
-  return <Player key={episode.id} user={user} season={season} episode={episode} course={course} />
+  if (!course || !user || isPending) return <Notice>{t.loading}</Notice>
+  return <Player key={episode.id} user={user} season={season} kat={kat} episode={episode} course={course} />
 }
 
 /** The official cards of the episode. Without them the story still goes on. */
@@ -44,7 +45,16 @@ function useEpisodeCards(course: string, situation: string) {
   return { deck, cards: data?.cards ?? [] }
 }
 
-function Player({ user, season, episode, course }: { user: string; season: Season; episode: Episode; course: Course }) {
+interface PlayerProps {
+  user: string
+  season: Season
+  /** The name Kat goes by. */
+  kat: string
+  episode: Episode
+  course: Course
+}
+
+function Player({ user, season, kat, episode, course }: PlayerProps) {
   const t = useTexts()
   const client = useQueryClient()
   const { progress, update } = useStoryProgress(user)
@@ -136,6 +146,7 @@ function Player({ user, season, episode, course }: { user: string; season: Seaso
             {step?.type === 'line' || step?.type === 'choice' ? (
               <DialogueBubble
                 speaker={step.speaker}
+                name={step.speaker === 'kat' ? kat : undefined}
                 text={inLanguage(step.text, course.target_language)}
                 lang={course.target_language}
                 // In a question it would give the answer away.
