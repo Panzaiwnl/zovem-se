@@ -38,8 +38,9 @@ var letter = letterResponse{
 	Cards: []letterCard{
 		{"Saudade", "saudádži", "Kad mi nedostaješ, a tek smo se vidjeli."},
 		{"Cafuné", "kafuné", "Kad ti prstima nježno prolazim kroz kosu."},
+		{"Sorriso", "sohízu", "Osmijeh. Tvoj mi popravi dan."},
 		{"Xodó", "šodó", "Netko tko ti je posebno drag. Meni si to ti."},
-		{"Partiu?", "parčíu", "Idemo? S tobom bilo kamo."},
+		{"Gata", "gáta", "Doslovno „mačka”. U Riju: prelijepa djevojka."},
 	},
 	Closing:   "Drago mi je što si tu.",
 	Signature: "Pedro",
