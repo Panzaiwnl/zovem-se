@@ -13,7 +13,7 @@ export function RequireUser() {
   if (me.data === undefined) {
     return <Notice action={{ label: t.retry, onClick: () => me.refetch() }}>{errorText(t, me.error)}</Notice>
   }
-  if (me.data === null) return <Navigate to="/" replace />
+  if (me.data === null) return <Navigate to="/entrar" replace />
   return <Outlet />
 }
 

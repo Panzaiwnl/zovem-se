@@ -1,4 +1,4 @@
-import type { Texts } from './pt'
+import { lower, type Texts } from './pt'
 
 /** Croatian has three plural forms: 1 kartica, 2 kartice, 5 kartica. */
 function plural(n: number, one: string, few: string, many: string) {
@@ -162,6 +162,30 @@ export const hr: Texts = {
     vocabulary: 'Što se pojavilo u ovoj epizodi',
     practise: 'Vježbaj s karticama',
     notReviewed: 'Ovu epizodu još nije pregledao izvorni govornik.',
+  },
+
+  /** The page for visitors. */
+  landing: {
+    learn: (name: string) => `Nauči ${lower(name)} kako se stvarno govori.`,
+    intro: 'Svakodnevne rečenice za čitanje, slušanje i govor, svaki dan pomalo.',
+    cards: 'kartica za početak',
+    episodes: (n: number) => (n === 1 ? 'epizoda priče' : n < 5 ? 'epizode priče' : 'epizoda priče'),
+    modes: 'načina učenja: čitanje, slušanje i govor',
+    people: 'Tko će razgovarati s tobom',
+    about: {
+      julian: 'Brazilac iz Rija. Uči te portugalski i argentinski španjolski.',
+      kat: 'Hrvatica iz Zagreba. Uči te hrvatski.',
+      maggie: 'Talijanka iz Torina. Uči te talijanski.',
+    },
+    how: 'Kako učiš',
+    street: 'Rečenice koje se stvarno koriste',
+    streetText: 'Svaka kartica ima izgovor, prijevod i, kad postoji, ulični izraz koji znači isto.',
+    review: 'Kartica se vraća u pravo vrijeme',
+    reviewText: 'Pogrešno? Vraća se za 1 minutu. Točno? Svaki put je nema sve dulje.',
+    practice: 'Biraš kako ćeš vježbati',
+    practiceText: 'Pročitaj rečenicu, razumij je samo slušanjem ili je probaj izgovoriti prije okretanja kartice.',
+    story: 'Odgovaraj u razgovorima i prati putovanje. Točni odgovori računaju se i za tvoje kartice.',
+    closing: 'Kreni od prve rečenice.',
   },
 
   errors: {

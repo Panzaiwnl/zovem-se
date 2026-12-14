@@ -11,6 +11,7 @@ import { EditCardPage, NewCardPage } from './pages/CardPage'
 import { DeckPage } from './pages/DeckPage'
 import { EpisodePage } from './pages/EpisodePage'
 import { HomePage } from './pages/HomePage'
+import { LandingPage } from './pages/LandingPage'
 import { LetterPage } from './pages/LetterPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { StudyPage } from './pages/StudyPage'
@@ -26,7 +27,7 @@ export function App() {
     <CourseProvider>
       <Routes>
         <Route path="/" element={<Start />} />
-        <Route path="/entrar" element={<Navigate to="/" replace />} />
+        <Route path="/entrar" element={<AuthPage key="login" mode="login" />} />
         <Route path="/cadastrar" element={<AuthPage key="signup" mode="signup" />} />
         <Route element={<RequireUser />}>
           <Route path="/baralhos/:id" element={<DeckPage />} />
@@ -45,7 +46,7 @@ export function App() {
   )
 }
 
-/** The same address asks visitors to log in and is home for who already did. */
+/** The same address presents the app to visitors and is home for who logged in. */
 function Start() {
   const me = useMe()
   const t = useTexts()
@@ -54,5 +55,5 @@ function Start() {
     return <Notice action={{ label: t.retry, onClick: () => me.refetch() }}>{errorText(t, me.error)}</Notice>
   }
   if (me.data?.letter && !letterWasOpened()) return <Navigate to="/za-tebe" replace />
-  return me.data ? <HomePage /> : <AuthPage mode="login" />
+  return me.data ? <HomePage /> : <LandingPage />
 }

@@ -105,22 +105,33 @@ test('visitors choose what to learn and sign up for that course', async () => {
   routes['POST /api/auth/logout'] = () => new Response(null, { status: 204 })
   open('/')
 
-  expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeInTheDocument()
-  expect(screen.queryByRole('radio')).not.toBeInTheDocument()
-  await userEvent.click(screen.getByRole('link', { name: 'Criar conta' }))
-  expect(await screen.findByText('Kak si, brate?')).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'Aprenda croata como se fala lá.' })).toBeInTheDocument()
   await userEvent.click(screen.getByRole('radio', { name: /Espanhol argentino/ }))
+  expect(screen.getByRole('heading', { name: 'Aprenda espanhol argentino como se fala lá.' })).toBeInTheDocument()
+  await userEvent.click(screen.getAllByRole('link', { name: 'Criar conta' })[0])
+  // What was chosen comes along.
+  expect(await screen.findByRole('radio', { name: /Espanhol argentino/ })).toBeChecked()
   expect(screen.getByText('Che, ¿todo bien?')).toBeInTheDocument()
 
   await fillAndSubmit('Criar conta')
   expect(await screen.findByText('Gírias porteñas')).toBeInTheDocument()
-  expect(document.querySelector('main img')).toHaveAttribute('src', expect.stringContaining('julian'))
+  expect(document.querySelector('main img[src*="/characters/"]')).toHaveAttribute('src', expect.stringContaining('julian'))
   expect(sentTo('/api/auth/signup')).toEqual({ email: 'ana@exemplo.com', password: 'senha-segura', course: 'pt-es' })
   expect(document.documentElement.dataset.theme).toBe('dark')
 
   await userEvent.click(screen.getByRole('button', { name: 'Sair' }))
-  expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeInTheDocument()
+  expect(await screen.findByRole('link', { name: 'Entrar' })).toBeInTheDocument()
   expect(document.documentElement.dataset.theme).toBeUndefined()
+})
+
+test('Maggie is at the door for who learns Italian and for who speaks it', async () => {
+  open('/cadastrar')
+  const drawn = () => document.querySelector('aside img')?.getAttribute('src')
+  await userEvent.click(await screen.findByRole('radio', { name: /Italiano.*Place/ }))
+  expect(drawn()).toContain('maggie')
+  await userEvent.click(screen.getByRole('radio', { name: 'Italiano' }))
+  expect(screen.getByText('E aí, beleza?')).toBeInTheDocument()
+  expect(drawn()).toContain('maggie')
 })
 
 test('the interface follows the language the person speaks', async () => {
@@ -196,7 +207,7 @@ test('one account gets a letter after logging in', async () => {
   expect(screen.queryByRole('radio', { name: 'Português' })).not.toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Za tebe' })).toBeInTheDocument()
   // Kat is her main character, even though Portuguese is Julian's.
-  expect(document.querySelector('main img')).toHaveAttribute('src', expect.stringContaining('kat'))
+  expect(document.querySelector('main img[src*="/characters/"]')).toHaveAttribute('src', expect.stringContaining('kat'))
 })
 
 test('swear words stay hidden until the user asks for them', async () => {
@@ -282,7 +293,7 @@ test('official cards cannot be edited', async () => {
   expect(screen.queryByRole('link', { name: /Editar/ })).not.toBeInTheDocument()
 })
 
-test('sends visitors from private pages to the start', async () => {
+test('sends visitors from private pages to the login', async () => {
   open('/baralhos/d1')
   expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeInTheDocument()
 })
@@ -608,14 +619,14 @@ describe('studying', () => {
       vi.spyOn(HTMLMediaElement.prototype, 'pause').mockReturnValue()
       URL.createObjectURL = () => 'blob:sound'
       URL.revokeObjectURL = () => {}
-      routes['GET /api/tts?card=Bok&rate=1'] = () => new Response('mp3')
+      routes['GET /api/tts?card=Bok&rate=1&voice=kat'] = () => new Response('mp3')
       // Only recorded at the natural speed: the player slows it down.
-      routes['GET /api/tts?card=Bok&rate=0.7'] = () => new Response('mp3', { headers: { 'X-Speech-Rate': '1' } })
-      routes['GET /api/tts?card=Hvala&rate=1'] = () => new Response('mp3')
+      routes['GET /api/tts?card=Bok&rate=0.7&voice=kat'] = () => new Response('mp3', { headers: { 'X-Speech-Rate': '1' } })
+      routes['GET /api/tts?card=Hvala&rate=1&voice=kat'] = () => new Response('mp3')
       open('/estudar')
       await waitFor(() => expect(play).toHaveBeenCalledOnce())
       // The next card is already on its way.
-      await waitFor(() => expect(fetchMock.mock.calls.map(([url]) => url)).toContain('/api/tts?card=Hvala&rate=1'))
+      await waitFor(() => expect(fetchMock.mock.calls.map(([url]) => url)).toContain('/api/tts?card=Hvala&rate=1&voice=kat'))
       expect(spoken).toEqual([])
       expect(screen.getByText('Voz sintética')).toBeInTheDocument()
       await userEvent.click(screen.getByRole('switch', { name: 'Devagar' }))
@@ -624,15 +635,8 @@ describe('studying', () => {
       vi.restoreAllMocks()
     })
 
-    test('prefers a voice of the browser to a recording', async () => {
-      routes['GET /api/tts?card=Bok&rate=1'] = () => new Response('mp3', { headers: { 'X-Speech-Source': 'recording' } })
-      open('/estudar')
-      expect(await screen.findByText('Voz do navegador: Lana')).toBeInTheDocument()
-      expect(spoken).toEqual([{ text: 'Bok', rate: 1 }])
-    })
-
     test('listening hides the phrase, speaking keeps it quiet until the answer', async () => {
-      routes['GET /api/tts?card=Bok&rate=1'] = () => fail(503, 'tts_not_recorded', 'x')
+      routes['GET /api/tts?card=Bok&rate=1&voice=kat'] = () => fail(503, 'tts_not_recorded', 'x')
       open('/estudar')
       expect(await screen.findByText('Voz do navegador: Lana')).toBeInTheDocument()
 
@@ -678,7 +682,7 @@ describe('studying', () => {
 
     test('falls back to the browser, repeats, slows down, stops and goes quiet', async () => {
       queue.cards = [{ ...studyCard('Bok'), speak_text: 'bok, bok' }, studyCard('Hvala'), studyCard('Da')]
-      routes['GET /api/tts?card=Bok&rate=1'] = () => fail(503, 'tts_unavailable', 'x')
+      routes['GET /api/tts?card=Bok&rate=1&voice=kat'] = () => fail(503, 'tts_unavailable', 'x')
       open('/estudar')
       expect(await screen.findByText('Voz do navegador: Lana')).toBeInTheDocument()
       expect(spoken).toEqual([{ text: 'bok, bok', rate: 1 }])

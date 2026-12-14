@@ -4,7 +4,7 @@ import itPt from '../../../../backend/db/content/it-pt.txt?raw'
 import ptHr from '../../../../backend/db/content/pt-hr.txt?raw'
 import ptIt from '../../../../backend/db/content/pt-it.txt?raw'
 import { julianAndKat, julianAndMaggie } from '../characters/interactions'
-import { cueOf, gradeOf, isSolved, nextEpisode, positionOf, progressKey, seasonOf, seasons, stepsFor } from './story'
+import { cueOf, gradeOf, isSolved, nextEpisode, positionOf, progressKey, seasonOf, seasons, stepsFor, whoSays } from './story'
 import type { Choice, Localized } from './types'
 
 /** The decks of each course with a story, as the server imports them. */
@@ -81,6 +81,13 @@ test('the characters follow each moment of the story', () => {
   expect(cueOf(julianAndKat, choice, [0], false)).toMatchObject({ state: 'encouragement', rest: 'thinking' })
   expect(cueOf(julianAndKat, choice, [0, 1], false)).toMatchObject({ state: 'high_five', rest: 'idle' })
   expect(cueOf(julianAndKat, undefined, [], false).state).toBe('high_five')
+})
+
+test('each phrase of a question has the voice of who says it', () => {
+  const asked: Choice = { ...choice, speaker: 'julian', text: { hr: 'Kako se zoveš?' } }
+  expect(whoSays(julianAndKat, asked, 'Kako se zoveš?', 'hr')).toBe('julian')
+  expect(whoSays(julianAndKat, asked, 'Hvala', 'hr')).toBe('kat')
+  expect(whoSays(julianAndMaggie, { ...asked, text: { it: 'Grazie!' } }, 'Prego!', 'it')).toBe('maggie')
 })
 
 test('a step that no longer exists starts the episode over', () => {

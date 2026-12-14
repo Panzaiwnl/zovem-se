@@ -6,20 +6,39 @@ import (
 	"zovemse/backend/internal/tts"
 )
 
-// Few browsers can read Croatian, so every Croatian card needs a recording.
-func TestCroatianCardsAreRecorded(t *testing.T) {
-	c, err := loadCourse(contentFiles, "pt-hr")
-	if err != nil {
-		t.Fatal(err)
+// Each character has a voice of their own, so every card needs a recording by
+// whoever says it. The others say cards too, in the decks of the story.
+func TestCardsAreRecorded(t *testing.T) {
+	others := map[string]struct {
+		speaker tts.Speaker
+		deck    string // empty for all of them
+	}{
+		"pt-hr": {tts.Julian, "cumprimentos"},
+		"hr-pt": {tts.Kat, ""},
+		"pt-it": {tts.Julian, ""},
+		"it-pt": {tts.Maggie, ""},
 	}
-	for _, d := range c.decks {
-		for _, card := range d.cards {
-			text := card.front
-			if card.speak != nil {
-				text = *card.speak
+	for _, code := range courseFiles {
+		c, err := loadCourse(contentFiles, code)
+		if err != nil {
+			t.Fatal(err)
+		}
+		other, inStory := others[code]
+		for _, d := range c.decks {
+			speakers := []tts.Speaker{tts.SpeakerOf(c.target)}
+			if inStory && (other.deck == "" || other.deck == d.slug) {
+				speakers = append(speakers, other.speaker)
 			}
-			if _, ok := tts.Recording(c.target, text); !ok {
-				t.Errorf("%q has no recording: run tools/voice/generate.py", text)
+			for _, card := range d.cards {
+				text := card.front
+				if card.speak != nil {
+					text = *card.speak
+				}
+				for _, speaker := range speakers {
+					if _, ok := tts.Recording(speaker, c.target, text); !ok {
+						t.Errorf("%s: %s did not record %q: run tools/voice/generate.py", code, speaker, text)
+					}
+				}
 			}
 		}
 	}

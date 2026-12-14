@@ -12,6 +12,7 @@ import (
 	"github.com/google/uuid"
 
 	"zovemse/backend/internal/httpapi"
+	"zovemse/backend/internal/tts"
 )
 
 type answer struct {
@@ -176,7 +177,9 @@ func TestResetDeck(t *testing.T) {
 // fakeVoice counts how many phrases were generated.
 type fakeVoice struct{ calls int }
 
-func (f *fakeVoice) Voice(language string) (string, bool) { return "test-" + language, true }
+func (f *fakeVoice) Voice(speaker tts.Speaker, language string) (string, bool) {
+	return "test-" + string(speaker) + "-" + language, true
+}
 
 func (f *fakeVoice) Synthesize(_ context.Context, _, text string, rate int) ([]byte, error) {
 	f.calls++
@@ -197,8 +200,9 @@ func TestSpeakCard(t *testing.T) {
 	c.wantError("GET", "/api/tts?card="+uuid.NewString(), "", 401, "unauthenticated")
 	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
 
-	cards, _, _ := c.queue("all") // the first card has its own text for the voice
-	path := "/api/tts?card=" + cards[0]["id"].(string)
+	// Official cards are recorded. The ones people write are not.
+	card := c.do("POST", "/api/cards", `{"front":"Moja rečenica","translation":"Minha frase"}`, 201)
+	path := "/api/tts?card=" + card["id"].(string)
 	for range 2 {
 		res, err := c.http.Get(srv.URL + path + "&rate=0.7")
 		if err != nil {
@@ -206,12 +210,17 @@ func TestSpeakCard(t *testing.T) {
 		}
 		audio, _ := io.ReadAll(res.Body)
 		res.Body.Close()
-		if want := cards[0]["speak_text"].(string) + " at 70"; string(audio) != want || res.Header.Get("Content-Type") != "audio/mpeg" {
+		if want := "Moja rečenica at 70"; string(audio) != want || res.Header.Get("Content-Type") != "audio/mpeg" {
 			t.Errorf("got %q, want %q", audio, want)
 		}
 	}
 	if voice.calls != 1 {
 		t.Errorf("generated %d times, want 1", voice.calls)
+	}
+	if res, err := c.http.Get(srv.URL + path + "&rate=0.7&voice=julian"); err != nil {
+		t.Fatal(err)
+	} else if res.Body.Close(); voice.calls != 2 {
+		t.Errorf("generated %d times, want another one for Julian", voice.calls)
 	}
 	c.wantError("GET", path+"&rate=9", "", 422, "invalid_speech_rate")
 	c.wantError("GET", "/api/tts?card="+uuid.NewString(), "", 404, "card_not_found")

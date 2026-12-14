@@ -1,6 +1,9 @@
+import caffe from '../../../assets/scenes/torino-caffe.webp'
+import piazzaCastello from '../../../assets/scenes/torino-piazza-castello.webp'
+import strettaDiMano from '../../../assets/scenes/torino-stretta-di-mano.webp'
 import type { CharacterId } from '../../characters/characters'
 import type { InteractionState } from '../../characters/interactions'
-import type { Choice, Episode, Line, Localized, Narration, Option, Season, Step } from '../types'
+import type { Choice, Episode, Line, Localized, Narration, Option, Picture, Season, Step } from '../types'
 import source from './torino-maggie.story.json'
 
 /**
@@ -59,6 +62,14 @@ const drawn: Record<string, InteractionState> = {
   coffee: 'coffee',
   learning: 'learning',
   high_five: 'high_five',
+}
+
+/** The episodes whose place was drawn. The others open over the photo of the city. */
+const pictures: Record<string, Picture> = {
+  'torino-01': { image: piazzaCastello, from: 4 },
+  // Low enough to see the hands above the words.
+  'torino-02': { image: strettaDiMano, from: 35 },
+  'torino-03': { image: caffe, from: 4 },
 }
 
 function speaker(id: string): CharacterId {
@@ -139,6 +150,7 @@ function episodeOf(episode: SourceEpisode): Episode {
     number: episode.order,
     title: episode.title,
     place: episode.location,
+    picture: pictures[episode.id],
     situation: episode.slug,
     vocabulary: { 'pt-it': fronts('it'), 'it-pt': fronts('pt-BR') },
     // The questions come after the scene, so that the answer is remembered, not copied.

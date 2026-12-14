@@ -156,6 +156,30 @@ export const es: Texts = {
     notReviewed: 'Este episodio todavía no fue revisado por alguien de allá.',
   },
 
+  /** The page for visitors. */
+  landing: {
+    learn: (name: string) => `Aprendé ${lower(name)} como se habla allá.`,
+    intro: 'Frases de todos los días para leer, escuchar y hablar, un poco por día.',
+    cards: 'tarjetas para empezar',
+    episodes: (n: number) => (n === 1 ? 'episodio de historia' : 'episodios de historia'),
+    modes: 'formas de estudiar: leer, escuchar y hablar',
+    people: 'Quién va a hablar con vos',
+    about: {
+      julian: 'Brasileño, de Río. Enseña portugués y español argentino.',
+      kat: 'Croata, de Zagreb. Enseña croata.',
+      maggie: 'Italiana, de Turín. Enseña italiano.',
+    },
+    how: 'Cómo aprendés',
+    street: 'La frase que se usa de verdad',
+    streetText: 'Cada tarjeta trae la pronunciación, la traducción y, cuando existe, la expresión de la calle que dice lo mismo.',
+    review: 'La tarjeta vuelve en el momento justo',
+    reviewText: '¿Te equivocaste? Vuelve en 1 minuto. ¿Acertaste? Cada vez tarda más en aparecer.',
+    practice: 'Vos elegís cómo practicar',
+    practiceText: 'Leé la frase, entendela solo de oído o intentá decirla antes de dar vuelta la tarjeta.',
+    story: 'Respondé en las conversaciones y seguí el viaje. Lo que acertás cuenta para tus tarjetas.',
+    closing: 'Empezá por la primera frase.',
+  },
+
   errors: {
     offline: 'No hay conexión con el servidor. Revisá tu internet y probá de nuevo.',
     unknown: 'El servidor no respondió como esperábamos. Probá de nuevo en un rato.',

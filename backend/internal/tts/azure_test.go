@@ -1,6 +1,7 @@
 package tts
 
 import (
+	"bytes"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -23,7 +24,10 @@ func TestAzureSynthesize(t *testing.T) {
 		t.Fatal(err)
 	}
 	a.url = srv.URL
-	voice, _ := a.Voice("hr")
+	voice, _ := a.Voice(Kat, "hr")
+	if man, _ := a.Voice(Julian, "hr"); man != "hr-HR-SreckoNeural" {
+		t.Errorf("Julian sounds like %s", man)
+	}
 	audio, err := a.Synthesize(t.Context(), voice, `č & <break/> "čaj"`, 70)
 	if err != nil || string(audio) != "mp3" {
 		t.Fatalf("got %q, %v", audio, err)
@@ -49,7 +53,7 @@ func TestAzureErrors(t *testing.T) {
 	if err == nil || strings.Contains(err.Error(), "secret") {
 		t.Errorf("unexpected error: %v", err)
 	}
-	if _, ok := a.Voice("xx"); ok {
+	if _, ok := a.Voice(Kat, "xx"); ok {
 		t.Error("found a voice for an unknown language")
 	}
 	for _, region := range []string{"", "evil.com/", "Brazil South"} {
@@ -61,11 +65,19 @@ func TestAzureErrors(t *testing.T) {
 
 func TestSpeakWithoutProvider(t *testing.T) {
 	s := NewService(nil, nil)
-	if _, err := s.Speak(t.Context(), "hr", "a phrase nobody recorded", 100); err != ErrUnavailable {
+	if _, err := s.Speak(t.Context(), Kat, "hr", "a phrase nobody recorded", 100); err != ErrUnavailable {
 		t.Errorf("got %v", err)
 	}
-	speech, err := s.Speak(t.Context(), "hr", "Bok", 70)
-	if err != nil || len(speech.MP3) < 1000 || speech.RatePercent != 100 || !speech.Recorded {
-		t.Errorf("recording: %d bytes at %d%%, %v", len(speech.MP3), speech.RatePercent, err)
+	kat, err := s.Speak(t.Context(), Kat, "hr", "Bok", 70)
+	if err != nil || len(kat.MP3) < 1000 || kat.RatePercent != 100 {
+		t.Errorf("recording: %d bytes at %d%%, %v", len(kat.MP3), kat.RatePercent, err)
+	}
+	julian, err := s.Speak(t.Context(), Julian, "hr", "Bok", 100)
+	if err != nil || bytes.Equal(julian.MP3, kat.MP3) {
+		t.Errorf("Julian has the voice of Kat, %v", err)
+	}
+	// He never says this one, so whoever speaks Croatian does.
+	if _, err := s.Speak(t.Context(), Julian, "hr", "čaj", 100); err != nil {
+		t.Error(err)
 	}
 }

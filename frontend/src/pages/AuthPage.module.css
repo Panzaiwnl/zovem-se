@@ -201,6 +201,11 @@
     margin-left: auto;
   }
 
+  /* Julian, at the left of the two, under the tail of his bubble. */
+  .pair {
+    margin-left: 18%;
+  }
+
   .sample {
     display: block;
     width: 60%;

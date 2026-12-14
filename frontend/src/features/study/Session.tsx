@@ -82,7 +82,7 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
     if (!card) return
     if (mode === 'speak' || (mode === 'read' && !voice.auto)) return
     const outcome = await speaker.read(card, voice.rate)
-    if (outcome?.by === 'server' && cards[1]) prepare(cards[1], lang, voice.rate)
+    if (outcome?.by === 'server' && cards[1]) prepare(cards[1], lang, voice.rate, lead)
   }
   useEffect(() => {
     onShow.current()

@@ -1,10 +1,10 @@
-import { useId } from 'react'
+import { type ReactNode, useId } from 'react'
 import styles from './Choices.module.css'
 
 interface Props<T extends string | number> {
   legend: string
   hint?: string
-  options: { value: T; label: string; lang?: string }[]
+  options: { value: T; label: string; lang?: string; icon?: ReactNode }[]
   value: T | undefined
   onChange: (value: T) => void
 }
@@ -18,6 +18,7 @@ export function Choices<T extends string | number>({ legend, hint, options, valu
       {options.map((option) => (
         <label key={option.value} lang={option.lang}>
           <input type="radio" name={id} checked={option.value === value} onChange={() => onChange(option.value)} />
+          {option.icon}
           {option.label}
         </label>
       ))}

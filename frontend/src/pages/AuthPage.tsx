@@ -3,9 +3,10 @@ import { Link, Navigate } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { useEnter, useMe } from '../features/auth/useAuth'
-import { Solo } from '../features/characters/Character'
+import { Duo, Solo } from '../features/characters/Character'
 import { speakerOf } from '../features/characters/characters'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
+import { julianAndMaggie } from '../features/characters/interactions'
 import { CoursePicker } from '../features/courses/CoursePicker'
 import { useCourse } from '../features/courses/CourseProvider'
 import { errorText } from '../i18n'
@@ -22,6 +23,8 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   const [showPassword, setShowPassword] = useState(false)
 
   const speaker = speakerOf(course?.target_language)
+  // Julian teaches Portuguese to Italians, but Maggie is who they know.
+  const withMaggie = course?.base_language === 'it'
 
   if (me.data) return <Navigate to="/" replace />
 
@@ -49,7 +52,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
               />
             </div>
           )}
-          <Solo id={speaker} className={styles.duo} />
+          {withMaggie ? <Duo cast={julianAndMaggie} className={`${styles.duo} ${styles.pair}`} /> : <Solo id={speaker} className={styles.duo} />}
         </div>
       </aside>
 
@@ -115,7 +118,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
 
           <p className={styles.switch}>
             {isSignup ? t.haveAccount : t.noAccount}{' '}
-            <Link to={isSignup ? '/' : '/cadastrar'}>{isSignup ? t.login : t.signup}</Link>
+            <Link to={isSignup ? '/entrar' : '/cadastrar'}>{isSignup ? t.login : t.signup}</Link>
           </p>
         </form>
       </main>

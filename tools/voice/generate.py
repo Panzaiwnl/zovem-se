@@ -1,9 +1,9 @@
-"""Records the official cards of a language with an open voice.
+"""Records the official cards with an open voice for each character.
 
 Run it again after changing the text of a card: only what is missing is
 recorded, and recordings nobody uses are deleted. See README.md.
 
-    python generate.py <language> <course>... --models <folder>
+    python generate.py --models <folder> [<character>/<language>...]
 """
 
 import argparse
@@ -18,7 +18,21 @@ import sherpa_onnx as sherpa
 ROOT = Path(__file__).resolve().parents[2] / "backend"
 TTS = "sherpa-onnx-supertonic-3-tts-int8-2026-05-11"
 ASR = "sherpa-onnx-whisper-small"
-VOICE = 4  # the best understood in Croatian of the ten voices
+# Which of the ten voices of the model each character has. 0 to 4 are women.
+VOICES = {"julian": 5, "kat": 4, "maggie": 0}
+# Who says the cards of each course. Whoever the language belongs to says all of
+# them, and the others only where they talk in the story. A course may be cut
+# down to one deck: course/deck.
+PLAN = {
+    "kat/hr": ["pt-hr"],
+    "julian/hr": ["pt-hr/cumprimentos"],
+    "julian/pt-BR": ["hr-pt", "es-pt", "it-pt"],
+    "kat/pt-BR": ["hr-pt"],
+    "maggie/pt-BR": ["it-pt"],
+    "julian/es-AR": ["pt-es"],
+    "maggie/it": ["pt-it"],
+    "julian/it": ["pt-it"],
+}
 TAKES = 4
 GOOD_ENOUGH = 0.15
 
@@ -36,13 +50,19 @@ def load_voice(models):
     )
     tts = sherpa.OfflineTts(sherpa.OfflineTtsConfig(model=sherpa.OfflineTtsModelConfig(supertonic=config, num_threads=4)))
 
-    def speak(text, language, take):
+    def speak(text, voice, language, take):
         options = sherpa.GenerationConfig()
-        options.sid = VOICE
+        options.sid = VOICES[voice]
         options.speed = 1 - 0.05 * take  # a little slower on each new take
         options.num_steps = 8
         options.extra = {"lang": language}
         audio = tts.generate(text, options)
+        seconds = len(audio.samples) / audio.sample_rate
+        if seconds > 2 + 0.12 * len(text):
+            # The model sometimes plans many seconds for a short phrase and
+            # fills them with noise. Ask for the time it should take.
+            options.speed *= seconds / (0.6 + 0.07 * len(text))
+            audio = tts.generate(text, options)
         return trim(np.array(audio.samples, dtype=np.float32), audio.sample_rate), audio.sample_rate
 
     return speak
@@ -97,36 +117,47 @@ def mistakes(wanted, heard):
     return row[-1] / max(1, len(a))
 
 
-def texts(course):
+def texts(source):
     """What the voice reads on each card, as in db/content.go."""
+    course, _, only = source.partition("/")
+    deck = ""
     for line in (ROOT / "db/content" / f"{course}.txt").read_text("utf-8").splitlines():
         line = line.strip()
-        if line and line[0] not in "@#":
+        if line.startswith("#"):
+            deck = line[1:].split("|")[0].strip()
+        elif line and line[0] != "@" and only in ("", deck):
             fields = [f.strip() for f in line.split("|")]
             yield fields[6] if len(fields) > 6 and fields[6] else fields[0]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("language")
-    parser.add_argument("courses", nargs="+")
+    parser.add_argument("parts", nargs="*", help="such as julian/it; everything without it")
     parser.add_argument("--models", type=Path, required=True)
     args = parser.parse_args()
 
-    folder = ROOT / "internal/tts/recordings" / args.language
+    speak = load_voice(args.models)
+    for part in args.parts or PLAN:
+        record(part, speak, args.models)
+
+
+def record(part, speak, models):
+    voice, tag = part.split("/")
+    language = tag[:2]
+    folder = ROOT / "internal/tts/recordings" / part
     folder.mkdir(parents=True, exist_ok=True)
-    wanted = {hashlib.sha256(t.encode()).hexdigest()[:16] + ".mp3": t for c in args.courses for t in texts(c)}
+    wanted = {hashlib.sha256(t.encode()).hexdigest()[:16] + ".mp3": t for c in PLAN[part] for t in texts(c)}
     for old in folder.glob("*.mp3"):
         if old.name not in wanted:
             old.unlink()
 
-    speak, listen = load_voice(args.models), load_listener(args.models, args.language)
+    listen = load_listener(models, language)
     for name, text in wanted.items():
         if (folder / name).exists():
             continue
         best = None
         for take in range(TAKES):
-            samples, rate = speak(text, args.language, take)
+            samples, rate = speak(text, voice, language, take)
             heard = listen(samples, rate)
             score = mistakes(text, heard)
             if best is None or score < best[0]:
@@ -135,7 +166,7 @@ def main():
                 break
         score, samples, rate, heard, take = best
         (folder / name).write_bytes(mp3(samples, rate))
-        print(f"{score:.2f} | take {take + 1} | {len(samples) / rate:.1f}s | {text} | {heard}", flush=True)
+        print(f"{part} | {score:.2f} | take {take + 1} | {len(samples) / rate:.1f}s | {text} | {heard}", flush=True)
 
 
 if __name__ == "__main__":

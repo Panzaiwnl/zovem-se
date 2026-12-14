@@ -1,3 +1,6 @@
+import cafe from '../../../assets/scenes/zagreb-cafe.webp'
+import celebration from '../../../assets/scenes/zagreb-comemoracao.webp'
+import meeting from '../../../assets/scenes/zagreb-encontro.webp'
 import type { Episode } from '../types'
 
 /** A draft: a native speaker still has to review the Croatian. */
@@ -5,6 +8,8 @@ export const firstMeeting: Episode = {
   id: 'croatia-01',
   number: 1,
   title: { 'pt-BR': 'O primeiro encontro' },
+  picture: { image: meeting },
+  ending: { image: celebration },
   situation: 'cumprimentos',
   vocabulary: {
     'pt-hr': ['Bok', 'Kako si?', 'Kak si?', 'Dobro sam', 'A ti?', 'Kako se zoveš?', 'Drago mi je'],
@@ -118,8 +123,8 @@ export const firstMeeting: Episode = {
     {
       type: 'narration',
       id: 'later',
-      interaction: 'zagreb_conversation',
-      text: { 'pt-BR': 'Mais tarde, os dois se cruzam de novo. Desta vez é a Kat quem puxa conversa, do jeito que se fala em Zagreb.' },
+      picture: { image: cafe },
+      text: { 'pt-BR': 'Mais tarde, os dois se encontram de novo, num café. Desta vez é a Kat quem puxa conversa, do jeito que se fala em Zagreb.' },
     },
     {
       type: 'choice',

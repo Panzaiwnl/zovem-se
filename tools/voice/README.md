@@ -1,10 +1,18 @@
 # Gravações das fichas
 
-Quase nenhum navegador tem voz em croata. Por isso, as frases oficiais em croata são gravadas aqui, com uma voz sintética aberta, e vão junto com o backend em `backend/internal/tts/recordings`. Com uma chave da Azure configurada, a voz dela passa na frente.
+Cada personagem tem a sua voz, igual em todos os aparelhos. As fichas oficiais são gravadas aqui, com vozes sintéticas abertas, e vão junto com o backend em `backend/internal/tts/recordings/<personagem>/<língua>`.
+
+| Personagem | Voz do modelo | Fala |
+| --- | --- | --- |
+| Julian | 5, masculina | Português, espanhol e o que diz na história em croata e italiano |
+| Kat | 4, feminina | Croata e português |
+| Maggie | 0, feminina | Italiano e o que diz na história em português |
+
+Quem grava o quê está em `PLAN`, no `generate.py`. As fichas que cada pessoa cria não são gravadas: usam a voz da Azure, se houver chave, ou a do navegador.
 
 Cada frase é gravada, ouvida de volta por um reconhecedor de fala e, se não for bem entendida, gravada de novo. Isso pega erros grosseiros, mas não substitui um nativo.
 
-Depois de mudar o texto de uma ficha em croata, rode de novo. Só o que falta é gravado:
+Depois de mudar o texto de uma ficha, rode de novo. Só o que falta é gravado:
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -12,10 +20,12 @@ mkdir models && cd models
 BASE=https://github.com/k2-fsa/sherpa-onnx/releases/download
 curl -L $BASE/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 | tar xj
 curl -L $BASE/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj
-cd .. && .venv/bin/python generate.py hr pt-hr --models models
+cd .. && .venv/bin/python generate.py --models models
 ```
 
-A coluna da esquerda do resultado é a parte das letras que o reconhecedor não entendeu: 0 é perfeito. Ele erra bastante em palavras curtas e gírias, então um número alto ali não quer dizer que a gravação está ruim.
+Para gravar só uma parte, diga qual: `generate.py --models models julian/it`.
+
+O número no começo de cada linha do resultado é a parte das letras que o reconhecedor não entendeu: 0 é perfeito. Ele erra bastante em palavras curtas e gírias, então um número alto ali não quer dizer que a gravação está ruim.
 
 ## Licenças
 

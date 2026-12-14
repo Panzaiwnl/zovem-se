@@ -1,6 +1,7 @@
 import { ApiError } from '../../api/client'
 import type { Card } from '../../api/decks'
 import { fetchSpeech, type Speech } from '../../api/tts'
+import type { CharacterId } from '../characters/characters'
 
 export type Outcome =
   | { by: 'server' }
@@ -72,8 +73,8 @@ export function stopSpeaking() {
   setSpeaking(false)
 }
 
-/** Reads the front of a card. Resolves to undefined if stopped before that. */
-export async function speak(card: Card, lang: string, rate: number): Promise<Outcome | undefined> {
+/** Reads the front of a card, with the voice of a character. Resolves to undefined if stopped before that. */
+export async function speak(card: Card, lang: string, rate: number, who: CharacterId): Promise<Outcome | undefined> {
   stopSpeaking()
   const { signal } = (current = new AbortController())
 
@@ -82,10 +83,9 @@ export async function speak(card: Card, lang: string, rate: number): Promise<Out
 
   if (!withoutServerVoice.has(lang)) {
     try {
-      const speech = await fetchSpeech(card.id, rate, signal)
-      const own = speech.recorded ? pickVoice(await browserVoices(), lang) : undefined
+      const speech = await fetchSpeech(card.id, rate, who, signal)
       if (signal.aborted) return undefined
-      return own ? readWith(own, card, rate, signal) : await play(speech, signal)
+      return await play(speech, signal)
     } catch (error) {
       if (signal.aborted) return undefined
       if (error instanceof ApiError && error.code === 'tts_unavailable') withoutServerVoice.add(lang)
@@ -112,8 +112,8 @@ function readWith(voice: SpeechSynthesisVoice, card: Card, rate: number, signal:
 }
 
 /** Gets the audio of a card ready in the browser cache. */
-export function prepare(card: Card, lang: string, rate: number) {
-  if (!withoutServerVoice.has(lang)) fetchSpeech(card.id, rate).catch(() => {})
+export function prepare(card: Card, lang: string, rate: number, who: CharacterId) {
+  if (!withoutServerVoice.has(lang)) fetchSpeech(card.id, rate, who).catch(() => {})
 }
 
 async function play({ sound, playbackRate }: Speech, signal: AbortSignal): Promise<Outcome | undefined> {

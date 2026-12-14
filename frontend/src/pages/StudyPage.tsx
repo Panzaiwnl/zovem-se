@@ -11,6 +11,7 @@ import { CharacterInteraction } from '../features/characters/CharacterInteractio
 import { castOf } from '../features/characters/interactions'
 import { useCourse, useTexts } from '../features/courses/CourseProvider'
 import { studyModes, useStudyMode } from '../features/study/mode'
+import { postcardOf } from '../features/study/postcards'
 import { RestartDialog } from '../features/study/RestartDialog'
 import { Session } from '../features/study/Session'
 import { Streak } from '../features/study/Streak'
@@ -91,7 +92,8 @@ export function StudyPage() {
 
 function Done({ queue, onDue }: { queue: StudyQueue; onDue: () => void }) {
   const t = useTexts()
-  const cast = castOf(useCourse().course)
+  const { course } = useCourse()
+  const postcard = postcardOf(course?.target_language, new Date())
   const stats = useQuery({ queryKey: ['account', 'stats'], queryFn: fetchStats }).data
   const next = queue.next_due_at ? new Date(queue.next_due_at) : null
 
@@ -105,7 +107,11 @@ function Done({ queue, onDue }: { queue: StudyQueue; onDue: () => void }) {
 
   return (
     <section className={styles.done}>
-      <CharacterInteraction cast={cast} cue={{ id: 'done', state: 'high_five', rest: 'idle' }} className={styles.companions} />
+      {postcard ? (
+        <img src={postcard} alt="" className={styles.postcard} />
+      ) : (
+        <CharacterInteraction cast={castOf(course)} cue={{ id: 'done', state: 'high_five', rest: 'idle' }} className={styles.companions} />
+      )}
       <h1>{t.doneTitle}</h1>
       <Streak stats={stats} />
       {stats && stats.answers_today > 0 && <p>{t.daySummary(stats.answers_today, stats.right_today)}</p>}

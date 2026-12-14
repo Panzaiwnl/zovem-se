@@ -15,11 +15,13 @@ import (
 
 const maxAudioBytes = 5 << 20
 
-// azureVoices has one neural voice for each language taught.
-var azureVoices = map[string]string{
-	"hr":    "hr-HR-GabrijelaNeural",
-	"es-AR": "es-AR-ElenaNeural",
-	"pt-BR": "pt-BR-FranciscaNeural",
+// azureVoices has the neural voices of a woman and of a man for each language
+// taught.
+var azureVoices = map[string]struct{ woman, man string }{
+	"hr":    {"hr-HR-GabrijelaNeural", "hr-HR-SreckoNeural"},
+	"es-AR": {"es-AR-ElenaNeural", "es-AR-TomasNeural"},
+	"pt-BR": {"pt-BR-FranciscaNeural", "pt-BR-AntonioNeural"},
+	"it":    {"it-IT-ElsaNeural", "it-IT-DiegoNeural"},
 }
 
 var azureRegion = regexp.MustCompile(`^[a-z0-9]+$`)
@@ -43,9 +45,12 @@ func NewAzure(key, region string) (*Azure, error) {
 	}, nil
 }
 
-func (a *Azure) Voice(language string) (string, bool) {
-	voice, ok := azureVoices[language]
-	return voice, ok
+func (a *Azure) Voice(speaker Speaker, language string) (string, bool) {
+	voices, ok := azureVoices[language]
+	if speaker == Julian {
+		return voices.man, ok
+	}
+	return voices.woman, ok
 }
 
 func (a *Azure) Synthesize(ctx context.Context, voice, text string, ratePercent int) ([]byte, error) {

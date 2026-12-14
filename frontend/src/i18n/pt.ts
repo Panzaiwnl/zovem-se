@@ -160,6 +160,30 @@ export const pt = {
     notReviewed: 'Este episódio ainda não foi revisado por quem nasceu lá.',
   },
 
+  /** The page for visitors. */
+  landing: {
+    learn: (name: string) => `Aprenda ${lower(name)} como se fala lá.`,
+    intro: 'Frases do dia a dia para ler, ouvir e falar, um pouco por dia.',
+    cards: 'fichas para começar',
+    episodes: (n: number): string => (n === 1 ? 'episódio de história' : 'episódios de história'),
+    modes: 'jeitos de estudar: ler, ouvir e falar',
+    people: 'Quem vai falar com você',
+    about: {
+      julian: 'Brasileiro, do Rio. Ensina português e espanhol argentino.',
+      kat: 'Croata, de Zagreb. Ensina croata.',
+      maggie: 'Italiana, de Turim. Ensina italiano.',
+    },
+    how: 'Como você aprende',
+    street: 'A frase que se usa de verdade',
+    streetText: 'Cada ficha traz a pronúncia, a tradução e, quando existe, a gíria que diz o mesmo.',
+    review: 'A ficha volta na hora certa',
+    reviewText: 'Errou? Ela volta em 1 minuto. Acertou? Demora cada vez mais para aparecer.',
+    practice: 'Você escolhe como treinar',
+    practiceText: 'Leia a frase, entenda só de ouvido ou tente falar antes de virar a ficha.',
+    story: 'Responda nas conversas e acompanhe a viagem. O que você acerta conta para as suas fichas.',
+    closing: 'Comece pela primeira frase.',
+  },
+
   errors: {
     offline: 'Sem conexão com o servidor. Confira sua internet e tente de novo.',
     unknown: 'O servidor não respondeu como esperado. Tente de novo em instantes.',

@@ -3,6 +3,8 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import type { Card } from '../../api/decks'
 import { type Me, patchSettings, type Settings } from '../../api/me'
 import { useMe } from '../auth/useAuth'
+import type { CharacterId } from '../characters/characters'
+import { useLead } from '../characters/useLead'
 import { isSpeaking, onSpeaking, type Outcome, speak, stopSpeaking } from './speak'
 
 const slowRate = 0.7
@@ -36,17 +38,18 @@ export function useVoiceSettings() {
 /** Whether a voice is being heard, from its start to its end. */
 export const useSpeaking = () => useSyncExternalStore(onSpeaking, isSpeaking)
 
-/** Reads cards aloud and stops when the page is left. */
+/** Reads cards aloud and stops when the page is left. Without saying who, it is whoever says the cards of the language. */
 export function useSpeaker(lang: string) {
-  const [last, setLast] = useState<{ card: Card; rate: number; outcome: Outcome }>()
+  const lead = useLead(lang)
+  const [last, setLast] = useState<{ card: Card; rate: number; who?: CharacterId; outcome: Outcome }>()
 
   const read = useCallback(
-    async (card: Card, rate: number) => {
-      const outcome = await speak(card, lang, rate)
-      if (outcome) setLast({ card, rate, outcome })
+    async (card: Card, rate: number, who?: CharacterId) => {
+      const outcome = await speak(card, lang, rate, who ?? lead)
+      if (outcome) setLast({ card, rate, who, outcome })
       return outcome
     },
-    [lang],
+    [lang, lead],
   )
 
   useEffect(() => stopSpeaking, [])
@@ -55,7 +58,7 @@ export function useSpeaker(lang: string) {
   const waiting = last?.outcome.by === 'blocked' ? last : undefined
   useEffect(() => {
     if (!waiting) return
-    const start = () => void read(waiting.card, waiting.rate)
+    const start = () => void read(waiting.card, waiting.rate, waiting.who)
     window.addEventListener('click', start, { once: true })
     window.addEventListener('keyup', start, { once: true })
     return () => {
