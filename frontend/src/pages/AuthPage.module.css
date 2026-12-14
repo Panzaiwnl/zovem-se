@@ -4,25 +4,27 @@
   min-height: 100dvh;
 }
 
-/* Brand panel, with the checkerboard as a quiet blue-on-blue texture. */
+/* Julian and Kat on the orange of the brand, with the city behind them. */
 .brand {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: grid;
-  gap: 0.5rem;
-  padding: 1.75rem 1.5rem;
+  align-content: center;
+  gap: 0.625rem;
+  min-height: 10.5rem;
+  padding: 1.25rem 12rem 1.25rem 1.25rem;
+  border-bottom: 2px solid var(--outline);
   background: var(--brand);
-  color: #fff;
+  color: var(--brand-ink);
 }
 
-.brand::before {
-  content: '';
+.pattern {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: repeating-conic-gradient(var(--brand-deep) 0 25%, transparent 0 50%) 100% 0 / 112px 112px;
-  mask-image: linear-gradient(215deg, #000, transparent 55%);
+  background: #f47d10;
+  opacity: 0.3;
 }
 
 .home {
@@ -32,14 +34,26 @@
 }
 
 .brand :focus-visible {
-  outline-color: #fff;
+  outline-color: var(--brand-ink);
 }
 
-.slogan {
-  color: #cfe3f5;
+.headline {
+  font: 700 1.25rem/1.15 var(--font-title);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
-.pitch {
+.stage {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.5rem;
+}
+
+.duo {
+  height: 16.5rem;
+}
+
+.sample {
   display: none;
 }
 
@@ -85,8 +99,8 @@
   width: 100%;
   height: 48px;
   padding: 0 0.875rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
+  border: 2px solid var(--border-strong);
+  border-radius: 14px;
   background: var(--surface);
   color: var(--ink);
 }
@@ -149,31 +163,53 @@
 
 @media (min-width: 900px) {
   .page {
-    grid-template: 1fr / minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template: 1fr / minmax(0, 1.15fr) minmax(0, 1fr);
   }
 
   .brand {
-    grid-template-rows: auto 1fr auto;
-    gap: 2rem;
-    padding: 2.5rem clamp(2.5rem, 5vw, 5rem);
-  }
-
-  .pitch {
-    display: grid;
-    align-content: center;
-    gap: 2.25rem;
-    max-width: 30rem;
+    grid-template-rows: auto auto 1fr;
+    align-content: start;
+    gap: 1.75rem;
+    min-height: 40rem;
+    padding: 2.25rem clamp(2rem, 4vw, 4rem) 0;
+    border-right: 2px solid var(--outline);
+    border-bottom: 0;
   }
 
   .headline {
-    max-width: 14em;
-    font: 700 clamp(2rem, 3.2vw, 2.75rem) / 1.1 var(--font-title);
-    letter-spacing: -0.03em;
-    text-wrap: balance;
+    max-width: 11em;
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  /* As tall as the room left: the panel cuts the drawing at the bottom. */
+  .stage {
+    position: relative;
+    inset: auto;
+    justify-self: center;
+    width: min(100%, 38rem);
+    height: 0;
+  }
+
+  /* As wide as the stage. */
+  .duo {
+    height: auto;
+  }
+
+  .duo img {
+    width: 100%;
+    height: auto;
   }
 
   .sample {
-    max-width: 25rem;
+    display: block;
+    width: 60%;
+    margin: 0 0 1.25rem 10%;
+  }
+
+  .sample[data-speaker='kat'] {
+    margin-left: 34%;
   }
 
   .main {

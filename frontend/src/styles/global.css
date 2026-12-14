@@ -2,77 +2,128 @@
   color-scheme: light;
 
   /* Surfaces */
-  --bg: #f5f7fa;
+  --bg: #f8f5ee;
   --surface: #ffffff;
-  --border: #dbe2ea;
-  --border-strong: #8794a6;
-  --shadow: 0 1px 2px rgb(16 33 63 / 0.06), 0 12px 32px rgb(16 33 63 / 0.08);
+  --border: #ddd7c8;
+  --border-strong: #827c6f;
+  /* The ink line around what matters most, as in the drawings. */
+  --outline: #202322;
 
   /* Text */
-  --ink: #10213f;
-  --ink-soft: #52607a;
+  --ink: #202322;
+  --ink-soft: #5b605d;
 
-  /* Brand */
-  --brand: #0e4f8a;
-  --brand-deep: #0a3d6d;
-  --link: #0e4f8a;
+  /* Brand. The green of the logo is #008f83; a shade darker holds white text. */
+  --brand: #ff902b;
+  --brand-ink: #202322;
+  --logo-green: #008f83;
+  --link: #007a70;
+  --primary: #007a70;
+  --primary-hover: #00645c;
   /* Fill of what is chosen or turned on: stands out from the surface and holds white text. */
-  --selected: #0e4f8a;
-  --red: #d7262e;
-  --red-hover: #b81d25;
-  --danger: #b81d25;
-  --danger-bg: #fdeeee;
-  --tag-red: #fbe6e7;
-  --tag-red-ink: #a3181f;
-  --tag-blue: #e3eef8;
-  --tag-blue-ink: #0b4278;
+  --selected: #007a70;
+  --red: #d63240;
+  --danger: #b3212e;
+  --danger-bg: #fdeaea;
+  --tag-red: #fbe3e3;
+  --tag-red-ink: #9c1c28;
+  --tag-orange: #ffe4c7;
+  --tag-orange-ink: #7a3d00;
+  --tag-green: #d9e7e3;
+  --tag-green-ink: #00564f;
 
-  --font-title: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-  --font-ui: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --zagreb-bg: #fff1eb;
+  --rio-bg: #eaf5ed;
+  --buenos-aires-bg: #edf7ff;
+
+  --font-title: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-ui: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+}
+
+/*
+ * Each course has the colors and the pattern of its city. On the page they
+ * follow the current course; any element can show another one.
+ */
+:root,
+[data-city='zagreb'] {
+  --city: #d63240;
+  --city-second: #244a88;
+  --city-bg: var(--zagreb-bg);
+  /* The checkerboard. */
+  --city-pattern: repeating-conic-gradient(#000 0 25%, transparent 0 50%);
+  --city-pattern-size: 32px 32px;
+}
+
+[data-city='rio'] {
+  --city: #008f83;
+  --city-second: #f4c842;
+  --city-bg: var(--rio-bg);
+  /* The waves of the Copacabana sidewalk. */
+  --city-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 32'%3E%3Cpath d='M0 8C16 8 16 24 32 24S48 8 64 8v12C48 20 48 36 32 36S16 20 0 20z'/%3E%3Cpath d='M0-24C16-24 16-8 32-8S48-24 64-24v12C48-12 48 4 32 4S16-12 0-12z'/%3E%3C/svg%3E");
+  --city-pattern-size: 64px 32px;
+}
+
+[data-city='buenos-aires'] {
+  --city: #429bd4;
+  --city-second: #234b72;
+  --city-bg: var(--buenos-aires-bg);
+  /* The stripes of the flag and of the football shirts. */
+  --city-pattern: repeating-linear-gradient(90deg, #000 0 16px, transparent 0 32px);
+  --city-pattern-size: 32px 32px;
 }
 
 /* Keep both dark blocks identical: one follows the system, one the setting. */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #08192b;
-  --surface: #0f263d;
-  --border: #21405f;
-  --border-strong: #6583a1;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.28);
-  --ink: #eef4fa;
-  --ink-soft: #a3b8cd;
-  --brand: #0b3a66;
-  --brand-deep: #08294a;
-  --link: #8cc4f2;
-  --selected: #2f78b7;
-  --danger: #ffa9ad;
-  --danger-bg: #3d1c28;
-  --tag-red: #4a2030;
-  --tag-red-ink: #ffb9bc;
-  --tag-blue: #17395a;
-  --tag-blue-ink: #b5daf7;
+  --bg: #171a19;
+  --surface: #232827;
+  --border: #3b4341;
+  --border-strong: #85908c;
+  --outline: #f2ede1;
+  --ink: #f8f5ee;
+  --ink-soft: #b6bebb;
+  --link: #62d2c5;
+  --primary: #0a7b71;
+  --primary-hover: #08685f;
+  --selected: #0a7b71;
+  --danger: #ffabb1;
+  --danger-bg: #46222a;
+  --tag-red: #4b252b;
+  --tag-red-ink: #ffbabf;
+  --tag-orange: #4d3014;
+  --tag-orange-ink: #ffcb94;
+  --tag-green: #143d39;
+  --tag-green-ink: #a5e6de;
+  --zagreb-bg: #3a2324;
+  --rio-bg: #173430;
+  --buenos-aires-bg: #1a313f;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #08192b;
-    --surface: #0f263d;
-    --border: #21405f;
-    --border-strong: #6583a1;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.28);
-    --ink: #eef4fa;
-    --ink-soft: #a3b8cd;
-    --brand: #0b3a66;
-    --brand-deep: #08294a;
-    --link: #8cc4f2;
-    --selected: #2f78b7;
-    --danger: #ffa9ad;
-    --danger-bg: #3d1c28;
-    --tag-red: #4a2030;
-    --tag-red-ink: #ffb9bc;
-    --tag-blue: #17395a;
-    --tag-blue-ink: #b5daf7;
+    --bg: #171a19;
+    --surface: #232827;
+    --border: #3b4341;
+    --border-strong: #85908c;
+    --outline: #f2ede1;
+    --ink: #f8f5ee;
+    --ink-soft: #b6bebb;
+    --link: #62d2c5;
+    --primary: #0a7b71;
+    --primary-hover: #08685f;
+    --selected: #0a7b71;
+    --danger: #ffabb1;
+    --danger-bg: #46222a;
+    --tag-red: #4b252b;
+    --tag-red-ink: #ffbabf;
+    --tag-orange: #4d3014;
+    --tag-orange-ink: #ffcb94;
+    --tag-green: #143d39;
+    --tag-green-ink: #a5e6de;
+    --zagreb-bg: #3a2324;
+    --rio-bg: #173430;
+    --buenos-aires-bg: #1a313f;
   }
 }
 

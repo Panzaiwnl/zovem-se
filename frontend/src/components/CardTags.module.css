@@ -9,19 +9,19 @@
 
 .tags li {
   padding: 0.2rem 0.6rem;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 0.875rem;
   font-weight: 600;
 }
 
 .street {
-  background: var(--tag-red);
-  color: var(--tag-red-ink);
+  background: var(--tag-orange);
+  color: var(--tag-orange-ink);
 }
 
 .region {
-  background: var(--tag-blue);
-  color: var(--tag-blue-ink);
+  background: var(--tag-green);
+  color: var(--tag-green-ink);
 }
 
 .plain {

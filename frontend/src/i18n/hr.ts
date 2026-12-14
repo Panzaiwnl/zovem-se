@@ -12,14 +12,13 @@ function plural(n: number, one: string, few: string, many: string) {
 /** Interface texts for people who speak Croatian. */
 export const hr: Texts = {
   lang: 'hr',
-  slogan: 'kartice za jezike, dan po dan',
   loading: 'Učitavanje…',
   retry: 'Pokušaj ponovno',
   login: 'Prijava',
   logout: 'Odjava',
   signup: 'Otvori račun',
 
-  headline: 'Nauči govoriti kao domaći.',
+  headline: 'Govori kao domaći.',
   iSpeak: 'Govorim',
   iWantToLearn: 'Želim naučiti',
   cardCount: (n) => `${n} ${plural(n, 'kartica', 'kartice', 'kartica')}`,
@@ -139,6 +138,27 @@ export const hr: Texts = {
     rio: 'Rio de Janeiro',
   },
   profanity: ['', 'Neformalno', 'Psovka', 'Uvredljivo'],
+
+  story: {
+    mode: 'Priča',
+    episode: (n) => `${n}. epizoda`,
+    start: 'Počni',
+    resume: 'Nastavi',
+    replay: 'Pogledaj ponovno',
+    finished: 'završeno',
+    progress: 'Napredak u epizodi',
+    leave: 'Izađi iz priče',
+    back: 'Natrag',
+    next: 'Nastavi',
+    note: 'Kako se tamo govori',
+    right: 'Tako je!',
+    almost: 'Skoro!',
+    done: 'Epizoda je završena!',
+    nextSoon: 'Sljedeća se još piše. Riječi iz ove već su u tvojim špilovima.',
+    vocabulary: 'Što se pojavilo u ovoj epizodi',
+    practise: 'Vježbaj s karticama',
+    notReviewed: 'Ovu epizodu još nije pregledao izvorni govornik.',
+  },
 
   errors: {
     offline: 'Nema veze s poslužiteljem. Provjeri internet i pokušaj ponovno.',

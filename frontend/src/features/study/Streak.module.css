@@ -9,7 +9,7 @@
 .streak svg {
   flex: none;
   margin-top: 0.125rem;
-  fill: var(--red);
+  fill: var(--brand);
 }
 
 .streak strong {

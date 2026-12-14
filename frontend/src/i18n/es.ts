@@ -3,14 +3,13 @@ import type { Texts } from './pt'
 /** Interface texts for people who speak Argentine Spanish, using "vos". */
 export const es: Texts = {
   lang: 'es-AR',
-  slogan: 'tarjetas de idiomas, un día a la vez',
   loading: 'Cargando…',
   retry: 'Probar de nuevo',
   login: 'Entrar',
   logout: 'Salir',
   signup: 'Crear cuenta',
 
-  headline: 'Aprendé a hablar como la gente de allá.',
+  headline: 'Hablá como la gente de allá.',
   iSpeak: 'Hablo',
   iWantToLearn: 'Quiero aprender',
   cardCount: (n) => (n === 1 ? '1 tarjeta' : `${n} tarjetas`),
@@ -132,6 +131,27 @@ export const es: Texts = {
     rio: 'Río de Janeiro',
   },
   profanity: ['', 'Informal', 'Mala palabra', 'Ofensivo'],
+
+  story: {
+    mode: 'Modo Historia',
+    episode: (n) => `Episodio ${n}`,
+    start: 'Empezar',
+    resume: 'Seguir',
+    replay: 'Ver de nuevo',
+    finished: 'terminado',
+    progress: 'Progreso del episodio',
+    leave: 'Salir de la historia',
+    back: 'Volver',
+    next: 'Seguir',
+    note: 'Cómo se habla allá',
+    right: '¡Eso es!',
+    almost: '¡Casi!',
+    done: '¡Episodio terminado!',
+    nextSoon: 'El próximo se está escribiendo. Las palabras de este ya están en tus mazos.',
+    vocabulary: 'Lo que apareció en este episodio',
+    practise: 'Practicar con las tarjetas',
+    notReviewed: 'Este episodio todavía no fue revisado por alguien de allá.',
+  },
 
   errors: {
     offline: 'No hay conexión con el servidor. Revisá tu internet y probá de nuevo.',

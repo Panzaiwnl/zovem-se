@@ -3,14 +3,13 @@ export type DelayUnit = 'minute' | 'day' | 'month' | 'year'
 /** Interface texts for people who speak Brazilian Portuguese. */
 export const pt = {
   lang: 'pt-BR',
-  slogan: 'fichas de idiomas, um dia de cada vez',
   loading: 'Carregando…',
   retry: 'Tentar de novo',
   login: 'Entrar',
   logout: 'Sair',
   signup: 'Criar conta',
 
-  headline: 'Aprenda a falar como quem é de lá.',
+  headline: 'Fale como quem é de lá.',
   iSpeak: 'Eu falo',
   iWantToLearn: 'Quero aprender',
   cardCount: (n: number) => (n === 1 ? '1 ficha' : `${n} fichas`),
@@ -133,6 +132,27 @@ export const pt = {
     rio: 'Rio de Janeiro',
   } as Record<string, string>,
   profanity: ['', 'Informal', 'Palavrão', 'Ofensivo'],
+
+  story: {
+    mode: 'Modo História',
+    episode: (n: number) => `Episódio ${n}`,
+    start: 'Começar',
+    resume: 'Continuar',
+    replay: 'Ver de novo',
+    finished: 'concluído',
+    progress: 'Progresso do episódio',
+    leave: 'Sair da história',
+    back: 'Voltar',
+    next: 'Continuar',
+    note: 'Como se fala lá',
+    right: 'Isso aí!',
+    almost: 'Quase!',
+    done: 'Episódio concluído!',
+    nextSoon: 'O próximo está sendo escrito. As palavras deste já estão nos seus baralhos.',
+    vocabulary: 'O que apareceu neste episódio',
+    practise: 'Praticar com as fichas',
+    notReviewed: 'Este episódio ainda não foi revisado por quem nasceu lá.',
+  },
 
   errors: {
     offline: 'Sem conexão com o servidor. Confira sua internet e tente de novo.',

@@ -3,6 +3,7 @@ import { createContext, type ReactNode, useContext, useEffect, useState } from '
 import { type Course, fetchCourses } from '../../api/decks'
 import { type Texts, textsFor } from '../../i18n'
 import { useMe, useSaveSettings } from '../auth/useAuth'
+import { cityOf } from './city'
 
 const storageKey = 'zovemse.course'
 
@@ -50,6 +51,12 @@ export function CourseProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = t.lang
   }, [t])
+
+  // The page takes the colors of the city.
+  const city = cityOf(course?.target_language ?? code.split('-')[1])
+  useEffect(() => {
+    document.documentElement.dataset.city = city
+  }, [city])
 
   // Keep the interface language after logging out.
   useEffect(() => {

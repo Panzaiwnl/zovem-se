@@ -1,0 +1,154 @@
+import type { Episode } from '../types'
+
+/** A draft: a native speaker still has to review the Croatian. */
+export const firstMeeting: Episode = {
+  id: 'croatia-01',
+  number: 1,
+  title: { 'pt-BR': 'O primeiro encontro' },
+  situation: 'cumprimentos',
+  vocabulary: {
+    'pt-hr': ['Bok', 'Kako si?', 'Kak si?', 'Dobro sam', 'A ti?', 'Kako se zoveš?', 'Drago mi je'],
+  },
+  steps: [
+    {
+      type: 'narration',
+      id: 'arrival',
+      text: { 'pt-BR': 'Julian acabou de chegar a Zagreb, na Croácia. Ele ainda sabe pouco croata, mas adora puxar conversa.' },
+    },
+    {
+      type: 'narration',
+      id: 'sees-kat',
+      text: { 'pt-BR': 'No centro da cidade, ele vê uma moça com a bandeira da Croácia na bolsa. É a chance de treinar.' },
+    },
+    {
+      type: 'line',
+      id: 'hello',
+      speaker: 'julian',
+      state: 'greeting',
+      text: { hr: 'Bok! Kako si?', 'pt-BR': 'Oi! Como você está?' },
+    },
+    {
+      type: 'line',
+      id: 'fine',
+      speaker: 'kat',
+      state: 'talking',
+      text: { hr: 'Bok! Dobro sam, a ti?', 'pt-BR': 'Oi! Estou bem, e você?' },
+    },
+    {
+      type: 'choice',
+      id: 'what-kat-said',
+      speaker: 'kat',
+      text: { hr: 'Dobro sam, a ti?', 'pt-BR': 'Estou bem, e você?' },
+      prompt: { 'pt-BR': 'O que a Kat respondeu?' },
+      answerIn: 'base',
+      options: [
+        {
+          text: { 'pt-BR': 'Boa noite!', hr: 'Laku noć!' },
+          why: { 'pt-BR': 'Boa noite é “laku noć”. A Kat disse que está “dobro”, ou seja, bem.' },
+        },
+        { text: { 'pt-BR': 'Estou bem, e você?', hr: 'Dobro sam, a ti?' }, right: true },
+        {
+          text: { 'pt-BR': 'Não sei.', hr: 'Ne znam.' },
+          why: { 'pt-BR': 'Não sei é “ne znam”. Repare em “dobro”, que quer dizer bem.' },
+        },
+      ],
+      cards: { 'pt-hr': ['Dobro sam', 'A ti?'] },
+    },
+    {
+      type: 'note',
+      id: 'bok',
+      text: { 'pt-BR': '“Bok” serve para chegar e para ir embora, como um “oi” e um “tchau” na mesma palavra.' },
+    },
+    {
+      type: 'line',
+      id: 'name',
+      speaker: 'julian',
+      state: 'talking',
+      text: { hr: 'Super! Zovem se Julian. Kako se zoveš?', 'pt-BR': 'Ótimo! Me chamo Julian. Como você se chama?' },
+    },
+    {
+      type: 'choice',
+      id: 'answer-name',
+      speaker: 'julian',
+      text: { hr: 'Kako se zoveš?', 'pt-BR': 'Como você se chama?' },
+      prompt: { 'pt-BR': 'Ajude a Kat a responder.' },
+      answerIn: 'target',
+      options: [
+        { text: { hr: 'Zovem se Kat.', 'pt-BR': 'Me chamo Kat.' }, right: true },
+        {
+          text: { hr: 'Hvala!', 'pt-BR': 'Obrigada!' },
+          why: { 'pt-BR': '“Hvala” é para agradecer. O Julian perguntou o nome dela.' },
+        },
+        {
+          text: { hr: 'Vidimo se!', 'pt-BR': 'A gente se vê!' },
+          why: { 'pt-BR': '“Vidimo se” é para se despedir. O Julian perguntou o nome dela.' },
+        },
+      ],
+      cards: { 'pt-hr': ['Kako se zoveš?'] },
+    },
+    {
+      type: 'line',
+      id: 'kat',
+      speaker: 'kat',
+      state: 'smiling',
+      text: { hr: 'Zovem se Kat. Drago mi je!', 'pt-BR': 'Me chamo Kat. Prazer!' },
+    },
+    {
+      type: 'choice',
+      id: 'nice-to-meet',
+      speaker: 'kat',
+      text: { hr: 'Drago mi je!', 'pt-BR': 'Prazer!' },
+      prompt: { 'pt-BR': 'O que quer dizer?' },
+      answerIn: 'base',
+      options: [
+        {
+          text: { 'pt-BR': 'Desculpa!', hr: 'Oprosti!' },
+          why: { 'pt-BR': 'Desculpa é “oprosti”. Pense no que se diz ao conhecer alguém.' },
+        },
+        {
+          text: { 'pt-BR': 'A gente se vê!', hr: 'Vidimo se!' },
+          why: { 'pt-BR': 'Isso é “vidimo se”. Os dois acabaram de se conhecer.' },
+        },
+        { text: { 'pt-BR': 'Prazer!', hr: 'Drago mi je!' }, right: true },
+      ],
+      cards: { 'pt-hr': ['Drago mi je'] },
+    },
+    {
+      type: 'line',
+      id: 'me-too',
+      speaker: 'julian',
+      state: 'smiling',
+      text: { hr: 'I meni!', 'pt-BR': 'Prazer também!' },
+    },
+    {
+      type: 'narration',
+      id: 'later',
+      text: { 'pt-BR': 'Mais tarde, os dois se cruzam de novo. Desta vez é a Kat quem puxa conversa, do jeito que se fala em Zagreb.' },
+    },
+    {
+      type: 'choice',
+      id: 'kak-si',
+      speaker: 'kat',
+      text: { hr: 'Bok! Kak si?', 'pt-BR': 'Oi! Como cê tá?' },
+      prompt: { 'pt-BR': 'Ajude o Julian a responder.' },
+      answerIn: 'target',
+      options: [
+        {
+          text: { hr: 'Laku noć!', 'pt-BR': 'Boa noite!' },
+          why: { 'pt-BR': '“Laku noć” é boa noite, para a hora de dormir. A Kat perguntou como ele está.' },
+        },
+        { text: { hr: 'Dobro sam, a ti?', 'pt-BR': 'Estou bem, e você?' }, right: true },
+        {
+          text: { hr: 'Ne znam.', 'pt-BR': 'Não sei.' },
+          why: { 'pt-BR': '“Ne znam” é não sei. A Kat perguntou como ele está.' },
+        },
+      ],
+      cards: { 'pt-hr': ['Kak si?'] },
+    },
+    {
+      type: 'note',
+      id: 'kak',
+      text: { 'pt-BR': 'Em Zagreb, “kako” costuma virar “kak”. “Kak si?” é o “Kako si?” de todo dia, entre amigos.' },
+    },
+  ],
+}

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Notice } from './components/Notice'
 import { RequireUser, useAccountTheme } from './features/auth/RequireUser'
@@ -8,10 +9,16 @@ import { errorText } from './i18n'
 import { AuthPage } from './pages/AuthPage'
 import { EditCardPage, NewCardPage } from './pages/CardPage'
 import { DeckPage } from './pages/DeckPage'
+import { EpisodePage } from './pages/EpisodePage'
 import { HomePage } from './pages/HomePage'
 import { LetterPage } from './pages/LetterPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { StudyPage } from './pages/StudyPage'
+
+// To look at the characters while developing. Left out of the published site.
+const Gallery = import.meta.env.DEV
+  ? lazy(async () => ({ default: (await import('./features/characters/Gallery')).Gallery }))
+  : undefined
 
 export function App() {
   useAccountTheme()
@@ -26,10 +33,12 @@ export function App() {
           <Route path="/baralhos/:deck/fichas/:card" element={<EditCardPage />} />
           <Route path="/fichas/nova" element={<NewCardPage />} />
           <Route path="/za-tebe" element={<LetterPage />} />
+          <Route path="/historia/:episode" element={<EpisodePage />} />
           <Route path="/configuracoes" element={<SettingsPage />} />
           <Route path="/estudar" element={<StudyPage />} />
           <Route path="/estudar/:deck" element={<StudyPage />} />
         </Route>
+        {Gallery && <Route path="/personagens" element={<Suspense><Gallery /></Suspense>} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </CourseProvider>

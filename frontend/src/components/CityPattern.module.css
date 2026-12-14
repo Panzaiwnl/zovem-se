@@ -1,0 +1,5 @@
+.pattern {
+  display: block;
+  background: var(--city);
+  mask: var(--city-pattern) 0 0 / var(--city-pattern-size);
+}

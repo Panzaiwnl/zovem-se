@@ -1,0 +1,22 @@
+.page {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.stage {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 2rem;
+  padding: 3rem 1rem 2rem;
+  border: 2px solid var(--outline);
+  border-radius: 24px;
+  background: var(--city-bg);
+}
+
+.figure {
+  height: 26rem;
+}

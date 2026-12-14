@@ -51,8 +51,8 @@
   margin: 1.5rem 0 0;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 2px solid var(--border);
+  border-radius: 20px;
   background: var(--surface);
   list-style: none;
 }

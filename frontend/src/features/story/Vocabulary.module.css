@@ -1,0 +1,40 @@
+.vocabulary h2 {
+  font-size: 1.25rem;
+}
+
+.vocabulary ul {
+  margin: 0.75rem 0;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  list-style: none;
+}
+
+.vocabulary li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 1rem;
+}
+
+.vocabulary li + li {
+  border-top: 1px solid var(--border);
+}
+
+.vocabulary li p {
+  color: var(--ink-soft);
+}
+
+.vocabulary li .front {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.front small {
+  color: var(--link);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}

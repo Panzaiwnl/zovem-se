@@ -4,8 +4,12 @@ import { fetchDecks } from '../api/decks'
 import { fetchQueue, fetchStats } from '../api/study'
 import { AccountHeader } from '../components/AccountHeader'
 import buttonStyles from '../components/Button.module.css'
+import { CityPattern } from '../components/CityPattern'
+import { Character } from '../features/characters/Character'
+import { speakerOf } from '../features/characters/characters'
 import { CoursePicker } from '../features/courses/CoursePicker'
 import { useCourse } from '../features/courses/CourseProvider'
+import { StoryCard } from '../features/story/StoryCard'
 import { Streak } from '../features/study/Streak'
 import { errorText } from '../i18n'
 import styles from './HomePage.module.css'
@@ -32,16 +36,19 @@ export function HomePage() {
         <CoursePicker />
         <section aria-busy={isSaving || decks.isPending}>
           <div className={styles.title}>
+            <CityPattern className={styles.pattern} />
             <div>
               <h1>{course?.name}</h1>
               <p className={styles.place}>{course?.place}</p>
               <p className={styles.today}>{today.data && (done ? t.todayDone : `${t.today}: ${tasks}`)}</p>
               <Streak stats={stats.data} />
+              <Link to="/estudar" className={`${buttonStyles.button} ${done ? buttonStyles.quiet : buttonStyles.primary}`}>
+                {t.studyAll}
+              </Link>
             </div>
-            <Link to="/estudar" className={`${buttonStyles.button} ${done ? buttonStyles.quiet : buttonStyles.primary}`}>
-              {t.studyAll}
-            </Link>
+            {course && <Character id={speakerOf(course.target_language)} className={styles.character} />}
           </div>
+          <StoryCard />
           {total > 0 && (
             <div className={styles.progress}>
               <progress value={seen} max={total} aria-hidden="true" />

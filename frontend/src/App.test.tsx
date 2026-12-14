@@ -124,7 +124,7 @@ test('the interface follows the language the person speaks', async () => {
   routes['POST /api/auth/login'] = () => fail(401, 'invalid_credentials', 'E-mail ou senha incorretos.')
   open('/cadastrar')
   await userEvent.click(await screen.findByRole('radio', { name: 'Hrvatski' }))
-  expect(screen.getByText('Nauči govoriti kao domaći.')).toBeInTheDocument()
+  expect(screen.getByText('Govori kao domaći.')).toBeInTheDocument()
   expect(screen.getByText('Fala, mermão!')).toHaveAttribute('lang', 'pt-BR')
   expect(document.documentElement.lang).toBe('hr')
 
@@ -293,6 +293,99 @@ test('explains when the server is unreachable and lets the user retry', async ()
   routes = { ...working, 'GET /api/me': () => json(200, me) }
   await userEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
   expect(await screen.findByText('ana@exemplo.com')).toBeInTheDocument()
+})
+
+describe('the story', () => {
+  let sent: { card_id: string; grade: number }[]
+
+  beforeEach(() => {
+    sent = []
+    routes['GET /api/me'] = () => json(200, me)
+    routes['GET /api/decks?course=pt-hr'] = () =>
+      json(200, { decks: [{ id: 'd1', name: 'Cumprimentos', official: true, situation: 'cumprimentos', card_count: 5, seen_count: 3, due_count: 2 }] })
+    routes['GET /api/decks/d1/cards'] = () =>
+      json(200, {
+        id: 'd1',
+        name: 'Cumprimentos',
+        official: true,
+        target_language: 'hr',
+        cards: ['Bok', 'Dobro sam', 'A ti?', 'Kako se zoveš?'].map((front) => card(front)),
+        hidden_count: 0,
+      })
+    routes['POST /api/study/review'] = (init) => {
+      const { reviews } = JSON.parse(String(init?.body))
+      sent.push(...reviews)
+      return json(200, { results: [] })
+    }
+  })
+
+  const next = () => userEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+
+  test('starts at home, teaches, counts for the cards and remembers the place', async () => {
+    open('/')
+    await screen.findByText('Cumprimentos')
+    await userEvent.click(screen.getByRole('link', { name: 'Começar' }))
+    expect(await screen.findByText(/Julian acabou de chegar a Zagreb/)).toBeInTheDocument()
+    await next()
+    await next()
+    expect(screen.getByText('Bok! Kako si?')).toHaveAttribute('lang', 'hr')
+    expect(screen.queryByText('Oi! Como você está?')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Tradução' }))
+    expect(screen.getByText('Oi! Como você está?')).toBeInTheDocument()
+    await next()
+    await next()
+
+    // A wrong answer explains and lets the person try again.
+    expect(screen.queryByRole('button', { name: 'Continuar' })).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Boa noite!' }))
+    expect(screen.getByText('Quase!')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Estou bem, e você?' }))
+    expect(screen.getByText('Isso aí!')).toBeInTheDocument()
+    await waitFor(() => expect(sent.map((r) => [r.card_id, r.grade])).toEqual([['Dobro sam', 1], ['A ti?', 1]]))
+
+    await next()
+    await userEvent.click(screen.getByRole('link', { name: 'Sair da história' }))
+    await userEvent.click(await screen.findByRole('link', { name: 'Continuar' }))
+    expect(await screen.findByText(/“Bok” serve para chegar/)).toBeInTheDocument()
+
+    // The same question again does not count twice.
+    await userEvent.click(screen.getByRole('button', { name: 'Voltar' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Estou bem, e você?' }))
+    await next()
+    await next()
+    await next()
+    await userEvent.click(screen.getByRole('button', { name: 'Zovem se Kat.' }))
+    await waitFor(() => expect(sent).toHaveLength(3))
+    expect(sent[2]).toMatchObject({ card_id: 'Kako se zoveš?', grade: 3 })
+  })
+
+  test('ends with the words of the episode', async () => {
+    localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-01': { step: 'kak' } }))
+    open('/historia/croatia-01')
+    expect(await screen.findByText(/“Kak si\?” é o/)).toBeInTheDocument()
+    await next()
+    expect(screen.getByRole('heading', { name: 'Episódio concluído!' })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'Ouvir: Dobro sam' })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('link', { name: 'Voltar aos baralhos' }))
+    expect(await screen.findByRole('link', { name: 'Ver de novo' })).toBeInTheDocument()
+  })
+
+  test('goes on without the cards', async () => {
+    delete routes['GET /api/decks/d1/cards']
+    localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-01': { step: 'answer-name' } }))
+    open('/historia/croatia-01')
+    await userEvent.click(await screen.findByRole('button', { name: 'Zovem se Kat.' }))
+    await next()
+    expect(screen.getByText('Zovem se Kat. Drago mi je!')).toBeInTheDocument()
+    expect(sent).toEqual([])
+  })
+
+  test('courses without a story go home', async () => {
+    routes['GET /api/me'] = () => json(200, { ...me, settings: { ...me.settings, course_code: 'pt-es' } })
+    open('/historia/croatia-01')
+    expect(await screen.findByText('Gírias porteñas')).toBeInTheDocument()
+    expect(screen.queryByText('Modo História')).not.toBeInTheDocument()
+  })
 })
 
 describe('studying', () => {
