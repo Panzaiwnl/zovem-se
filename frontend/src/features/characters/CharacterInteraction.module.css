@@ -14,12 +14,10 @@
   transition: opacity 160ms ease-out;
 }
 
-/* The new drawings come with their own background: they show as a picture. */
+/* A WebP that plays by itself, cut out like the strips. */
 .picture {
   width: auto;
   max-width: none;
-  border: 2px solid var(--outline);
-  border-radius: 20px;
   object-fit: contain;
 }
 

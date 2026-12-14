@@ -72,7 +72,7 @@ function forMotion(clip: Clip, moves: boolean): Clip {
 }
 
 /**
- * A WebP that plays by itself, on its own background. One that plays once
+ * A WebP that plays by itself, cut out from its background. One that plays once
  * cannot be stopped, so its poster takes its place when its time is up.
  */
 function Picture({ clip, leaving }: { clip: Clip; leaving: boolean }) {

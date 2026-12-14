@@ -4,8 +4,9 @@ import { fetchDecks } from '../api/decks'
 import { fetchQueue, fetchStats } from '../api/study'
 import { AccountHeader } from '../components/AccountHeader'
 import buttonStyles from '../components/Button.module.css'
-import { Duo } from '../features/characters/Character'
+import { Solo } from '../features/characters/Character'
 import { castOf } from '../features/characters/interactions'
+import { useLead } from '../features/characters/useLead'
 import { CoursePicker } from '../features/courses/CoursePicker'
 import { useCourse } from '../features/courses/CourseProvider'
 import { StoryCard } from '../features/story/StoryCard'
@@ -15,6 +16,8 @@ import styles from './HomePage.module.css'
 
 export function HomePage() {
   const { code, course, isSaving, t } = useCourse()
+  // Whoever speaks the language learned waits in the city.
+  const lead = useLead(course?.target_language)
   const decks = useQuery({ queryKey: ['account', 'decks', code], queryFn: () => fetchDecks(code) })
   // The server only knows the new course after saving it.
   const today = useQuery({ queryKey: ['account', 'today', code], queryFn: () => fetchQueue('all'), enabled: !isSaving })
@@ -44,7 +47,7 @@ export function HomePage() {
                 {t.studyAll}
               </Link>
             </div>
-            {course && <Duo cast={castOf(course)} className={styles.character} />}
+            {course && <Solo cast={castOf(course)} who={lead === 'julian' ? 'left' : 'right'} className={styles.character} />}
           </div>
           <StoryCard />
           {total > 0 && (

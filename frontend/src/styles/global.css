@@ -82,12 +82,11 @@
   --city-pattern-size: 32px 32px;
 }
 
-/* There is no photo of Turin yet: a plain background takes its place. */
 [data-city='torino'] {
   --city: #8c2a45;
   --city-second: #c99a2e;
   --city-bg: var(--torino-bg);
-  --city-photo: linear-gradient(180deg, var(--torino-bg), var(--bg));
+  --city-photo: url('../assets/cities/torino.webp');
   /* The arches of its porticoes. */
   --city-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 32V14a16 16 0 0 1 32 0v18h-4V14a12 12 0 0 0-24 0v18z'/%3E%3C/svg%3E");
   --city-pattern-size: 32px 32px;
