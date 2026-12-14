@@ -57,7 +57,7 @@ export function StudyPage() {
           <RestartDialog deck={decks.data?.find((d) => d.id === deck)} onRestart={reload} />
         </div>
 
-        {queue.isPending && <p role="status">{t.loading}</p>}
+        {(queue.isPending || decks.isPending) && <p role="status">{t.loading}</p>}
         {queue.error && (
           <div role="alert" className={styles.error}>
             <p>{errorText(t, queue.error)}</p>
@@ -66,6 +66,7 @@ export function StudyPage() {
         )}
         {queue.data &&
           !queue.error &&
+          !decks.isPending &&
           (queue.data.cards.length > 0 ? (
             <>
               <div className={styles.mode}>
@@ -76,7 +77,7 @@ export function StudyPage() {
                   onChange={setMode}
                 />
               </div>
-              <Session key={`${deck} ${queue.dataUpdatedAt}`} queue={queue.data} mode={mode} onFinish={reload} />
+              <Session key={`${deck} ${queue.dataUpdatedAt}`} queue={queue.data} decks={decks.data} mode={mode} onFinish={reload} />
             </>
           ) : (
             <Done queue={queue.data} onDue={reload} />

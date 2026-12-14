@@ -484,6 +484,18 @@ describe('studying', () => {
       expect(localStorage.getItem('zovemse.mode')).toBe('speak')
     })
 
+    test('cards about letters are always shown', async () => {
+      localStorage.setItem('zovemse.mode', 'speak')
+      routes['GET /api/decks?course=pt-hr'] = () => json(200, { decks: [{ id: 'd0', name: 'Letras', situation: 'alfabeto', official: true, card_count: 1, seen_count: 0, due_count: 0 }] })
+      queue.cards = [{ ...studyCard('Č'), deck_id: 'd0' }, studyCard('Hvala')]
+      open('/estudar')
+      expect(await screen.findByText('Č')).toBeInTheDocument()
+      expect(screen.queryByText('translation of Č')).not.toBeInTheDocument()
+      await userEvent.keyboard(' 3')
+      expect(screen.getByText('translation of Hvala')).toBeInTheDocument()
+      expect(screen.queryByText('Hvala')).not.toBeInTheDocument()
+    })
+
     test('listening shows the phrase when there is no voice', async () => {
       localStorage.setItem('zovemse.mode', 'listen')
       vi.stubGlobal('speechSynthesis', { getVoices: () => [{ lang: 'en-US', name: 'Sam' }], speak: vi.fn(), cancel })

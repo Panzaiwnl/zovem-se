@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
+import type { Deck } from '../../api/decks'
 import type { Grade, StudyQueue } from '../../api/study'
 import { Button } from '../../components/Button'
 import { StudyCard } from '../../components/FlashCard'
@@ -18,16 +19,22 @@ const tones = [styles.again, styles.hard, styles.good, styles.easy]
 
 interface Props {
   queue: StudyQueue
+  /** Undefined while they load. */
+  decks: Deck[] | undefined
   mode: StudyMode
   /** Called once every card is done and every answer is saved. */
   onFinish: () => void
 }
 
-export function Session({ queue, mode, onFinish }: Props) {
+export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
   const t = useTexts()
   const client = useQueryClient()
   const [cards, setCards] = useState<SessionCard[]>(queue.cards)
   const [revealed, setRevealed] = useState(false)
+  const card = cards[0]
+  const deck = decks?.find((d) => d.id === card?.deck_id)
+  // What a letter sounds like cannot be asked the other way around.
+  const mode = deck?.situation === 'alfabeto' ? 'read' : chosenMode
   const region = useRef<HTMLDivElement>(null)
   // Counts the cards shown, because the same one may come twice in a row.
   const [turn, setTurn] = useState(0)
@@ -42,13 +49,12 @@ export function Session({ queue, mode, onFinish }: Props) {
   })
 
   // Another way of studying asks the same card again.
-  const [askedAs, setAskedAs] = useState(mode)
-  if (askedAs !== mode) {
-    setAskedAs(mode)
+  const [askedAs, setAskedAs] = useState(chosenMode)
+  if (askedAs !== chosenMode) {
+    setAskedAs(chosenMode)
     setRevealed(false)
   }
 
-  const card = cards[0]
   // A card that nobody can read aloud is shown instead.
   const isSilent = speaker.last?.card.id === card?.id && speaker.last?.outcome.by === 'nobody'
   const asks = mode === 'listen' && isSilent ? 'read' : mode
@@ -132,7 +138,7 @@ export function Session({ queue, mode, onFinish }: Props) {
         <>
           {/* Focus moves here on every step, so screen readers read the card. */}
           <div ref={region} tabIndex={-1} className={styles.region} onClick={revealed ? undefined : reveal}>
-            <StudyCard card={card} lang={lang} mode={asks} revealed={revealed} onSpeak={() => listen()} />
+            <StudyCard card={card} lang={lang} mode={asks} revealed={revealed} isOwn={deck?.official === false} onSpeak={() => listen()} />
           </div>
           {revealed ? (
             <div className={styles.grades}>

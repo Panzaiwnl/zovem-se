@@ -25,11 +25,13 @@ interface StudyProps extends Props {
   /** What the person sees, or only hears, before the answer. */
   mode: StudyMode
   revealed: boolean
+  /** Written by the person who studies it. */
+  isOwn: boolean
   onSpeak: () => void
 }
 
 /** A card under study: same size on both sides, with the answer on demand. */
-export function StudyCard({ card, lang, mode, revealed, onSpeak }: StudyProps) {
+export function StudyCard({ card, lang, mode, revealed, isOwn, onSpeak }: StudyProps) {
   const t = useTexts()
   const asks = revealed ? 'read' : mode
   return (
@@ -49,7 +51,7 @@ export function StudyCard({ card, lang, mode, revealed, onSpeak }: StudyProps) {
       {revealed && (
         <>
           <CardBack card={card} />
-          {!card.native_reviewed && <p className={styles.unreviewed}>{t.notReviewedShort}</p>}
+          {!isOwn && !card.native_reviewed && <p className={styles.unreviewed}>{t.notReviewedShort}</p>}
         </>
       )}
     </article>

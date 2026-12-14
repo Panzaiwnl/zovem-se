@@ -2,6 +2,7 @@ import { request } from './client'
 
 export interface Card {
   id: string
+  deck_id: string
   front: string
   pronunciation: string
   translation: string
@@ -32,6 +33,8 @@ export interface Deck {
   name: string
   /** False for the cards the user wrote. */
   official: boolean
+  /** What the deck is about. 'alfabeto' explains sounds instead of phrases. */
+  situation: string
   card_count: number
   seen_count: number
   due_count: number
