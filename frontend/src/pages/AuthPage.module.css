@@ -19,12 +19,15 @@
   color: var(--brand-ink);
 }
 
-.pattern {
+/* Printed on the orange, as if with a single ink. */
+.photo {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: #f47d10;
-  opacity: 0.3;
+  background: var(--city-photo) center / cover;
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: soft-light;
+  opacity: 0.75;
 }
 
 .home {

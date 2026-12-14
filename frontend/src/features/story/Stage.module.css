@@ -6,11 +6,12 @@
   grid-template-rows: auto minmax(0, 1fr);
   justify-items: center;
   gap: 1.25rem;
-  height: clamp(23rem, 56dvh, 32rem);
+  --stage-height: clamp(23rem, 56dvh, 32rem);
+  height: var(--stage-height);
   padding: 1rem 1rem 0;
   border: 2px solid var(--outline);
   border-radius: 24px;
-  background: var(--city-bg);
+  background: var(--city-photo) center / cover;
 }
 
 @media (max-width: 599px) {
@@ -20,71 +21,38 @@
   }
 }
 
-.pattern {
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0;
-  height: 40%;
-  opacity: 0.35;
-}
-
-.words,
-.cast {
+.words {
   width: min(100%, 32rem);
 }
 
 /* The tail of the bubble reaches the head of whoever talks. */
-.words [data-speaker='julian'] {
-  --tail: 24%;
+.words[data-speaker='julian'] {
+  --tail: 28%;
 }
 
-.words [data-speaker='kat'] {
-  --tail: 72%;
+.words[data-speaker='kat'] {
+  --tail: 68%;
 }
 
+/* The stage cuts them at the waist: the faces matter most. */
 .cast {
-  position: relative;
+  width: 100%;
+  --drawing-height: max(100%, 15rem);
 }
 
-/* The stage cuts them at the legs: the faces matter most. */
-.julian,
-.kat,
-.duo {
+/* Their own city fills the stage, and the words go under the faces. */
+.scenery {
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding-bottom: 1rem;
+}
+
+.scenery .words {
+  grid-row: 2;
+}
+
+.scenery .cast {
   position: absolute;
-  top: 0;
-  height: max(150%, 22rem);
-}
-
-.julian {
-  left: 2%;
-}
-
-.kat {
-  right: 4%;
-}
-
-.duo {
-  left: 50%;
-  translate: -50%;
-}
-
-.julian,
-.kat {
-  transition:
-    scale 200ms,
-    filter 200ms;
-}
-
-/* Whoever listens steps back a little. */
-.cast[data-speaker='julian'] .kat,
-.cast[data-speaker='kat'] .julian {
-  scale: 0.95;
-  filter: brightness(0.82);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .julian,
-  .kat {
-    transition: none;
-  }
+  z-index: -1;
+  inset: 0;
+  --scenery-height: var(--stage-height);
 }

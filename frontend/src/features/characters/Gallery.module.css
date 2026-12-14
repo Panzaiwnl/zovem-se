@@ -20,3 +20,20 @@
 .figure {
   height: 26rem;
 }
+
+.clips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+  gap: 1rem;
+}
+
+.clips figure {
+  margin: 0;
+}
+
+.clip {
+  height: 13rem;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--city-photo) center / cover;
+}

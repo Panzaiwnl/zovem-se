@@ -1,0 +1,82 @@
+.box {
+  position: relative;
+  display: block;
+}
+
+/* Always the same size and place, whatever they do. */
+.drawing {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: var(--drawing-height, 100%);
+  translate: -50%;
+  background-repeat: no-repeat;
+  transition: opacity 160ms ease-out;
+}
+
+/* The old drawing only goes once the new one is there, so that the city never
+   shows through both. */
+.drawing + .drawing {
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.leaving {
+  opacity: 0;
+  transition-delay: 100ms;
+}
+
+.scenery {
+  width: max(100%, var(--scenery-height, 0px));
+  height: auto;
+}
+
+.once,
+.loop {
+  animation: frames var(--turn) steps(var(--frames), jump-none);
+}
+
+.once {
+  animation-fill-mode: forwards;
+}
+
+.loop {
+  animation-iteration-count: infinite;
+}
+
+/* A quarter of the time moving and the rest still. */
+.calm {
+  animation: calm calc(var(--turn) * 4) steps(var(--frames), jump-none) infinite;
+}
+
+@keyframes frames {
+  from {
+    background-position-x: 0%;
+  }
+
+  to {
+    background-position-x: 100%;
+  }
+}
+
+@keyframes calm {
+  from {
+    background-position-x: 0%;
+  }
+
+  25% {
+    background-position-x: 100%;
+  }
+
+  25.01%,
+  to {
+    background-position-x: 0%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawing {
+    transition: none;
+  }
+}

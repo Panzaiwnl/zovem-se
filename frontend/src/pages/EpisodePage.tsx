@@ -7,16 +7,18 @@ import buttonStyles from '../components/Button.module.css'
 import { Header } from '../components/Header'
 import { Notice } from '../components/Notice'
 import { useMe } from '../features/auth/useAuth'
+import { type InteractionState, julianAndKat } from '../features/characters/interactions'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
+import { useLead } from '../features/characters/useLead'
 import { useCourse, useTexts } from '../features/courses/CourseProvider'
 import { useStoryProgress } from '../features/story/progress'
 import { Question } from '../features/story/Question'
 import { Stage } from '../features/story/Stage'
-import { cardsNamed, gradeOf, inLanguage, isSolved, positionOf, sceneOf, seasonOf } from '../features/story/story'
+import { cardsNamed, cueOf, gradeOf, inLanguage, isSolved, positionOf, seasonOf } from '../features/story/story'
 import type { Episode, Localized, Season } from '../features/story/types'
 import { Vocabulary } from '../features/story/Vocabulary'
 import { useAnswers } from '../features/study/useAnswers'
-import { useSpeaker, useVoiceSettings } from '../features/voice/useVoice'
+import { useSpeaker, useSpeaking, useVoiceSettings } from '../features/voice/useVoice'
 import styles from './EpisodePage.module.css'
 
 export function EpisodePage() {
@@ -52,6 +54,8 @@ function Player({ user, season, episode, course }: { user: string; season: Seaso
   const [translated, setTranslated] = useState(false)
   const voice = useVoiceSettings()
   const speaker = useSpeaker(course.target_language)
+  const speaking = useSpeaking()
+  const lead = useLead(course.target_language)
   const answers = useAnswers(() => {
     for (const key of ['decks', 'today', 'stats']) void client.invalidateQueries({ queryKey: ['account', key] })
   })
@@ -61,6 +65,12 @@ function Player({ user, season, episode, course }: { user: string; season: Seaso
   // Undefined at the end.
   const step = episode.steps[index]
   const waiting = step?.type === 'choice' && !isSolved(step, picked)
+
+  const cue = cueOf(step, picked, index === 0, step && inLanguage(step.text, course.target_language))
+  // At the end the words can be heard, and somebody says them.
+  const heard = !step && speaking ? { id: 'heard', state: julianAndKat.speaking[lead] } : cue
+  const after = cueOf(episode.steps[index + 1], [], false).state
+  const next: InteractionState[] = waiting ? ['high_five', 'encouragement'] : step ? [after] : []
 
   // Focus moves to each new step, so screen readers read it. Not on arrival.
   const scene = useRef<HTMLDivElement>(null)
@@ -118,7 +128,9 @@ function Player({ user, season, episode, course }: { user: string; season: Seaso
 
         <div ref={scene} tabIndex={-1} className={styles.scene}>
           <Stage
-            scene={step ? sceneOf(step, picked) : { together: 'high_five', julian: 'correct', kat: 'correct' }}
+            cue={heard}
+            next={next}
+            speaker={step?.type === 'line' || step?.type === 'choice' ? step.speaker : undefined}
             short={step?.type === 'choice'}
           >
             {step?.type === 'line' || step?.type === 'choice' ? (

@@ -4,13 +4,16 @@ import type { Deck } from '../../api/decks'
 import type { Grade, StudyQueue } from '../../api/study'
 import { Button } from '../../components/Button'
 import { StudyCard } from '../../components/FlashCard'
+import { CharacterInteraction } from '../characters/CharacterInteraction'
+import { useLead } from '../characters/useLead'
 import { useTexts } from '../courses/CourseProvider'
 import { prepare, stopSpeaking } from '../voice/speak'
 import { Switch } from '../voice/Switch'
-import { useSpeaker, useVoiceSettings } from '../voice/useVoice'
+import { useSpeaker, useSpeaking, useVoiceSettings } from '../voice/useVoice'
 import { VoiceNote } from '../voice/VoiceNote'
 import styles from './Session.module.css'
 import { answerFirst, applyResults, readableDelay, type SessionCard } from './cards'
+import { studyCue, studyNext } from './companions'
 import type { StudyMode } from './mode'
 import { useAnswers } from './useAnswers'
 
@@ -38,9 +41,12 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
   const region = useRef<HTMLDivElement>(null)
   // Counts the cards shown, because the same one may come twice in a row.
   const [turn, setTurn] = useState(0)
+  const [lastGrade, setLastGrade] = useState<Grade>()
   const lang = queue.target_language
   const voice = useVoiceSettings()
   const speaker = useSpeaker(lang)
+  const speaking = useSpeaking()
+  const lead = useLead(lang)
 
   const answers = useAnswers((results) => {
     setCards((current) => applyResults(current, results))
@@ -93,6 +99,7 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
     setCards(answerFirst(cards, value))
     setRevealed(false)
     setTurn(turn + 1)
+    setLastGrade(value)
     region.current?.focus()
   }
 
@@ -120,10 +127,17 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
   const fresh = cards.filter((c) => c.new).length
   return (
     <>
-      <p className={styles.counters}>
-        <span>{t.toReview(cards.length - fresh)}</span>
-        <span>{t.newCards(fresh)}</span>
-      </p>
+      <div className={styles.top}>
+        <p className={styles.counters}>
+          <span>{t.toReview(cards.length - fresh)}</span>
+          <span>{t.newCards(fresh)}</span>
+        </p>
+        <CharacterInteraction
+          cue={studyCue({ turn, grade: lastGrade, revealed, speaking, lead })}
+          next={studyNext(lead)}
+          className={styles.companions}
+        />
+      </div>
 
       {answers.status === 'failed' && (
         <div role="alert" className={styles.unsaved}>

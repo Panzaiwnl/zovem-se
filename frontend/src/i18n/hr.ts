@@ -124,7 +124,11 @@ export const hr: Texts = {
   newPerDay: 'Broj novih kartica dnevno',
   newPerDayHelp: 'Ponavljanja se ne ubrajaju.',
   voice: 'Glas',
+  characters: 'Likovi',
+  animate: 'Animiraj Juliana i Kat',
+  animateHelp: 'Vrijedi samo na ovom uređaju. Ako je na njemu uključeno smanjeno kretanje, oboje miruju.',
   content: 'Sadržaj',
+  photos: 'Fotografije (smanjene)',
 
   translation: 'Prijevod',
   onTheStreet: 'Na ulici',
