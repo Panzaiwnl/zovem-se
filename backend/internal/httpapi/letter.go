@@ -39,7 +39,7 @@ var letter = letterResponse{
 		{"Saudade", "saudádži", "Kad mi nedostaješ, a tek smo se vidjeli."},
 		{"Cafuné", "kafuné", "Kad ti prstima nježno prolazim kroz kosu."},
 		{"Xodó", "šodó", "Netko tko ti je posebno drag. Meni si to ti."},
-		{"Fica comigo", "fíka komígu", "Ostani sa mnom."},
+		{"Partiu?", "parčíu", "Idemo? S tobom bilo kamo."},
 	},
 	Closing:   "Drago mi je što si tu.",
 	Signature: "Pedro",
