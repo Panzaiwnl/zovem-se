@@ -22,6 +22,11 @@ export function Vocabulary({ cards, lang }: { cards: Card[]; lang: string }) {
                 <span lang={lang}>{card.front}</span> <small>{card.pronunciation}</small>
               </p>
               <p>{card.translation}</p>
+              {card.street_equivalent && (
+                <p>
+                  {t.onTheStreet} <strong>{card.street_equivalent}</strong>
+                </p>
+              )}
             </div>
             <SpeakButton phrase={card.front} onClick={() => void speaker.read(card, voice.rate)} />
           </li>
