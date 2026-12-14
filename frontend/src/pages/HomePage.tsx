@@ -5,7 +5,6 @@ import { fetchQueue, fetchStats } from '../api/study'
 import { AccountHeader } from '../components/AccountHeader'
 import buttonStyles from '../components/Button.module.css'
 import { Solo } from '../features/characters/Character'
-import { castOf } from '../features/characters/interactions'
 import { useLead } from '../features/characters/useLead'
 import { CoursePicker } from '../features/courses/CoursePicker'
 import { useCourse } from '../features/courses/CourseProvider'
@@ -47,7 +46,7 @@ export function HomePage() {
                 {t.studyAll}
               </Link>
             </div>
-            {course && <Solo cast={castOf(course)} who={lead === 'julian' ? 'left' : 'right'} className={styles.character} />}
+            {course && <Solo id={lead} className={styles.character} />}
           </div>
           <StoryCard />
           {total > 0 && (

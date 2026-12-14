@@ -1,4 +1,5 @@
 import styles from './Character.module.css'
+import type { CharacterId } from './characters'
 import { type Cast, clipOf, julianAndKat } from './interactions'
 
 interface Props {
@@ -20,20 +21,19 @@ export function Duo({ cast = julianAndKat, state = 'idle', className = '' }: Pro
   )
 }
 
-/**
- * One of the two alone: Julian is always on the left of the drawings, Kat or
- * Maggie on the right, so half of the drawing is enough.
- */
-export function Solo({ cast = julianAndKat, who, className = '' }: Omit<Props, 'state'> & { who: 'left' | 'right' }) {
-  const clip = clipOf(cast, 'idle')
-  const image = clip.poster ?? clip.image
+/** Each one alone, drawn for it: on the home page and at the door. */
+const alone: Record<CharacterId, { image: string; width: number; height: number }> = {
+  julian: { image: '/characters/solo/julian.webp', width: 651, height: 900 },
+  kat: { image: '/characters/solo/kat.webp', width: 689, height: 900 },
+  maggie: { image: '/characters/solo/maggie.webp', width: 697, height: 900 },
+}
+
+/** Whoever speaks the language learned, alone. */
+export function Solo({ id, className = '' }: { id: CharacterId; className?: string }) {
+  const { image, width, height } = alone[id]
   return (
-    <span
-      className={`${styles.figure} ${styles.solo} ${className}`}
-      style={{ aspectRatio: `${clip.width / 2} / ${clip.height}` }}
-      data-who={who}
-    >
-      <img src={image} width={clip.width} height={clip.height} alt="" className={styles.body} />
+    <span className={`${styles.figure} ${className}`} style={{ aspectRatio: `${width} / ${height}` }}>
+      <img src={image} width={width} height={height} alt="" className={styles.body} />
     </span>
   )
 }

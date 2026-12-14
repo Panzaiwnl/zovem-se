@@ -49,12 +49,3 @@
     animation: none;
   }
 }
-
-/* Half of the drawing of the two. */
-.solo {
-  overflow: hidden;
-}
-
-.solo[data-who='right'] .body {
-  translate: -50%;
-}

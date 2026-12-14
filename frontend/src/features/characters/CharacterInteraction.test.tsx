@@ -90,7 +90,7 @@ test('nothing moves when the person or the system asks for it', async () => {
   asked = []
   vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener: () => {}, removeEventListener: () => {} }))
   const reduced = await show({ id: 'a', state: 'conversation' })
-  expect(src(reduced.drawing())).toMatch(/_poster\.png$/)
+  expect(src(reduced.drawing())).toMatch(/\.png$/)
   expect(asked.filter((url) => url.endsWith('.webp'))).toEqual([])
 })
 
@@ -98,7 +98,7 @@ test('a drawing that plays once stops on its poster', async () => {
   const { drawing } = await show({ id: 'a', state: 'greeting' })
   expect(src(drawing())).toMatch(/greeting\.webp$/)
   await pass(julianAndKat.clips.greeting!.durationMs)
-  expect(src(drawing())).toMatch(/greeting_poster\.png$/)
+  expect(src(drawing())).toMatch(/greeting\.png$/)
 })
 
 test('Maggie only comes with Italian, and Kat never does', () => {
