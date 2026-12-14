@@ -112,6 +112,7 @@ test('visitors choose what to learn and sign up for that course', async () => {
 
   await fillAndSubmit('Criar conta')
   expect(await screen.findByText('Gírias porteñas')).toBeInTheDocument()
+  expect(document.querySelector('main img')).toHaveAttribute('src', expect.stringContaining('julian'))
   expect(sentTo('/api/auth/signup')).toEqual({ email: 'ana@exemplo.com', password: 'senha-segura', course: 'pt-es' })
   expect(document.documentElement.dataset.theme).toBe('dark')
 
@@ -194,6 +195,8 @@ test('one account gets a letter after logging in', async () => {
   expect(screen.getByRole('button', { name: 'Odjava' })).toBeInTheDocument()
   expect(screen.queryByRole('radio', { name: 'Português' })).not.toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Za tebe' })).toBeInTheDocument()
+  // Kat is her main character, even though Portuguese is Julian's.
+  expect(document.querySelector('main img')).toHaveAttribute('src', expect.stringContaining('kat'))
 })
 
 test('swear words stay hidden until the user asks for them', async () => {

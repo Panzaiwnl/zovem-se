@@ -1,4 +1,5 @@
-import type { CharacterId, CharacterState } from '../characters/characters'
+import type { CharacterId } from '../characters/characters'
+import type { InteractionState } from '../characters/interactions'
 
 /** A text in each language that needs it, by language tag. */
 export type Localized = Partial<Record<'hr' | 'pt-BR' | 'es-AR', string>>
@@ -6,6 +7,8 @@ export type Localized = Partial<Record<'hr' | 'pt-BR' | 'es-AR', string>>
 interface Base {
   /** Unique in the episode. Saved as the place where the person stopped. */
   id: string
+  /** What the characters do here, when it is not the usual for the step. */
+  interaction?: InteractionState
 }
 
 /** The narrator, in the language of whoever studies. */
@@ -23,7 +26,6 @@ export interface Note extends Base {
 export interface Line extends Base {
   type: 'line'
   speaker: CharacterId
-  state: CharacterState
   /** One language is learned and another one translates, in either direction. */
   text: Localized
 }

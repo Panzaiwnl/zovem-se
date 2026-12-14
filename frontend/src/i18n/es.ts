@@ -117,7 +117,11 @@ export const es: Texts = {
   newPerDay: 'Tarjetas nuevas por día',
   newPerDayHelp: 'Los repasos no entran en esa cuenta.',
   voice: 'Voz',
+  characters: 'Personajes',
+  animate: 'Animar a Julian y a Kat',
+  animateHelp: 'Vale solo en este dispositivo. Si está configurado para reducir el movimiento, los dos quedan quietos.',
   content: 'Contenido',
+  photos: 'Fotos (redimensionadas)',
 
   translation: 'Traducción',
   onTheStreet: 'En la calle',

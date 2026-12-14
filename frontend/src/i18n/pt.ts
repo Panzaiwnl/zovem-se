@@ -118,7 +118,11 @@ export const pt = {
   newPerDay: 'Fichas novas por dia',
   newPerDayHelp: 'As revisões não entram nessa conta.',
   voice: 'Voz',
+  characters: 'Personagens',
+  animate: 'Animar o Julian e a Kat',
+  animateHelp: 'Vale só neste aparelho. Se ele estiver configurado para reduzir movimento, os dois ficam parados.',
   content: 'Conteúdo',
+  photos: 'Fotos (redimensionadas)',
 
   translation: 'Tradução',
   onTheStreet: 'Na rua',

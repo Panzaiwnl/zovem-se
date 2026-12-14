@@ -3,6 +3,8 @@ import type { Theme } from '../api/me'
 import { AccountHeader } from '../components/AccountHeader'
 import { Choices } from '../components/Choices'
 import { useMe, useSaveSettings } from '../features/auth/useAuth'
+import { useMotionSetting } from '../features/characters/motion'
+import { cityPhotos } from '../features/courses/city'
 import { useTexts } from '../features/courses/CourseProvider'
 import { Switch } from '../features/voice/Switch'
 import { useVoiceSettings } from '../features/voice/useVoice'
@@ -18,6 +20,7 @@ export function SettingsPage() {
   const { data: me } = useMe()
   const save = useSaveSettings()
   const voice = useVoiceSettings()
+  const [moves, setMoves] = useMotionSetting()
   if (!me) return null
 
   // What was just chosen shows up before the server answers.
@@ -54,12 +57,30 @@ export function SettingsPage() {
             <Switch label={t.slow} checked={voice.slow} onChange={voice.setSlow} />
           </section>
           <section>
+            <h2>{t.characters}</h2>
+            <Switch label={t.animate} checked={moves} onChange={setMoves} />
+            <p className={styles.hint}>{t.animateHelp}</p>
+          </section>
+          <section>
             <h2>{t.content}</h2>
             <Switch
               label={t.showProfanity}
               checked={settings.show_profanity}
               onChange={(show_profanity) => save.mutate({ show_profanity })}
             />
+          </section>
+          <section>
+            <h2>{t.photos}</h2>
+            <ul className={styles.credits}>
+              {cityPhotos.map((photo) => (
+                <li key={photo.source}>
+                  <a href={photo.source} target="_blank" rel="noreferrer">
+                    {photo.place}
+                  </a>
+                  : {photo.author}, {photo.license}
+                </li>
+              ))}
+            </ul>
           </section>
         </div>
 

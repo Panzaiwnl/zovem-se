@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import type { Card } from '../../api/decks'
 import { type Me, patchSettings, type Settings } from '../../api/me'
 import { useMe } from '../auth/useAuth'
-import { type Outcome, speak, stopSpeaking } from './speak'
+import { isSpeaking, onSpeaking, type Outcome, speak, stopSpeaking } from './speak'
 
 const slowRate = 0.7
 
@@ -32,6 +32,9 @@ export function useVoiceSettings() {
     },
   }
 }
+
+/** Whether a voice is being heard, from its start to its end. */
+export const useSpeaking = () => useSyncExternalStore(onSpeaking, isSpeaking)
 
 /** Reads cards aloud and stops when the page is left. */
 export function useSpeaker(lang: string) {

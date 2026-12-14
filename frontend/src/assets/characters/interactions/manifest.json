@@ -1,0 +1,92 @@
+{
+  "idle": {
+    "src": "idle.webp",
+    "description": "Espera e piscadas",
+    "frames": 24,
+    "durationMs": 1320,
+    "width": 540,
+    "height": 370,
+    "repeatRecommended": true
+  },
+  "greeting": {
+    "src": "greeting.webp",
+    "description": "Cumprimento",
+    "frames": 21,
+    "durationMs": 1320,
+    "width": 540,
+    "height": 370,
+    "repeatRecommended": false
+  },
+  "high_five": {
+    "src": "high_five.webp",
+    "description": "Comemoração de acerto",
+    "frames": 21,
+    "durationMs": 1320,
+    "width": 540,
+    "height": 370,
+    "repeatRecommended": false
+  },
+  "julian_talking": {
+    "src": "julian_talking.webp",
+    "description": "Julian fala",
+    "frames": 24,
+    "durationMs": 1320,
+    "width": 540,
+    "height": 370,
+    "repeatRecommended": true
+  },
+  "kat_listening": {
+    "src": "kat_listening.webp",
+    "description": "Kat escuta Julian",
+    "frames": 24,
+    "durationMs": 1320,
+    "width": 540,
+    "height": 370,
+    "repeatRecommended": true
+  },
+  "conversation": {
+    "src": "conversation.webp",
+    "description": "Conversa alternada",
+    "frames": 24,
+    "durationMs": 1320,
+    "width": 540,
+    "height": 370,
+    "repeatRecommended": true
+  },
+  "explaining": {
+    "src": "explaining.webp",
+    "description": "Explicação com gestos",
+    "frames": 17,
+    "durationMs": 1080,
+    "width": 540,
+    "height": 370,
+    "repeatRecommended": false
+  },
+  "thinking": {
+    "src": "thinking.webp",
+    "description": "Reflexão",
+    "frames": 21,
+    "durationMs": 1080,
+    "width": 540,
+    "height": 370,
+    "repeatRecommended": false
+  },
+  "encouragement": {
+    "src": "encouragement.webp",
+    "description": "Incentivo e gestos positivos",
+    "frames": 21,
+    "durationMs": 1080,
+    "width": 540,
+    "height": 370,
+    "repeatRecommended": false
+  },
+  "zagreb_conversation": {
+    "src": "zagreb_conversation.webp",
+    "description": "Conversa em Zagreb",
+    "frames": 24,
+    "durationMs": 880,
+    "width": 460,
+    "height": 460,
+    "repeatRecommended": true
+  }
+}

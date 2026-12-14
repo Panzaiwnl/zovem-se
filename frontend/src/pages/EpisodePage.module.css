@@ -29,11 +29,11 @@
   border: 0;
   border-radius: 4px;
   appearance: none;
-  background: var(--border);
+  background: var(--track);
 }
 
 .heading progress::-webkit-progress-bar {
-  background: var(--border);
+  background: var(--track);
 }
 
 .heading progress::-webkit-progress-value {

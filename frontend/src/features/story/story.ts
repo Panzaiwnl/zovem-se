@@ -1,6 +1,6 @@
 import type { Card } from '../../api/decks'
 import type { Grade } from '../../api/study'
-import type { CharacterState } from '../characters/characters'
+import { clipOf, type Cue, julianAndKat, sayingMs } from '../characters/interactions'
 import { croatia } from './content/croatia'
 import type { Choice, Episode, Localized, Season, Step } from './types'
 
@@ -19,30 +19,25 @@ export const isSolved = (choice: Choice, picked: number[]) => picked.some((i) =>
 /** What the first try is worth for the cards: good or wrong. */
 export const gradeOf = (choice: Choice, firstPick: number): Grade => (choice.options[firstPick]?.right ? 3 : 1)
 
-export interface Scene {
-  /** Set when both are in the same drawing. */
-  together?: CharacterState
-  julian: CharacterState
-  kat: CharacterState
-  speaker?: 'julian' | 'kat'
-}
-
-/** How the two look at each moment. Whoever is not talking listens. */
-export function sceneOf(step: Step, picked: number[]): Scene {
+/** What the characters do at each moment. Without a step, the episode is over. */
+export function cueOf(step: Step | undefined, picked: number[], isFirst: boolean, text = ''): Cue {
+  const id = `${step?.id} ${picked.length}`
+  if (!step) return { id, state: 'high_five', rest: 'idle' }
+  if (step.interaction) return { id, state: step.interaction }
   switch (step.type) {
     case 'narration':
+      return isFirst ? { id, state: 'greeting', rest: 'idle' } : { id, state: 'idle' }
     case 'note':
-      return { julian: 'idle', kat: 'idle' }
-    case 'line':
-      return {
-        speaker: step.speaker,
-        julian: step.speaker === 'julian' ? step.state : 'listening',
-        kat: step.speaker === 'kat' ? step.state : 'listening',
-      }
+      return { id, state: 'explaining' }
+    case 'line': {
+      const state = step.speaker === 'julian' ? 'julian_talking' : 'conversation'
+      const ms = sayingMs(clipOf(julianAndKat, state), text)
+      return { id, state, ms, rest: step.speaker === 'julian' ? 'kat_listening' : 'idle' }
+    }
     case 'choice':
-      if (isSolved(step, picked)) return { together: 'high_five', julian: 'correct', kat: 'correct' }
-      if (picked.length > 0) return { julian: 'incorrect', kat: 'incorrect' }
-      return { julian: 'thinking', kat: 'thinking' }
+      if (isSolved(step, picked)) return { id, state: 'high_five', rest: 'idle' }
+      if (picked.length > 0) return { id, state: 'encouragement', rest: 'thinking' }
+      return { id, state: 'thinking' }
   }
 }
 

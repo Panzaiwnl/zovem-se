@@ -1,32 +1,28 @@
 import type { ReactNode } from 'react'
-import { CityPattern } from '../../components/CityPattern'
-import { Character, Duo } from '../characters/Character'
+import type { CharacterId } from '../characters/characters'
+import { CharacterInteraction } from '../characters/CharacterInteraction'
+import { clipOf, type Cue, type InteractionState, julianAndKat } from '../characters/interactions'
 import styles from './Stage.module.css'
-import type { Scene } from './story'
 
 interface Props {
-  scene: Scene
+  cue: Cue
+  /** What may come next. */
+  next: InteractionState[]
+  speaker?: CharacterId
   /** Leaves room for what comes below on small screens. */
   short?: boolean
   children: ReactNode
 }
 
 /** The city with Julian on the left and Kat on the right, under what is said. */
-export function Stage({ scene, short = false, children }: Props) {
+export function Stage({ cue, next, speaker, short = false, children }: Props) {
+  const { scenery } = clipOf(julianAndKat, cue.state)
   return (
-    <div className={`${styles.stage} ${short ? styles.short : ''}`}>
-      <CityPattern className={styles.pattern} />
-      <div className={styles.words}>{children}</div>
-      <div className={styles.cast} data-speaker={scene.speaker}>
-        {scene.together ? (
-          <Duo state={scene.together} className={styles.duo} />
-        ) : (
-          <>
-            <Character id="julian" state={scene.julian} className={styles.julian} />
-            <Character id="kat" state={scene.kat} className={styles.kat} />
-          </>
-        )}
+    <div className={`${styles.stage} ${short ? styles.short : ''} ${scenery ? styles.scenery : ''}`}>
+      <div className={styles.words} data-speaker={speaker}>
+        {children}
       </div>
+      <CharacterInteraction cue={cue} next={next} className={styles.cast} />
     </div>
   )
 }

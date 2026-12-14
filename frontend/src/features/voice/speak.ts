@@ -15,6 +15,24 @@ export type Outcome =
 let audio: HTMLAudioElement | undefined
 let current: AbortController | undefined
 
+let speaking = false
+const listeners = new Set<() => void>()
+
+function setSpeaking(next: boolean) {
+  if (next === speaking) return
+  speaking = next
+  for (const listener of listeners) listener()
+}
+
+/** Whether something is being heard right now. */
+export const isSpeaking = () => speaking
+
+/** Calls back when a voice starts and when it ends, for any reason. */
+export function onSpeaking(listener: () => void) {
+  listeners.add(listener)
+  return () => void listeners.delete(listener)
+}
+
 /** Languages the server said it cannot read. Asked again on the next visit. */
 const withoutServerVoice = new Set<string>()
 
@@ -51,6 +69,7 @@ export function stopSpeaking() {
   current?.abort()
   audio?.pause()
   window.speechSynthesis?.cancel()
+  setSpeaking(false)
 }
 
 /** Reads the front of a card. Resolves to undefined if stopped before that. */
@@ -66,7 +85,7 @@ export async function speak(card: Card, lang: string, rate: number): Promise<Out
       const speech = await fetchSpeech(card.id, rate, signal)
       const own = speech.recorded ? pickVoice(await browserVoices(), lang) : undefined
       if (signal.aborted) return undefined
-      return own ? readWith(own, card, rate) : await play(speech, signal)
+      return own ? readWith(own, card, rate, signal) : await play(speech, signal)
     } catch (error) {
       if (signal.aborted) return undefined
       if (error instanceof ApiError && error.code === 'tts_unavailable') withoutServerVoice.add(lang)
@@ -75,14 +94,19 @@ export async function speak(card: Card, lang: string, rate: number): Promise<Out
 
   const voice = pickVoice(await browserVoices(), lang)
   if (signal.aborted) return undefined
-  return voice ? readWith(voice, card, rate) : { by: 'nobody' }
+  return voice ? readWith(voice, card, rate, signal) : { by: 'nobody' }
 }
 
-function readWith(voice: SpeechSynthesisVoice, card: Card, rate: number): Outcome {
+function readWith(voice: SpeechSynthesisVoice, card: Card, rate: number, signal: AbortSignal): Outcome {
   const utterance = new SpeechSynthesisUtterance(card.speak_text ?? card.front)
   utterance.voice = voice
   utterance.lang = voice.lang
   utterance.rate = rate
+  // One that was stopped may still report its end, after the next one started.
+  const report = (now: boolean) => () => !signal.aborted && setSpeaking(now)
+  utterance.onstart = report(true)
+  utterance.onend = report(false)
+  utterance.onerror = report(false)
   window.speechSynthesis.speak(utterance)
   return { by: 'browser', voice: voice.name }
 }
@@ -100,8 +124,10 @@ async function play({ sound, playbackRate }: Speech, signal: AbortSignal): Promi
   // Changing the source resets the speed to the default one.
   audio.defaultPlaybackRate = playbackRate
   audio.playbackRate = playbackRate
+  audio.onended = audio.onerror = () => !signal.aborted && setSpeaking(false)
   try {
     await audio.play()
+    if (!signal.aborted) setSpeaking(!audio.ended)
     return { by: 'server' }
   } catch (error) {
     if (signal.aborted) return undefined

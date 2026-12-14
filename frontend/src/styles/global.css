@@ -11,7 +11,13 @@
 
   /* Text */
   --ink: #202322;
-  --ink-soft: #5b605d;
+  --ink-soft: #4d5250;
+
+  /* How much of the city shows behind the pages. */
+  --photo-strength: 0.2;
+
+  /* The empty part of a progress bar, seen over the photo. */
+  --track: #fff;
 
   /* Brand. The green of the logo is #008f83; a shade darker holds white text. */
   --brand: #ff902b;
@@ -49,6 +55,7 @@
   --city: #d63240;
   --city-second: #244a88;
   --city-bg: var(--zagreb-bg);
+  --city-photo: url('../assets/cities/zagreb.webp');
   /* The checkerboard. */
   --city-pattern: repeating-conic-gradient(#000 0 25%, transparent 0 50%);
   --city-pattern-size: 32px 32px;
@@ -58,6 +65,7 @@
   --city: #008f83;
   --city-second: #f4c842;
   --city-bg: var(--rio-bg);
+  --city-photo: url('../assets/cities/rio.webp');
   /* The waves of the Copacabana sidewalk. */
   --city-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 32'%3E%3Cpath d='M0 8C16 8 16 24 32 24S48 8 64 8v12C48 20 48 36 32 36S16 20 0 20z'/%3E%3Cpath d='M0-24C16-24 16-8 32-8S48-24 64-24v12C48-12 48 4 32 4S16-12 0-12z'/%3E%3C/svg%3E");
   --city-pattern-size: 64px 32px;
@@ -67,6 +75,7 @@
   --city: #429bd4;
   --city-second: #234b72;
   --city-bg: var(--buenos-aires-bg);
+  --city-photo: url('../assets/cities/buenos-aires.webp');
   /* The stripes of the flag and of the football shirts. */
   --city-pattern: repeating-linear-gradient(90deg, #000 0 16px, transparent 0 32px);
   --city-pattern-size: 32px 32px;
@@ -94,6 +103,8 @@
   --tag-orange-ink: #ffcb94;
   --tag-green: #143d39;
   --tag-green-ink: #a5e6de;
+  --photo-strength: 0.24;
+  --track: #4a5451;
   --zagreb-bg: #3a2324;
   --rio-bg: #173430;
   --buenos-aires-bg: #1a313f;
@@ -121,6 +132,8 @@
     --tag-orange-ink: #ffcb94;
     --tag-green: #143d39;
     --tag-green-ink: #a5e6de;
+    --photo-strength: 0.24;
+    --track: #4a5451;
     --zagreb-bg: #3a2324;
     --rio-bg: #173430;
     --buenos-aires-bg: #1a313f;
@@ -141,6 +154,17 @@ body {
   font: 400 1rem/1.5 var(--font-ui);
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
+}
+
+/* The city of the course, far behind everything and still while scrolling. */
+body::before {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: var(--city-photo) center / cover;
+  opacity: var(--photo-strength);
+  pointer-events: none;
 }
 
 h1,

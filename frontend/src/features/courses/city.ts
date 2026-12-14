@@ -6,3 +6,26 @@ export function cityOf(language: string | undefined): City {
   if (language?.startsWith('es')) return 'buenos-aires'
   return 'zagreb'
 }
+
+/** Who took the photos behind the pages. Their licenses ask for the credit. */
+export const cityPhotos = [
+  {
+    place: 'Rio de Janeiro',
+    author: 'Wilfredo Rodríguez',
+    license: 'CC0',
+    source: 'https://commons.wikimedia.org/wiki/File:Rio_de_Janeiro_skyline_and_Sugarloaf_Mountain_at_sunset,_Brazil_2.jpg',
+  },
+  {
+    place: 'Zagreb',
+    author: 'Nikolai Karaneschev',
+    license: 'CC BY 3.0',
+    source:
+      'https://commons.wikimedia.org/wiki/File:Zagreb_2015_-_Zagreba%C4%8Dka_katedrala_-_pogled_s_Gornjeg_Grada_(Zagreb_Cathedral_-_view_from_Upper_Town)_-_panoramio.jpg',
+  },
+  {
+    place: 'Buenos Aires',
+    author: 'Enrico Fantoni, Gobierno de la Ciudad de Buenos Aires',
+    license: 'CC BY 2.5 AR',
+    source: 'https://commons.wikimedia.org/wiki/File:20181210_OBELISCO_VISTA_IMG_6525.jpg',
+  },
+]

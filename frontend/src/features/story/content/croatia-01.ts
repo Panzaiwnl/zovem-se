@@ -24,14 +24,12 @@ export const firstMeeting: Episode = {
       type: 'line',
       id: 'hello',
       speaker: 'julian',
-      state: 'greeting',
       text: { hr: 'Bok! Kako si?', 'pt-BR': 'Oi! Como você está?' },
     },
     {
       type: 'line',
       id: 'fine',
       speaker: 'kat',
-      state: 'talking',
       text: { hr: 'Bok! Dobro sam, a ti?', 'pt-BR': 'Oi! Estou bem, e você?' },
     },
     {
@@ -63,7 +61,6 @@ export const firstMeeting: Episode = {
       type: 'line',
       id: 'name',
       speaker: 'julian',
-      state: 'talking',
       text: { hr: 'Super! Zovem se Julian. Kako se zoveš?', 'pt-BR': 'Ótimo! Me chamo Julian. Como você se chama?' },
     },
     {
@@ -90,7 +87,6 @@ export const firstMeeting: Episode = {
       type: 'line',
       id: 'kat',
       speaker: 'kat',
-      state: 'smiling',
       text: { hr: 'Zovem se Kat. Drago mi je!', 'pt-BR': 'Me chamo Kat. Prazer!' },
     },
     {
@@ -117,12 +113,12 @@ export const firstMeeting: Episode = {
       type: 'line',
       id: 'me-too',
       speaker: 'julian',
-      state: 'smiling',
       text: { hr: 'I meni!', 'pt-BR': 'Prazer também!' },
     },
     {
       type: 'narration',
       id: 'later',
+      interaction: 'zagreb_conversation',
       text: { 'pt-BR': 'Mais tarde, os dois se cruzam de novo. Desta vez é a Kat quem puxa conversa, do jeito que se fala em Zagreb.' },
     },
     {

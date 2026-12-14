@@ -1,7 +1,46 @@
+.top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 3.25rem;
+}
+
+/* Julian and Kat look over the top of the card. */
+.companions {
+  flex: none;
+  width: 7.5rem;
+  height: 100%;
+  margin-right: 0.75rem;
+  overflow: hidden;
+  --drawing-height: 5rem;
+}
+
+/* With room at the side, they get a window to the city next to the card. */
+@media (min-width: 68rem) {
+  .top {
+    height: auto;
+    padding: 0.75rem 0;
+  }
+
+  .companions {
+    position: absolute;
+    top: 100%;
+    left: calc(100% + 2rem);
+    width: 14rem;
+    height: 10rem;
+    margin: 0;
+    border: 2px solid var(--outline);
+    border-radius: 20px;
+    background: var(--city-photo) center / cover;
+    --drawing-height: 10rem;
+  }
+}
+
 .counters {
   display: flex;
-  gap: 1.25rem;
-  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
   color: var(--ink-soft);
 }
 

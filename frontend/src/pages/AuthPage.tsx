@@ -1,7 +1,6 @@
 import { type FormEvent, useId, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { Button } from '../components/Button'
-import { CityPattern } from '../components/CityPattern'
 import { Logo } from '../components/Logo'
 import { useEnter, useMe } from '../features/auth/useAuth'
 import { Duo } from '../features/characters/Character'
@@ -34,7 +33,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   return (
     <div className={styles.page}>
       <aside className={styles.brand}>
-        <CityPattern className={styles.pattern} />
+        <span className={styles.photo} aria-hidden="true" />
         <Link to="/" className={styles.home}>
           <Logo onBrand />
         </Link>

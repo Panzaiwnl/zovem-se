@@ -7,6 +7,7 @@ import { AccountHeader } from '../components/AccountHeader'
 import { Button } from '../components/Button'
 import buttonStyles from '../components/Button.module.css'
 import { Choices } from '../components/Choices'
+import { CharacterInteraction } from '../features/characters/CharacterInteraction'
 import { useCourse, useTexts } from '../features/courses/CourseProvider'
 import { studyModes, useStudyMode } from '../features/study/mode'
 import { RestartDialog } from '../features/study/RestartDialog'
@@ -102,6 +103,7 @@ function Done({ queue, onDue }: { queue: StudyQueue; onDue: () => void }) {
 
   return (
     <section className={styles.done}>
+      <CharacterInteraction cue={{ id: 'done', state: 'high_five', rest: 'idle' }} className={styles.companions} />
       <h1>{t.doneTitle}</h1>
       <Streak stats={stats} />
       {stats && stats.answers_today > 0 && <p>{t.daySummary(stats.answers_today, stats.right_today)}</p>}

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import ptHr from '../../../../backend/db/content/pt-hr.txt?raw'
-import { gradeOf, isSolved, positionOf, sceneOf, seasons } from './story'
+import { cueOf, gradeOf, isSolved, positionOf, seasons } from './story'
 import type { Choice, Localized } from './types'
 
 /** The decks of each course with a story, as the server imports them. */
@@ -61,14 +61,18 @@ test('only a right first try is worth a good grade', () => {
   expect(isSolved(choice, [0, 1])).toBe(true)
 })
 
-test('whoever is not talking listens, and both celebrate', () => {
-  expect(sceneOf({ type: 'line', id: 'l', speaker: 'julian', state: 'greeting', text: {} }, [])).toEqual({
-    speaker: 'julian',
-    julian: 'greeting',
-    kat: 'listening',
-  })
-  expect(sceneOf(choice, [0]).julian).toBe('incorrect')
-  expect(sceneOf(choice, [0, 1]).together).toBe('high_five')
+test('the characters follow each moment of the story', () => {
+  const says = (speaker: 'julian' | 'kat') => cueOf({ type: 'line', id: 'l', speaker, text: {} }, [], false, 'Bok! Kako si?')
+  expect(says('julian')).toMatchObject({ state: 'julian_talking', rest: 'kat_listening' })
+  expect(says('kat')).toMatchObject({ state: 'conversation', rest: 'idle' })
+  expect(cueOf({ type: 'narration', id: 'n', text: {} }, [], true)).toMatchObject({ state: 'greeting', rest: 'idle' })
+  expect(cueOf({ type: 'narration', id: 'n', text: {} }, [], false).state).toBe('idle')
+  expect(cueOf({ type: 'narration', id: 'n', text: {}, interaction: 'zagreb_conversation' }, [], false).state).toBe('zagreb_conversation')
+  expect(cueOf({ type: 'note', id: 'n', text: {} }, [], false).state).toBe('explaining')
+  expect(cueOf(choice, [], false).state).toBe('thinking')
+  expect(cueOf(choice, [0], false)).toMatchObject({ state: 'encouragement', rest: 'thinking' })
+  expect(cueOf(choice, [0, 1], false)).toMatchObject({ state: 'high_five', rest: 'idle' })
+  expect(cueOf(undefined, [], false).state).toBe('high_five')
 })
 
 test('a step that no longer exists starts the episode over', () => {
