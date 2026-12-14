@@ -1,0 +1,368 @@
+.page {
+  --side: max(1.25rem, calc((100% - 66rem) / 2));
+  background: var(--surface);
+}
+
+.login {
+  padding: 10px 2px;
+}
+
+/* The orange of the brand, with the city printed on it as if with a single ink. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 2px solid var(--outline);
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+.photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--city-photo) center / cover;
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: soft-light;
+  opacity: 0.75;
+}
+
+.hero :focus-visible {
+  outline-color: var(--brand-ink);
+}
+
+.inside {
+  display: grid;
+  gap: 1.75rem;
+  padding: 2rem var(--side) 0;
+}
+
+.pitch {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.pitch h1,
+.pitch h2 {
+  max-width: 13em;
+  font-size: clamp(2.125rem, 5.2vw, 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.pitch p {
+  max-width: 28em;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.join {
+  min-height: 52px;
+  padding: 0 1.75rem;
+  font-size: 1.0625rem;
+}
+
+/* The drawing is cut by the bottom of the orange. */
+.stage {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 1.25rem;
+  height: 25rem;
+}
+
+.says {
+  position: relative;
+  width: min(100%, 24rem);
+}
+
+/* Straight down, to who is under the bubble. */
+.says figure {
+  --tail: calc(50% - 10px);
+  padding-right: 3.75rem;
+}
+
+.says button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.speaker {
+  height: 25rem;
+}
+
+.choose {
+  padding: 2rem var(--side) 0;
+}
+
+.facts {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 2rem var(--side);
+  list-style: none;
+}
+
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ink-soft);
+  line-height: 1.3;
+}
+
+.facts strong {
+  color: var(--ink);
+  font: 700 2.5rem/1 var(--font-title);
+  letter-spacing: -0.04em;
+}
+
+.section {
+  padding: 3rem var(--side);
+}
+
+.section h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  letter-spacing: -0.035em;
+}
+
+.people {
+  display: grid;
+  gap: 2.5rem 1.5rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A window to the city of each one. */
+.portrait {
+  position: relative;
+  overflow: hidden;
+  height: 18rem;
+  border: 2px solid var(--outline);
+  border-radius: 24px;
+  background: var(--city-bg);
+}
+
+.pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+}
+
+.person {
+  position: absolute;
+  top: 1.25rem;
+  left: 50%;
+  height: 27rem;
+  translate: -50%;
+}
+
+.people h3 {
+  --flag-height: 1.125rem;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 1rem 0 0.25rem;
+  font: 700 1.5rem/1.15 var(--font-title);
+  letter-spacing: -0.02em;
+}
+
+.people p {
+  color: var(--ink-soft);
+}
+
+.phrase {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  font-weight: 700;
+}
+
+.small {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.story {
+  border-block: 2px solid var(--outline);
+  background: var(--city-bg);
+}
+
+.lead {
+  max-width: 34em;
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+}
+
+/* On a phone, the drawings pass from side to side. */
+.scenes {
+  display: grid;
+  grid-auto-columns: 78%;
+  grid-auto-flow: column;
+  gap: 1rem;
+  overflow-x: auto;
+  margin: 1.75rem calc(-1 * var(--side)) 0;
+  padding: 0 var(--side);
+  list-style: none;
+  scroll-padding: var(--side);
+  scroll-snap-type: x mandatory;
+}
+
+.scenes li {
+  scroll-snap-align: start;
+}
+
+.scenes img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px solid var(--outline);
+  border-radius: 24px;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.wide {
+  grid-auto-columns: 88%;
+}
+
+.wide img {
+  aspect-ratio: 3 / 2;
+  object-position: 50%;
+}
+
+.postcard {
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  height: 22rem;
+  margin-top: 1.75rem;
+  border: 2px solid var(--outline);
+  border-radius: 24px;
+  background: var(--city-photo) center / cover;
+}
+
+.duo {
+  height: 20rem;
+}
+
+.how {
+  display: grid;
+  gap: 1.75rem 2.5rem;
+  margin: 1.75rem 0 0;
+}
+
+.how dt {
+  font: 700 1.25rem/1.2 var(--font-title);
+  letter-spacing: -0.015em;
+}
+
+.how dd {
+  margin: 0.5rem 0 0;
+  color: var(--ink-soft);
+}
+
+.closing {
+  border-top: 2px solid var(--outline);
+}
+
+.goodbye {
+  justify-self: center;
+  height: 18rem;
+  margin-bottom: -2rem;
+}
+
+.footer {
+  display: grid;
+  gap: 1rem;
+  padding: 2rem var(--side);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.footer a {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 760px) {
+  .inside {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 2rem;
+    padding-top: 0;
+  }
+
+  .pitch {
+    align-content: center;
+    gap: 1.5rem;
+    padding: 3.5rem 0;
+  }
+
+  .stage {
+    height: 34rem;
+    padding-top: 2.5rem;
+  }
+
+  .speaker {
+    height: 34rem;
+  }
+
+  .facts {
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 2rem;
+    padding-block: 2.5rem;
+  }
+
+  .facts strong {
+    font-size: 3.5rem;
+  }
+
+  .section {
+    padding-block: 4.5rem;
+  }
+
+  .people,
+  .how {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .scenes {
+    grid-auto-columns: 1fr;
+    overflow: visible;
+    margin-inline: 0;
+    padding: 0;
+  }
+
+  /* One large and two small at its side, which add up to the same height. */
+  .wide {
+    grid-auto-flow: row;
+    grid-template-columns: 2fr 1fr;
+    align-items: stretch;
+  }
+
+  .wide li:first-child {
+    grid-row: span 2;
+  }
+
+  .wide li:not(:first-child) {
+    position: relative;
+  }
+
+  .wide li:not(:first-child) img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .goodbye {
+    align-self: end;
+    height: 22rem;
+    margin-top: 2rem;
+  }
+}

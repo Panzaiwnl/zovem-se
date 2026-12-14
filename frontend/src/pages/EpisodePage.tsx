@@ -26,6 +26,7 @@ import {
   progressKey,
   seasonOf,
   stepsFor,
+  whoSays,
 } from '../features/story/story'
 import type { Episode, Localized, Season } from '../features/story/types'
 import { Vocabulary } from '../features/story/Vocabulary'
@@ -129,7 +130,7 @@ function Player({ user, season, episode, course }: PlayerProps) {
       for (const card of practised) answers.answer(card.id, gradeOf(step, option))
       update(key, { answered: [...answered, step.id] })
     }
-    if (step.options[option].right && voice.auto && practised[0]) void speaker.read(practised[0], voice.rate)
+    if (step.options[option].right && voice.auto && practised[0]) void speaker.read(practised[0], voice.rate, whoSays(cast, step, practised[0].front, course.target_language))
     setPicked([...picked, option])
   }
 
@@ -166,6 +167,7 @@ function Player({ user, season, episode, course }: PlayerProps) {
             next={next}
             speaker={step?.type === 'line' || step?.type === 'choice' ? step.speaker : undefined}
             short={step?.type === 'choice'}
+            picture={step ? (step.type === 'narration' ? (step.picture ?? episode.picture) : undefined) : episode.ending}
           >
             {step?.type === 'line' || step?.type === 'choice' ? (
               inBase ? (
@@ -211,7 +213,7 @@ function Player({ user, season, episode, course }: PlayerProps) {
               </Button>
             )}
             {heardCard && (
-              <SpeakButton phrase={heardCard.front} onClick={() => void speaker.read(heardCard, voice.rate)} />
+              <SpeakButton phrase={heardCard.front} onClick={() => void speaker.read(heardCard, voice.rate, step.type === 'line' ? step.speaker : undefined)} />
             )}
             {step.type === 'line' && !inBase && (
               <Button variant="quiet" aria-pressed={translated} onClick={() => setTranslated(!translated)}>

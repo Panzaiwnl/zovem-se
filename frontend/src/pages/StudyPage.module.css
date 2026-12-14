@@ -83,6 +83,16 @@
   background: var(--city-photo) center / cover;
 }
 
+.postcard {
+  width: 100%;
+  /* Wide drawings show whole, tall ones lose the feet. */
+  height: auto;
+  max-height: clamp(18rem, 50dvh, 26rem);
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: 50% 4%;
+}
+
 .done h1 {
   font-size: 1.75rem;
 }

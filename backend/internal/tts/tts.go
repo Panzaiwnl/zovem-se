@@ -25,8 +25,9 @@ const (
 
 // Provider generates speech with a voice service.
 type Provider interface {
-	// Voice returns the voice for a language tag such as "hr" or "pt-BR".
-	Voice(language string) (voice string, ok bool)
+	// Voice returns the voice of a character for a language tag such as "hr"
+	// or "pt-BR".
+	Voice(speaker Speaker, language string) (voice string, ok bool)
 	// Synthesize returns the text read by the voice, as MP3.
 	Synthesize(ctx context.Context, voice, text string, ratePercent int) ([]byte, error)
 }
@@ -47,35 +48,36 @@ type Speech struct {
 	// RatePercent is the speed of the audio. It may not be the one asked for,
 	// and then the player has to speed it up or slow it down.
 	RatePercent int
-	// Recorded means the voice service did not read it. Players with a voice
-	// of their own for the language should prefer that one.
-	Recorded bool
 }
 
-// Speak reads the text with the voice service, or plays a recording when the
-// service is missing or fails.
-func (s *Service) Speak(ctx context.Context, language, text string, ratePercent int) (Speech, error) {
+// Speak reads the text with the voice of a character: the one recorded in
+// advance or, for what was not recorded, the one of the voice service.
+func (s *Service) Speak(ctx context.Context, speaker Speaker, language, text string, ratePercent int) (Speech, error) {
+	if recording, ok := Recording(speaker, language, text); ok {
+		return Speech{MP3: recording, RatePercent: 100}, nil
+	}
 	ratePercent = min(max(ratePercent, MinRate), MaxRate)
-	audio, err := s.generate(ctx, language, text, ratePercent)
+	audio, err := s.generate(ctx, speaker, language, text, ratePercent)
 	if err == nil {
 		return Speech{MP3: audio, RatePercent: ratePercent}, nil
 	}
-	recording, ok := Recording(language, text)
+	// Another voice is better than none.
+	recording, ok := Recording(SpeakerOf(language), language, text)
 	if !ok {
 		return Speech{}, err
 	}
 	if !errors.Is(err, ErrUnavailable) {
 		slog.ErrorContext(ctx, "voice service failed, using a recording", "error", err)
 	}
-	return Speech{MP3: recording, RatePercent: 100, Recorded: true}, nil
+	return Speech{MP3: recording, RatePercent: 100}, nil
 }
 
 // generate uses the voice service, at most once for each phrase.
-func (s *Service) generate(ctx context.Context, language, text string, ratePercent int) ([]byte, error) {
+func (s *Service) generate(ctx context.Context, speaker Speaker, language, text string, ratePercent int) ([]byte, error) {
 	if s.provider == nil {
 		return nil, ErrUnavailable
 	}
-	voice, ok := s.provider.Voice(language)
+	voice, ok := s.provider.Voice(speaker, language)
 	if !ok {
 		return nil, ErrUnavailable
 	}

@@ -20,6 +20,8 @@ export interface Narration extends Base {
   text: Localized
   /** Who tells it, in the first person, by course. */
   narrator?: Record<string, CharacterId>
+  /** In place of the one of the episode. */
+  picture?: Picture
 }
 
 /** Something to know about how people really talk there. */
@@ -65,12 +67,26 @@ export interface Choice extends Base {
 
 export type Step = Narration | Note | Line | Choice
 
+/** A drawing of the place with the characters in it. */
+export interface Picture {
+  image: string
+  /**
+   * A drawing taller than the stage shows only a part: where it is, from the
+   * top (0) to the bottom (100). Without it, the stage fits the whole drawing.
+   */
+  from?: number
+}
+
 export interface Episode {
   id: string
   number: number
   title: Localized
   /** Where it happens. */
   place?: string
+  /** Shown while it is narrated. */
+  picture?: Picture
+  /** Shown when the episode is over. */
+  ending?: Picture
   steps: Step[]
   /** The official deck with its cards, by situation. */
   situation: string

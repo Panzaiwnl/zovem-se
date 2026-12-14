@@ -1,0 +1,108 @@
+# zovem se
+
+App de flashcards para aprender a língua como se fala na rua, com repetição espaçada, voz e uma história com personagens. Produção: https://zovem-se.vercel.app.
+
+Instalação, variáveis de ambiente e publicação estão no [README.md](README.md). Aqui fica o que é preciso saber antes de mexer no código.
+
+## Regras
+
+- **Nada de commit, push ou merge sem o usuário mandar.** `main` publica direto em produção no Vercel. Mostre primeiro em http://localhost:5174. Cada aprovação vale só para aquele lote de mudanças.
+- **O repositório é público.** Nada de segredos, e-mails ou dados pessoais em código, testes, documentação ou mensagens de commit.
+- Código, comentários e commits em inglês simples (commits recentes também aparecem em português). Textos para o usuário e documentação em português.
+
+## Stack
+
+| Parte | Tecnologias |
+| --- | --- |
+| Backend | Go 1.27, chi, pgx, sqlc, goose |
+| Banco | Postgres no Supabase, usado só como banco (sem o Auth nem a API dele) |
+| Frontend | React 18, TypeScript, Vite, TanStack Query, React Router, CSS Modules |
+| Testes | `go test`, Vitest e Testing Library |
+| Hospedagem | Vercel, com os dois serviços no mesmo endereço: `/api` vai para o Go, o resto para o site |
+
+## Comandos
+
+Com `make`: `setup`, `dev`, `test`, `migrate`, `sqlc`. Nesta máquina Windows, `go` e `make` não estavam no PATH em 2026-12-14. Os equivalentes:
+
+```sh
+cd backend  && go run ./cmd/api migrate   # migrações + fichas oficiais
+cd backend  && go run ./cmd/api           # API em 127.0.0.1:8080
+cd frontend && npm run dev                # site em localhost:5174, com proxy de /api
+cd backend  && go vet ./... && go test ./...
+cd frontend && npm run check && npm test
+```
+
+É preciso um `.env` na raiz (modelo em `.env.example`). Testes com banco só rodam com `TEST_DATABASE_URL`, que nunca pode ser o banco do app.
+
+## Cursos
+
+O código do curso é `base-alvo`: `pt-hr` ensina croata a quem fala português. A interface segue a língua de quem estuda.
+
+| Curso | Fichas | História | Cidade do visual |
+| --- | --- | --- | --- |
+| `pt-hr` | 131 | Zagreb, 1 episódio | Zagreb |
+| `pt-es` | 131 | não tem | Buenos Aires |
+| `pt-it` | 61 | Turim, 10 episódios | Turim |
+| `hr-pt` | 114 | Rio, 1 episódio | Rio |
+| `es-pt` | 114 | não tem | Rio |
+| `it-pt` | 62 | Turim, 10 episódios | Rio (a história mostra Turim) |
+
+Cada curso tem 10 baralhos. Todas as fichas entram como não revisadas por nativo, e a interface avisa isso.
+
+## Backend
+
+Fluxo: `cmd/api` → `internal/httpapi` (rotas e validação) → `internal/review`, `auth`, `tts` (regras) → `internal/store` (gerado pelo sqlc, **não editar**).
+
+- **Repetição espaçada** (`internal/srs`): variação do SM-2, pura, sem banco nem relógio. Notas: 1 errei, 2 difícil, 3 bom, 4 fácil. Errar traz a ficha de volta em 1 minuto.
+- **Respostas** (`internal/review`): o cliente gera o `id` de cada uma, então reenviar não duplica. `review_log.state_before` guarda o estado anterior, o que permite desfazer o dia. As mudanças de cada usuário são serializadas com `LockUser`.
+- **O dia é o do usuário**: vem do cabeçalho `X-Time-Zone`, com `America/Sao_Paulo` de reserva.
+- **Contas** (`internal/auth`): argon2id, cookie HttpOnly de 60 dias, e só o HMAC do token vai para o banco.
+- **Erros**: `{ "error": { "code", "message" } }`. O frontend traduz pelo `code`.
+- **Baralho ou ficha de outra pessoa** responde igual a um que não existe.
+- **Palavrões** de nível 2 e 3 ficam escondidos até a pessoa ligar `show_profanity`.
+
+### Voz
+
+Cada personagem tem a sua: Julian masculina, Kat e Maggie femininas. O site diz quem fala em `/api/tts?voice=`. Ordem: gravação do personagem → Azure (se configurada; gera uma vez e guarda em `tts_cache`) → gravação de quem fala a língua → voz do navegador. As fichas oficiais são todas gravadas; só as criadas pelas pessoas chegam à Azure ou ao navegador.
+
+## Frontend
+
+- `pages/` são as telas, `features/` a lógica, `components/` as peças visuais, `api/` as chamadas.
+- **TanStack Query**: o que depende da conta fica sob a chave `['account', ...]`, apagada ao sair e invalidada ao salvar configurações.
+- **Curso e textos**: `useCourse()` e `useTexts()`, do `CourseProvider`. Nada de texto fixo nas telas: ele vai em `i18n/pt.ts` (que define o tipo `Texts`), `hr.ts`, `es.ts` e `it.ts`.
+- **Entrada**: `/` é a página inicial para visitantes (`LandingPage`) e os baralhos para quem já entrou; o login fica em `/entrar`. Ela só mostra dados reais do curso escolhido, e as frases que toca são cópias em `assets/voices`, porque `/api/tts` exige conta.
+- **Cores e foto da cidade**: variáveis em `styles/global.css`, trocadas por `data-city`. As fotos exigem crédito (`features/courses/city.ts`).
+- **Bandeiras**: `components/Flag.tsx`, pela língua. São os arquivos oficiais do Wikimedia Commons, em domínio público; não corte nem mude a proporção.
+- **Estudo**: três modos (ler, ouvir, falar). `useAnswers` envia em segundo plano e mantém em memória o que falhou, até a próxima tentativa.
+- **Som no iPhone**: só toca depois do primeiro toque (`unlockSoundOnFirstTouch`).
+
+### Personagens
+
+Julian, Kat e Maggie. Kat fala croata, Maggie italiano e Julian o resto. Cursos com italiano usam Julian e Maggie; os outros, Julian e Kat. Nos textos públicos eles são amigos, sem sugerir romance.
+
+As animações são WebPs em `public/characters`, descritas em `assets/characters/v3/*.json` e ligadas aos estados em `features/characters/interactions.ts`. Estado sem desenho próprio usa o `idle`. A galeria fica em `/personagens`, só em desenvolvimento. Respeite a opção de desligar o movimento e o `prefers-reduced-motion`.
+
+A Maggie oficial usa jaqueta vinho, jeans e bolsa de couro. Não use desenhos dela com outra roupa junto do Julian. A exceção, a pedido do usuário, é `public/characters/solo/maggie.webp`, a figura que indica o idioma. Como não há animação de conversa sem café com essa roupa, o café serve para conversar, explicar e pensar.
+
+Cenas com fundo ficam em `assets/scenes`: Piazza Castello, o aperto de mãos e o café abrem os episódios 1, 2 e 3 de Turim (`picture`, em `torino.ts`); em Zagreb, o encontro, o café e a comemoração estão no episódio 1 (`picture` e `ending`); Roma, Veneza, Florença, Milão e Amalfi se alternam por dia ao terminar o estudo de italiano, e Dubrovnik e Zagreb ao terminar o de croata (`features/study/postcards.ts`). Nas da Kat com óculos na cabeça (`zagreb-batida`, `zagreb-celular`, `zagreb-mapa`, `zagreb-selfie` e `dubrovnik`) a roupa varia: use só como cartão. A Kat oficial veste suéter creme com xadrez nas mangas e bolsa preta.
+
+### História
+
+Temporadas em `features/story/content`, com tipos em `types.ts`. Turim vem de `torino-maggie.story.json`, convertido por `torino.ts`. O progresso fica no `localStorage`, por conta e aparelho. Nas perguntas, só a primeira tentativa vale nota para as fichas.
+
+## Cuidados
+
+- **Fichas oficiais** ficam em `backend/db/content/*.txt` ([formato](backend/db/content/README.md)). A ficha é reconhecida pela frente: **mudar a frente ou apagar a linha apaga o progresso de todo mundo nela**.
+- **Mudou a fala de uma ficha oficial, de qualquer curso?** Grave de novo com [`tools/voice`](tools/voice/README.md), senão `TestCardsAreRecorded` falha.
+- **Mudou um baralho usado pela história?** As frentes precisam bater com `vocabulary` e `cards` do episódio (`story.test.ts` confere).
+- **Tabela nova** precisa de `ENABLE ROW LEVEL SECURITY`, senão a API pública do Supabase a expõe.
+- **Mudou SQL em `db/queries`?** Rode `make sqlc`.
+- **O Vercel não roda migrações nem atualiza fichas.** Rode `migrate` antes de publicar algo que dependa disso.
+- **Progresso da história**: renomear o `id` de um passo manda quem parou nele de volta ao começo.
+
+## Pendências encontradas na leitura (2026-12-14)
+
+- O limite diário de fichas novas foi removido, mas sobraram `new_per_day`, `daily_counters` e `deck_unlocks`, que não afetam mais a fila.
+- `ANTHROPIC_API_KEY` está no `.env.example` ("Fase 5 (IA)"), mas nenhum código a usa.
+- `pt-es` e `es-pt` não têm história.
+- Falta a revisão das fichas e dos diálogos por nativos.

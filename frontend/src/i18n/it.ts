@@ -156,6 +156,30 @@ export const it: Texts = {
     notReviewed: 'Questo episodio non è ancora stato rivisto da un madrelingua.',
   },
 
+  /** The page for visitors. */
+  landing: {
+    learn: (name: string) => `Impara il ${lower(name)} come si parla davvero.`,
+    intro: 'Frasi di tutti i giorni da leggere, ascoltare e dire, un po’ al giorno.',
+    cards: 'schede per iniziare',
+    episodes: (n: number) => (n === 1 ? 'episodio della storia' : 'episodi della storia'),
+    modes: 'modi di studiare: leggere, ascoltare e parlare',
+    people: 'Chi parlerà con te',
+    about: {
+      julian: 'Brasiliano, di Rio. Insegna portoghese e spagnolo argentino.',
+      kat: 'Croata, di Zagabria. Insegna croato.',
+      maggie: 'Italiana, di Torino. Insegna italiano.',
+    },
+    how: 'Come impari',
+    street: 'La frase che si usa davvero',
+    streetText: 'Ogni scheda ha la pronuncia, la traduzione e, quando esiste, l’espressione di strada che dice lo stesso.',
+    review: 'La scheda torna al momento giusto',
+    reviewText: 'Hai sbagliato? Torna dopo 1 minuto. Hai indovinato? Ci mette sempre di più a tornare.',
+    practice: 'Scegli tu come esercitarti',
+    practiceText: 'Leggi la frase, capiscila solo ascoltando o prova a dirla prima di girare la scheda.',
+    story: 'Rispondi nelle conversazioni e segui il viaggio. Quello che indovini conta per le tue schede.',
+    closing: 'Inizia dalla prima frase.',
+  },
+
   errors: {
     offline: 'Nessuna connessione con il server. Controlla internet e riprova.',
     unknown: 'Il server non ha risposto come previsto. Riprova tra poco.',

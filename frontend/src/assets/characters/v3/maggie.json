@@ -1,31 +1,23 @@
 {
-  "version": "4.0",
+  "version": "5.0",
   "pair": [
     "julian",
     "maggie"
   ],
   "animations": [
     {
-      "id": "walking",
-      "descriptionPt": "Caminhada",
-      "gif": "/characters/interactions/maggie/julian_maggie_walking.gif",
-      "webp": "/characters/interactions/maggie/julian_maggie_walking.webp",
-      "poster": "/characters/interactions/maggie/julian_maggie_walking_poster.png",
-      "width": 358,
-      "height": 347,
-      "nominalFps": 25,
-      "originalFrames": 12,
-      "originalDurationMs": 1080,
-      "hasSourceAlpha": false,
-      "interpolated": true,
-      "suggestedLoop": true,
+      "id": "greeting",
+      "descriptionPt": "Cumprimento",
+      "webp": "/characters/interactions/maggie/julian_maggie_greeting.webp",
+      "poster": "/characters/interactions/maggie/julian_maggie_greeting_poster.png",
+      "width": 308,
+      "height": 455,
+      "hasSourceAlpha": true,
+      "interpolated": false,
+      "suggestedLoop": false,
       "encoded": {
-        "gif": {
-          "frames": 27,
-          "durationMs": 1080
-        },
         "webp": {
-          "frames": 27,
+          "frames": 9,
           "durationMs": 1080
         }
       }
@@ -33,120 +25,51 @@
     {
       "id": "high_five",
       "descriptionPt": "Comemoração",
-      "gif": "/characters/interactions/maggie/julian_maggie_high_five.gif",
       "webp": "/characters/interactions/maggie/julian_maggie_high_five.webp",
       "poster": "/characters/interactions/maggie/julian_maggie_high_five_poster.png",
-      "width": 358,
-      "height": 345,
-      "nominalFps": 25,
-      "originalFrames": 12,
-      "originalDurationMs": 1080,
-      "hasSourceAlpha": false,
-      "interpolated": true,
+      "width": 332,
+      "height": 447,
+      "hasSourceAlpha": true,
+      "interpolated": false,
       "suggestedLoop": false,
       "encoded": {
-        "gif": {
-          "frames": 27,
-          "durationMs": 1080
-        },
         "webp": {
-          "frames": 27,
-          "durationMs": 1080
-        }
-      }
-    },
-    {
-      "id": "learning",
-      "descriptionPt": "Explicação e reflexão",
-      "gif": "/characters/interactions/maggie/julian_maggie_learning.gif",
-      "webp": "/characters/interactions/maggie/julian_maggie_learning.webp",
-      "poster": "/characters/interactions/maggie/julian_maggie_learning_poster.png",
-      "width": 358,
-      "height": 350,
-      "nominalFps": 25,
-      "originalFrames": 12,
-      "originalDurationMs": 1080,
-      "hasSourceAlpha": false,
-      "interpolated": true,
-      "suggestedLoop": false,
-      "encoded": {
-        "gif": {
-          "frames": 27,
-          "durationMs": 1080
-        },
-        "webp": {
-          "frames": 27,
-          "durationMs": 1080
-        }
-      }
-    },
-    {
-      "id": "conversation",
-      "descriptionPt": "Conversa",
-      "gif": "/characters/interactions/maggie/julian_maggie_conversation.gif",
-      "webp": "/characters/interactions/maggie/julian_maggie_conversation.webp",
-      "poster": "/characters/interactions/maggie/julian_maggie_conversation_poster.png",
-      "width": 358,
-      "height": 358,
-      "nominalFps": 25,
-      "originalFrames": 12,
-      "originalDurationMs": 1080,
-      "hasSourceAlpha": false,
-      "interpolated": true,
-      "suggestedLoop": true,
-      "encoded": {
-        "gif": {
-          "frames": 27,
-          "durationMs": 1080
-        },
-        "webp": {
-          "frames": 27,
-          "durationMs": 1080
-        }
-      }
-    },
-    {
-      "id": "greeting",
-      "descriptionPt": "Cumprimento",
-      "gif": "/characters/interactions/maggie/julian_maggie_greeting.gif",
-      "webp": "/characters/interactions/maggie/julian_maggie_greeting.webp",
-      "poster": "/characters/interactions/maggie/julian_maggie_greeting_poster.png",
-      "width": 358,
-      "height": 358,
-      "nominalFps": 25,
-      "originalFrames": 12,
-      "originalDurationMs": 1080,
-      "hasSourceAlpha": false,
-      "interpolated": true,
-      "suggestedLoop": false,
-      "encoded": {
-        "gif": {
-          "frames": 27,
-          "durationMs": 1080
-        },
-        "webp": {
-          "frames": 27,
-          "durationMs": 1080
+          "frames": 9,
+          "durationMs": 900
         }
       }
     },
     {
       "id": "coffee_conversation",
-      "descriptionPt": "coffee conversation",
+      "descriptionPt": "Conversa com café",
       "webp": "/characters/interactions/maggie/julian_maggie_coffee_conversation.webp",
       "poster": "/characters/interactions/maggie/julian_maggie_coffee_conversation.png",
-      "width": 362,
-      "height": 362,
-      "nominalFps": 25,
-      "originalFrames": 12,
-      "originalDurationMs": 1080,
+      "width": 298,
+      "height": 445,
       "hasSourceAlpha": true,
-      "interpolated": true,
+      "interpolated": false,
       "suggestedLoop": true,
       "encoded": {
         "webp": {
-          "frames": 27,
+          "frames": 9,
           "durationMs": 1080
+        }
+      }
+    },
+    {
+      "id": "walking",
+      "descriptionPt": "Caminhada",
+      "webp": "/characters/interactions/maggie/julian_maggie_walking.webp",
+      "poster": "/characters/interactions/maggie/julian_maggie_walking_poster.png",
+      "width": 317,
+      "height": 441,
+      "hasSourceAlpha": true,
+      "interpolated": false,
+      "suggestedLoop": true,
+      "encoded": {
+        "webp": {
+          "frames": 9,
+          "durationMs": 990
         }
       }
     }

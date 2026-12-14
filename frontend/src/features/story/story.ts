@@ -1,5 +1,6 @@
 import type { Card } from '../../api/decks'
 import type { Grade } from '../../api/study'
+import type { CharacterId } from '../characters/characters'
 import { type Cast, clipOf, type Cue, sayingMs } from '../characters/interactions'
 import { croatia } from './content/croatia'
 import { rio } from './content/rio'
@@ -53,6 +54,12 @@ export function cueOf(cast: Cast, step: Step | undefined, picked: number[], isFi
       if (picked.length > 0) return { id, state: 'encouragement', rest: 'thinking' }
       return { id, state: 'thinking' }
   }
+}
+
+/** Who says the card of a question: whoever just talked or, when it is the answer, the other one. */
+export function whoSays(cast: Cast, choice: Choice, front: string, language: string): CharacterId {
+  if (inLanguage(choice.text, language).includes(front)) return choice.speaker
+  return (Object.keys(cast.speaking) as CharacterId[]).find((who) => who !== choice.speaker) ?? choice.speaker
 }
 
 /** The cards with these fronts, in this order. Missing ones are left out. */

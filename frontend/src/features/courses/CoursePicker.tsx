@@ -1,6 +1,6 @@
 import { useId } from 'react'
-import { CityPattern } from '../../components/CityPattern'
 import { Choices } from '../../components/Choices'
+import { Flag } from '../../components/Flag'
 import { errorText } from '../../i18n'
 import { cityOf } from './city'
 import styles from './CoursePicker.module.css'
@@ -21,7 +21,12 @@ export function CoursePicker() {
         <Choices
           legend={t.iSpeak}
           value={course?.base_language}
-          options={bases.map((b) => ({ value: b.base_language, label: b.base_language_name, lang: b.base_language }))}
+          options={bases.map((b) => ({
+            value: b.base_language,
+            label: b.base_language_name,
+            lang: b.base_language,
+            icon: <Flag language={b.base_language} />,
+          }))}
           onChange={(language) => {
             const base = bases.find((b) => b.base_language === language)
             if (base) choose(base.code)
@@ -39,7 +44,9 @@ export function CoursePicker() {
               checked={option.code === code}
               onChange={() => choose(option.code)}
             />
-            <CityPattern className={styles.city} />
+            <span className={styles.flag}>
+              <Flag language={option.target_language} />
+            </span>
             <span className={styles.name}>{option.name}</span>
             <span className={styles.detail}>
               {option.place}, {t.cardCount(option.card_count)}

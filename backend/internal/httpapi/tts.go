@@ -40,9 +40,14 @@ func (s *server) speakCard(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	speaker := tts.Speaker(r.URL.Query().Get("voice"))
+	if !speaker.Valid() {
+		speaker = tts.SpeakerOf(spoken.TargetLanguage)
+	}
+
 	// Steps of 10% keep the number of recordings of each phrase small.
 	percent := int(math.Round(rate*10)) * 10
-	speech, err := s.tts.Speak(r.Context(), spoken.TargetLanguage, spoken.Text, percent)
+	speech, err := s.tts.Speak(r.Context(), speaker, spoken.TargetLanguage, spoken.Text, percent)
 	if err != nil {
 		if !errors.Is(err, tts.ErrUnavailable) {
 			slog.ErrorContext(r.Context(), "speak card", "error", err)
@@ -60,9 +65,6 @@ func (s *server) speakCard(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "audio/mpeg")
 	w.Header().Set("Content-Length", strconv.Itoa(len(speech.MP3)))
 	w.Header().Set("X-Speech-Rate", strconv.FormatFloat(float64(speech.RatePercent)/100, 'f', -1, 64))
-	if speech.Recorded {
-		w.Header().Set("X-Speech-Source", "recording")
-	}
 	w.Header().Set("Cache-Control", "private, max-age=86400")
 	_, _ = w.Write(speech.MP3)
 }

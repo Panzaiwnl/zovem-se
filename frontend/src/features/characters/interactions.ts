@@ -120,19 +120,22 @@ export const julianAndKat: Cast = {
 
 const maggie = animations(maggieManifest)
 
-/** Julian and Maggie, in Turin. */
+/**
+ * Julian and Maggie, in Turin. They talk over a coffee: it is the only drawing
+ * of a conversation with the clothes she wears now.
+ */
 export const julianAndMaggie: Cast = {
   clips: {
-    idle: maggie.still('greeting'),
+    idle: maggie.still('coffee_conversation'),
     greeting: maggie.play('greeting'),
     high_five: maggie.play('high_five'),
-    julian_talking: maggie.play('conversation'),
-    kat_listening: maggie.play('conversation'),
-    conversation: maggie.play('conversation'),
-    explaining: maggie.play('learning'),
-    learning: maggie.play('learning'),
-    thinking: maggie.still('learning'),
-    encouragement: maggie.play('learning'),
+    julian_talking: maggie.play('coffee_conversation'),
+    kat_listening: maggie.play('coffee_conversation'),
+    conversation: maggie.play('coffee_conversation'),
+    explaining: maggie.play('coffee_conversation'),
+    learning: maggie.play('coffee_conversation'),
+    thinking: maggie.still('coffee_conversation'),
+    encouragement: maggie.play('coffee_conversation'),
     coffee: maggie.play('coffee_conversation'),
     walking: maggie.play('walking'),
   },

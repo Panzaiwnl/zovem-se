@@ -28,9 +28,9 @@ A interface aparece na língua de quem estuda. As fichas oficiais ficam em [`bac
 
 ### Voz
 
-Funciona sem configurar nada. As fichas em croata já vêm gravadas com uma voz sintética aberta, porque quase nenhum navegador tem voz croata; [`tools/voice`](tools/voice/README.md) explica como gravar de novo depois de mudar um texto. As outras são lidas pela voz do navegador.
+Funciona sem configurar nada. As fichas oficiais já vêm gravadas com uma voz sintética para cada personagem; [`tools/voice`](tools/voice/README.md) explica como gravar de novo depois de mudar um texto. As fichas que cada pessoa cria são lidas pela voz do navegador.
 
-Para ter a mesma voz em todos os aparelhos e idiomas, crie um recurso **Speech** no [portal da Azure](https://portal.azure.com) (o plano F0 é gratuito) e preencha `AZURE_SPEECH_KEY` e `AZURE_SPEECH_REGION` no `.env`. Cada frase é gerada uma vez só e fica guardada no banco.
+Para uma voz melhor nas fichas criadas pelas pessoas, crie um recurso **Speech** no [portal da Azure](https://portal.azure.com) (o plano F0 é gratuito) e preencha `AZURE_SPEECH_KEY` e `AZURE_SPEECH_REGION` no `.env`. Cada frase é gerada uma vez só e fica guardada no banco.
 
 ## Comandos
 
