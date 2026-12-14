@@ -43,9 +43,10 @@
 .character {
   position: absolute;
   top: 1.25rem;
-  right: 0;
+  /* The card cuts the edge of the hair or the bag, never the face. */
+  right: -2rem;
   width: auto;
-  height: 17rem;
+  height: 15rem;
 }
 
 .title p:has(svg) {
@@ -180,12 +181,12 @@
   }
 
   .title > div {
-    padding-right: 14rem;
+    padding-right: 16rem;
   }
 
   .character {
-    right: 1.75rem;
-    height: 26rem;
+    right: 0.5rem;
+    height: 22rem;
   }
 }
 

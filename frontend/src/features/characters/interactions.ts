@@ -19,6 +19,8 @@ export type InteractionState =
   | 'coffee'
   | 'walking'
   | 'learning'
+  | 'pronunciation_books'
+  | 'phone_discovery'
 
 /**
  * A drawing that moves. A strip has its frames side by side in one image. An
@@ -102,12 +104,16 @@ export const julianAndKat: Cast = {
     julian_talking: kat.play('conversation'),
     kat_listening: kat.play('conversation'),
     conversation: kat.play('conversation'),
-    explaining: kat.play('reading'),
+    // A note on how people talk there: something new found on the phone.
+    explaining: kat.play('phone_discovery'),
+    phone_discovery: kat.play('phone_discovery'),
     reading: kat.play('reading'),
-    thinking: kat.still('reading'),
-    encouragement: kat.still('reading'),
+    // Julian thinks with the book open while the answer waits.
+    thinking: kat.play('pronunciation_books'),
+    encouragement: kat.play('pronunciation_books'),
+    pronunciation: kat.play('pronunciation_books'),
+    pronunciation_books: kat.play('pronunciation_books'),
     zagreb_conversation: kat.play('conversation'),
-    pronunciation: kat.play('pronunciation'),
   },
   speaking: { julian: 'conversation', kat: 'conversation' },
 }
@@ -127,7 +133,7 @@ export const julianAndMaggie: Cast = {
     learning: maggie.play('learning'),
     thinking: maggie.still('learning'),
     encouragement: maggie.play('learning'),
-    coffee: maggie.play('coffee'),
+    coffee: maggie.play('coffee_conversation'),
     walking: maggie.play('walking'),
   },
   speaking: { julian: 'conversation', maggie: 'conversation' },

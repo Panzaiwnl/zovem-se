@@ -1,5 +1,5 @@
 {
-  "version": "3.0",
+  "version": "4.0",
   "pair": [
     "julian",
     "maggie"
@@ -13,31 +13,6 @@
       "poster": "/characters/interactions/maggie/julian_maggie_walking_poster.png",
       "width": 358,
       "height": 347,
-      "nominalFps": 25,
-      "originalFrames": 12,
-      "originalDurationMs": 1080,
-      "hasSourceAlpha": false,
-      "interpolated": true,
-      "suggestedLoop": true,
-      "encoded": {
-        "gif": {
-          "frames": 27,
-          "durationMs": 1080
-        },
-        "webp": {
-          "frames": 27,
-          "durationMs": 1080
-        }
-      }
-    },
-    {
-      "id": "coffee",
-      "descriptionPt": "Café",
-      "gif": "/characters/interactions/maggie/julian_maggie_coffee.gif",
-      "webp": "/characters/interactions/maggie/julian_maggie_coffee.webp",
-      "poster": "/characters/interactions/maggie/julian_maggie_coffee_poster.png",
-      "width": 358,
-      "height": 358,
       "nominalFps": 25,
       "originalFrames": 12,
       "originalDurationMs": 1080,
@@ -149,6 +124,26 @@
           "frames": 27,
           "durationMs": 1080
         },
+        "webp": {
+          "frames": 27,
+          "durationMs": 1080
+        }
+      }
+    },
+    {
+      "id": "coffee_conversation",
+      "descriptionPt": "coffee conversation",
+      "webp": "/characters/interactions/maggie/julian_maggie_coffee_conversation.webp",
+      "poster": "/characters/interactions/maggie/julian_maggie_coffee_conversation.png",
+      "width": 362,
+      "height": 362,
+      "nominalFps": 25,
+      "originalFrames": 12,
+      "originalDurationMs": 1080,
+      "hasSourceAlpha": true,
+      "interpolated": true,
+      "suggestedLoop": true,
+      "encoded": {
         "webp": {
           "frames": 27,
           "durationMs": 1080

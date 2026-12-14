@@ -1,5 +1,5 @@
 {
-  "version": "3.0",
+  "version": "4.0",
   "pair": [
     "julian",
     "kat"
@@ -32,76 +32,41 @@
     },
     {
       "id": "greeting",
-      "descriptionPt": "Cumprimento",
-      "gif": "/characters/interactions/kat/julian_kat_greeting.gif",
+      "descriptionPt": "greeting",
       "webp": "/characters/interactions/kat/julian_kat_greeting.webp",
-      "poster": "/characters/interactions/kat/julian_kat_greeting_poster.png",
-      "width": 309,
-      "height": 309,
+      "poster": "/characters/interactions/kat/julian_kat_greeting.png",
+      "width": 362,
+      "height": 362,
       "nominalFps": 25,
-      "originalFrames": 16,
-      "originalDurationMs": 1120,
-      "hasSourceAlpha": false,
+      "originalFrames": 12,
+      "originalDurationMs": 1080,
+      "hasSourceAlpha": true,
       "interpolated": true,
       "suggestedLoop": false,
       "encoded": {
-        "gif": {
-          "frames": 28,
-          "durationMs": 1120
-        },
         "webp": {
-          "frames": 28,
-          "durationMs": 1120
+          "frames": 27,
+          "durationMs": 1080
         }
       }
     },
     {
       "id": "high_five",
-      "descriptionPt": "Comemoração",
-      "gif": "/characters/interactions/kat/julian_kat_high_five.gif",
+      "descriptionPt": "high five",
       "webp": "/characters/interactions/kat/julian_kat_high_five.webp",
-      "poster": "/characters/interactions/kat/julian_kat_high_five_poster.png",
-      "width": 309,
-      "height": 304,
+      "poster": "/characters/interactions/kat/julian_kat_high_five.png",
+      "width": 362,
+      "height": 362,
       "nominalFps": 25,
-      "originalFrames": 16,
-      "originalDurationMs": 1120,
-      "hasSourceAlpha": false,
+      "originalFrames": 12,
+      "originalDurationMs": 960,
+      "hasSourceAlpha": true,
       "interpolated": true,
       "suggestedLoop": false,
       "encoded": {
-        "gif": {
-          "frames": 28,
-          "durationMs": 1120
-        },
         "webp": {
-          "frames": 28,
-          "durationMs": 1120
-        }
-      }
-    },
-    {
-      "id": "pronunciation",
-      "descriptionPt": "Explicação e tentativa de pronúncia",
-      "gif": "/characters/interactions/kat/julian_kat_pronunciation.gif",
-      "webp": "/characters/interactions/kat/julian_kat_pronunciation.webp",
-      "poster": "/characters/interactions/kat/julian_kat_pronunciation_poster.png",
-      "width": 309,
-      "height": 309,
-      "nominalFps": 25,
-      "originalFrames": 16,
-      "originalDurationMs": 1120,
-      "hasSourceAlpha": false,
-      "interpolated": true,
-      "suggestedLoop": false,
-      "encoded": {
-        "gif": {
-          "frames": 28,
-          "durationMs": 1120
-        },
-        "webp": {
-          "frames": 28,
-          "durationMs": 1120
+          "frames": 24,
+          "durationMs": 960
         }
       }
     },
@@ -127,6 +92,46 @@
         "webp": {
           "frames": 28,
           "durationMs": 1120
+        }
+      }
+    },
+    {
+      "id": "pronunciation_books",
+      "descriptionPt": "pronunciation books",
+      "webp": "/characters/interactions/kat/julian_kat_pronunciation_books.webp",
+      "poster": "/characters/interactions/kat/julian_kat_pronunciation_books.png",
+      "width": 360,
+      "height": 360,
+      "nominalFps": 25,
+      "originalFrames": 12,
+      "originalDurationMs": 1200,
+      "hasSourceAlpha": true,
+      "interpolated": true,
+      "suggestedLoop": true,
+      "encoded": {
+        "webp": {
+          "frames": 30,
+          "durationMs": 1200
+        }
+      }
+    },
+    {
+      "id": "phone_discovery",
+      "descriptionPt": "phone discovery",
+      "webp": "/characters/interactions/kat/julian_kat_phone_discovery.webp",
+      "poster": "/characters/interactions/kat/julian_kat_phone_discovery.png",
+      "width": 399,
+      "height": 437,
+      "nominalFps": 25,
+      "originalFrames": 9,
+      "originalDurationMs": 1080,
+      "hasSourceAlpha": true,
+      "interpolated": true,
+      "suggestedLoop": true,
+      "encoded": {
+        "webp": {
+          "frames": 27,
+          "durationMs": 1080
         }
       }
     }

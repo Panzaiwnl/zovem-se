@@ -4,7 +4,6 @@ import { Button } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { useEnter, useMe } from '../features/auth/useAuth'
 import { Solo } from '../features/characters/Character'
-import { castOf } from '../features/characters/interactions'
 import { speakerOf } from '../features/characters/characters'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
 import { CoursePicker } from '../features/courses/CoursePicker'
@@ -50,7 +49,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
               />
             </div>
           )}
-          <Solo cast={castOf(course)} who={speaker === 'julian' ? 'left' : 'right'} className={styles.duo} />
+          <Solo id={speaker} className={styles.duo} />
         </div>
       </aside>
 
