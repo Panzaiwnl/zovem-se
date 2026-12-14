@@ -29,4 +29,10 @@ export const cityPhotos = [
     license: 'CC BY 2.5 AR',
     source: 'https://commons.wikimedia.org/wiki/File:20181210_OBELISCO_VISTA_IMG_6525.jpg',
   },
+  {
+    place: 'Torino',
+    author: 'Abbrey82',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:Mole_Antonelliana_di_sera.jpg',
+  },
 ]

@@ -150,7 +150,7 @@ export const torino: Season = {
   id: source.seasonId,
   title: source.title,
   courses: ['pt-it', 'it-pt'],
-  // Also for who learns the Portuguese of Rio: the story happens in Turin.
+  // Also for who learns the Portuguese of Rio: the story happens in Turin, with its photo.
   city: 'torino',
   progressByCourse: true,
   episodes: (source.episodes as SourceEpisode[]).map(episodeOf).sort((a, b) => a.number - b.number),

@@ -33,7 +33,7 @@
   align-items: flex-start;
   min-width: 0;
   /* Room for the drawing. */
-  padding-right: 7rem;
+  padding-right: 8.5rem;
 }
 
 .title a {
@@ -42,10 +42,10 @@
 
 .character {
   position: absolute;
-  right: 0.75rem;
-  bottom: 1.25rem;
+  top: 1.25rem;
+  right: 0;
   width: auto;
-  height: 6.5rem;
+  height: 19rem;
 }
 
 .title p:has(svg) {
@@ -185,8 +185,7 @@
 
   .character {
     right: 1.75rem;
-    bottom: 1.75rem;
-    height: 11.5rem;
+    height: 28rem;
   }
 }
 

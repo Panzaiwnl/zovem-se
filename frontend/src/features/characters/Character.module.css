@@ -8,8 +8,6 @@
   width: auto;
   max-width: none;
   height: 100%;
-  border: 2px solid var(--outline);
-  border-radius: 24px;
   /* The feet stay on the floor. */
   transform-origin: 50% 100%;
   animation: breathe 4s ease-in-out infinite;
@@ -50,4 +48,13 @@
   .body[data-state] {
     animation: none;
   }
+}
+
+/* Half of the drawing of the two. */
+.solo {
+  overflow: hidden;
+}
+
+.solo[data-who='right'] .body {
+  translate: -50%;
 }
