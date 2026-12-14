@@ -14,6 +14,7 @@ function initialCourse() {
   const language = navigator.language.slice(0, 2).toLowerCase()
   if (language === 'hr') return 'hr-pt'
   if (language === 'es') return 'es-pt'
+  if (language === 'it') return 'it-pt'
   return 'pt-hr'
 }
 

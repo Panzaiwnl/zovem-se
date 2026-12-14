@@ -1,0 +1,1486 @@
+{
+  "schemaVersion": 1,
+  "status": "draft_needs_native_review",
+  "seasonId": "torino-maggie",
+  "city": "Torino",
+  "title": {
+    "pt-BR": "Um encontro em Turim",
+    "it": "Un incontro a Torino"
+  },
+  "characters": {
+    "julian": {
+      "role": "protagonist",
+      "nativeLocale": "pt-BR",
+      "region": "Rio de Janeiro"
+    },
+    "maggie": {
+      "role": "protagonist",
+      "nativeLocale": "it",
+      "region": "Torino",
+      "occupation": "attrice",
+      "familyOrigin": "Egypt"
+    }
+  },
+  "routes": {
+    "pt-BR_to_it": {
+      "sourceLocale": "pt-BR",
+      "targetLocale": "it",
+      "pov": "julian",
+      "narrationLocale": "pt-BR"
+    },
+    "it_to_pt-BR": {
+      "sourceLocale": "it",
+      "targetLocale": "pt-BR",
+      "pov": "maggie",
+      "narrationLocale": "it"
+    }
+  },
+  "contentNotes": [
+    "Ficção; os encontros e o teatro não são eventos ou estabelecimentos reais. Italiano coloquial comum, com ambientação em Turim; não rotular todas as frases como dialeto piemontês. Português informal carioca; registrar alternativas neutras quando necessário. Traduções são funcionais, não sempre literais. Revisar com nativos antes de publicar.",
+    "spokenLocale indica o idioma de fato pronunciado na cena. text contém equivalentes de sentido; se a fala for no idioma-base, mostrar o equivalente no idioma-alvo como exercício ou glossário, sem falsificar o áudio. Áudios não fornecidos."
+  ],
+  "episodes": [
+    {
+      "id": "torino-01",
+      "order": 1,
+      "slug": "il_primo_incontro",
+      "title": {
+        "pt-BR": "O primeiro encontro",
+        "it": "Il primo incontro"
+      },
+      "location": "Piazza Castello",
+      "objectivePt": "Saudações e apresentações",
+      "sceneAnimation": "greeting",
+      "narration": {
+        "pt-BR_to_it": {
+          "character": "julian",
+          "locale": "pt-BR",
+          "text": "Cheguei a Turim e parei na praça para conferir meu mapa. Uma moça percebeu que eu parecia perdido. Era minha primeira oportunidade de conversar em italiano."
+        },
+        "it_to_pt-BR": {
+          "character": "maggie",
+          "locale": "it",
+          "text": "Stavo andando alle prove quando ho notato un ragazzo con una mappa. Mi sono fermata per aiutarlo. Non immaginavo che avrei iniziato a imparare il portoghese."
+        }
+      },
+      "dialogue": [
+        {
+          "id": "torino-01-line-01",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Ciao! Ti serve una mano?",
+            "pt-BR": "Oi! Precisa de uma ajuda?"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-01-line-02",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Sì, grazie! Mi chiamo Julian. E tu?",
+            "pt-BR": "Sim, valeu! Eu me chamo Julian. E você?"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-01-line-03",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Sono Maggie. Piacere!",
+            "pt-BR": "Sou a Maggie. Prazer!"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-01-line-04",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Piacere mio! Sono brasiliano.",
+            "pt-BR": "Prazer! Sou brasileiro."
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-01-line-05",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Come si dice “ciao” in portoghese?",
+            "pt-BR": "Como se diz “ciao” em português?"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-01-line-06",
+          "speaker": "julian",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Si dice “oi”.",
+            "pt-BR": "A gente diz “oi”."
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-01-line-07",
+          "speaker": "maggie",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Oi, Julian!",
+            "pt-BR": "Oi, Julian!"
+          },
+          "animation": "conversation",
+          "audio": null
+        }
+      ],
+      "exercises": {
+        "pt-BR_to_it": [
+          {
+            "id": "torino-01-pt-BR_to_it-q1",
+            "type": "translation_choice",
+            "promptLocale": "pt-BR",
+            "answerLocale": "it",
+            "promptText": "Oi! Precisa de uma ajuda?",
+            "options": [
+              "Sì, grazie! Mi chiamo Julian. E tu?",
+              "Ciao! Ti serve una mano?",
+              "Sono Maggie. Piacere!"
+            ],
+            "correctIndex": 1,
+            "feedback": {
+              "it": "Risposta: Ciao! Ti serve una mano?",
+              "pt-BR": "Resposta: Oi! Precisa de uma ajuda?"
+            },
+            "lineId": "torino-01-line-01",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ],
+        "it_to_pt-BR": [
+          {
+            "id": "torino-01-it_to_pt-BR-q1",
+            "type": "translation_choice",
+            "promptLocale": "it",
+            "answerLocale": "pt-BR",
+            "promptText": "Sono Maggie. Piacere!",
+            "options": [
+              "Oi! Precisa de uma ajuda?",
+              "Sim, valeu! Eu me chamo Julian. E você?",
+              "Sou a Maggie. Prazer!"
+            ],
+            "correctIndex": 2,
+            "feedback": {
+              "it": "Risposta: Sono Maggie. Piacere!",
+              "pt-BR": "Resposta: Sou a Maggie. Prazer!"
+            },
+            "lineId": "torino-01-line-03",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ]
+      },
+      "vocabularyLineIds": [
+        "torino-01-line-01",
+        "torino-01-line-03"
+      ]
+    },
+    {
+      "id": "torino-02",
+      "order": 2,
+      "slug": "lo_scambio",
+      "title": {
+        "pt-BR": "Um acordo entre amigos",
+        "it": "Uno scambio tra amici"
+      },
+      "location": "Via Roma",
+      "objectivePt": "Origens, profissões e idiomas",
+      "sceneAnimation": "walking",
+      "narration": {
+        "pt-BR_to_it": {
+          "character": "julian",
+          "locale": "pt-BR",
+          "text": "Maggie me contou que era atriz e que queria conhecer o Rio. Percebi que poderíamos trocar aulas enquanto ela me mostrava a cidade."
+        },
+        "it_to_pt-BR": {
+          "character": "maggie",
+          "locale": "it",
+          "text": "Julian mi ha raccontato del Rio. Gli ho detto che sono un’attrice, nata in Italia da genitori egiziani. Mi piacerebbe visitare il Brasile e parlare con la gente del posto."
+        }
+      },
+      "dialogue": [
+        {
+          "id": "torino-02-line-01",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Di dove sei?",
+            "pt-BR": "De onde você é?"
+          },
+          "animation": "walking",
+          "audio": null
+        },
+        {
+          "id": "torino-02-line-02",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Sono italiana, i miei genitori sono egiziani. Faccio l’attrice.",
+            "pt-BR": "Sou italiana, meus pais são egípcios. Sou atriz."
+          },
+          "animation": "walking",
+          "audio": null
+        },
+        {
+          "id": "torino-02-line-03",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "E tu, di dove sei?",
+            "pt-BR": "E você, de onde é?"
+          },
+          "animation": "walking",
+          "audio": null
+        },
+        {
+          "id": "torino-02-line-04",
+          "speaker": "julian",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Sono di Rio de Janeiro.",
+            "pt-BR": "Sou do Rio de Janeiro."
+          },
+          "animation": "walking",
+          "audio": null
+        },
+        {
+          "id": "torino-02-line-05",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Mi aiuti con l’italiano?",
+            "pt-BR": "Você me ajuda com o italiano?"
+          },
+          "animation": "walking",
+          "audio": null
+        },
+        {
+          "id": "torino-02-line-06",
+          "speaker": "maggie",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Mi aiuti con il portoghese?",
+            "pt-BR": "Você me ajuda com o português?"
+          },
+          "animation": "walking",
+          "audio": null
+        },
+        {
+          "id": "torino-02-line-07",
+          "speaker": "julian",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Affare fatto!",
+            "pt-BR": "Fechado!"
+          },
+          "animation": "walking",
+          "audio": null
+        }
+      ],
+      "exercises": {
+        "pt-BR_to_it": [
+          {
+            "id": "torino-02-pt-BR_to_it-q1",
+            "type": "translation_choice",
+            "promptLocale": "pt-BR",
+            "answerLocale": "it",
+            "promptText": "Você me ajuda com o italiano?",
+            "options": [
+              "Di dove sei?",
+              "Sono italiana, i miei genitori sono egiziani. Faccio l’attrice.",
+              "Mi aiuti con l’italiano?"
+            ],
+            "correctIndex": 2,
+            "feedback": {
+              "it": "Risposta: Mi aiuti con l’italiano?",
+              "pt-BR": "Resposta: Você me ajuda com o italiano?"
+            },
+            "lineId": "torino-02-line-05",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ],
+        "it_to_pt-BR": [
+          {
+            "id": "torino-02-it_to_pt-BR-q1",
+            "type": "translation_choice",
+            "promptLocale": "it",
+            "answerLocale": "pt-BR",
+            "promptText": "Affare fatto!",
+            "options": [
+              "Fechado!",
+              "De onde você é?",
+              "Sou italiana, meus pais são egípcios. Sou atriz."
+            ],
+            "correctIndex": 0,
+            "feedback": {
+              "it": "Risposta: Affare fatto!",
+              "pt-BR": "Resposta: Fechado!"
+            },
+            "lineId": "torino-02-line-07",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ]
+      },
+      "vocabularyLineIds": [
+        "torino-02-line-05",
+        "torino-02-line-07"
+      ]
+    },
+    {
+      "id": "torino-03",
+      "order": 3,
+      "slug": "un_caffe",
+      "title": {
+        "pt-BR": "Bora tomar um café?",
+        "it": "Ci prendiamo un caffè?"
+      },
+      "location": "Caffè em Turim",
+      "objectivePt": "Pedidos, cortesia e preços",
+      "sceneAnimation": "coffee",
+      "narration": {
+        "pt-BR_to_it": {
+          "character": "julian",
+          "locale": "pt-BR",
+          "text": "Aceitei o convite para um café e decidi fazer o pedido sozinho. Maggie me ensinou a pedir sem parecer que eu estava lendo um livro."
+        },
+        "it_to_pt-BR": {
+          "character": "maggie",
+          "locale": "it",
+          "text": "Prima delle prove avevo tempo per un caffè. Volevo sentire Julian ordinare in italiano e imparare a invitarlo a bere qualcosa in portoghese."
+        }
+      },
+      "dialogue": [
+        {
+          "id": "torino-03-line-01",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Ti va un caffè?",
+            "pt-BR": "Bora tomar um café?"
+          },
+          "animation": "coffee",
+          "audio": null
+        },
+        {
+          "id": "torino-03-line-02",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Volentieri! Un caffè, per favore.",
+            "pt-BR": "Bora! Um café, por favor."
+          },
+          "animation": "coffee",
+          "audio": null
+        },
+        {
+          "id": "torino-03-line-03",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Quanto costa?",
+            "pt-BR": "Quanto custa?"
+          },
+          "animation": "coffee",
+          "audio": null
+        },
+        {
+          "id": "torino-03-line-04",
+          "speaker": "julian",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Vuoi un caffè?",
+            "pt-BR": "Quer um café?"
+          },
+          "animation": "coffee",
+          "audio": null
+        },
+        {
+          "id": "torino-03-line-05",
+          "speaker": "maggie",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Andiamo a prendere un caffè!",
+            "pt-BR": "Bora tomar um café!"
+          },
+          "animation": "coffee",
+          "audio": null
+        },
+        {
+          "id": "torino-03-line-06",
+          "speaker": "julian",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Grazie!",
+            "pt-BR": "Valeu!"
+          },
+          "animation": "coffee",
+          "audio": null
+        }
+      ],
+      "exercises": {
+        "pt-BR_to_it": [
+          {
+            "id": "torino-03-pt-BR_to_it-q1",
+            "type": "translation_choice",
+            "promptLocale": "pt-BR",
+            "answerLocale": "it",
+            "promptText": "Bora! Um café, por favor.",
+            "options": [
+              "Volentieri! Un caffè, per favore.",
+              "Ti va un caffè?",
+              "Quanto costa?"
+            ],
+            "correctIndex": 0,
+            "feedback": {
+              "it": "Risposta: Volentieri! Un caffè, per favore.",
+              "pt-BR": "Resposta: Bora! Um café, por favor."
+            },
+            "lineId": "torino-03-line-02",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ],
+        "it_to_pt-BR": [
+          {
+            "id": "torino-03-it_to_pt-BR-q1",
+            "type": "translation_choice",
+            "promptLocale": "it",
+            "answerLocale": "pt-BR",
+            "promptText": "Andiamo a prendere un caffè!",
+            "options": [
+              "Bora tomar um café?",
+              "Bora tomar um café!",
+              "Bora! Um café, por favor."
+            ],
+            "correctIndex": 1,
+            "feedback": {
+              "it": "Risposta: Andiamo a prendere un caffè!",
+              "pt-BR": "Resposta: Bora tomar um café!"
+            },
+            "lineId": "torino-03-line-05",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ]
+      },
+      "vocabularyLineIds": [
+        "torino-03-line-02",
+        "torino-03-line-05"
+      ]
+    },
+    {
+      "id": "torino-04",
+      "order": 4,
+      "slug": "verso_il_teatro",
+      "title": {
+        "pt-BR": "A caminho do teatro",
+        "it": "Verso il teatro"
+      },
+      "location": "Via Po",
+      "objectivePt": "Direções e localização",
+      "sceneAnimation": "walking",
+      "narration": {
+        "pt-BR_to_it": {
+          "character": "julian",
+          "locale": "pt-BR",
+          "text": "Maggie precisava ir ao ensaio. Aproveitei para aprender como pedir informações na rua e me orientar sem depender do celular."
+        },
+        "it_to_pt-BR": {
+          "character": "maggie",
+          "locale": "it",
+          "text": "Dovevo raggiungere il teatro. Ho chiesto a Julian di orientarsi e gli ho proposto una piccola sfida: spiegarmi il percorso in portoghese."
+        }
+      },
+      "dialogue": [
+        {
+          "id": "torino-04-line-01",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Scusa, dov’è il teatro?",
+            "pt-BR": "Desculpa, onde fica o teatro?"
+          },
+          "animation": "walking",
+          "audio": null
+        },
+        {
+          "id": "torino-04-line-02",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Vai dritto, poi gira a sinistra.",
+            "pt-BR": "Vai reto, depois vira à esquerda."
+          },
+          "animation": "walking",
+          "audio": null
+        },
+        {
+          "id": "torino-04-line-03",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "È lontano?",
+            "pt-BR": "É longe?"
+          },
+          "animation": "walking",
+          "audio": null
+        },
+        {
+          "id": "torino-04-line-04",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "No, è qui vicino.",
+            "pt-BR": "Não, é aqui perto."
+          },
+          "animation": "walking",
+          "audio": null
+        },
+        {
+          "id": "torino-04-line-05",
+          "speaker": "julian",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Vai sempre dritto.",
+            "pt-BR": "Segue reto."
+          },
+          "animation": "walking",
+          "audio": null
+        },
+        {
+          "id": "torino-04-line-06",
+          "speaker": "maggie",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "È qui vicino?",
+            "pt-BR": "É aqui perto?"
+          },
+          "animation": "walking",
+          "audio": null
+        }
+      ],
+      "exercises": {
+        "pt-BR_to_it": [
+          {
+            "id": "torino-04-pt-BR_to_it-q1",
+            "type": "translation_choice",
+            "promptLocale": "pt-BR",
+            "answerLocale": "it",
+            "promptText": "Vai reto, depois vira à esquerda.",
+            "options": [
+              "Scusa, dov’è il teatro?",
+              "Vai dritto, poi gira a sinistra.",
+              "È lontano?"
+            ],
+            "correctIndex": 1,
+            "feedback": {
+              "it": "Risposta: Vai dritto, poi gira a sinistra.",
+              "pt-BR": "Resposta: Vai reto, depois vira à esquerda."
+            },
+            "lineId": "torino-04-line-02",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ],
+        "it_to_pt-BR": [
+          {
+            "id": "torino-04-it_to_pt-BR-q1",
+            "type": "translation_choice",
+            "promptLocale": "it",
+            "answerLocale": "pt-BR",
+            "promptText": "È qui vicino?",
+            "options": [
+              "Desculpa, onde fica o teatro?",
+              "Vai reto, depois vira à esquerda.",
+              "É aqui perto?"
+            ],
+            "correctIndex": 2,
+            "feedback": {
+              "it": "Risposta: È qui vicino?",
+              "pt-BR": "Resposta: É aqui perto?"
+            },
+            "lineId": "torino-04-line-06",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ]
+      },
+      "vocabularyLineIds": [
+        "torino-04-line-02",
+        "torino-04-line-06"
+      ]
+    },
+    {
+      "id": "torino-05",
+      "order": 5,
+      "slug": "le_prove",
+      "title": {
+        "pt-BR": "Nos bastidores",
+        "it": "Dietro le quinte"
+      },
+      "location": "Sala de ensaio fictícia",
+      "objectivePt": "Pronúncia, repetição e instruções",
+      "sceneAnimation": "learning",
+      "narration": {
+        "pt-BR_to_it": {
+          "character": "julian",
+          "locale": "pt-BR",
+          "text": "Vi Maggie trabalhando como atriz. Ela me convidou para participar de um exercício de voz. Pela primeira vez, repetir uma frase parecia divertido."
+        },
+        "it_to_pt-BR": {
+          "character": "maggie",
+          "locale": "it",
+          "text": "Alle prove ho pensato di usare il mio lavoro per insegnare a Julian. Lui mi avrebbe aiutata a ripetere le stesse battute in portoghese, senza paura di sbagliare."
+        }
+      },
+      "dialogue": [
+        {
+          "id": "torino-05-line-01",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Ripeti dopo di me.",
+            "pt-BR": "Repete depois de mim."
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-05-line-02",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Puoi parlare più piano?",
+            "pt-BR": "Pode falar mais devagar?"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-05-line-03",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Certo. Non ti preoccupare!",
+            "pt-BR": "Claro. Não se preocupa!"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-05-line-04",
+          "speaker": "julian",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Prova ancora.",
+            "pt-BR": "Tenta de novo."
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-05-line-05",
+          "speaker": "maggie",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Non ho capito.",
+            "pt-BR": "Não entendi."
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-05-line-06",
+          "speaker": "julian",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Con calma, ce la fai!",
+            "pt-BR": "Vai com calma, tu consegue!"
+          },
+          "animation": "conversation",
+          "audio": null
+        }
+      ],
+      "exercises": {
+        "pt-BR_to_it": [
+          {
+            "id": "torino-05-pt-BR_to_it-q1",
+            "type": "translation_choice",
+            "promptLocale": "pt-BR",
+            "answerLocale": "it",
+            "promptText": "Pode falar mais devagar?",
+            "options": [
+              "Ripeti dopo di me.",
+              "Certo. Non ti preoccupare!",
+              "Puoi parlare più piano?"
+            ],
+            "correctIndex": 2,
+            "feedback": {
+              "it": "Risposta: Puoi parlare più piano?",
+              "pt-BR": "Resposta: Pode falar mais devagar?"
+            },
+            "lineId": "torino-05-line-02",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ],
+        "it_to_pt-BR": [
+          {
+            "id": "torino-05-it_to_pt-BR-q1",
+            "type": "translation_choice",
+            "promptLocale": "it",
+            "answerLocale": "pt-BR",
+            "promptText": "Non ho capito.",
+            "options": [
+              "Não entendi.",
+              "Repete depois de mim.",
+              "Pode falar mais devagar?"
+            ],
+            "correctIndex": 0,
+            "feedback": {
+              "it": "Risposta: Non ho capito.",
+              "pt-BR": "Resposta: Não entendi."
+            },
+            "lineId": "torino-05-line-05",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ]
+      },
+      "vocabularyLineIds": [
+        "torino-05-line-02",
+        "torino-05-line-05"
+      ]
+    },
+    {
+      "id": "torino-06",
+      "order": 6,
+      "slug": "improvvisazione",
+      "title": {
+        "pt-BR": "Improviso em dois idiomas",
+        "it": "Improvvisazione in due lingue"
+      },
+      "location": "Teatro fictício",
+      "objectivePt": "Perguntas, respostas e recuperação de conversa",
+      "sceneAnimation": "conversation",
+      "narration": {
+        "pt-BR_to_it": {
+          "character": "julian",
+          "locale": "pt-BR",
+          "text": "Maggie sugeriu uma cena improvisada de dois amigos que acabam de se conhecer. Eu precisava improvisar em italiano; ela, em português."
+        },
+        "it_to_pt-BR": {
+          "character": "maggie",
+          "locale": "it",
+          "text": "Ho proposto un gioco di improvvisazione: fingere di incontrarci per la prima volta. Questa volta volevo essere io a iniziare la scena in portoghese."
+        }
+      },
+      "dialogue": [
+        {
+          "id": "torino-06-line-01",
+          "speaker": "maggie",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Ehi, tutto bene?",
+            "pt-BR": "E aí, beleza?"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-06-line-02",
+          "speaker": "julian",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Tutto a posto. E tu?",
+            "pt-BR": "Tudo tranquilo. E tu?"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-06-line-03",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Che fai oggi?",
+            "pt-BR": "O que você vai fazer hoje?"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-06-line-04",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Ho le prove. E tu?",
+            "pt-BR": "Tenho ensaio. E você?"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-06-line-05",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Non lo so ancora.",
+            "pt-BR": "Ainda não sei."
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-06-line-06",
+          "speaker": "maggie",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Puoi ripetere?",
+            "pt-BR": "Pode repetir?"
+          },
+          "animation": "conversation",
+          "audio": null
+        }
+      ],
+      "exercises": {
+        "pt-BR_to_it": [
+          {
+            "id": "torino-06-pt-BR_to_it-q1",
+            "type": "translation_choice",
+            "promptLocale": "pt-BR",
+            "answerLocale": "it",
+            "promptText": "O que você vai fazer hoje?",
+            "options": [
+              "Che fai oggi?",
+              "Ehi, tutto bene?",
+              "Tutto a posto. E tu?"
+            ],
+            "correctIndex": 0,
+            "feedback": {
+              "it": "Risposta: Che fai oggi?",
+              "pt-BR": "Resposta: O que você vai fazer hoje?"
+            },
+            "lineId": "torino-06-line-03",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ],
+        "it_to_pt-BR": [
+          {
+            "id": "torino-06-it_to_pt-BR-q1",
+            "type": "translation_choice",
+            "promptLocale": "it",
+            "answerLocale": "pt-BR",
+            "promptText": "Ehi, tutto bene?",
+            "options": [
+              "Tudo tranquilo. E tu?",
+              "E aí, beleza?",
+              "O que você vai fazer hoje?"
+            ],
+            "correctIndex": 1,
+            "feedback": {
+              "it": "Risposta: Ehi, tutto bene?",
+              "pt-BR": "Resposta: E aí, beleza?"
+            },
+            "lineId": "torino-06-line-01",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ]
+      },
+      "vocabularyLineIds": [
+        "torino-06-line-03",
+        "torino-06-line-01"
+      ]
+    },
+    {
+      "id": "torino-07",
+      "order": 7,
+      "slug": "il_mercato",
+      "title": {
+        "pt-BR": "Um passeio pelo mercado",
+        "it": "Un giro al mercato"
+      },
+      "location": "Porta Palazzo",
+      "objectivePt": "Compras, quantidades e números",
+      "sceneAnimation": "walking",
+      "narration": {
+        "pt-BR_to_it": {
+          "character": "julian",
+          "locale": "pt-BR",
+          "text": "Depois do ensaio, fomos ao mercado. Maggie me desafiou a perguntar o preço de uma fruta e a entender a resposta."
+        },
+        "it_to_pt-BR": {
+          "character": "maggie",
+          "locale": "it",
+          "text": "Al mercato volevo mostrare a Julian come fare la spesa. Mi sono fatta insegnare anche come chiedere un prezzo in portoghese, per quando visiterò Rio."
+        }
+      },
+      "dialogue": [
+        {
+          "id": "torino-07-line-01",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Quanto costano queste mele?",
+            "pt-BR": "Quanto custam essas maçãs?"
+          },
+          "animation": "walking",
+          "audio": null
+        },
+        {
+          "id": "torino-07-line-02",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Chiedi anche il prezzo al chilo.",
+            "pt-BR": "Pergunta também o preço por quilo."
+          },
+          "animation": "walking",
+          "audio": null
+        },
+        {
+          "id": "torino-07-line-03",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Ne vorrei due, per favore.",
+            "pt-BR": "Queria duas, por favor."
+          },
+          "animation": "walking",
+          "audio": null
+        },
+        {
+          "id": "torino-07-line-04",
+          "speaker": "maggie",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Quanto costa?",
+            "pt-BR": "Quanto custa?"
+          },
+          "animation": "walking",
+          "audio": null
+        },
+        {
+          "id": "torino-07-line-05",
+          "speaker": "julian",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Vorrei un chilo.",
+            "pt-BR": "Queria um quilo."
+          },
+          "animation": "walking",
+          "audio": null
+        },
+        {
+          "id": "torino-07-line-06",
+          "speaker": "maggie",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Va bene, grazie!",
+            "pt-BR": "Tá bom, valeu!"
+          },
+          "animation": "walking",
+          "audio": null
+        }
+      ],
+      "exercises": {
+        "pt-BR_to_it": [
+          {
+            "id": "torino-07-pt-BR_to_it-q1",
+            "type": "translation_choice",
+            "promptLocale": "pt-BR",
+            "answerLocale": "it",
+            "promptText": "Queria duas, por favor.",
+            "options": [
+              "Quanto costano queste mele?",
+              "Ne vorrei due, per favore.",
+              "Chiedi anche il prezzo al chilo."
+            ],
+            "correctIndex": 1,
+            "feedback": {
+              "it": "Risposta: Ne vorrei due, per favore.",
+              "pt-BR": "Resposta: Queria duas, por favor."
+            },
+            "lineId": "torino-07-line-03",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ],
+        "it_to_pt-BR": [
+          {
+            "id": "torino-07-it_to_pt-BR-q1",
+            "type": "translation_choice",
+            "promptLocale": "it",
+            "answerLocale": "pt-BR",
+            "promptText": "Quanto costa?",
+            "options": [
+              "Quanto custam essas maçãs?",
+              "Pergunta também o preço por quilo.",
+              "Quanto custa?"
+            ],
+            "correctIndex": 2,
+            "feedback": {
+              "it": "Risposta: Quanto costa?",
+              "pt-BR": "Resposta: Quanto custa?"
+            },
+            "lineId": "torino-07-line-04",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ]
+      },
+      "vocabularyLineIds": [
+        "torino-07-line-03",
+        "torino-07-line-04"
+      ]
+    },
+    {
+      "id": "torino-08",
+      "order": 8,
+      "slug": "aperitivo",
+      "title": {
+        "pt-BR": "Um fim de tarde italiano",
+        "it": "Un aperitivo insieme"
+      },
+      "location": "Centro de Turim",
+      "objectivePt": "Convites, horários e preferências",
+      "sceneAnimation": "coffee",
+      "narration": {
+        "pt-BR_to_it": {
+          "character": "julian",
+          "locale": "pt-BR",
+          "text": "Maggie me convidou para um aperitivo depois do trabalho. Aprendi expressões que ajudam a combinar um encontro e falar sobre preferências."
+        },
+        "it_to_pt-BR": {
+          "character": "maggie",
+          "locale": "it",
+          "text": "Dopo le prove avevo voglia di rilassarmi. Ho invitato Julian a un aperitivo e gli ho chiesto di insegnarmi come fare un invito informale in portoghese."
+        }
+      },
+      "dialogue": [
+        {
+          "id": "torino-08-line-01",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Ti va di uscire stasera?",
+            "pt-BR": "Tá a fim de sair hoje à noite?"
+          },
+          "animation": "coffee",
+          "audio": null
+        },
+        {
+          "id": "torino-08-line-02",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Volentieri! A che ora?",
+            "pt-BR": "Bora! Que horas?"
+          },
+          "animation": "coffee",
+          "audio": null
+        },
+        {
+          "id": "torino-08-line-03",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Alle sette, va bene?",
+            "pt-BR": "Às sete, pode ser?"
+          },
+          "animation": "coffee",
+          "audio": null
+        },
+        {
+          "id": "torino-08-line-04",
+          "speaker": "julian",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Va bene!",
+            "pt-BR": "Demorou!"
+          },
+          "animation": "coffee",
+          "audio": null
+        },
+        {
+          "id": "torino-08-line-05",
+          "speaker": "maggie",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Ci vediamo alle sette.",
+            "pt-BR": "A gente se vê às sete."
+          },
+          "animation": "coffee",
+          "audio": null
+        },
+        {
+          "id": "torino-08-line-06",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Perfetto, a dopo!",
+            "pt-BR": "Perfeito, até mais tarde!"
+          },
+          "animation": "coffee",
+          "audio": null
+        }
+      ],
+      "exercises": {
+        "pt-BR_to_it": [
+          {
+            "id": "torino-08-pt-BR_to_it-q1",
+            "type": "translation_choice",
+            "promptLocale": "pt-BR",
+            "answerLocale": "it",
+            "promptText": "Às sete, pode ser?",
+            "options": [
+              "Ti va di uscire stasera?",
+              "Volentieri! A che ora?",
+              "Alle sette, va bene?"
+            ],
+            "correctIndex": 2,
+            "feedback": {
+              "it": "Risposta: Alle sette, va bene?",
+              "pt-BR": "Resposta: Às sete, pode ser?"
+            },
+            "lineId": "torino-08-line-03",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ],
+        "it_to_pt-BR": [
+          {
+            "id": "torino-08-it_to_pt-BR-q1",
+            "type": "translation_choice",
+            "promptLocale": "it",
+            "answerLocale": "pt-BR",
+            "promptText": "Ci vediamo alle sette.",
+            "options": [
+              "A gente se vê às sete.",
+              "Tá a fim de sair hoje à noite?",
+              "Bora! Que horas?"
+            ],
+            "correctIndex": 0,
+            "feedback": {
+              "it": "Risposta: Ci vediamo alle sette.",
+              "pt-BR": "Resposta: A gente se vê às sete."
+            },
+            "lineId": "torino-08-line-05",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ]
+      },
+      "vocabularyLineIds": [
+        "torino-08-line-03",
+        "torino-08-line-05"
+      ]
+    },
+    {
+      "id": "torino-09",
+      "order": 9,
+      "slug": "lo_spettacolo",
+      "title": {
+        "pt-BR": "A grande apresentação",
+        "it": "La grande serata"
+      },
+      "location": "Teatro fictício",
+      "objectivePt": "Emoções, elogios e agradecimentos",
+      "sceneAnimation": "high_five",
+      "narration": {
+        "pt-BR_to_it": {
+          "character": "julian",
+          "locale": "pt-BR",
+          "text": "Chegou a noite da apresentação. Fui assistir à peça de Maggie. Depois, ensinei a ela como elogiar alguém no português do Rio."
+        },
+        "it_to_pt-BR": {
+          "character": "maggie",
+          "locale": "it",
+          "text": "Era la sera dello spettacolo. Ero emozionata, ma Julian mi ha incoraggiata. Dopo la recita ho provato a ringraziarlo in portoghese."
+        }
+      },
+      "dialogue": [
+        {
+          "id": "torino-09-line-01",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "In bocca al lupo!",
+            "pt-BR": "Boa sorte!"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-09-line-02",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Grazie! Sono un po’ agitata.",
+            "pt-BR": "Obrigada! Estou um pouco nervosa."
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-09-line-03",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Sei stata bravissima!",
+            "pt-BR": "Você mandou muito bem!"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-09-line-04",
+          "speaker": "julian",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Sei stata grande!",
+            "pt-BR": "Tu mandou bem demais!"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-09-line-05",
+          "speaker": "maggie",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Grazie di essere venuto!",
+            "pt-BR": "Valeu por ter vindo!"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-09-line-06",
+          "speaker": "julian",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Ci sono per te!",
+            "pt-BR": "Tamo junto!"
+          },
+          "animation": "conversation",
+          "audio": null
+        }
+      ],
+      "exercises": {
+        "pt-BR_to_it": [
+          {
+            "id": "torino-09-pt-BR_to_it-q1",
+            "type": "translation_choice",
+            "promptLocale": "pt-BR",
+            "answerLocale": "it",
+            "promptText": "Boa sorte!",
+            "options": [
+              "In bocca al lupo!",
+              "Grazie! Sono un po’ agitata.",
+              "Sei stata bravissima!"
+            ],
+            "correctIndex": 0,
+            "feedback": {
+              "it": "Risposta: In bocca al lupo!",
+              "pt-BR": "Resposta: Boa sorte!"
+            },
+            "lineId": "torino-09-line-01",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ],
+        "it_to_pt-BR": [
+          {
+            "id": "torino-09-it_to_pt-BR-q1",
+            "type": "translation_choice",
+            "promptLocale": "it",
+            "answerLocale": "pt-BR",
+            "promptText": "Sei stata grande!",
+            "options": [
+              "Boa sorte!",
+              "Tu mandou bem demais!",
+              "Obrigada! Estou um pouco nervosa."
+            ],
+            "correctIndex": 1,
+            "feedback": {
+              "it": "Risposta: Sei stata grande!",
+              "pt-BR": "Resposta: Tu mandou bem demais!"
+            },
+            "lineId": "torino-09-line-04",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ]
+      },
+      "vocabularyLineIds": [
+        "torino-09-line-01",
+        "torino-09-line-04"
+      ]
+    },
+    {
+      "id": "torino-10",
+      "order": 10,
+      "slug": "a_presto",
+      "title": {
+        "pt-BR": "Até a próxima, Turim",
+        "it": "A presto, Torino"
+      },
+      "location": "Porta Nuova",
+      "objectivePt": "Despedidas, planos e revisão",
+      "sceneAnimation": "greeting",
+      "narration": {
+        "pt-BR_to_it": {
+          "character": "julian",
+          "locale": "pt-BR",
+          "text": "Minha viagem chegou ao fim. Consegui me despedir em italiano, sem consultar o celular. Convidei Maggie para visitar o Rio: nossa próxima história poderia começar lá."
+        },
+        "it_to_pt-BR": {
+          "character": "maggie",
+          "locale": "it",
+          "text": "Era il momento di salutare Julian. Avevo imparato abbastanza portoghese per dirgli che mi sarebbe piaciuto visitare Rio. Il nostro scambio non finiva qui."
+        }
+      },
+      "dialogue": [
+        {
+          "id": "torino-10-line-01",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Quando torni in Italia?",
+            "pt-BR": "Quando você volta pra Itália?"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-10-line-02",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Spero presto! Vieni a Rio?",
+            "pt-BR": "Espero que em breve! Você vem ao Rio?"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-10-line-03",
+          "speaker": "maggie",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Voglio conoscere Rio!",
+            "pt-BR": "Quero conhecer o Rio!"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-10-line-04",
+          "speaker": "julian",
+          "spokenLocale": "pt-BR",
+          "text": {
+            "it": "Ci sentiamo!",
+            "pt-BR": "A gente se fala!"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-10-line-05",
+          "speaker": "maggie",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Buon viaggio! A presto!",
+            "pt-BR": "Boa viagem! Até breve!"
+          },
+          "animation": "conversation",
+          "audio": null
+        },
+        {
+          "id": "torino-10-line-06",
+          "speaker": "julian",
+          "spokenLocale": "it",
+          "text": {
+            "it": "Grazie di tutto!",
+            "pt-BR": "Valeu por tudo!"
+          },
+          "animation": "conversation",
+          "audio": null
+        }
+      ],
+      "exercises": {
+        "pt-BR_to_it": [
+          {
+            "id": "torino-10-pt-BR_to_it-q1",
+            "type": "translation_choice",
+            "promptLocale": "pt-BR",
+            "answerLocale": "it",
+            "promptText": "Boa viagem! Até breve!",
+            "options": [
+              "Quando torni in Italia?",
+              "Buon viaggio! A presto!",
+              "Spero presto! Vieni a Rio?"
+            ],
+            "correctIndex": 1,
+            "feedback": {
+              "it": "Risposta: Buon viaggio! A presto!",
+              "pt-BR": "Resposta: Boa viagem! Até breve!"
+            },
+            "lineId": "torino-10-line-05",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ],
+        "it_to_pt-BR": [
+          {
+            "id": "torino-10-it_to_pt-BR-q1",
+            "type": "translation_choice",
+            "promptLocale": "it",
+            "answerLocale": "pt-BR",
+            "promptText": "Ci sentiamo!",
+            "options": [
+              "Quando você volta pra Itália?",
+              "Espero que em breve! Você vem ao Rio?",
+              "A gente se fala!"
+            ],
+            "correctIndex": 2,
+            "feedback": {
+              "it": "Risposta: Ci sentiamo!",
+              "pt-BR": "Resposta: A gente se fala!"
+            },
+            "lineId": "torino-10-line-04",
+            "successAnimation": "high_five",
+            "retryAnimation": "learning"
+          }
+        ]
+      },
+      "vocabularyLineIds": [
+        "torino-10-line-05",
+        "torino-10-line-04"
+      ]
+    }
+  ]
+}

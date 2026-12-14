@@ -1,20 +1,25 @@
+import type { City } from '../courses/city'
 import type { CharacterId } from '../characters/characters'
 import type { InteractionState } from '../characters/interactions'
 
 /** A text in each language that needs it, by language tag. */
-export type Localized = Partial<Record<'hr' | 'pt-BR' | 'es-AR', string>>
+export type Localized = Partial<Record<'hr' | 'pt-BR' | 'es-AR' | 'it', string>>
 
 interface Base {
   /** Unique in the episode. Saved as the place where the person stopped. */
   id: string
   /** What the characters do here, when it is not the usual for the step. */
   interaction?: InteractionState
+  /** Only for these courses. Without it, for all of them. */
+  courses?: string[]
 }
 
 /** The narrator, in the language of whoever studies. */
 export interface Narration extends Base {
   type: 'narration'
   text: Localized
+  /** Who tells it, in the first person, by course. */
+  narrator?: Record<string, CharacterId>
 }
 
 /** Something to know about how people really talk there. */
@@ -28,6 +33,11 @@ export interface Line extends Base {
   speaker: CharacterId
   /** One language is learned and another one translates, in either direction. */
   text: Localized
+  /**
+   * The language really said. When it is the one of whoever studies, the
+   * other text is only its equivalent, and shows as such.
+   */
+  spoken?: string
 }
 
 export interface Option {
@@ -43,6 +53,8 @@ export interface Choice extends Base {
   /** What was just said, kept on screen while the person thinks. */
   speaker: CharacterId
   text: Localized
+  /** Shows the text in the language of whoever studies, to be said in the other one. */
+  textIn?: 'base'
   prompt: Localized
   /** Whether the options are in the language learned or in the person's own. */
   answerIn: 'target' | 'base'
@@ -57,6 +69,8 @@ export interface Episode {
   id: string
   number: number
   title: Localized
+  /** Where it happens. */
+  place?: string
   steps: Step[]
   /** The official deck with its cards, by situation. */
   situation: string
@@ -70,4 +84,8 @@ export interface Season {
   title: Localized
   courses: string[]
   episodes: Episode[]
+  /** Where it happens, when it is not where the language of the course is spoken. */
+  city?: City
+  /** The same episodes for more than one course keep apart where each one stopped. */
+  progressByCourse?: boolean
 }

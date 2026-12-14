@@ -1,6 +1,6 @@
-import { type CSSProperties, useEffect } from 'react'
+import { type CSSProperties, useEffect, useMemo, useState } from 'react'
 import styles from './CharacterInteraction.module.css'
-import { type Cast, clipOf, type Cue, type InteractionState, julianAndKat } from './interactions'
+import { type Cast, type Clip, clipOf, type Cue, type InteractionState, julianAndKat } from './interactions'
 import { useMotion } from './motion'
 import { type Drawing, load, useDrawings, useInteraction } from './useInteraction'
 
@@ -20,10 +20,11 @@ interface Props {
 export function CharacterInteraction({ cue, cast = julianAndKat, next = [], className = '' }: Props) {
   const moves = useMotion()
   const state = useInteraction(cast, cue)
-  const wanted = clipOf(cast, state)
+  const chosen = clipOf(cast, state)
+  const wanted = useMemo(() => forMotion(chosen, moves), [chosen, moves])
   const drawings = useDrawings(wanted, cue.id)
 
-  const upcoming = [cue.rest, ...next].flatMap((s) => (s ? clipOf(cast, s).image : [])).join(' ')
+  const upcoming = [cue.rest, ...next].flatMap((s) => (s ? forMotion(clipOf(cast, s), moves).image : [])).join(' ')
   useEffect(() => {
     // After the one to show now, which matters more.
     load(wanted.image)
@@ -35,9 +36,13 @@ export function CharacterInteraction({ cue, cast = julianAndKat, next = [], clas
 
   return (
     <span className={`${styles.box} ${className}`} data-state={state} aria-hidden="true">
-      {drawings.map(({ key, clip }, i) => (
-        <Strip key={key} clip={clip} moves={moves} leaving={i < drawings.length - 1} />
-      ))}
+      {drawings.map(({ key, clip }, i) =>
+        clip.kind === 'strip' ? (
+          <Strip key={key} clip={clip} moves={moves} leaving={i < drawings.length - 1} />
+        ) : (
+          <Picture key={key} clip={clip} leaving={i < drawings.length - 1} />
+        ),
+      )}
     </span>
   )
 }
@@ -57,6 +62,36 @@ function Strip({ clip, moves, leaving }: Omit<Drawing, 'key'> & { moves: boolean
           '--turn': `${clip.durationMs}ms`,
         } as CSSProperties
       }
+    />
+  )
+}
+
+/** With motion off, an animated drawing shows its poster and never loads the WebP. */
+function forMotion(clip: Clip, moves: boolean): Clip {
+  return moves || clip.kind !== 'animated' || !clip.poster ? clip : { ...clip, kind: 'still', image: clip.poster }
+}
+
+/**
+ * A WebP that plays by itself, on its own background. One that plays once
+ * cannot be stopped, so its poster takes its place when its time is up.
+ */
+function Picture({ clip, leaving }: { clip: Clip; leaving: boolean }) {
+  const [over, setOver] = useState(false)
+  useEffect(() => {
+    if (clip.kind !== 'animated' || clip.loop) return
+    const timer = setTimeout(() => setOver(true), clip.durationMs)
+    return () => clearTimeout(timer)
+  }, [clip])
+  const src = over && clip.poster ? clip.poster : clip.image
+  return (
+    <img
+      className={`${styles.drawing} ${styles.picture} ${leaving ? styles.leaving : ''}`}
+      style={{ aspectRatio: `${clip.width} / ${clip.height}` }}
+      src={src}
+      width={clip.width}
+      height={clip.height}
+      alt=""
+      draggable={false}
     />
   )
 }

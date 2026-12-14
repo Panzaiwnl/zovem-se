@@ -1,4 +1,5 @@
-import manifest from '../../assets/characters/interactions/manifest.json'
+import katManifest from '../../assets/characters/v3/kat.json'
+import maggieManifest from '../../assets/characters/v3/maggie.json'
 import type { CharacterId } from './characters'
 
 /** What a cast can be doing. Whatever was not drawn yet shows the idle one. */
@@ -13,10 +14,22 @@ export type InteractionState =
   | 'thinking'
   | 'encouragement'
   | 'zagreb_conversation'
+  | 'reading'
+  | 'pronunciation'
+  | 'coffee'
+  | 'walking'
+  | 'learning'
 
-/** Frames side by side in one image, all with the same size. */
+/**
+ * A drawing that moves. A strip has its frames side by side in one image. An
+ * animated one is a WebP that plays by itself, with a poster for when it stops.
+ * A still one never moves.
+ */
 export interface Clip {
+  kind: 'strip' | 'animated' | 'still'
   image: string
+  /** The frame shown when motion is off, and after a clip that plays once. */
+  poster?: string
   frames: number
   /** One time through all the frames. */
   durationMs: number
@@ -36,43 +49,98 @@ export interface Clip {
 export interface Cast {
   clips: Partial<Record<InteractionState, Clip>> & { idle: Clip }
   /** What they do while each one is heard. */
-  speaking: Record<CharacterId, InteractionState>
+  speaking: Partial<Record<CharacterId, InteractionState>>
 }
 
-const images = import.meta.glob<string>('../../assets/characters/interactions/*.webp', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
-
-type Extra = Partial<Pick<Clip, 'still' | 'calm' | 'scenery'>>
-
-/** Sizes and times come from the manifest of the drawings. */
-function clip(name: keyof typeof manifest, extra: Extra = {}): Clip {
-  const { src, frames, durationMs, width, height, repeatRecommended } = manifest[name]
-  const image = images[`../../assets/characters/interactions/${src}`]
-  return { image, frames, durationMs, width, height, loop: repeatRecommended, still: 0, calm: false, scenery: false, ...extra }
+interface Animation {
+  id: string
+  webp: string
+  poster: string
+  width: number
+  height: number
+  suggestedLoop: boolean
+  encoded: { webp: { frames: number; durationMs: number } }
 }
 
-/** Another cast, or another city, is one more object like this one. */
+/** The approved drawings of 2026: WebPs served from public/characters. */
+function animations(manifest: { animations: Animation[] }) {
+  const byId = new Map(manifest.animations.map((a) => [a.id, a]))
+  const find = (id: string) => {
+    const a = byId.get(id)
+    if (!a) throw new Error(`no animation ${id}`)
+    return a
+  }
+  const base = (a: Animation) => ({
+    frames: a.encoded.webp.frames,
+    durationMs: a.encoded.webp.durationMs,
+    width: a.width,
+    height: a.height,
+    still: 0,
+    calm: false,
+    scenery: false,
+    poster: a.poster,
+  })
+  return {
+    /** Plays the WebP. */
+    play: (id: string, loop = find(id).suggestedLoop): Clip => ({ ...base(find(id)), kind: 'animated', image: find(id).webp, loop }),
+    /** Only the poster, for states that were not drawn yet. */
+    still: (id: string): Clip => ({ ...base(find(id)), kind: 'still', image: find(id).poster, loop: true }),
+  }
+}
+
+const kat = animations(katManifest)
+
+/**
+ * Julian and Kat, in Zagreb and wherever no other cast was drawn. States with
+ * no new drawing show the poster of the closest one.
+ */
 export const julianAndKat: Cast = {
   clips: {
-    idle: clip('idle', { calm: true }),
-    greeting: clip('greeting', { still: 12 }),
-    high_five: clip('high_five', { still: 12 }),
-    julian_talking: clip('julian_talking', { still: 4 }),
-    kat_listening: clip('kat_listening', { calm: true }),
-    conversation: clip('conversation', { still: 12 }),
-    explaining: clip('explaining', { still: 8 }),
-    thinking: clip('thinking', { still: 4 }),
-    encouragement: clip('encouragement', { still: 8 }),
-    zagreb_conversation: clip('zagreb_conversation', { still: 4, calm: true, scenery: true }),
+    idle: kat.still('greeting'),
+    greeting: kat.play('greeting'),
+    high_five: kat.play('high_five'),
+    julian_talking: kat.play('conversation'),
+    kat_listening: kat.play('conversation'),
+    conversation: kat.play('conversation'),
+    explaining: kat.play('reading'),
+    reading: kat.play('reading'),
+    thinking: kat.still('reading'),
+    encouragement: kat.still('reading'),
+    zagreb_conversation: kat.play('conversation'),
+    pronunciation: kat.play('pronunciation'),
   },
-  // There is no drawing where only Kat talks.
-  speaking: { julian: 'julian_talking', kat: 'conversation' },
+  speaking: { julian: 'conversation', kat: 'conversation' },
 }
 
+const maggie = animations(maggieManifest)
+
+/** Julian and Maggie, in Turin. */
+export const julianAndMaggie: Cast = {
+  clips: {
+    idle: maggie.still('greeting'),
+    greeting: maggie.play('greeting'),
+    high_five: maggie.play('high_five'),
+    julian_talking: maggie.play('conversation'),
+    kat_listening: maggie.play('conversation'),
+    conversation: maggie.play('conversation'),
+    explaining: maggie.play('learning'),
+    learning: maggie.play('learning'),
+    thinking: maggie.still('learning'),
+    encouragement: maggie.play('learning'),
+    coffee: maggie.play('coffee'),
+    walking: maggie.play('walking'),
+  },
+  speaking: { julian: 'conversation', maggie: 'conversation' },
+}
+
+/** Maggie lives in Turin: the courses with Italian. Kat goes everywhere else. */
+export const castOf = (course: { base_language: string; target_language: string } | undefined) =>
+  course?.base_language === 'it' || course?.target_language === 'it' ? julianAndMaggie : julianAndKat
+
 export const clipOf = (cast: Cast, state: InteractionState) => cast.clips[state] ?? cast.clips.idle
+
+/** What they do while somebody of the cast talks. */
+export const speakingOf = (cast: Cast, who: CharacterId): InteractionState => cast.speaking[who] ?? 'conversation'
 
 /** Something to play, and what comes after it. */
 export interface Cue {

@@ -1,4 +1,4 @@
-import type { Texts } from './pt'
+import { lower, type Texts } from './pt'
 
 /** Interface texts for people who speak Argentine Spanish, using "vos". */
 export const es: Texts = {
@@ -114,7 +114,7 @@ export const es: Texts = {
   themes: { system: 'Igual que el dispositivo', light: 'Claro', dark: 'Oscuro' },
   voice: 'Voz',
   characters: 'Personajes',
-  animate: 'Animar a Julian y a Kat',
+  animate: 'Animar a los personajes',
   animateHelp: 'Vale solo en este dispositivo. Si está configurado para reducir el movimiento, los dos quedan quietos.',
   content: 'Contenido',
   photos: 'Fotos (redimensionadas)',
@@ -148,6 +148,9 @@ export const es: Texts = {
     almost: '¡Casi!',
     done: '¡Episodio terminado!',
     nextSoon: 'El próximo se está escribiendo. Las palabras de este ya están en tus mazos.',
+    nextReady: 'El próximo episodio ya te está esperando. Las palabras de este ya están en tus mazos.',
+    nextEpisode: 'Próximo episodio',
+    inTarget: (language: string) => `En ${lower(language)}`,
     vocabulary: 'Lo que apareció en este episodio',
     practise: 'Practicar con las tarjetas',
     notReviewed: 'Este episodio todavía no fue revisado por alguien de allá.',

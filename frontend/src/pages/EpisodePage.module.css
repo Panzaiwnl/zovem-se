@@ -94,3 +94,15 @@
   color: var(--danger);
   font-weight: 600;
 }
+
+/* Whoever tells the episode, in the first person. */
+.narrator {
+  margin-bottom: 0.25rem;
+  color: var(--link);
+  font-size: 0.875rem !important;
+  font-weight: 700;
+}
+
+.heading .place {
+  margin-top: 0.125rem;
+}

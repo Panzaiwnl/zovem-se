@@ -23,7 +23,8 @@
   transform: rotate(45deg);
 }
 
-.bubble[data-speaker='kat']::after {
+.bubble[data-speaker='kat']::after,
+.bubble[data-speaker='maggie']::after {
   left: var(--tail, 60%);
 }
 

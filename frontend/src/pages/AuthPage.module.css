@@ -53,7 +53,7 @@
 }
 
 .duo {
-  height: 16.5rem;
+  height: 11rem;
 }
 
 .sample {
@@ -201,8 +201,9 @@
   }
 
   .duo img {
-    width: 100%;
+    width: 62%;
     height: auto;
+    margin-left: auto;
   }
 
   .sample {
@@ -211,7 +212,8 @@
     margin: 0 0 1.25rem 10%;
   }
 
-  .sample[data-speaker='kat'] {
+  .sample[data-speaker='kat'],
+  .sample[data-speaker='maggie'] {
     margin-left: 34%;
   }
 

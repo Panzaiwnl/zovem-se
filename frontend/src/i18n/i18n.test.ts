@@ -2,10 +2,11 @@ import { expect, test } from 'vitest'
 import { errorText, textsFor } from '.'
 import { es } from './es'
 import { hr } from './hr'
+import { it } from './it'
 import { pt } from './pt'
 
 test('every language translates every error and region', () => {
-  for (const t of [hr, es]) {
+  for (const t of [hr, es, it]) {
     expect(Object.keys(t.errors).sort()).toEqual(Object.keys(pt.errors).sort())
     expect(Object.keys(t.regions).sort()).toEqual(Object.keys(pt.regions).sort())
   }
@@ -27,6 +28,7 @@ test('Croatian plurals', () => {
 test('falls back to Portuguese and to the server message', () => {
   expect(textsFor('fr-FR')).toBe(pt)
   expect(textsFor('es-AR')).toBe(es)
+  expect(textsFor('it')).toBe(it)
   expect(errorText(pt, { code: 'brand_new', message: 'Mensagem do servidor' })).toBe('Mensagem do servidor')
   expect(errorText(pt, null)).toBeUndefined()
 })

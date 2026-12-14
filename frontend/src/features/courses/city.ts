@@ -1,9 +1,10 @@
-export type City = 'zagreb' | 'rio' | 'buenos-aires'
+export type City = 'zagreb' | 'rio' | 'buenos-aires' | 'torino'
 
 /** Where the language of a course is spoken the way we teach it. */
 export function cityOf(language: string | undefined): City {
   if (language?.startsWith('pt')) return 'rio'
   if (language?.startsWith('es')) return 'buenos-aires'
+  if (language?.startsWith('it')) return 'torino'
   return 'zagreb'
 }
 

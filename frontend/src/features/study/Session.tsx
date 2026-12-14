@@ -5,8 +5,9 @@ import type { Grade, StudyQueue } from '../../api/study'
 import { Button } from '../../components/Button'
 import { StudyCard } from '../../components/FlashCard'
 import { CharacterInteraction } from '../characters/CharacterInteraction'
+import { castOf } from '../characters/interactions'
 import { useLead } from '../characters/useLead'
-import { useTexts } from '../courses/CourseProvider'
+import { useCourse, useTexts } from '../courses/CourseProvider'
 import { prepare, stopSpeaking } from '../voice/speak'
 import { Switch } from '../voice/Switch'
 import { useSpeaker, useSpeaking, useVoiceSettings } from '../voice/useVoice'
@@ -47,6 +48,7 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
   const speaker = useSpeaker(lang)
   const speaking = useSpeaking()
   const lead = useLead(lang)
+  const cast = castOf(useCourse().course)
 
   const answers = useAnswers((results) => {
     setCards((current) => applyResults(current, results))
@@ -133,8 +135,9 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
           <span>{t.newCards(fresh)}</span>
         </p>
         <CharacterInteraction
-          cue={studyCue({ turn, grade: lastGrade, revealed, speaking, lead })}
-          next={studyNext(lead)}
+          cast={cast}
+          cue={studyCue({ turn, grade: lastGrade, revealed, speaking, lead, cast })}
+          next={studyNext(cast, lead)}
           className={styles.companions}
         />
       </div>

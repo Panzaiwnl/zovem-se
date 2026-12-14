@@ -42,10 +42,10 @@
 
 .character {
   position: absolute;
-  top: 1.25rem;
-  right: 0.25rem;
+  right: 0.75rem;
+  bottom: 1.25rem;
   width: auto;
-  height: 21rem;
+  height: 6.5rem;
 }
 
 .title p:has(svg) {
@@ -185,7 +185,8 @@
 
   .character {
     right: 1.75rem;
-    height: 32rem;
+    bottom: 1.75rem;
+    height: 11.5rem;
   }
 }
 

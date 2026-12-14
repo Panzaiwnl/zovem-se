@@ -8,6 +8,7 @@ import { Button } from '../components/Button'
 import buttonStyles from '../components/Button.module.css'
 import { Choices } from '../components/Choices'
 import { CharacterInteraction } from '../features/characters/CharacterInteraction'
+import { castOf } from '../features/characters/interactions'
 import { useCourse, useTexts } from '../features/courses/CourseProvider'
 import { studyModes, useStudyMode } from '../features/study/mode'
 import { RestartDialog } from '../features/study/RestartDialog'
@@ -90,6 +91,7 @@ export function StudyPage() {
 
 function Done({ queue, onDue }: { queue: StudyQueue; onDue: () => void }) {
   const t = useTexts()
+  const cast = castOf(useCourse().course)
   const stats = useQuery({ queryKey: ['account', 'stats'], queryFn: fetchStats }).data
   const next = queue.next_due_at ? new Date(queue.next_due_at) : null
 
@@ -103,7 +105,7 @@ function Done({ queue, onDue }: { queue: StudyQueue; onDue: () => void }) {
 
   return (
     <section className={styles.done}>
-      <CharacterInteraction cue={{ id: 'done', state: 'high_five', rest: 'idle' }} className={styles.companions} />
+      <CharacterInteraction cast={cast} cue={{ id: 'done', state: 'high_five', rest: 'idle' }} className={styles.companions} />
       <h1>{t.doneTitle}</h1>
       <Streak stats={stats} />
       {stats && stats.answers_today > 0 && <p>{t.daySummary(stats.answers_today, stats.right_today)}</p>}

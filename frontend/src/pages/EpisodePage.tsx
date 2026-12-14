@@ -7,17 +7,30 @@ import buttonStyles from '../components/Button.module.css'
 import { Header } from '../components/Header'
 import { Notice } from '../components/Notice'
 import { useMe } from '../features/auth/useAuth'
-import { type InteractionState, julianAndKat } from '../features/characters/interactions'
+import { characters } from '../features/characters/characters'
+import { castOf, type InteractionState, speakingOf } from '../features/characters/interactions'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
 import { useLead } from '../features/characters/useLead'
 import { useCourse, useTexts } from '../features/courses/CourseProvider'
 import { useStoryProgress } from '../features/story/progress'
 import { Question } from '../features/story/Question'
 import { Stage } from '../features/story/Stage'
-import { cardsNamed, cueOf, gradeOf, inLanguage, isSolved, positionOf, seasonOf } from '../features/story/story'
+import {
+  cardsNamed,
+  cueOf,
+  gradeOf,
+  inLanguage,
+  isSolved,
+  nextEpisode,
+  positionOf,
+  progressKey,
+  seasonOf,
+  stepsFor,
+} from '../features/story/story'
 import type { Episode, Localized, Season } from '../features/story/types'
 import { Vocabulary } from '../features/story/Vocabulary'
 import { useAnswers } from '../features/study/useAnswers'
+import { SpeakButton } from '../features/voice/SpeakButton'
 import { useSpeaker, useSpeaking, useVoiceSettings } from '../features/voice/useVoice'
 import styles from './EpisodePage.module.css'
 
@@ -56,27 +69,39 @@ function Player({ user, season, episode, course }: PlayerProps) {
   const client = useQueryClient()
   const { progress, update } = useStoryProgress(user)
   const { deck, cards } = useEpisodeCards(course.code, episode.situation)
-  const [index, setIndex] = useState(() => positionOf(episode, progress[episode.id]?.step))
+  const steps = stepsFor(episode, course.code)
+  // Each course goes through the same episode at its own pace.
+  const key = progressKey(season, course.code, episode)
+  const [index, setIndex] = useState(() => positionOf(steps, progress[key]?.step))
   const [picked, setPicked] = useState<number[]>([])
   const [translated, setTranslated] = useState(false)
   const voice = useVoiceSettings()
   const speaker = useSpeaker(course.target_language)
   const speaking = useSpeaking()
   const lead = useLead(course.target_language)
+  const cast = castOf(course)
+  const following = nextEpisode(season, episode)
   const answers = useAnswers(() => {
     for (const key of ['decks', 'today', 'stats']) void client.invalidateQueries({ queryKey: ['account', key] })
   })
 
   const base = (text: Localized) => inLanguage(text, course.base_language)
-  const total = episode.steps.length
+  const target = (text: Localized) => inLanguage(text, course.target_language)
+  const total = steps.length
   // Undefined at the end.
-  const step = episode.steps[index]
+  const step = steps[index]
   const waiting = step?.type === 'choice' && !isSolved(step, picked)
+  // A line said in the language of whoever studies, or a question that shows it in it.
+  const inBase =
+    (step?.type === 'line' && step.spoken === course.base_language) || (step?.type === 'choice' && step.textIn === 'base')
+  const narrator = step?.type === 'narration' ? step.narrator?.[course.code] : undefined
+  // The words of the line, to hear them. Never in a question, where they are the answer.
+  const heardCard = step?.type === 'line' ? cardsNamed(cards, [target(step.text)])[0] : undefined
 
-  const cue = cueOf(step, picked, index === 0, step && inLanguage(step.text, course.target_language))
+  const cue = cueOf(cast, step, picked, index === 0, step && target(step.text))
   // At the end the words can be heard, and somebody says them.
-  const heard = !step && speaking ? { id: 'heard', state: julianAndKat.speaking[lead] } : cue
-  const after = cueOf(episode.steps[index + 1], [], false).state
+  const heard = !step && speaking ? { id: 'heard', state: speakingOf(cast, lead) } : cue
+  const after = cueOf(cast, steps[index + 1], [], false).state
   const next: InteractionState[] = waiting ? ['high_five', 'encouragement'] : step ? [after] : []
 
   // Focus moves to each new step, so screen readers read it. Not on arrival.
@@ -92,17 +117,17 @@ function Player({ user, season, episode, course }: PlayerProps) {
   function goTo(next: number) {
     setIndex(next)
     setPicked([])
-    update(episode.id, next < total ? { step: episode.steps[next].id } : { step: undefined, finished: true })
+    update(key, next < total ? { step: steps[next].id } : { step: undefined, finished: true })
   }
 
   function pick(option: number) {
     if (step?.type !== 'choice') return
     const practised = cardsNamed(cards, step.cards[course.code])
-    const answered = progress[episode.id]?.answered ?? []
+    const answered = progress[key]?.answered ?? []
     // Only the first try counts, and only once, however often it is played.
     if (practised.length > 0 && picked.length === 0 && !answered.includes(step.id)) {
       for (const card of practised) answers.answer(card.id, gradeOf(step, option))
-      update(episode.id, { answered: [...answered, step.id] })
+      update(key, { answered: [...answered, step.id] })
     }
     if (step.options[option].right && voice.auto && practised[0]) void speaker.read(practised[0], voice.rate)
     setPicked([...picked, option])
@@ -121,6 +146,7 @@ function Player({ user, season, episode, course }: PlayerProps) {
           <h1>
             {t.story.episode(episode.number)}: {base(episode.title)}
           </h1>
+          {episode.place && <p className={styles.place}>{episode.place}</p>}
           <progress value={index} max={total} aria-label={t.story.progress} />
         </div>
 
@@ -133,26 +159,41 @@ function Player({ user, season, episode, course }: PlayerProps) {
           </div>
         )}
 
-        <div ref={scene} tabIndex={-1} className={styles.scene}>
+        <div ref={scene} tabIndex={-1} className={styles.scene} data-city={season.city}>
           <Stage
+            cast={cast}
             cue={heard}
             next={next}
             speaker={step?.type === 'line' || step?.type === 'choice' ? step.speaker : undefined}
             short={step?.type === 'choice'}
           >
             {step?.type === 'line' || step?.type === 'choice' ? (
-              <DialogueBubble
-                speaker={step.speaker}
-                text={inLanguage(step.text, course.target_language)}
-                lang={course.target_language}
-                // In a question it would give the answer away.
-                translation={(step.type === 'line' ? translated : !waiting) ? base(step.text) : undefined}
-              />
+              inBase ? (
+                // Said in the language of whoever studies: the other text is only its equivalent.
+                <DialogueBubble
+                  speaker={step.speaker}
+                  text={base(step.text)}
+                  lang={course.base_language}
+                  // In a question it would give the answer away.
+                  translation={step.type === 'line' || !waiting ? target(step.text) : undefined}
+                  translationLabel={t.story.inTarget(course.name)}
+                  translationLang={course.target_language}
+                />
+              ) : (
+                <DialogueBubble
+                  speaker={step.speaker}
+                  text={target(step.text)}
+                  lang={course.target_language}
+                  // In a question it would give the answer away.
+                  translation={(step.type === 'line' ? translated : !waiting) ? base(step.text) : undefined}
+                />
+              )
             ) : (
               <div className={styles.narration}>
+                {narrator && <p className={styles.narrator}>{characters[narrator].name}</p>}
                 {step?.type === 'note' && <h2>{t.story.note}</h2>}
                 {!step && <h2>{t.story.done}</h2>}
-                <p>{step ? base(step.text) : t.story.nextSoon}</p>
+                <p>{step ? base(step.text) : following ? t.story.nextReady : t.story.nextSoon}</p>
               </div>
             )}
           </Stage>
@@ -169,7 +210,10 @@ function Player({ user, season, episode, course }: PlayerProps) {
                 {t.story.back}
               </Button>
             )}
-            {step.type === 'line' && (
+            {heardCard && (
+              <SpeakButton phrase={heardCard.front} onClick={() => void speaker.read(heardCard, voice.rate)} />
+            )}
+            {step.type === 'line' && !inBase && (
               <Button variant="quiet" aria-pressed={translated} onClick={() => setTranslated(!translated)}>
                 {t.translation}
               </Button>
@@ -194,7 +238,12 @@ function Player({ user, season, episode, course }: PlayerProps) {
                 </Link>
               )}
               <div className={styles.next}>
-                <Link to="/" className={`${buttonStyles.button} ${buttonStyles.primary}`}>
+                {following && (
+                  <Link to={`/historia/${following.id}`} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
+                    {t.story.nextEpisode}
+                  </Link>
+                )}
+                <Link to="/" className={`${buttonStyles.button} ${following ? buttonStyles.quiet : buttonStyles.primary}`}>
                   {t.backToDecks}
                 </Link>
               </div>
