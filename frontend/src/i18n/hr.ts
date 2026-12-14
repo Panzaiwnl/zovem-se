@@ -93,6 +93,29 @@ export const hr: Texts = {
 
   today: 'Danas',
   todayDone: 'Za danas je sve gotovo.',
+  streak: (n) => (n === 1 ? '1 dan učenja' : `${n} ${plural(n, 'dan', 'dana', 'dana')} zaredom`),
+  keepStreak: 'Uči i danas da se niz ne prekine.',
+  daySummary: (answers, right) => `Današnji odgovori: ${answers}. Točnih: ${Math.round((100 * right) / answers)} %.`,
+
+  studyMode: 'Način učenja',
+  modes: { read: 'Čitanje', listen: 'Slušanje', speak: 'Govor' },
+  listenPrompt: 'Poslušaj i pokušaj razumjeti.',
+  speakPrompt: 'Kako se to kaže?',
+
+  createCard: 'Nova kartica',
+  createCardHelp: 'Čuješ nešto novo? Spremi ovdje i kartica ulazi u tvoje učenje.',
+  editCard: 'Uredi karticu',
+  edit: 'Uredi',
+  cardFront: (course) => `Riječ ili rečenica (${course})`,
+  pronunciation: 'Izgovor',
+  cardNote: 'Bilješka',
+  optional: 'neobavezno',
+  whenToUse: 'Kada se koristi',
+  saveCard: 'Spremi karticu',
+  cardSaved: (front) => `Kartica „${front}” je spremljena. Možeš upisati sljedeću.`,
+  deleteCard: 'Izbriši karticu',
+  confirmDeleteCard: 'Izbrisati ovu karticu i njezin napredak? To se ne može vratiti.',
+  noOwnCards: 'Ovdje još nemaš kartica.',
   seenCards: (seen, total) => `Viđene kartice: ${seen} od ${total}`,
 
   settings: 'Postavke',
@@ -133,5 +156,7 @@ export const hr: Texts = {
     invalid_grade: 'Ocjena mora biti od 1 do 4.',
     invalid_reviews: 'Te odgovore nije bilo moguće spremiti.',
     deck_not_found: 'Taj špil ne postoji.',
+    invalid_card: 'Upiši rečenicu i prijevod, i neka budu kraći.',
+    card_exists: 'Već imaš karticu s tom rečenicom.',
   },
 }

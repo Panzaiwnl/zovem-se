@@ -49,6 +49,11 @@ func (s *server) speakCard(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusBadGateway, "tts_failed", "Não foi possível gerar a voz agora.")
 			return
 		}
+		if tts.HasRecordings(spoken.TargetLanguage) {
+			// Only this card is missing: players must keep asking for the others.
+			writeError(w, http.StatusServiceUnavailable, "tts_not_recorded", "Essa ficha não tem gravação.")
+			return
+		}
 		writeError(w, http.StatusServiceUnavailable, "tts_unavailable", "Não há voz disponível para esse idioma.")
 		return
 	}

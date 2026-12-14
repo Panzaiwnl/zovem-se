@@ -18,3 +18,9 @@ func Recording(language, text string) ([]byte, bool) {
 	audio, err := recordings.ReadFile("recordings/" + language + "/" + name + ".mp3")
 	return audio, err == nil
 }
+
+// HasRecordings tells if the official phrases of a language were recorded.
+func HasRecordings(language string) bool {
+	entries, err := recordings.ReadDir("recordings/" + language)
+	return err == nil && len(entries) > 0
+}

@@ -41,6 +41,25 @@
   flex: none;
 }
 
+/* One row of equal options. The card below says what each one does. */
+.mode {
+  margin-bottom: 1rem;
+}
+
+.mode fieldset {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.mode legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .error,
 .done {
   display: grid;

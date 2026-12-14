@@ -30,6 +30,8 @@ export interface Course {
 export interface Deck {
   id: string
   name: string
+  /** False for the cards the user wrote. */
+  official: boolean
   card_count: number
   seen_count: number
   due_count: number
@@ -38,10 +40,14 @@ export interface Deck {
 export interface DeckCards {
   id: string
   name: string
+  official: boolean
   target_language: string
   cards: Card[]
   hidden_count: number
 }
+
+/** What a user fills in to write a card. */
+export type CardInput = Pick<Card, 'front' | 'pronunciation' | 'translation' | 'register'> & { cultural_note: string }
 
 export const fetchCourses = () => request<{ courses: Course[] }>('GET', '/courses').then((r) => r.courses)
 
@@ -49,3 +55,10 @@ export const fetchDecks = (course: string) =>
   request<{ decks: Deck[] }>('GET', `/decks?course=${encodeURIComponent(course)}`).then((r) => r.decks)
 
 export const fetchDeckCards = (id: string) => request<DeckCards>('GET', `/decks/${encodeURIComponent(id)}/cards`)
+
+/** Goes to the user's own deck in the course of the account. */
+export const createCard = (card: CardInput) => request<Card>('POST', '/cards', card)
+
+export const updateCard = (id: string, card: CardInput) => request<Card>('PUT', `/cards/${encodeURIComponent(id)}`, card)
+
+export const deleteCard = (id: string) => request<void>('DELETE', `/cards/${encodeURIComponent(id)}`)

@@ -27,7 +27,7 @@ WHERE NOT EXISTS (SELECT 1 FROM reviews_state s WHERE s.user_id = sqlc.arg(user_
     AND d.course_code = sqlc.arg(course_code) AND (d.owner_id IS NULL OR d.owner_id = sqlc.arg(user_id))
     AND (sqlc.narg(deck_id)::uuid IS NULL OR d.id = sqlc.narg(deck_id))
     AND (k.profanity_level < 2 OR sqlc.arg(show_profanity)::bool)
-ORDER BY (d.owner_id IS NULL) DESC, d.position, d.created_at, k.position, k.id;
+ORDER BY (d.owner_id IS NULL), d.position, d.created_at, k.position, k.id;
 
 -- name: GetNextDue :one
 SELECT s.due_at
@@ -102,3 +102,14 @@ WHERE s.user_id = sqlc.arg(user_id) AND k.id = s.card_id AND k.deck_id = sqlc.ar
 
 -- name: UnlockDeck :exec
 INSERT INTO deck_unlocks (user_id, deck_id, day) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING;
+
+-- name: ListStudyDays :many
+-- Calendar days with at least one answer, latest first.
+SELECT DISTINCT (reviewed_at AT TIME ZONE sqlc.arg(time_zone)::text)::date AS day
+FROM review_log WHERE user_id = sqlc.arg(user_id)
+ORDER BY day DESC;
+
+-- name: CountAnswersBetween :one
+SELECT count(*) AS answers, count(*) FILTER (WHERE grade > 1) AS right_answers
+FROM review_log
+WHERE user_id = sqlc.arg(user_id) AND reviewed_at >= sqlc.arg(since) AND reviewed_at < sqlc.arg(until);

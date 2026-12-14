@@ -220,6 +220,65 @@ test('swear words stay hidden until the user asks for them', async () => {
   expect(screen.getByRole('button', { name: 'Esconder palavrões' })).toBeInTheDocument()
 })
 
+test('users write their own cards, one after the other', async () => {
+  const body = (init?: RequestInit) => JSON.parse(String(init?.body))
+  routes['GET /api/me'] = () => json(200, me)
+  routes['POST /api/cards'] = (init) =>
+    body(init).front === 'Ajme' ? fail(409, 'card_exists', 'x') : json(201, card(body(init).front))
+  open('/')
+  await userEvent.click(await screen.findByRole('link', { name: 'Criar ficha' }))
+  const front = () => screen.getByLabelText('Palavra ou frase (Croata)')
+  await userEvent.type(front(), 'Ajme')
+  await userEvent.type(screen.getByLabelText('Tradução'), 'Ai')
+  await userEvent.click(screen.getByRole('radio', { name: 'Gíria, entre amigos' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Salvar ficha' }))
+  expect(await screen.findByText('Você já tem uma ficha com essa frase.')).toBeInTheDocument()
+  expect(front()).toHaveValue('Ajme') // nothing typed is lost
+
+  await userEvent.type(front(), ' meni ')
+  await userEvent.click(screen.getByRole('button', { name: 'Salvar ficha' }))
+  expect(await screen.findByText(/“Ajme meni” foi salva/)).toBeInTheDocument()
+  expect(sentTo('/api/cards')).toEqual({ front: 'Ajme meni', translation: 'Ai', pronunciation: '', cultural_note: '', register: 'rua' })
+  expect(front()).toHaveValue('')
+  expect(front()).toHaveFocus()
+})
+
+test('an own card is corrected and deleted from its deck', async () => {
+  let own = [card('Ajme', { id: 'k1' })]
+  routes['GET /api/me'] = () => json(200, me)
+  routes['GET /api/decks/own/cards'] = () =>
+    json(200, { id: 'own', name: 'Minhas fichas', official: false, target_language: 'hr', cards: own, hidden_count: 0 })
+  routes['PUT /api/cards/k1'] = (init) => {
+    own = [card(JSON.parse(String(init?.body)).front, { id: 'k1' })]
+    return json(200, own[0])
+  }
+  routes['DELETE /api/cards/k1'] = () => {
+    own = []
+    return new Response(null, { status: 204 })
+  }
+  open('/baralhos/own')
+  await userEvent.click(await screen.findByRole('link', { name: 'Editar: Ajme' }))
+  await userEvent.type(await screen.findByLabelText('Palavra ou frase (Croata)'), '!')
+  await userEvent.click(screen.getByRole('button', { name: 'Salvar ficha' }))
+  await userEvent.click(await screen.findByRole('link', { name: 'Editar: Ajme!' }))
+
+  await userEvent.click(await screen.findByRole('button', { name: 'Excluir ficha' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Cancelar' }))
+  expect(own).toHaveLength(1)
+  await userEvent.click(screen.getByRole('button', { name: 'Excluir ficha' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Excluir ficha' }))
+  expect(await screen.findByText('Você ainda não tem fichas aqui.')).toBeInTheDocument()
+})
+
+test('official cards cannot be edited', async () => {
+  routes['GET /api/me'] = () => json(200, me)
+  routes['GET /api/decks/d1/cards'] = () =>
+    json(200, { id: 'd1', name: 'Cumprimentos', official: true, target_language: 'hr', cards: [card('Bok')], hidden_count: 0 })
+  open('/baralhos/d1/fichas/Bok')
+  expect(await screen.findByRole('heading', { name: 'Cumprimentos' })).toBeInTheDocument()
+  expect(screen.queryByRole('link', { name: /Editar/ })).not.toBeInTheDocument()
+})
+
 test('sends visitors from private pages to the start', async () => {
   open('/baralhos/d1')
   expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeInTheDocument()
@@ -312,6 +371,21 @@ describe('studying', () => {
     expect(screen.getByText('3 de 5 fichas vistas')).toBeInTheDocument()
   })
 
+  test('the streak shows at home and the day is summed up at the end', async () => {
+    const stats = { streak: 4, studied_today: false, answers_today: 0, right_today: 0 }
+    routes['GET /api/study/stats'] = () => json(200, stats)
+    open('/')
+    expect(await screen.findByText('4 dias seguidos')).toBeInTheDocument()
+    expect(screen.getByText(/Estude hoje para não perder/)).toBeInTheDocument()
+
+    Object.assign(stats, { streak: 5, studied_today: true, answers_today: 3, right_today: 2 })
+    queue = queueOf()
+    await userEvent.click(screen.getByRole('link', { name: 'Estudar tudo' }))
+    expect(await screen.findByText('5 dias seguidos')).toBeInTheDocument()
+    expect(screen.queryByText(/Estude hoje para não perder/)).not.toBeInTheDocument()
+    expect(screen.getByText('Hoje você deu 3 respostas e acertou 67%.')).toBeInTheDocument()
+  })
+
   test('home says when there is nothing left today', async () => {
     queue = queueOf()
     open('/')
@@ -383,6 +457,39 @@ describe('studying', () => {
       open('/estudar')
       expect(await screen.findByText('Voz do navegador: Lana')).toBeInTheDocument()
       expect(spoken).toEqual([{ text: 'Bok', rate: 1 }])
+    })
+
+    test('listening hides the phrase, speaking keeps it quiet until the answer', async () => {
+      routes['GET /api/tts?card=Bok&rate=1'] = () => fail(503, 'tts_not_recorded', 'x')
+      open('/estudar')
+      expect(await screen.findByText('Voz do navegador: Lana')).toBeInTheDocument()
+
+      await userEvent.click(screen.getByRole('radio', { name: 'Ouvir' }))
+      expect(screen.getByText('Ouça e tente entender.')).toBeInTheDocument()
+      expect(screen.queryByText('Bok')).not.toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Ouvir' })).toBeInTheDocument() // without the phrase
+      await waitFor(() => expect(spoken).toHaveLength(2))
+      await userEvent.keyboard(' ')
+      expect(screen.getByText('Bok')).toBeInTheDocument()
+
+      await userEvent.click(screen.getByRole('radio', { name: 'Falar' }))
+      expect(screen.getByText('translation of Bok')).toBeInTheDocument()
+      expect(screen.queryByText('Bok')).not.toBeInTheDocument()
+      await userEvent.keyboard('o') // would give away the answer
+      await userEvent.click(screen.getByRole('switch', { name: 'Devagar' }))
+      expect(spoken).toHaveLength(2)
+      await userEvent.keyboard(' ')
+      expect(screen.getByText('Bok')).toBeInTheDocument()
+      await waitFor(() => expect(spoken).toHaveLength(3))
+      expect(localStorage.getItem('zovemse.mode')).toBe('speak')
+    })
+
+    test('listening shows the phrase when there is no voice', async () => {
+      localStorage.setItem('zovemse.mode', 'listen')
+      vi.stubGlobal('speechSynthesis', { getVoices: () => [{ lang: 'en-US', name: 'Sam' }], speak: vi.fn(), cancel })
+      open('/estudar')
+      expect(await screen.findByText('Este navegador não tem voz para esse idioma.')).toBeInTheDocument()
+      expect(screen.getByText('Bok')).toBeInTheDocument()
     })
 
     test('falls back to the browser, repeats, slows down, stops and goes quiet', async () => {

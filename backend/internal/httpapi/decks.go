@@ -193,6 +193,7 @@ func (s *server) listCards(w http.ResponseWriter, r *http.Request) {
 		"name":            deck.Name,
 		"course_code":     deck.CourseCode,
 		"target_language": deck.TargetLanguage,
+		"official":        deck.Official,
 		"cards":           visible,
 		"hidden_count":    len(cards) - len(visible),
 	})

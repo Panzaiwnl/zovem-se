@@ -86,6 +86,30 @@ export const pt = {
 
   today: 'Hoje',
   todayDone: 'Tudo em dia por hoje.',
+  streak: (n: number) => (n === 1 ? '1 dia de estudo' : `${n} dias seguidos`),
+  keepStreak: 'Estude hoje para não perder a sequência.',
+  daySummary: (answers: number, right: number) =>
+    `Hoje você deu ${answers === 1 ? '1 resposta' : `${answers} respostas`} e acertou ${Math.round((100 * right) / answers)}%.`,
+
+  studyMode: 'Como estudar',
+  modes: { read: 'Ler', listen: 'Ouvir', speak: 'Falar' },
+  listenPrompt: 'Ouça e tente entender.',
+  speakPrompt: 'Como se diz?',
+
+  createCard: 'Criar ficha',
+  createCardHelp: 'Ouviu algo novo? Guarde aqui e a ficha entra no seu estudo.',
+  editCard: 'Editar ficha',
+  edit: 'Editar',
+  cardFront: (course: string) => `Palavra ou frase (${course})`,
+  pronunciation: 'Pronúncia',
+  cardNote: 'Observação',
+  optional: 'opcional',
+  whenToUse: 'Quando usar',
+  saveCard: 'Salvar ficha',
+  cardSaved: (front: string) => `“${front}” foi salva. Pode escrever a próxima.`,
+  deleteCard: 'Excluir ficha',
+  confirmDeleteCard: 'Excluir esta ficha e o progresso dela? Não dá para voltar atrás.',
+  noOwnCards: 'Você ainda não tem fichas aqui.',
   seenCards: (seen: number, total: number) => `${seen} de ${total} fichas vistas`,
 
   settings: 'Configurações',
@@ -126,6 +150,8 @@ export const pt = {
     invalid_grade: 'A nota precisa ser de 1 a 4.',
     invalid_reviews: 'Não foi possível salvar essas respostas.',
     deck_not_found: 'Esse baralho não existe.',
+    invalid_card: 'Preencha a frase e a tradução com textos mais curtos.',
+    card_exists: 'Você já tem uma ficha com essa frase.',
   } as Record<string, string>,
 }
 

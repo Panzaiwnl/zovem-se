@@ -122,6 +122,23 @@
   font-size: 0.9375rem;
 }
 
+.create {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+}
+
+.create a {
+  flex: none;
+}
+
+.create span {
+  flex: 1 1 16rem;
+}
+
 @media (min-width: 900px) {
   .main {
     grid-template-columns: 20rem minmax(0, 1fr);

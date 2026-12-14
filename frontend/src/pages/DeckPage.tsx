@@ -22,6 +22,7 @@ export function DeckPage() {
   const voice = useVoiceSettings()
   const speaker = useSpeaker(deck.data?.target_language ?? '')
 
+  const isOwn = deck.data?.official === false
   const hidden = deck.data?.hidden_count ?? 0
   const hasShownProfanity = showProfanity && deck.data?.cards.some((c) => c.profanity_level >= 2)
 
@@ -38,11 +39,18 @@ export function DeckPage() {
           <>
             <div className={styles.title}>
               <h1>{deck.data.name}</h1>
-              <Link to={`/estudar/${id}`} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
-                {t.study}
-              </Link>
+              <div className={styles.actions}>
+                {isOwn && (
+                  <Link to="/fichas/nova" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
+                    {t.createCard}
+                  </Link>
+                )}
+                <Link to={`/estudar/${id}`} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
+                  {t.study}
+                </Link>
+              </div>
             </div>
-            {deck.data.cards.some((c) => !c.native_reviewed) && <p className={styles.reviewed}>{t.notReviewed}</p>}
+            {!isOwn && deck.data.cards.some((c) => !c.native_reviewed) && <p className={styles.reviewed}>{t.notReviewed}</p>}
 
             {(hidden > 0 || hasShownProfanity) && (
               <div className={styles.profanity}>
@@ -58,6 +66,7 @@ export function DeckPage() {
               </div>
             )}
 
+            {isOwn && deck.data.cards.length === 0 && <p className={styles.reviewed}>{t.noOwnCards}</p>}
             <ul className={styles.cards}>
               {deck.data.cards.map((card) => (
                 <li key={card.id}>
@@ -78,6 +87,11 @@ export function DeckPage() {
                     )}
                     {card.cultural_note && <p className={styles.note}>{card.cultural_note}</p>}
                     <CardTags card={card} />
+                    {isOwn && (
+                      <Link to={`/baralhos/${id}/fichas/${card.id}`} className={styles.edit} aria-label={`${t.edit}: ${card.front}`}>
+                        {t.edit}
+                      </Link>
+                    )}
                   </div>
                 </li>
               ))}
