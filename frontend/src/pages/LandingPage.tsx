@@ -8,10 +8,10 @@ import { Duo, Solo } from '../features/characters/Character'
 import { characters, speakerOf } from '../features/characters/characters'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
 import { castOf } from '../features/characters/interactions'
-import { cityPhotos } from '../features/courses/city'
+import { cityOf, cityPhotos } from '../features/courses/city'
 import { CoursePicker } from '../features/courses/CoursePicker'
 import { useCourse } from '../features/courses/CourseProvider'
-import { hear, people, voices } from '../features/landing/samples'
+import { hear, people, voiceOf } from '../features/landing/samples'
 import { scenesOf } from '../features/landing/scenes'
 import { inLanguage, seasonOf } from '../features/story/story'
 import { SpeakButton } from '../features/voice/SpeakButton'
@@ -23,7 +23,9 @@ import styles from './LandingPage.module.css'
  */
 export function LandingPage() {
   const { code, course, t } = useCourse()
-  const speaker = speakerOf(course?.target_language)
+  // Who learns Portuguese meets the friend from their own country, in their city.
+  const home = course?.target_language.startsWith('pt') ? course.base_language : course?.target_language
+  const speaker = speakerOf(home)
   const sample = course?.sample
   const season = seasonOf(code)
   const scenes = season && scenesOf[season.id]
@@ -35,7 +37,7 @@ export function LandingPage() {
   )
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-city={course ? cityOf(home) : undefined}>
       <Header>
         <Link to="/entrar" className={styles.login}>
           {t.login}
@@ -60,7 +62,9 @@ export function LandingPage() {
                     lang={course.target_language}
                     translation={sample.translation}
                   />
-                  {voices[sample.front] && <SpeakButton phrase={sample.front} onClick={() => hear(sample.front)} />}
+                  {voiceOf(sample.front, speaker) && (
+                    <SpeakButton phrase={sample.front} onClick={() => hear(sample.front, speaker)} />
+                  )}
                 </div>
               )}
               <Solo key={speaker} id={speaker} className={styles.speaker} />

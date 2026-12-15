@@ -1,8 +1,12 @@
 import alright from '../../assets/voices/alright-mate.mp3'
 import che from '../../assets/voices/che-todo-bien.mp3'
 import ciao from '../../assets/voices/ciao.mp3'
+import belezaMaggie from '../../assets/voices/e-ai-beleza-maggie.mp3'
 import beleza from '../../assets/voices/e-ai-beleza.mp3'
 import fala from '../../assets/voices/fala-mermao.mp3'
+import falaArchie from '../../assets/voices/fala-mermao-archie.mp3'
+import falaFacundo from '../../assets/voices/fala-mermao-facundo.mp3'
+import falaKat from '../../assets/voices/fala-mermao-kat.mp3'
 import kakSi from '../../assets/voices/kak-si.mp3'
 import type { CharacterId } from '../characters/characters'
 import type { City } from '../courses/city'
@@ -29,11 +33,26 @@ export const people: { id: CharacterId; city: City; phrase: string; lang: string
   { id: 'archie', city: 'london', phrase: 'Alright, mate?', lang: 'en-GB' },
 ]
 
+/**
+ * Who learns Portuguese meets the friend from their own country, and the
+ * friend says the first phrase in Portuguese, in their own voice.
+ */
+const inTheirVoice: Record<string, string> = {
+  'kat Fala, mermão!': falaKat,
+  'facundo Fala, mermão!': falaFacundo,
+  'archie Fala, mermão!': falaArchie,
+  'maggie E aí, beleza?': belezaMaggie,
+}
+
+/** The recording of a phrase, in the voice of whoever says it when there is one. */
+export const voiceOf = (phrase: string, speaker?: CharacterId): string | undefined =>
+  (speaker && inTheirVoice[`${speaker} ${phrase}`]) || voices[phrase]
+
 let audio: HTMLAudioElement | undefined
 
 /** Plays one phrase, stopping the one before it. */
-export function hear(phrase: string) {
+export function hear(phrase: string, speaker?: CharacterId) {
   audio?.pause()
-  audio = new Audio(voices[phrase])
+  audio = new Audio(voiceOf(phrase, speaker))
   audio.play().catch(() => {}) // another phrase may take its place right away
 }

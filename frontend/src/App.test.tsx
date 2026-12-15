@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
@@ -99,6 +99,18 @@ async function fillAndSubmit(button: string) {
   await userEvent.type(screen.getByLabelText(/Senha/), 'senha-segura')
   await userEvent.click(screen.getByRole('button', { name: button }))
 }
+
+test('a visitor who learns Portuguese meets the friend from their own country, in their city', async () => {
+  open('/')
+  await screen.findByRole('heading', { name: 'Aprenda croata como se fala lá.' })
+  await userEvent.click(within(screen.getByRole('group', { name: 'Eu falo' })).getByRole('radio', { name: /Italiano/ }))
+
+  expect(await screen.findByRole('heading', { name: /Portoghese del Brasile/i })).toBeInTheDocument()
+  const hero = document.querySelector('main section')!
+  expect(hero.querySelector('img[src*="/characters/solo/"]')).toHaveAttribute('src', expect.stringContaining('maggie'))
+  expect(hero.closest('[data-city]')).toHaveAttribute('data-city', 'torino')
+  expect(screen.getByText('E aí, beleza?')).toBeInTheDocument()
+})
 
 test('visitors choose what to learn and sign up for that course', async () => {
   routes['POST /api/auth/signup'] = () => json(201, { ...me, settings: { ...me.settings, course_code: 'pt-es' } })
