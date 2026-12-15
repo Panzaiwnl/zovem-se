@@ -22,6 +22,7 @@ var azureVoices = map[string]struct{ woman, man string }{
 	"es-AR": {"es-AR-ElenaNeural", "es-AR-TomasNeural"},
 	"pt-BR": {"pt-BR-FranciscaNeural", "pt-BR-AntonioNeural"},
 	"it":    {"it-IT-ElsaNeural", "it-IT-DiegoNeural"},
+	"en-GB": {"en-GB-SoniaNeural", "en-GB-RyanNeural"},
 }
 
 var azureRegion = regexp.MustCompile(`^[a-z0-9]+$`)
@@ -47,7 +48,7 @@ func NewAzure(key, region string) (*Azure, error) {
 
 func (a *Azure) Voice(speaker Speaker, language string) (string, bool) {
 	voices, ok := azureVoices[language]
-	if speaker == Julian {
+	if speaker == Julian || speaker == Facundo || speaker == Archie {
 		return voices.man, ok
 	}
 	return voices.woman, ok

@@ -2,12 +2,14 @@ import type { Card } from '../../api/decks'
 import type { Grade } from '../../api/study'
 import type { CharacterId } from '../characters/characters'
 import { type Cast, clipOf, type Cue, sayingMs } from '../characters/interactions'
+import { buenosAires } from './content/buenos-aires'
 import { croatia } from './content/croatia'
+import { london } from './content/london'
 import { rio } from './content/rio'
 import { torino } from './content/torino'
 import type { Choice, Episode, Localized, Season, Step } from './types'
 
-export const seasons: Season[] = [croatia, rio, torino]
+export const seasons: Season[] = [croatia, rio, torino, buenosAires, london]
 
 export const seasonOf = (course: string) => seasons.find((season) => season.courses.includes(course))
 

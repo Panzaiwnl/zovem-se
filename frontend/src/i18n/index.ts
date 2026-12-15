@@ -1,3 +1,4 @@
+import { en } from './en'
 import { es } from './es'
 import { hr } from './hr'
 import { it } from './it'
@@ -5,7 +6,7 @@ import { pt, type Texts } from './pt'
 
 export type { Texts }
 
-const byLanguage: Record<string, Texts> = { pt, hr, es, it }
+const byLanguage: Record<string, Texts> = { pt, hr, es, it, en }
 
 /** Texts for a language tag such as "es-AR", or Portuguese if we have none. */
 export function textsFor(language: string): Texts {

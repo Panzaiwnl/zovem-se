@@ -22,7 +22,7 @@ Instalação, variáveis de ambiente e publicação estão no [README.md](README
 
 ## Comandos
 
-Com `make`: `setup`, `dev`, `test`, `migrate`, `sqlc`. Nesta máquina Windows, `go` e `make` não estavam no PATH em 2026-12-14. Os equivalentes:
+Com `make`: `setup`, `dev`, `test`, `migrate`, `sqlc`. Nesta máquina Windows não há `make`, e o Go 1.27 foi instalado em 2026-12-14 em `C:\Program Files\Go\bin`, que pode faltar no PATH de terminais já abertos. O Python 3.12 foi instalado em 2026-12-14, com o ambiente e os modelos de `tools/voice` (`.venv` e `models/`, fora do git). Os equivalentes:
 
 ```sh
 cd backend  && go run ./cmd/api migrate   # migrações + fichas oficiais
@@ -41,11 +41,13 @@ O código do curso é `base-alvo`: `pt-hr` ensina croata a quem fala português.
 | Curso | Fichas | História | Cidade do visual |
 | --- | --- | --- | --- |
 | `pt-hr` | 131 | Zagreb, 1 episódio | Zagreb |
-| `pt-es` | 131 | não tem | Buenos Aires |
+| `pt-es` | 131 | Buenos Aires, 1 episódio | Buenos Aires |
 | `pt-it` | 61 | Turim, 10 episódios | Turim |
+| `pt-en` | 152 | Londres, 1 episódio | Londres |
 | `hr-pt` | 114 | Rio, 1 episódio | Rio |
 | `es-pt` | 114 | não tem | Rio |
 | `it-pt` | 62 | Turim, 10 episódios | Rio (a história mostra Turim) |
+| `en-pt` | 114 | não tem | Rio |
 
 Cada curso tem 10 baralhos. Todas as fichas entram como não revisadas por nativo, e a interface avisa isso.
 
@@ -63,30 +65,37 @@ Fluxo: `cmd/api` → `internal/httpapi` (rotas e validação) → `internal/revi
 
 ### Voz
 
-Cada personagem tem a sua: Julian masculina, Kat e Maggie femininas. O site diz quem fala em `/api/tts?voice=`. Ordem: gravação do personagem → Azure (se configurada; gera uma vez e guarda em `tts_cache`) → gravação de quem fala a língua → voz do navegador. As fichas oficiais são todas gravadas; só as criadas pelas pessoas chegam à Azure ou ao navegador.
+Cada personagem tem a sua: Julian, Facundo e Archie masculinas, Kat e Maggie femininas. O inglês é o `en-GB`, de Londres (migração `00007_english.sql`). O site diz quem fala em `/api/tts?voice=`. Ordem: gravação do personagem → Azure (se configurada; gera uma vez e guarda em `tts_cache`) → gravação de quem fala a língua → voz do navegador. As fichas oficiais são todas gravadas; só as criadas pelas pessoas chegam à Azure ou ao navegador.
+
+A voz das gravações (Supertonic) junta vogais separadas por acento: "caô" sai "cao", "coé" sai "quê". A saída é a coluna de texto para a voz com um "h" que separa as vogais ("Cahô", "Sem cahôô", "Cohé?"); a tela continua mostrando a grafia certa. A voz também varia de uma tentativa para outra: se o reconhecedor entender errado, grave de novo até sair certo. Mudar só essa coluna mantém o progresso, mas exige rodar `migrate` em produção.
 
 ## Frontend
 
 - `pages/` são as telas, `features/` a lógica, `components/` as peças visuais, `api/` as chamadas.
 - **TanStack Query**: o que depende da conta fica sob a chave `['account', ...]`, apagada ao sair e invalidada ao salvar configurações.
-- **Curso e textos**: `useCourse()` e `useTexts()`, do `CourseProvider`. Nada de texto fixo nas telas: ele vai em `i18n/pt.ts` (que define o tipo `Texts`), `hr.ts`, `es.ts` e `it.ts`.
+- **Curso e textos**: `useCourse()` e `useTexts()`, do `CourseProvider`. Nada de texto fixo nas telas: ele vai em `i18n/pt.ts` (que define o tipo `Texts`), `hr.ts`, `es.ts`, `it.ts` e `en.ts` (inglês britânico).
 - **Entrada**: `/` é a página inicial para visitantes (`LandingPage`) e os baralhos para quem já entrou; o login fica em `/entrar`. Ela só mostra dados reais do curso escolhido, e as frases que toca são cópias em `assets/voices`, porque `/api/tts` exige conta.
 - **Tela depois de entrar** (`HomePage`): os baralhos são paradas de um caminho (`features/path`), cada uma com o episódio da história que tem a mesma `situation`. Baralho novo precisa de um desenho em `StopIcon.tsx` e, se houver episódio, da mesma `situation`.
 - **Trocar de idioma**: `CourseMenu`, no cabeçalho de todas as telas de quem entrou. Trocar leva aos baralhos, porque fichas e episódios são de um curso só.
 - **Cores e foto da cidade**: variáveis em `styles/global.css`, trocadas por `data-city`. As fotos exigem crédito (`features/courses/city.ts`).
 - **Bandeiras**: `components/Flag.tsx`, pela língua. São os arquivos oficiais do Wikimedia Commons, em domínio público; não corte nem mude a proporção.
+- **Fichas de letras** (baralho `alfabeto`): a voz diz a palavra de exemplo, não a letra. Por isso `features/study/sound.ts` separa o exemplo ("Ex.:", "Ej.:", "Npr.", "e.g.") da explicação, e o exemplo aparece numa caixa própria, com a letra marcada e o botão de ouvir. Ao lado da letra não há som. Ficha nova de letra precisa de exemplo com a letra (`sound.test.ts` confere).
 - **Estudo**: três modos (ler, ouvir, falar). `useAnswers` envia em segundo plano e mantém em memória o que falhou, até a próxima tentativa.
 - **Som no iPhone**: só toca depois do primeiro toque (`unlockSoundOnFirstTouch`).
 
 ### Personagens
 
-Julian, Kat e Maggie. Kat fala croata, Maggie italiano e Julian o resto. Cursos com italiano usam Julian e Maggie; os outros, Julian e Kat. Nos textos públicos eles são amigos, sem sugerir romance.
+Julian, Kat, Maggie, Facundo e Archie. Kat fala croata, Maggie italiano, Facundo espanhol argentino, Archie inglês de Londres e Julian o resto. Cursos com italiano usam Julian e Maggie; com espanhol, Julian e Facundo; com inglês, Julian e Archie; os outros, Julian e Kat.
+
+Facundo é argentino, louco por futebol e torcedor do Boca; conheceu o Julian em La Boca, indo para o jogo. Veste jaqueta azul-marinho com listras amarelas, camisa do Boca, cachecol azul e amarelo e jeans. Por enquanto só há o cumprimento e a comemoração (`v3/facundo.json`, feitos de GIFs com fundo branco recortado); nos outros estados ele fica parado como no cumprimento. Nos textos públicos eles são amigos, sem sugerir romance.
+
+Archie é um inglês bem tradicional, de sotaque londrino forte, muito educado e elegante. O visual oficial é o das 16 imagens de referência: barba cheia, boina, sobretudo escuro, colete, gravata vinho e cachecol vinho. Nelas o Julian aparece fora do modelo (moletom azul liso, fones e mochila marrom), e o usuário aceitou assim. Só o cumprimento se mexe; os outros estados são desenhos parados de meio corpo (`v3/archie.json`). A figura solo foi recortada da cena de outono. Não use o desenho em que ele aparece sem barba e com cachecol xadrez bege.
 
 As animações são WebPs em `public/characters`, descritas em `assets/characters/v3/*.json` e ligadas aos estados em `features/characters/interactions.ts`. Estado sem desenho próprio usa o `idle`. A galeria fica em `/personagens`, só em desenvolvimento. Respeite a opção de desligar o movimento e o `prefers-reduced-motion`.
 
 A Maggie oficial usa jaqueta vinho, jeans e bolsa de couro. Não use desenhos dela com outra roupa junto do Julian. A exceção, a pedido do usuário, é `public/characters/solo/maggie.webp`, a figura que indica o idioma. Como não há animação de conversa sem café com essa roupa, o café serve para conversar, explicar e pensar.
 
-Cenas com fundo ficam em `assets/scenes`: Piazza Castello, o aperto de mãos e o café abrem os episódios 1, 2 e 3 de Turim (`picture`, em `torino.ts`); em Zagreb, o encontro, o café e a comemoração estão no episódio 1 (`picture` e `ending`); Roma, Veneza, Florença, Milão e Amalfi se alternam por dia ao terminar o estudo de italiano, e Dubrovnik e Zagreb ao terminar o de croata (`features/study/postcards.ts`). Nas da Kat com óculos na cabeça (`zagreb-batida`, `zagreb-celular`, `zagreb-mapa`, `zagreb-selfie` e `dubrovnik`) a roupa varia: use só como cartão. A Kat oficial veste suéter creme com xadrez nas mangas e bolsa preta.
+Cenas com fundo ficam em `assets/scenes`: Piazza Castello, o aperto de mãos e o café abrem os episódios 1, 2 e 3 de Turim (`picture`, em `torino.ts`); em Zagreb, o encontro, o café e a comemoração estão no episódio 1 (`picture` e `ending`); Roma, Veneza, Florença, Milão e Amalfi se alternam por dia ao terminar o estudo de italiano, Dubrovnik e Zagreb ao terminar o de croata, La Boca ao terminar o de espanhol e o passeio por Londres e o outono inglês ao terminar o de inglês (`features/study/postcards.ts`). Em Buenos Aires, o passeio por La Boca abre o episódio 1 e o estádio o fecha. Em Londres, o passeio com o Big Ben abre o episódio 1 e o outono com o pub o fecha. Nas da Kat com óculos na cabeça (`zagreb-batida`, `zagreb-celular`, `zagreb-mapa`, `zagreb-selfie` e `dubrovnik`) a roupa varia: use só como cartão. A Kat oficial veste suéter creme com xadrez nas mangas e bolsa preta.
 
 ### História
 
@@ -106,5 +115,5 @@ Temporadas em `features/story/content`, com tipos em `types.ts`. Turim vem de `t
 
 - O limite diário de fichas novas foi removido, mas sobraram `new_per_day`, `daily_counters` e `deck_unlocks`, que não afetam mais a fila.
 - `ANTHROPIC_API_KEY` está no `.env.example` ("Fase 5 (IA)"), mas nenhum código a usa.
-- `pt-es` e `es-pt` não têm história.
+- `es-pt` e `en-pt` não têm história.
 - Falta a revisão das fichas e dos diálogos por nativos.

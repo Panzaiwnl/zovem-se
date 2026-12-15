@@ -3,7 +3,7 @@ import type { CharacterId } from './characters'
 import { type Cast, clipOf, julianAndKat } from './interactions'
 
 interface Props {
-  /** Who is drawn: Julian with Kat, or with Maggie. */
+  /** Who is drawn: Julian with Kat, Maggie, Facundo or Archie. */
   cast?: Cast
   state?: 'idle' | 'greeting' | 'high_five'
   /** Gives the height. The width follows the drawing. */
@@ -26,6 +26,8 @@ const alone: Record<CharacterId, { image: string; width: number; height: number 
   julian: { image: '/characters/solo/julian.webp', width: 651, height: 900 },
   kat: { image: '/characters/solo/kat.webp', width: 689, height: 900 },
   maggie: { image: '/characters/solo/maggie.webp', width: 697, height: 900 },
+  facundo: { image: '/characters/solo/facundo.webp', width: 402, height: 900 },
+  archie: { image: '/characters/solo/archie.webp', width: 377, height: 900 },
 }
 
 /** Whoever speaks the language learned, alone. */

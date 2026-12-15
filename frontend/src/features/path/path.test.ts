@@ -13,7 +13,7 @@ const situations = Object.entries(contents)
   }))
 
 test('every official deck has its own drawing on the path', () => {
-  expect(situations).toHaveLength(6)
+  expect(situations).toHaveLength(8)
   for (const { situations: all } of situations) {
     expect(all).toHaveLength(10)
     expect(all.filter((situation) => !hasIcon(situation))).toEqual([])

@@ -129,6 +129,9 @@ export const hr: Texts = {
 
   translation: 'Prijevod',
   onTheStreet: 'Na ulici',
+  soundPrompt: 'Kako zvuči?',
+  soundsLike: 'Zvuči kao',
+  example: 'Primjer',
   registers: { rua: 'Sleng, među prijateljima', neutro: 'Za svakoga', formal: 'Formalno' },
   moreCommonIn: (place) => `Tipično za: ${place}`,
   regions: {
@@ -137,6 +140,7 @@ export const hr: Texts = {
     eslavonia: 'Slavonija',
     'buenos-aires': 'Buenos Aires',
     rio: 'Rio de Janeiro',
+    londres: 'London',
   },
   profanity: ['', 'Neformalno', 'Psovka', 'Uvredljivo'],
 
@@ -180,9 +184,11 @@ export const hr: Texts = {
     modes: 'načina učenja: čitanje, slušanje i govor',
     people: 'Tko će razgovarati s tobom',
     about: {
-      julian: 'Brazilac iz Rija. Uči te portugalski i argentinski španjolski.',
+      julian: 'Brazilac iz Rija. Uči te portugalski.',
       kat: 'Hrvatica iz Zagreba. Uči te hrvatski.',
       maggie: 'Talijanka iz Torina. Uči te talijanski.',
+      facundo: 'Argentinac iz Buenos Airesa, lud za nogometom i navijač Boce. Uči te argentinski španjolski.',
+      archie: 'Englez iz Londona. Vrlo pristojan i elegantan. Uči te britanski engleski.',
     },
     how: 'Kako učiš',
     street: 'Rečenice koje se stvarno koriste',

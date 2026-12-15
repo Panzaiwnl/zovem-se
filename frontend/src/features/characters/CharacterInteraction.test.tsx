@@ -2,7 +2,7 @@ import { act, render } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { studyCue } from '../study/companions'
 import { CharacterInteraction } from './CharacterInteraction'
-import { castOf, type Cue, julianAndKat, julianAndMaggie, sayingMs } from './interactions'
+import { castOf, type Cue, julianAndArchie, julianAndFacundo, julianAndKat, julianAndMaggie, sayingMs } from './interactions'
 
 let asked: string[]
 
@@ -101,15 +101,21 @@ test('a drawing that plays once stops on its poster', async () => {
   expect(src(drawing())).toMatch(/greeting\.png$/)
 })
 
-test('Maggie only comes with Italian, and Kat never does', () => {
+test('Maggie comes with Italian, Facundo with Spanish, Archie with English, and Kat with none', () => {
   expect(castOf({ base_language: 'pt-BR', target_language: 'it' })).toBe(julianAndMaggie)
   expect(castOf({ base_language: 'it', target_language: 'pt-BR' })).toBe(julianAndMaggie)
-  for (const [base, target] of [['pt-BR', 'hr'], ['hr', 'pt-BR'], ['pt-BR', 'es-AR'], ['es-AR', 'pt-BR']]) {
+  expect(castOf({ base_language: 'pt-BR', target_language: 'es-AR' })).toBe(julianAndFacundo)
+  expect(castOf({ base_language: 'es-AR', target_language: 'pt-BR' })).toBe(julianAndFacundo)
+  expect(castOf({ base_language: 'pt-BR', target_language: 'en-GB' })).toBe(julianAndArchie)
+  expect(castOf({ base_language: 'en-GB', target_language: 'pt-BR' })).toBe(julianAndArchie)
+  for (const [base, target] of [['pt-BR', 'hr'], ['hr', 'pt-BR']]) {
     expect(castOf({ base_language: base, target_language: target })).toBe(julianAndKat)
   }
   const images = (cast: typeof julianAndKat) => Object.values(cast.clips).flatMap((clip) => [clip.image, clip.poster])
   expect(images(julianAndKat).every((url) => url?.startsWith('/characters/interactions/kat/'))).toBe(true)
   expect(images(julianAndMaggie).every((url) => url?.startsWith('/characters/interactions/maggie/'))).toBe(true)
+  expect(images(julianAndFacundo).every((url) => url?.startsWith('/characters/interactions/facundo/'))).toBe(true)
+  expect(images(julianAndArchie).every((url) => url?.startsWith('/characters/interactions/archie/'))).toBe(true)
 })
 
 test('a drawing that fails to load does not stop the rest', async () => {

@@ -1,4 +1,6 @@
+import archieManifest from '../../assets/characters/v3/archie.json'
 import katManifest from '../../assets/characters/v3/kat.json'
+import facundoManifest from '../../assets/characters/v3/facundo.json'
 import maggieManifest from '../../assets/characters/v3/maggie.json'
 import type { CharacterId } from './characters'
 
@@ -142,9 +144,59 @@ export const julianAndMaggie: Cast = {
   speaking: { julian: 'conversation', maggie: 'conversation' },
 }
 
-/** Maggie lives in Turin: the courses with Italian. Kat goes everywhere else. */
+const facundo = animations(facundoManifest)
+
+/**
+ * Julian and Facundo, in Buenos Aires: they met in La Boca, on the way to a
+ * Boca match. Only the greeting and the high five were drawn so far, so they
+ * stand as in the greeting while they talk.
+ */
+export const julianAndFacundo: Cast = {
+  clips: {
+    idle: facundo.still('greeting'),
+    greeting: facundo.play('greeting'),
+    high_five: facundo.play('high_five'),
+    encouragement: facundo.play('high_five'),
+  },
+  speaking: { julian: 'idle', facundo: 'idle' },
+}
+
+const archie = animations(archieManifest)
+
+/**
+ * Julian and Archie, in London. Archie is a very polite and elegant Londoner.
+ * Only the greeting moves: the rest are drawings that stand still.
+ */
+export const julianAndArchie: Cast = {
+  clips: {
+    idle: archie.still('conversation'),
+    greeting: archie.play('greeting'),
+    high_five: archie.still('high_five'),
+    julian_talking: archie.still('conversation'),
+    kat_listening: archie.still('looking_back'),
+    conversation: archie.still('conversation'),
+    explaining: archie.still('laughing'),
+    learning: archie.still('celebration'),
+    thinking: archie.still('thinking'),
+    encouragement: archie.still('encouragement'),
+    coffee: archie.still('tea_time'),
+    walking: archie.still('looking_back'),
+  },
+  speaking: { julian: 'conversation', archie: 'conversation' },
+}
+
+const speaks = (course: { base_language: string; target_language: string } | undefined, language: string) =>
+  !!course && (course.base_language.startsWith(language) || course.target_language.startsWith(language))
+
+/** Maggie lives in Turin, Facundo in Buenos Aires, Archie in London: the courses with their language. Kat goes everywhere else. */
 export const castOf = (course: { base_language: string; target_language: string } | undefined) =>
-  course?.base_language === 'it' || course?.target_language === 'it' ? julianAndMaggie : julianAndKat
+  speaks(course, 'it')
+    ? julianAndMaggie
+    : speaks(course, 'es')
+      ? julianAndFacundo
+      : speaks(course, 'en')
+        ? julianAndArchie
+        : julianAndKat
 
 export const clipOf = (cast: Cast, state: InteractionState) => cast.clips[state] ?? cast.clips.idle
 

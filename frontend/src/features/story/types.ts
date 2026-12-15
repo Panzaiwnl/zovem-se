@@ -3,7 +3,7 @@ import type { CharacterId } from '../characters/characters'
 import type { InteractionState } from '../characters/interactions'
 
 /** A text in each language that needs it, by language tag. */
-export type Localized = Partial<Record<'hr' | 'pt-BR' | 'es-AR' | 'it', string>>
+export type Localized = Partial<Record<'hr' | 'pt-BR' | 'es-AR' | 'it' | 'en-GB', string>>
 
 interface Base {
   /** Unique in the episode. Saved as the place where the person stopped. */

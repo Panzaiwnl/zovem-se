@@ -19,7 +19,7 @@ import (
 var contentFiles embed.FS
 
 // courseFiles is also the order in which courses are listed.
-var courseFiles = []string{"pt-hr", "pt-es", "pt-it", "hr-pt", "es-pt", "it-pt"}
+var courseFiles = []string{"pt-hr", "pt-es", "pt-it", "pt-en", "hr-pt", "es-pt", "it-pt", "en-pt"}
 
 type course struct {
 	code, base, target, name, place, sample string

@@ -1,0 +1,162 @@
+{
+  "version": "1.0",
+  "pair": [
+    "julian",
+    "archie"
+  ],
+  "animations": [
+    {
+      "id": "greeting",
+      "descriptionPt": "Cumprimento e abraço",
+      "webp": "/characters/interactions/archie/julian_archie_greeting.webp",
+      "poster": "/characters/interactions/archie/julian_archie_greeting_poster.png",
+      "width": 358,
+      "height": 340,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 12,
+          "durationMs": 1080
+        }
+      }
+    },
+    {
+      "id": "conversation",
+      "descriptionPt": "Amizade e conversa",
+      "webp": "/characters/interactions/archie/julian_archie_conversation.webp",
+      "poster": "/characters/interactions/archie/julian_archie_conversation_poster.png",
+      "width": 392,
+      "height": 240,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 1,
+          "durationMs": 1000
+        }
+      }
+    },
+    {
+      "id": "high_five",
+      "descriptionPt": "High-five",
+      "webp": "/characters/interactions/archie/julian_archie_high_five.webp",
+      "poster": "/characters/interactions/archie/julian_archie_high_five_poster.png",
+      "width": 361,
+      "height": 227,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 1,
+          "durationMs": 1000
+        }
+      }
+    },
+    {
+      "id": "tea_time",
+      "descriptionPt": "Hora do chá",
+      "webp": "/characters/interactions/archie/julian_archie_tea_time.webp",
+      "poster": "/characters/interactions/archie/julian_archie_tea_time_poster.png",
+      "width": 362,
+      "height": 241,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 1,
+          "durationMs": 1000
+        }
+      }
+    },
+    {
+      "id": "laughing",
+      "descriptionPt": "Risadas",
+      "webp": "/characters/interactions/archie/julian_archie_laughing.webp",
+      "poster": "/characters/interactions/archie/julian_archie_laughing_poster.png",
+      "width": 368,
+      "height": 238,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 1,
+          "durationMs": 1000
+        }
+      }
+    },
+    {
+      "id": "thinking",
+      "descriptionPt": "Dúvida",
+      "webp": "/characters/interactions/archie/julian_archie_thinking.webp",
+      "poster": "/characters/interactions/archie/julian_archie_thinking_poster.png",
+      "width": 371,
+      "height": 191,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 1,
+          "durationMs": 1000
+        }
+      }
+    },
+    {
+      "id": "encouragement",
+      "descriptionPt": "Incentivo",
+      "webp": "/characters/interactions/archie/julian_archie_encouragement.webp",
+      "poster": "/characters/interactions/archie/julian_archie_encouragement_poster.png",
+      "width": 305,
+      "height": 193,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 1,
+          "durationMs": 1000
+        }
+      }
+    },
+    {
+      "id": "celebration",
+      "descriptionPt": "Comemoração",
+      "webp": "/characters/interactions/archie/julian_archie_celebration.webp",
+      "poster": "/characters/interactions/archie/julian_archie_celebration_poster.png",
+      "width": 280,
+      "height": 192,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 1,
+          "durationMs": 1000
+        }
+      }
+    },
+    {
+      "id": "looking_back",
+      "descriptionPt": "Olhando para trás",
+      "webp": "/characters/interactions/archie/julian_archie_looking_back.webp",
+      "poster": "/characters/interactions/archie/julian_archie_looking_back_poster.png",
+      "width": 346,
+      "height": 197,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 1,
+          "durationMs": 1000
+        }
+      }
+    }
+  ]
+}

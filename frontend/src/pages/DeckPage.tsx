@@ -1,12 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
-import { fetchDeckCards } from '../api/decks'
+import { fetchDeckCards, type Card } from '../api/decks'
 import { AccountHeader } from '../components/AccountHeader'
 import { Button } from '../components/Button'
 import buttonStyles from '../components/Button.module.css'
 import { CardTags } from '../components/CardTags'
 import { useMe, useSaveSettings } from '../features/auth/useAuth'
 import { useTexts } from '../features/courses/CourseProvider'
+import { soundOf } from '../features/study/sound'
+import { SoundExample, SoundsLike } from '../features/study/SoundExample'
 import { SpeakButton } from '../features/voice/SpeakButton'
 import { useSpeaker, useVoiceSettings } from '../features/voice/useVoice'
 import { VoiceNote } from '../features/voice/VoiceNote'
@@ -71,15 +73,20 @@ export function DeckPage() {
               {deck.data.cards.map((card) => (
                 <li key={card.id}>
                   <div className={styles.phrase}>
-                    <SpeakButton phrase={card.front} onClick={() => void speaker.read(card, voice.rate)} />
+                    {/* A letter has no button of its own: its voice says the example word. */}
+                    {!soundOf(card) && <SpeakButton phrase={card.front} onClick={() => void speaker.read(card, voice.rate)} />}
                     <div>
                       <h2 lang={deck.data.target_language}>{card.front}</h2>
-                      <p className={styles.pronunciation}>{card.pronunciation}</p>
+                      {soundOf(card) ? (
+                        card.pronunciation && <SoundsLike sound={card.pronunciation} />
+                      ) : (
+                        <p className={styles.pronunciation}>{card.pronunciation}</p>
+                      )}
                       {speaker.last?.card.id === card.id && <VoiceNote outcome={speaker.last.outcome} />}
                     </div>
                   </div>
                   <div className={styles.meaning}>
-                    <p>{card.translation}</p>
+                    <SoundOrMeaning card={card} lang={deck.data.target_language} onSpeak={() => void speaker.read(card, voice.rate)} />
                     {card.street_equivalent && (
                       <p>
                         <span className={styles.label}>{t.onTheStreet}</span> <strong>{card.street_equivalent}</strong>
@@ -99,6 +106,18 @@ export function DeckPage() {
           </>
         )}
       </main>
+    </>
+  )
+}
+
+/** The translation of a phrase, or, for a letter, how it sounds and a word that has it. */
+function SoundOrMeaning({ card, lang, onSpeak }: { card: Card; lang: string; onSpeak: () => void }) {
+  const sound = soundOf(card)
+  if (!sound) return <p>{card.translation}</p>
+  return (
+    <>
+      <p>{sound.explanation}</p>
+      <SoundExample sound={sound} lang={lang} onSpeak={onSpeak} />
     </>
   )
 }

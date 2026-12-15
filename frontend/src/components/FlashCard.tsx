@@ -1,6 +1,8 @@
 import type { Card } from '../api/decks'
 import type { StudyMode } from '../features/study/mode'
 import { useTexts } from '../features/courses/CourseProvider'
+import { soundOf, type Sound } from '../features/study/sound'
+import { SoundExample, SoundsLike } from '../features/study/SoundExample'
 import { SpeakButton } from '../features/voice/SpeakButton'
 import { CardTags } from './CardTags'
 import styles from './FlashCard.module.css'
@@ -12,11 +14,11 @@ interface Props {
 }
 
 /** One card with its answer. */
-export function FlashCard({ card, lang }: Props) {
+export function FlashCard({ card, lang, onSpeak }: Props & { onSpeak: () => void }) {
   return (
     <article className={styles.card}>
       <CardFront card={card} lang={lang} />
-      <CardBack card={card} />
+      <CardBack card={card} lang={lang} onSpeak={onSpeak} />
     </article>
   )
 }
@@ -33,12 +35,19 @@ interface StudyProps extends Props {
 /** A card under study: same size on both sides, with the answer on demand. */
 export function StudyCard({ card, lang, mode, revealed, isOwn, onSpeak }: StudyProps) {
   const t = useTexts()
-  const asks = revealed ? 'read' : mode
+  const sound = soundOf(card)
+  // A letter is always read: its sound is an example word, which comes with the answer.
+  const asks = revealed || sound ? 'read' : mode
   return (
     // The key restarts the animation on every flip and every card.
     <article key={`${card.id} ${revealed}`} className={`${styles.card} ${styles.study}`}>
       <div className={styles.spoken}>
-        {asks === 'read' && <CardFront card={card} lang={lang} />}
+        {asks === 'read' && (
+          <div>
+            <CardFront card={card} lang={lang} />
+            {sound && !revealed && <p className={styles.prompt}>{t.soundPrompt}</p>}
+          </div>
+        )}
         {asks === 'listen' && <p className={styles.prompt}>{t.listenPrompt}</p>}
         {asks === 'speak' && (
           <div>
@@ -46,11 +55,11 @@ export function StudyCard({ card, lang, mode, revealed, isOwn, onSpeak }: StudyP
             <p className={styles.front}>{card.translation}</p>
           </div>
         )}
-        {asks !== 'speak' && <SpeakButton phrase={asks === 'read' ? card.front : undefined} onClick={onSpeak} />}
+        {asks !== 'speak' && !sound && <SpeakButton phrase={asks === 'read' ? card.front : undefined} onClick={onSpeak} />}
       </div>
       {revealed && (
         <>
-          <CardBack card={card} />
+          <CardBack card={card} lang={lang} onSpeak={onSpeak} />
           {!isOwn && !card.native_reviewed && <p className={styles.unreviewed}>{t.notReviewedShort}</p>}
         </>
       )}
@@ -66,7 +75,12 @@ function CardFront({ card, lang }: Props) {
   )
 }
 
-function CardBack({ card }: { card: Card }) {
+function CardBack({ card, lang, onSpeak }: Props & { onSpeak: () => void }) {
+  const sound = soundOf(card)
+  return sound ? <SoundBack card={card} sound={sound} lang={lang} onSpeak={onSpeak} /> : <PhraseBack card={card} />
+}
+
+function PhraseBack({ card }: { card: Card }) {
   const t = useTexts()
   return (
     <>
@@ -83,6 +97,19 @@ function CardBack({ card }: { card: Card }) {
           </div>
         )}
       </dl>
+      {card.cultural_note && <p className={styles.note}>{card.cultural_note}</p>}
+      <CardTags card={card} />
+    </>
+  )
+}
+
+/** A letter: what it sounds like, then a word that has it. */
+function SoundBack({ card, sound, lang, onSpeak }: Props & { sound: Sound; onSpeak: () => void }) {
+  return (
+    <>
+      {card.pronunciation && <SoundsLike sound={card.pronunciation} />}
+      <p className={styles.explanation}>{sound.explanation}</p>
+      <SoundExample sound={sound} lang={lang} onSpeak={onSpeak} />
       {card.cultural_note && <p className={styles.note}>{card.cultural_note}</p>}
       <CardTags card={card} />
     </>

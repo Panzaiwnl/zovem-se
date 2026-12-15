@@ -94,3 +94,14 @@
     animation: none;
   }
 }
+
+.explanation {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 1.125rem;
+}
+
+.front + .prompt {
+  margin-top: 0.75rem;
+}

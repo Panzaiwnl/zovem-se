@@ -14,7 +14,7 @@ J j | zh | Como la "ll" porteña, pero con vibración. Ej.: janela (ventana) | |
 # cumprimentos | cumprimentos | Saludos
 Oi | ói | Hola | | neutro padrao
 E aí? | i aí | ¿Qué tal? | ¿Qué onda? | rua padrao
-Coé? | kué | ¿Qué pasa? | ¿Qué hacés, che? | rua rio | Viene de "qual é". Es muy de Río.
+Coé? | kué | ¿Qué pasa? | ¿Qué hacés, che? | rua rio | Viene de "qual é". Es muy de Río. | Cohé?
 Fala, mermão! | fála, mermáun | ¡Hablá, hermano! | ¡Qué hacés, hermano! | rua rio
 Tudo bem? | túdu béin | ¿Todo bien? | | neutro padrao
 Tranquilo | trankuílu | Tranquilo | Todo piola | rua padrao
@@ -33,8 +33,8 @@ Falou! | faló | ¡Habló! | ¡Chau, nos vemos! | rua padrao
 
 # girias | girias | Jerga carioca
 Maneiro | manéiru | Muy bueno | Copado | rua rio
-Caô | kaó | Mentira, verso | Chamuyo | rua rio
-Sem caô | séin kaó | Sin mentira | Posta | rua rio
+Caô | kaó | Mentira, verso | Chamuyo | rua rio | | Cahô
+Sem caô | séin kaó | Sin mentira | Posta | rua rio | | Sem cahôô
 Papo reto | pápu jétu | Charla directa | Posta, sin vueltas | rua rio
 Sinistro | siníshtru | Siniestro | Zarpado | rua rio | Puede ser muy bueno o muy malo, según el tono.
 Bolado | boládu | Preocupado o enojado | Con bronca | rua rio

@@ -121,6 +121,9 @@ export const es: Texts = {
 
   translation: 'Traducción',
   onTheStreet: 'En la calle',
+  soundPrompt: '¿Cómo suena?',
+  soundsLike: 'Suena como',
+  example: 'Ejemplo',
   registers: { rua: 'Jerga, entre amigos', neutro: 'Sirve con cualquiera', formal: 'Formal' },
   moreCommonIn: (place) => `Más común en ${place}`,
   regions: {
@@ -129,6 +132,7 @@ export const es: Texts = {
     eslavonia: 'Eslavonia',
     'buenos-aires': 'Buenos Aires',
     rio: 'Río de Janeiro',
+    londres: 'Londres',
   },
   profanity: ['', 'Informal', 'Mala palabra', 'Ofensivo'],
 
@@ -172,9 +176,11 @@ export const es: Texts = {
     modes: 'formas de estudiar: leer, escuchar y hablar',
     people: 'Quién va a hablar con vos',
     about: {
-      julian: 'Brasileño, de Río. Enseña portugués y español argentino.',
+      julian: 'Brasileño, de Río. Enseña portugués.',
       kat: 'Croata, de Zagreb. Enseña croata.',
       maggie: 'Italiana, de Turín. Enseña italiano.',
+      facundo: 'Argentino, de Buenos Aires, loco por el fútbol e hincha de Boca. Enseña español argentino.',
+      archie: 'Inglés, de Londres. Muy educado y elegante. Enseña inglés británico.',
     },
     how: 'Cómo aprendés',
     street: 'La frase que se usa de verdad',

@@ -19,17 +19,20 @@ ROOT = Path(__file__).resolve().parents[2] / "backend"
 TTS = "sherpa-onnx-supertonic-3-tts-int8-2026-05-11"
 ASR = "sherpa-onnx-whisper-small"
 # Which of the ten voices of the model each character has. 0 to 4 are women.
-VOICES = {"julian": 5, "kat": 4, "maggie": 0}
+VOICES = {"julian": 5, "kat": 4, "maggie": 0, "facundo": 9, "archie": 7}
 # Who says the cards of each course. Whoever the language belongs to says all of
 # them, and the others only where they talk in the story. A course may be cut
 # down to one deck: course/deck.
 PLAN = {
     "kat/hr": ["pt-hr"],
     "julian/hr": ["pt-hr/cumprimentos"],
-    "julian/pt-BR": ["hr-pt", "es-pt", "it-pt"],
+    "julian/pt-BR": ["hr-pt", "es-pt", "it-pt", "en-pt"],
     "kat/pt-BR": ["hr-pt"],
     "maggie/pt-BR": ["it-pt"],
-    "julian/es-AR": ["pt-es"],
+    "facundo/es-AR": ["pt-es"],
+    "julian/es-AR": ["pt-es/futebol"],
+    "archie/en-GB": ["pt-en"],
+    "julian/en-GB": ["pt-en/cumprimentos"],
     "maggie/it": ["pt-it"],
     "julian/it": ["pt-it"],
 }
