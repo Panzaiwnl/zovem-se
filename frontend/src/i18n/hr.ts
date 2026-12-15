@@ -225,7 +225,13 @@ export const hr: Texts = {
     nextEpisode: 'Sljedeća epizoda',
     inTarget: (language: string) => language,
     vocabulary: 'Što se pojavilo u ovoj epizodi',
-    practise: 'Vježbaj s karticama',
+    practise: 'Vježbaj ove kartice',
+    before: 'Prije kartica, priča',
+    beforeText:
+      'Pogledaj kada, s kim i zašto se te rečenice govore. Traje oko 4 minute, a kartice su poslije puno lakše.',
+    watch: 'Pogledaj priču',
+    skip: 'Ravno na kartice',
+    seeInStory: 'Vidi u priči',
     notReviewed: 'Ovu epizodu još nije pregledao izvorni govornik.',
   },
 

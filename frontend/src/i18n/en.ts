@@ -216,7 +216,13 @@ export const en: Texts = {
     nextEpisode: 'Next episode',
     inTarget: (language) => `In ${language}`,
     vocabulary: 'What came up in this episode',
-    practise: 'Practise with the cards',
+    practise: 'Practise these cards',
+    before: 'Before the cards, the story',
+    beforeText:
+      'See when, to whom and why these phrases are said. It takes about 4 minutes, and the cards are much easier afterwards.',
+    watch: 'Watch the story',
+    skip: 'Go straight to the cards',
+    seeInStory: 'See it in the story',
     notReviewed: 'This episode has not been checked by a native speaker yet.',
   },
 

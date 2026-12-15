@@ -56,6 +56,14 @@
   min-height: 52px;
   padding: 0 1.75rem;
   font-size: 1.0625rem;
+  white-space: nowrap;
+}
+
+/* On the smallest phones, a narrower button keeps its words on one line. */
+@media (max-width: 359px) {
+  .go {
+    padding: 0 1.125rem;
+  }
 }
 
 /* The orange cuts the drawing at the bottom. */

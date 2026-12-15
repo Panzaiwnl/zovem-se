@@ -12,161 +12,161 @@ Nj nj | nh | Como em "ninho"; conta como uma letra só. Ex.: konj (cavalo) | | n
 
 # cumprimentos | cumprimentos | Cumprimentos
 Bok | Bók | Oi / Tchau | | neutro padrao | Serve tanto para chegar quanto para ir embora.
-Ej | Êi | E aí! | Coé! | rua padrao
-Kako si? | Káko si | Como você está? | Como é que tu tá? | neutro padrao
-Kak si? | Kák si | Como você está? | Como é que tu tá? | rua zagreb
-Dobro sam | Dóbro sam | Estou bem | Tô tranquilo | neutro padrao
-Dobro | Dóbro | Bem | | neutro padrao
-Evo, dobro | Évo, dóbro | Olha, bem | Tô suave | rua padrao
-A ti? | A tí | E você? | E tu? | neutro padrao
-Ma super | Ma súper | Ah, ótimo | Tô ótimo, pô! | rua padrao
-Što ima? | Shto íma | O que há? | Coé, qual é a boa? | rua padrao
-Kaj ima? | Kái íma | O que há? | Qual é a boa? | rua zagreb
-Di si, šta ima? | Dí si, shta íma | Cadê você, o que há? | Coé, sumido! | rua dalmacia
-Brate | Bráte | Irmão | Mermão | rua padrao
-Kak si, brate? | Kák si, bráte | Como você está, irmão? | Coé, mermão, tranquilo? | rua zagreb
-Stari moj | Stári mói | Meu velho | Meu camarada | rua padrao
-Da | Dá | Sim | | neutro padrao
-Ajde | Áide | Vamos | Bora / Valeu | rua padrao
-Ajmo | Áimo | Vamos | Vambora | rua padrao
-Vidimo se | Vídimo se | Nós nos vemos | A gente se vê | neutro padrao
-Ajde, vidimo se | Áide, vídimo se | Vamos, nos vemos | Valeu, a gente se esbarra! | rua padrao
-Kako se zoveš? | Káko se zóvesh | Como você se chama? | Qual é o teu nome? | neutro padrao
-Zovem se Pedro | Zóvem se Pédro | Eu me chamo Pedro | | neutro padrao
-Drago mi je | Drágo mi ie | Prazer em conhecer | Prazer! | neutro padrao
-Odakle si? | Ódakle si | De onde você é? | Tu é de onde? | neutro padrao
-Ja sam iz Brazila | Iá sam iz Brazíla | Eu sou do Brasil | | neutro padrao
-Hvala | Hvála | Obrigado | Valeu | neutro padrao
-Nema na čemu | Néma na tchému | Não há de quê | Tranquilo | neutro padrao
-Molim | Mólim | De nada / Por favor | | neutro padrao
+Ej | Êi | E aí! | Coé! | rua padrao | Jeito rápido de chamar um amigo ou chegar numa roda. Com quem você não conhece, melhor um "dobar dan".
+Kako si? | Káko si | Como você está? | Como é que tu tá? | neutro padrao | A pergunta de todo dia entre amigos. Com alguém mais velho, vira "kako ste?".
+Kak si? | Kák si | Como você está? | Como é que tu tá? | rua zagreb | Em Zagreb o "kako" encolhe e vira "kak". Fica bem entre amigos.
+Dobro sam | Dóbro sam | Estou bem | Tô tranquilo | neutro padrao | A resposta de sempre, quase sempre seguida de um "a ti?".
+Dobro | Dóbro | Bem | | neutro padrao | Sozinho, é só "bem". Também vale como "tá bom" quando você concorda com algo.
+Evo, dobro | Évo, dóbro | Olha, bem | Tô suave | rua padrao | O "evo" é aquele "olha…" de quem pensa antes de responder. Soa tranquilo.
+A ti? | A tí | E você? | E tu? | neutro padrao | Devolve a pergunta, igual ao nosso "e você?". Com mais velhos, "a Vi?".
+Ma super | Ma súper | Ah, ótimo | Tô ótimo, pô! | rua padrao | Resposta de quem está de bom humor. Fica bem entre amigos.
+Što ima? | Shto íma | O que há? | Coé, qual é a boa? | rua padrao | Para puxar assunto com um amigo. Se não tiver novidade, responda "ništa posebno".
+Kaj ima? | Kái íma | O que há? | Qual é a boa? | rua zagreb | O mesmo "što ima?", só que com o "kaj" bem de Zagreb.
+Di si, šta ima? | Dí si, shta íma | Cadê você, o que há? | Coé, sumido! | rua dalmacia | Cumprimento do litoral para amigo sumido. Em Zagreb, entregam que você andou pela Dalmácia.
+Brate | Bráte | Irmão | Mermão | rua padrao | Como o nosso "mano", entre homens que já se conhecem. Com desconhecido, soa forçado.
+Kak si, brate? | Kák si, bráte | Como você está, irmão? | Coé, mermão, tranquilo? | rua zagreb | Cumprimento de rua entre amigos em Zagreb. Guarde para quem já é da turma.
+Stari moj | Stári mói | Meu velho | Meu camarada | rua padrao | Carinho entre amigos, sem nada a ver com idade. Parecido com o nosso "meu velho".
+Da | Dá | Sim | | neutro padrao | O sim de todo dia. Repetido, "da, da", pode soar impaciente, como o nosso "tá, tá".
+Ajde | Áide | Vamos | Bora / Valeu | rua padrao | Chama, apressa e até se despede. Quem decide o sentido é o tom de voz.
+Ajmo | Áimo | Vamos | Vambora | rua padrao | Convite animado para todo mundo ir junto. Tem mais energia que "idemo".
+Vidimo se | Vídimo se | Nós nos vemos | A gente se vê | neutro padrao | Despedida de quem vai se ver de novo. Cai bem com amigos e conhecidos.
+Ajde, vidimo se | Áide, vídimo se | Vamos, nos vemos | Valeu, a gente se esbarra! | rua padrao | A despedida mais comum entre amigos. Com desconhecidos, prefira "doviđenja".
+Kako se zoveš? | Káko se zóvesh | Como você se chama? | Qual é o teu nome? | neutro padrao | Para perguntar o nome de alguém da sua idade. Com mais velhos, "kako se zovete?".
+Zovem se Pedro | Zóvem se Pédro | Eu me chamo Pedro | | neutro padrao | É só trocar pelo seu nome. Muita gente diz apenas "ja sam Pedro".
+Drago mi je | Drágo mi ie | Prazer em conhecer | Prazer! | neutro padrao | Vem junto com o aperto de mão. Se alguém disser primeiro, responda "i meni".
+Odakle si? | Ódakle si | De onde você é? | Tu é de onde? | neutro padrao | Você vai ouvir muito por causa do sotaque. Com mais velhos, "odakle ste?".
+Ja sam iz Brazila | Iá sam iz Brazíla | Eu sou do Brasil | | neutro padrao | Abre conversa na hora. Prepare-se para falar de futebol logo em seguida.
+Hvala | Hvála | Obrigado | Valeu | neutro padrao | Cabe em qualquer situação. Quando quiser agradecer de verdade, "hvala lijepa".
+Nema na čemu | Néma na tchému | Não há de quê | Tranquilo | neutro padrao | A resposta mais comum a um "hvala". Muita gente diz só "molim".
+Molim | Mólim | De nada / Por favor | | neutro padrao | Pede, responde a um obrigado e ainda serve de "oi?" quando você não ouviu.
 Oprosti | Oprósti | Desculpa | Foi mal | neutro padrao | É para quem você trata de "ti". Com desconhecidos, diga "oprostite".
 Dobro jutro | Dóbro iútro | Bom dia | | neutro padrao | Só de manhã cedo.
 Dobar dan | Dóbar dan | Boa tarde | | neutro padrao | Serve do meio da manhã até o fim da tarde. É o cumprimento seguro com desconhecidos.
-Dobra večer | Dóbra vétcher | Boa noite, ao chegar | | neutro padrao
-Laku noć | Láku notch | Boa noite, ao ir dormir | | neutro padrao
+Dobra večer | Dóbra vétcher | Boa noite, ao chegar | | neutro padrao | Para chegar em algum lugar à noite. Na hora de ir dormir, é "laku noć".
+Laku noć | Láku notch | Boa noite, ao ir dormir | | neutro padrao | Só na despedida, à noite. Ao chegar, o certo é "dobra večer".
 
 # basicos | basicos | Básicos
-Ja | Iá | Eu | | neutro padrao
+Ja | Iá | Eu | | neutro padrao | Quase sempre fica subentendido, porque "sam" já diz "eu sou". Use quando quiser frisar.
 Ti | Ti | Você | Tu | neutro padrao | Com quem você não conhece, use "Vi".
 Vi | Vi | O senhor / A senhora / Vocês | | formal padrao
-Mi | Mi | Nós | A gente | neutro padrao
-On / Ona | Ón / Óna | Ele / Ela | | neutro padrao
+Mi | Mi | Nós | A gente | neutro padrao | "Nós" ou "a gente". Como o verbo já diz quem é, muitas vezes ele nem aparece.
+On / Ona | Ón / Óna | Ele / Ela | | neutro padrao | "On" para ele, "ona" para ela. Repare que o verbo no passado muda junto.
 Biti | Bíti | Ser / Estar | | neutro padrao | Um verbo só para "ser" e "estar".
-Imati | Ímati | Ter | | neutro padrao
-Htjeti | Htiéti | Querer | | neutro padrao
+Imati | Ímati | Ter | | neutro padrao | Você vai usar muito "imam" (tenho) e "nemam" (não tenho).
+Htjeti | Htiéti | Querer | | neutro padrao | "Hoću" é direto demais num pedido. Na loja, soa melhor "htio bih" ou, se for mulher, "htjela bih".
 Ići | Ítchi | Ir | | neutro padrao | O "ć" soa como um "tch" bem macio.
-Moći | Mótchi | Poder | | neutro padrao
-Znati | Znáti | Saber | | neutro padrao
-Trebati | Trébati | Precisar | | neutro padrao
-Tko? | Tkó | Quem? | | neutro padrao
+Moći | Mótchi | Poder | | neutro padrao | "Mogu li…?" é a chave para pedir qualquer coisa com educação.
+Znati | Znáti | Saber | | neutro padrao | "Ne znam" é das frases mais úteis da viagem. Por mensagem, vira "nzm".
+Trebati | Trébati | Precisar | | neutro padrao | Na fala, "treba mi…" aparece ainda mais que "trebam". Os dois querem dizer "preciso".
+Tko? | Tkó | Quem? | | neutro padrao | Na rua você vai ouvir "ko?". Por escrito, fica "tko".
 Što? | Chtó | O quê? | | neutro padrao | Em Zagreb se ouve muito "Kaj?".
-Gdje? | Gdié | Onde? | | neutro padrao
-Kada? | Káda | Quando? | | neutro padrao
-Zašto? | Záchto | Por quê? | | neutro padrao
-Koliko? | Kolíko | Quanto? | | neutro padrao
-Ali | Áli | Mas | | neutro padrao
-Jer | Iér | Porque | | neutro padrao
+Gdje? | Gdié | Onde? | | neutro padrao | Na fala relaxada vira "di?". Com desconhecidos, fique no "gdje".
+Kada? | Káda | Quando? | | neutro padrao | Na conversa, quase sempre encurta para "kad?". As duas formas estão certas.
+Zašto? | Záchto | Por quê? | | neutro padrao | Sozinho pode soar seco, e um "a zašto?" deixa a pergunta mais suave.
+Koliko? | Kolíko | Quanto? | | neutro padrao | Pergunta preço, quantidade e até o placar do jogo.
+Ali | Áli | Mas | | neutro padrao | O "mas" de sempre, sem segredo.
+Jer | Iér | Porque | | neutro padrao | É o "porque" da resposta. Para perguntar "por quê?", use "zašto".
 Može | Móje | Pode ser | Fechou | rua padrao | Resposta curta para aceitar qualquer proposta.
 
 # girias | girias | Gírias do dia a dia
-Fakat | Fákat | De verdade | Papo reto | rua padrao
-Vrh! | Vrh | Topo! | Maneiro demais! | rua padrao
-Kul | Kúl | Legal | Maneiro | rua padrao
-Nema frke | Néma frrke | Sem confusão | Tranquilo, sem estresse | rua padrao
-Lova | Lóva | Dinheiro | Grana | rua padrao
-Nemam love | Némam lóve | Não tenho dinheiro | Tô duro | rua padrao
-Moji starci | Mói stártsi | Meus velhos | Meus coroas | rua padrao
-Šljaka | Shlháka | Trabalho | O batente | rua padrao
-Pun mi je kufer | Pun mi ie kúfer | Minha mala está cheia | Tô de saco cheio | rua padrao
+Fakat | Fákat | De verdade | Papo reto | rua padrao | Confirma ("papo reto") ou duvida ("fakat?"), conforme a entonação.
+Vrh! | Vrh | Topo! | Maneiro demais! | rua padrao | Elogio empolgado para algo muito bom. Coisa de conversa entre amigos.
+Kul | Kúl | Legal | Maneiro | rua padrao | Veio do inglês e pegou geral. Dá para usar com quase todo mundo.
+Nema frke | Néma frrke | Sem confusão | Tranquilo, sem estresse | rua padrao | Acalma o outro e diz que está tudo certo. Muito usado entre amigos.
+Lova | Lóva | Dinheiro | Grana | rua padrao | Grana, na gíria. Num banco ou numa loja, a palavra é "novac".
+Nemam love | Némam lóve | Não tenho dinheiro | Tô duro | rua padrao | Para fugir de um programa caro com os amigos, sem drama.
+Moji starci | Mói stártsi | Meus velhos | Meus coroas | rua padrao | Os pais, com carinho e um pouco de deboche. Ninguém se ofende.
+Šljaka | Shlháka | Trabalho | O batente | rua padrao | O trabalho pesado ou chato. No escritório, fale "posao".
+Pun mi je kufer | Pun mi ie kúfer | Minha mala está cheia | Tô de saco cheio | rua padrao | Desabafo de quem não aguenta mais. É informal, mas não tem palavrão.
 Pomalo | Pómalo | Devagar | Relaxa, sem pressa | rua dalmacia | No litoral é quase uma filosofia de vida.
-Fjaka | Fiáka | Preguiça boa | Aquela moleza de depois da praia | rua dalmacia
-Purger | Púrguer | Zagrebense de raiz | | rua zagreb
+Fjaka | Fiáka | Preguiça boa | Aquela moleza de depois da praia | rua dalmacia | Nasceu na Dalmácia, mas o país inteiro entende. Lá, é quase um elogio.
+Purger | Púrguer | Zagrebense de raiz | | rua zagreb | Os zagrebenses dizem isso de si mesmos, com orgulho.
 
 # bar | bar | No bar (kafić)
 Idemo na kavu? | Ídemo na kávu | Vamos tomar um café? | Bora tomar um café? | neutro padrao | É um convite para sentar e conversar por horas. Quase nunca é um café rápido.
-Jednu kavu, molim | Iédnu kávu, mólim | Um café, por favor | Me vê um café? | neutro padrao
-Jedno pivo, molim | Iédno pívo, mólim | Uma cerveja, por favor | Me vê uma gelada? | neutro padrao
+Jednu kavu, molim | Iédnu kávu, mólim | Um café, por favor | Me vê um café? | neutro padrao | O pedido básico no café. Se quiser com leite, "kavu s mlijekom".
+Jedno pivo, molim | Iédno pívo, mólim | Uma cerveja, por favor | Me vê uma gelada? | neutro padrao | O pedido básico no bar. Logo depois vem a pergunta do tamanho.
 Veliko ili malo? | Véliko íli málo | Grande ou pequena? | | neutro padrao | É o que o garçom pergunta sobre a cerveja: meio litro ou 300 ml.
-Ajmo na pivu | Áimo na pívu | Vamos tomar uma cerveja | Bora tomar uma gelada | rua zagreb
+Ajmo na pivu | Áimo na pívu | Vamos tomar uma cerveja | Bora tomar uma gelada | rua zagreb | O convite clássico de fim de tarde, entre amigos ou colegas.
 Živjeli! | Jívieli | Saúde! | | neutro padrao | Olhe nos olhos de cada um ao brindar.
-Još jednu rundu | Iósh iédnu rúndu | Mais uma rodada | Desce mais uma | rua padrao
+Još jednu rundu | Iósh iédnu rúndu | Mais uma rodada | Desce mais uma | rua padrao | Mais uma para a mesa toda. Quem pede, normalmente, paga.
 Ja častim | Iá tchástim | Eu ofereço | É por minha conta | neutro padrao
-Račun, molim | Rátchun, mólim | A conta, por favor | Fecha a conta aí? | neutro padrao
+Račun, molim | Rátchun, mólim | A conta, por favor | Fecha a conta aí? | neutro padrao | Para fechar a conta. Em geral, você paga ali mesmo, ao garçom.
 U redu je | U rédu ie | Está certo | Pode ficar com o troco | neutro padrao | Diga na hora de pagar, para deixar o troco de gorjeta.
-Gemišt | Guémisht | Vinho branco com água com gás | | neutro padrao
-Bevanda | Bévanda | Vinho tinto com água | | neutro dalmacia
+Gemišt | Guémisht | Vinho branco com água com gás | | neutro padrao | Vinho branco com água com gás, o queridinho do verão em Zagreb.
+Bevanda | Bévanda | Vinho tinto com água | | neutro dalmacia | Vinho tinto com água, coisa do litoral. Em Zagreb também sabem o que é.
 Rakija | Rákia | Aguardente | A cachaça deles | neutro padrao | Costuma ser oferecida a quem chega de visita.
 
 # comida | comida | Comida
-Gladan sam | Gládan sam | Estou com fome (homem) | Tô varado de fome | neutro padrao
-Gladna sam | Gládna sam | Estou com fome (mulher) | Tô varada de fome | neutro padrao
-Umirem od gladi | Úmirem od gládi | Estou morrendo de fome | Tô morto de fome | rua padrao
+Gladan sam | Gládan sam | Estou com fome (homem) | Tô varado de fome | neutro padrao | Assim fala o homem. Se for mulher, "gladna sam".
+Gladna sam | Gládna sam | Estou com fome (mulher) | Tô varada de fome | neutro padrao | Assim fala a mulher. Se for homem, "gladan sam".
+Umirem od gladi | Úmirem od gládi | Estou morrendo de fome | Tô morto de fome | rua padrao | O mesmo exagero que a gente faz quando a fome aperta.
 Jesi gladan? | Iéssi gládan | Você está com fome? | Tá com fome? | rua padrao | Para uma mulher, diga "jesi gladna?".
-Ajmo nešto pojest | Áimo néshto póiest | Vamos comer alguma coisa | Bora comer alguma parada | rua padrao
-Dobar tek | Dóbar tek | Bom apetite | | neutro padrao
-Fino je | Fíno ie | Está gostoso | Tá bom demais | neutro padrao
-Bez mesa, molim | Bez méssa, mólim | Sem carne, por favor | | neutro padrao
+Ajmo nešto pojest | Áimo néshto póiest | Vamos comer alguma coisa | Bora comer alguma parada | rua padrao | Convite para comer alguma coisa, sem compromisso. Bem de conversa entre amigos.
+Dobar tek | Dóbar tek | Bom apetite | | neutro padrao | Diga antes da primeira garfada. Começar a comer sem isso pega mal.
+Fino je | Fíno ie | Está gostoso | Tá bom demais | neutro padrao | O elogio mais comum à comida. Aqui, "fino" quer dizer gostoso.
+Bez mesa, molim | Bez méssa, mólim | Sem carne, por favor | | neutro padrao | Para pedir sem carne. Vale perguntar da sopa, que muitas vezes leva caldo de carne.
 Ćevapi | Tchevápi | Rolinhos de carne grelhada no pão | | neutro padrao | Vêm com cebola crua e ajvar, uma pasta de pimentão.
 Burek | Búrek | Torta folhada de carne ou queijo | | neutro padrao | Faz o papel do nosso podrão: é o lanche da madrugada.
-Gablec | Gáblets | Almoço barato de dia útil | O PF deles | rua zagreb
-Marenda | Márenda | Refeição do meio da manhã | | neutro dalmacia
+Gablec | Gáblets | Almoço barato de dia útil | O PF deles | rua zagreb | O almoço barato de dia útil em Zagreb. Fique de olho nas placas com o prato do dia.
+Marenda | Márenda | Refeição do meio da manhã | | neutro dalmacia | O lanche reforçado do meio da manhã na Dalmácia. Em Zagreb, quase não se ouve.
 
 # whatsapp | whatsapp | WhatsApp
-nzm | né znam | Não sei | sei lá | rua padrao | Abreviação de "ne znam". | ne znam
-nmg | né mógu | Não posso | não vai dar | rua padrao | Abreviação de "ne mogu". | ne mogu
-bzvz | bézveze | Sem graça, à toa | nada a ver | rua padrao | Abreviação de "bezveze". | bezveze
-pozz | pózdrav | Saudações | abs | rua padrao | Abreviação de "pozdrav". | pozdrav
-lp | liép pózdrav | Um abraço, atenciosamente | | neutro padrao | Abreviação de "lijep pozdrav". Fecha e-mails e mensagens. | lijep pozdrav
+nzm | né znam | Não sei | sei lá | rua padrao | Só por escrito. Falando, diga "ne znam". | ne znam
+nmg | né mógu | Não posso | não vai dar | rua padrao | Recusa rápida por mensagem. Se quiser ser simpático, junte um "oprosti". | ne mogu
+bzvz | bézveze | Sem graça, à toa | nada a ver | rua padrao | Por mensagem, para algo sem graça ou à toa. Falando, "bezveze". | bezveze
+pozz | pózdrav | Saudações | abs | rua padrao | Um tchau de mensagem, entre amigos. Em e-mail, fica melhor "lp". | pozdrav
+lp | liép pózdrav | Um abraço, atenciosamente | | neutro padrao | Fecho educado de e-mail ou de mensagem para quem não é íntimo. Entre amigos, soa engomado. | lijep pozdrav
 Može | Móje | Pode ser | Já é! | rua padrao
-Nema šanse | Néma shánse | Sem chance | Nem ferrando | rua padrao
-Javi se | Iávi se | Dê notícias | Me dá um toque | neutro padrao
-Čujemo se | Tchúiemo se | A gente se fala | Depois a gente se fala | neutro padrao
-Stižem | Stíjem | Estou chegando | Tô chegando | neutro padrao
-Kasnim pet minuta | Kásnim pet minúta | Estou cinco minutos atrasado | Segura aí que eu tô chegando | neutro padrao
-Pošalji lokaciju | Póshalhi lokátsiu | Mande a localização | Manda a loc aí | neutro padrao
+Nema šanse | Néma shánse | Sem chance | Nem ferrando | rua padrao | Um não firme, sem grosseria. Entre amigos, chega a ser engraçado.
+Javi se | Iávi se | Dê notícias | Me dá um toque | neutro padrao | Para pedir notícias ou um aviso quando a pessoa chegar.
+Čujemo se | Tchúiemo se | A gente se fala | Depois a gente se fala | neutro padrao | Encerra a ligação prometendo falar de novo. Cabe até no trabalho.
+Stižem | Stíjem | Estou chegando | Tô chegando | neutro padrao | "Tô chegando": pode ser daqui a um minuto ou daqui a dez.
+Kasnim pet minuta | Kásnim pet minúta | Estou cinco minutos atrasado | Segura aí que eu tô chegando | neutro padrao | É só trocar o número: "kasnim deset minuta".
+Pošalji lokaciju | Póshalhi lokátsiu | Mande a localização | Manda a loc aí | neutro padrao | Para pedir a localização a um amigo. Com quem você trata de "Vi", "pošaljite".
 
 # futebol | futebol | Futebol
-Za koga navijaš? | Za kóga naví-iash | Para quem você torce? | Tu torce pra quem? | neutro padrao
+Za koga navijaš? | Za kóga naví-iash | Para quem você torce? | Tu torce pra quem? | neutro padrao | Pergunta inocente que pode render discussão, ainda mais em Zagreb.
 Navijam za Hajduk | Naví-iam za Háiduk | Torço para o Hajduk | Sou Hajduk | neutro padrao | Hajduk é de Split e Dinamo é de Zagreb. A rivalidade é séria.
 Torcida | Tórtsida | Torcida organizada do Hajduk | | neutro dalmacia | O nome vem do português, inspirado na torcida brasileira da Copa de 1950.
-Ajmo, naši! | Áimo, náshi | Vamos, nossos! | Bora, time! | rua padrao
-Kakva utakmica! | Kákva útakmitsa | Que partida! | Que jogão! | neutro padrao
+Ajmo, naši! | Áimo, náshi | Vamos, nossos! | Bora, time! | rua padrao | Grito da torcida da seleção. No estádio, no bar ou na praça, todo mundo canta junto.
+Kakva utakmica! | Kákva útakmitsa | Que partida! | Que jogão! | neutro padrao | Para comentar um jogo daqueles, de tirar o fôlego.
 Koliko je? | Kóliko ie | Quanto está? | Tá quanto? | neutro padrao | Também serve para perguntar o preço.
-Sudac je slijep | Súdats ie sliép | O juiz é cego | Tá cego, juiz? | rua padrao
-Izgubili smo | Izgúbili smo | Perdemos | Deu ruim, perdemos | neutro padrao
+Sudac je slijep | Súdats ie sliép | O juiz é cego | Tá cego, juiz? | rua padrao | Reclamação clássica de arquibancada. Perto de torcida rival, segure a língua.
+Izgubili smo | Izgúbili smo | Perdemos | Deu ruim, perdemos | neutro padrao | Torcedor fala do time como "a gente", tanto lá quanto aqui.
 Vatreni | Vátreni | Os de fogo | | neutro padrao | Apelido da seleção masculina da Croácia.
 Kockasti | Kótskasti | Os quadriculados | | rua padrao | Outro apelido da seleção, por causa do xadrez da camisa.
 
 # balada | balada | Balada
-Idemo van? | Ídemo van | Vamos sair? | Bora pra night? | rua padrao
-Ajmo u grad | Áimo u grad | Vamos para a cidade | Bora dar um rolé | rua padrao
-Di je ekipa? | Dí ie ékipa | Onde está a turma? | Cadê a galera? | rua padrao
-Tulum | Túlum | Festa em casa | Resenha | rua padrao
-Cuga | Tsúga | Bebida alcoólica | Goró | rua padrao
+Idemo van? | Ídemo van | Vamos sair? | Bora pra night? | rua padrao | Convite para sair à noite. Quem topa responde "može!".
+Ajmo u grad | Áimo u grad | Vamos para a cidade | Bora dar um rolé | rua padrao | "Ir para a cidade" é ir para o centro, curtir a noite.
+Di je ekipa? | Dí ie ékipa | Onde está a turma? | Cadê a galera? | rua padrao | Para procurar a turma no bar ou na festa. Bem de rua.
+Tulum | Túlum | Festa em casa | Resenha | rua padrao | Festa em casa, com os amigos. Chegar com bebida é sempre bem-vindo.
+Cuga | Tsúga | Bebida alcoólica | Goró | rua padrao | Bebida, na gíria da turma. No balcão, peça pelo nome.
 Ludnica! | Lúdnitsa | Hospício! | Sinistro! | rua padrao | Elogia uma festa ou situação muito animada.
-Ajmo, gas! | Áimo, gas | Vamos, acelera! | Bora com tudo! | rua padrao
-Pijan sam ko čep | Pí-ian sam ko tchép | Estou bêbado como uma rolha | Tô bebaço | rua padrao 1
-Mamuran sam | Mámuran sam | Estou de ressaca | Tô na maior ressaca | neutro padrao
+Ajmo, gas! | Áimo, gas | Vamos, acelera! | Bora com tudo! | rua padrao | Para animar a galera a ir com tudo. Coisa de festa.
+Pijan sam ko čep | Pí-ian sam ko tchép | Estou bêbado como uma rolha | Tô bebaço | rua padrao 1 | Engraçado entre amigos. No trabalho, deixe para lá.
+Mamuran sam | Mámuran sam | Estou de ressaca | Tô na maior ressaca | neutro padrao | Explica a cara de sono do dia seguinte. Dá para dizer até para um colega.
 
 # paquera | paquera | Paquera
-Sviđaš mi se | Svídjash mi se | Eu gosto de você | Tô a fim de você | neutro padrao
-Jesi za piće? | Iéssi za pítche | Aceita uma bebida? | Bora tomar uma? | rua padrao
-Daš mi broj? | Dash mi brói | Você me dá seu número? | Me passa o teu zap? | rua padrao
+Sviđaš mi se | Svídjash mi se | Eu gosto de você | Tô a fim de você | neutro padrao | É uma declaração. Dita cedo demais, pode assustar.
+Jesi za piće? | Iéssi za pítche | Aceita uma bebida? | Bora tomar uma? | rua padrao | Convite leve para beber alguma coisa. Também vale entre amigos.
+Daš mi broj? | Dash mi brói | Você me dá seu número? | Me passa o teu zap? | rua padrao | Pedido direto. Se a pessoa hesitar, aceite o não com elegância.
 Slobodan sam | Slóbodan sam | Estou livre (homem) | Tô na pista | neutro padrao | Uma mulher diz "slobodna sam".
-Imaš dečka? | Ímash détchka | Você tem namorado? | | neutro padrao
-Imaš curu? | Ímash tsúru | Você tem namorada? | | rua padrao
+Imaš dečka? | Ímash détchka | Você tem namorado? | | neutro padrao | Melhor deixar para depois de uma boa conversa. "Dečko" também quer dizer rapaz.
+Imaš curu? | Ímash tsúru | Você tem namorada? | | rua padrao | "Cura" é "garota" na gíria. Como toda pergunta assim, espere o momento certo.
 Dobro izgledaš | Dóbro ízgledash | Você está bonito | Tá gato, hein | neutro padrao | Serve para homem e mulher.
-Baš si slatka | Básh si slátka | Você é muito fofa | | neutro padrao
+Baš si slatka | Básh si slátka | Você é muito fofa | | neutro padrao | Elogio carinhoso para uma mulher. Para um homem, "baš si sladak".
 Ljubim te | Lhúbim te | Beijo você | Beijo! | neutro padrao | Fecha ligações entre pessoas próximas. Não é "eu te amo", que é "volim te".
 Volim te | Vólim te | Eu te amo | | neutro padrao | Também se diz para a família e para amigos próximos.
 Nisam zainteresirana | Níssam zainteressírana | Não estou interessada | Não tô a fim | neutro padrao | Um homem diz "nisam zainteresiran".
 
 # xingamentos | xingamentos | Xingamentos leves
-Ma daj | Ma dái | Ah, vai! | Qual é, pô! | rua padrao
-Kvragu | Kvrágu | Que diabo! | Droga! | rua padrao 1
-Budalo | Búdalo | Bobo! | Otário! | rua padrao 1
-Zezaš me? | Zézash me | Você está brincando comigo? | Tá de zoeira? | rua padrao 1
-Boli me briga | Bóli me bríga | Não me importo | Tô nem aí | rua padrao 1
+Ma daj | Ma dái | Ah, vai! | Qual é, pô! | rua padrao | Reclama, duvida ou se espanta, sem ofender ninguém.
+Kvragu | Kvrágu | Que diabo! | Droga! | rua padrao 1 | Para quando algo dá errado. É tão leve que passa até perto de criança.
+Budalo | Búdalo | Bobo! | Otário! | rua padrao 1 | Entre amigos é brincadeira. Dito com raiva a um desconhecido, ofende.
+Zezaš me? | Zézash me | Você está brincando comigo? | Tá de zoeira? | rua padrao 1 | Cai bem com quase todo mundo: é o "tá de brincadeira?" sem palavrão.
+Boli me briga | Bóli me bríga | Não me importo | Tô nem aí | rua padrao 1 | Diz que você não liga. Sobre o problema de alguém, soa grosseiro.
 Jebiga | Iébiga | Que se dane | Fodeu, paciência | rua padrao 2 | Entre amigos quer dizer "fazer o quê". Evite com desconhecidos e no trabalho.
 Sranje | Sránhe | Merda | Que merda | rua padrao 2 | Evite no trabalho e com pessoas mais velhas.
 Kreten | Kréten | Cretino | Babaca | rua padrao 2 | Dito na cara, ofende. Só use de brincadeira com amigos íntimos.
@@ -175,73 +175,73 @@ Boli me kurac | Bóli me kúrats | Não dou a mínima | Tô pouco me fodendo | r
 Odjebi | Ódiebi | Suma daqui | Vai se foder | rua padrao 3 | Ofende de verdade e pode dar briga. Aprenda para reconhecer, não para dizer.
 
 # transporte | transporte | Transporte
-Gdje je autobusna stanica? | Gdié ie áutobusna stánitsa | Onde fica o ponto de ônibus? | | neutro padrao
+Gdje je autobusna stanica? | Gdié ie áutobusna stánitsa | Onde fica o ponto de ônibus? | | neutro padrao | Comece com um "oprostite" para chamar a atenção de quem passa.
 Ide li ovaj tramvaj u centar? | Íde li óvai trámvai u tséntar | Esse bonde vai pro centro? | | neutro zagreb | Em Zagreb, quem leva a cidade são os bondes azuis.
-Jednu kartu, molim. | Iédnu kártu, mólim | Uma passagem, por favor. | | neutro padrao
-Koliko košta karta? | Kolíko kóchta kárta | Quanto custa a passagem? | | neutro padrao
-Stanite ovdje, molim. | Stánite óvdie, mólim | Pare aqui, por favor. | Pode parar aqui. | neutro padrao
-Možete mi pozvati taksi? | Mójete mi pózvati táksi | Pode chamar um táxi pra mim? | | formal padrao
+Jednu kartu, molim. | Iédnu kártu, mólim | Uma passagem, por favor. | | neutro padrao | Compre na banca ou com o motorista, e não esqueça de validar ao entrar.
+Koliko košta karta? | Kolíko kóchta kárta | Quanto custa a passagem? | | neutro padrao | Vale para bonde, ônibus, trem e até ingresso de museu.
+Stanite ovdje, molim. | Stánite óvdie, mólim | Pare aqui, por favor. | Pode parar aqui. | neutro padrao | Para o motorista ou o taxista parar. É a forma educada.
+Možete mi pozvati taksi? | Mójete mi pózvati táksi | Pode chamar um táxi pra mim? | | formal padrao | Peça no hotel, no bar ou no restaurante. Eles chamam na hora.
 Gdje je kolodvor? | Gdié ie kólodvor | Onde fica a estação? | | neutro padrao | "Kolodvor" é a estação de trem; a rodoviária é o "autobusni kolodvor".
 Izgubio sam se. | Izgúbio sam se | Me perdi. | Tô perdido. | neutro padrao | Uma mulher diz "Izgubila sam se".
 
 # compras | compras | Compras
-Koliko košta? | Kolíko kóchta | Quanto custa? | | neutro padrao
-Mogu li platiti karticom? | Mógu li plátiti kártitsom | Posso pagar com cartão? | Aceita cartão? | neutro padrao
+Koliko košta? | Kolíko kóchta | Quanto custa? | | neutro padrao | Apontando para o produto, só isso já resolve.
+Mogu li platiti karticom? | Mógu li plátiti kártitsom | Posso pagar com cartão? | Aceita cartão? | neutro padrao | Quase todo lugar aceita, mas na feira e no quiosque vale perguntar antes.
 Imate li manji broj? | Ímate li mánhi brói | Tem um número menor? | | neutro padrao | "Broj" serve para roupa e sapato.
-Samo gledam. | Sámo glédam | Só estou olhando. | Só tô olhando. | neutro padrao
-Mogu li probati? | Mógu li próbati | Posso provar? | | neutro padrao
-Preskupo je. | Préskupo ie | Está caro demais. | Tá muito caro. | neutro padrao
+Samo gledam. | Sámo glédam | Só estou olhando. | Só tô olhando. | neutro padrao | Resposta educada ao "izvolite" do vendedor quando você só quer olhar.
+Mogu li probati? | Mógu li próbati | Posso provar? | | neutro padrao | Serve para provar roupa na loja e queijo na feira.
+Preskupo je. | Préskupo ie | Está caro demais. | Tá muito caro. | neutro padrao | Na feira, abre espaço para pechinchar. Na loja, o preço costuma ser fixo.
 Vrećicu, molim. | Vrétchitsu, mólim | Uma sacola, por favor. | | neutro padrao | No mercado, a sacola costuma ser cobrada.
-Gdje je najbliži dućan? | Gdié ie náiblije dútchan | Onde fica a loja mais perto? | | neutro padrao
+Gdje je najbliži dućan? | Gdié ie náiblije dútchan | Onde fica a loja mais perto? | | neutro padrao | "Dućan" é loja ou mercadinho. Para supermercado, diga "trgovina".
 
 # saude | saude | Farmácia e médico
-Loše mi je. | Lóche mi ie | Estou passando mal. | Tô passando mal. | neutro padrao
-Boli me glava. | Bóli me gláva | Estou com dor de cabeça. | | neutro padrao
-Gdje je ljekarna? | Gdié ie lhékarna | Onde fica a farmácia? | | neutro padrao
-Trebam liječnika. | Trébam lietchníka | Preciso de um médico. | | neutro padrao
+Loše mi je. | Lóche mi ie | Estou passando mal. | Tô passando mal. | neutro padrao | Para quando você não está bem e nem sabe dizer o que é.
+Boli me glava. | Bóli me gláva | Estou com dor de cabeça. | | neutro padrao | Troque a parte do corpo: "boli me grlo" é a garganta, "boli me trbuh", a barriga.
+Gdje je ljekarna? | Gdié ie lhékarna | Onde fica a farmácia? | | neutro padrao | Procure a cruz verde. À noite e no fim de semana, só algumas ficam abertas.
+Trebam liječnika. | Trébam lietchníka | Preciso de um médico. | | neutro padrao | Para pedir ajuda médica. Se for grave, ligue logo para o 112.
 Alergičan sam na penicilin. | Alérguitchan sam na penitsílin | Sou alérgico a penicilina. | | neutro padrao | Uma mulher diz "Alergična sam".
-Imate li nešto protiv prehlade? | Ímate li néchto prótiv prehláde | Tem alguma coisa pra resfriado? | | neutro padrao
-Ovdje me boli. | Óvdie me bóli | Dói aqui. | | neutro padrao
+Imate li nešto protiv prehlade? | Ímate li néchto prótiv prehláde | Tem alguma coisa pra resfriado? | | neutro padrao | Para pedir na farmácia. Para dor, troque por "protiv bolova".
+Ovdje me boli. | Óvdie me bóli | Dói aqui. | | neutro padrao | Aponte enquanto diz. Funciona mesmo sem saber o nome da parte do corpo.
 Imam temperaturu. | Ímam temperatúru | Estou com febre. | Tô com febre. | neutro padrao | Em croata, "ter temperatura" é ter febre.
 
 # hospedagem | hospedagem | Hospedagem
-Imam rezervaciju. | Ímam rezervátsiiu | Tenho uma reserva. | | neutro padrao
-Koja je lozinka za wifi? | Kóia ie lozínka za váifai | Qual é a senha do Wi-Fi? | | neutro padrao | | Koja je lozinka za vajfaj?
-Kada je doručak? | Káda ie dórutchak | Que horas é o café da manhã? | | neutro padrao
-Do kada se treba odjaviti? | Do káda se tréba ódiaviti | Até que horas é o check-out? | | neutro padrao
-Tuš ne radi. | Túch ne rádi | O chuveiro não funciona. | O chuveiro tá quebrado. | neutro padrao
-Mogu li ostaviti kofer ovdje? | Mógu li óstaviti kófer óvdie | Posso deixar a mala aqui? | | neutro padrao
+Imam rezervaciju. | Ímam rezervátsiiu | Tenho uma reserva. | | neutro padrao | A primeira frase na recepção. Diga seu nome logo em seguida.
+Koja je lozinka za wifi? | Kóia ie lozínka za váifai | Qual é a senha do Wi-Fi? | | neutro padrao | "Lozinka" é senha. Também se ouve "šifra". | Koja je lozinka za vajfaj?
+Kada je doručak? | Káda ie dórutchak | Que horas é o café da manhã? | | neutro padrao | Aproveite e pergunte se está incluído: "je li doručak uključen?".
+Do kada se treba odjaviti? | Do káda se tréba ódiaviti | Até que horas é o check-out? | | neutro padrao | Muita gente diz só "check-out", e todo mundo entende.
+Tuš ne radi. | Túch ne rádi | O chuveiro não funciona. | O chuveiro tá quebrado. | neutro padrao | "Ne radi" vale para tudo que quebrou: o Wi-Fi, o ar, a luz.
+Mogu li ostaviti kofer ovdje? | Mógu li óstaviti kófer óvdie | Posso deixar a mala aqui? | | neutro padrao | Antes do check-in ou depois do check-out, quase todo hotel guarda a mala.
 Možete li mi dati još jedan ručnik? | Mójete li mi dáti iótch iédan rútchnik | Pode me dar outra toalha? | | formal padrao
-Za dvije noći. | Za dvíie nótchi | Para duas noites. | | neutro padrao
+Za dvije noći. | Za dvíie nótchi | Para duas noites. | | neutro padrao | É só mudar o número: "za jednu noć", "za tri noći".
 
 # emergencia | emergencia | Emergência
-Upomoć! | Úpomotch | Socorro! | | neutro padrao
+Upomoć! | Úpomotch | Socorro! | | neutro padrao | Só para perigo de verdade, e bem alto. Quem estiver perto vai olhar.
 Zovite policiju! | Zóvite politsíiu | Chamem a polícia! | | neutro padrao | O número de emergência na Croácia é 112.
 Zovite hitnu! | Zóvite hítnu | Chamem uma ambulância! | | neutro padrao | "Hitna" é o nome curto da ambulância.
 Izgubio sam putovnicu. | Izgúbio sam pútovnitsu | Perdi meu passaporte. | | neutro padrao | Uma mulher diz "Izgubila sam".
-Ukrali su mi mobitel. | Ukráli su mi móbitel | Roubaram meu celular. | | neutro padrao
-Gdje je bolnica? | Gdié ie bólnitsa | Onde fica o hospital? | | neutro padrao
-Hitno je! | Hítno ie | É urgente! | | neutro padrao
-Ostavi me na miru! | Óstavi me na míru | Me deixa em paz! | | rua padrao
+Ukrali su mi mobitel. | Ukráli su mi móbitel | Roubaram meu celular. | | neutro padrao | Para registrar na polícia. Se for a carteira, é "novčanik".
+Gdje je bolnica? | Gdié ie bólnitsa | Onde fica o hospital? | | neutro padrao | Para casos sérios. Numa emergência, peça logo a ambulância: "zovite hitnu".
+Hitno je! | Hítno ie | É urgente! | | neutro padrao | Faz todo mundo se mexer. Guarde para quando for urgente de verdade.
+Ostavi me na miru! | Óstavi me na míru | Me deixa em paz! | | rua padrao | Diga firme, olhando para a pessoa. Com alguém mais velho, "ostavite me na miru".
 
 # trabalho | trabalho | Trabalho
-Drago mi je. | Drágo mi ie | Muito prazer. | | neutro padrao
+Drago mi je. | Drágo mi ie | Muito prazer. | | neutro padrao | Com aperto de mão, ao conhecer chefe, colega ou cliente.
 Čime se baviš? | Tchíme se bávich | Você trabalha com quê? | | neutro padrao | Literalmente: "com o que você se ocupa?".
-Radim od kuće. | Rádim od kútche | Trabalho de casa. | | neutro padrao
-Imam sastanak. | Ímam sástanak | Tenho uma reunião. | | neutro padrao
-Čujemo se kasnije? | Tchúiemo se kásnie | A gente se fala depois? | | neutro padrao
-Poslat ću ti mail. | Póslat tchu ti meil | Te mando um e-mail. | | neutro padrao | | Poslat ću ti mejl.
+Radim od kuće. | Rádim od kútche | Trabalho de casa. | | neutro padrao | Desde a pandemia, cada vez mais gente em Zagreb diz isso.
+Imam sastanak. | Ímam sástanak | Tenho uma reunião. | | neutro padrao | Explica que você está ocupado e ainda serve de desculpa educada para sair.
+Čujemo se kasnije? | Tchúiemo se kásnie | A gente se fala depois? | | neutro padrao | Para combinar de se falar mais tarde, com colega ou amigo.
+Poslat ću ti mail. | Póslat tchu ti meil | Te mando um e-mail. | | neutro padrao | Com colegas de "ti". Para o chefe ou um cliente, "poslat ću Vam mail". | Poslat ću ti mejl.
 Ja sam student. | Iá sam stúdent | Sou estudante. | | neutro padrao | Uma mulher diz "studentica".
-Kad završavaš s poslom? | Kad zavrchávach s póslom | Que horas você sai do trabalho? | | neutro padrao
+Kad završavaš s poslom? | Kad zavrchávach s póslom | Que horas você sai do trabalho? | | neutro padrao | Para combinar algo depois do expediente.
 
 # numeros | numeros | Números, horas e dinheiro
-Jedan, dva, tri | Iédan, dva, tri | Um, dois, três | | neutro padrao
-Deset | Déset | Dez | | neutro padrao
-Dvadeset | Dvádeset | Vinte | | neutro padrao
-Sto | Sto | Cem | | neutro padrao
-Koliko je sati? | Kolíko ie sáti | Que horas são? | | neutro padrao
-Tri su sata. | Tri su sáta | São três horas. | | neutro padrao
+Jedan, dva, tri | Iédan, dva, tri | Um, dois, três | | neutro padrao | O "jedan" muda com a palavra: "jedna kava", "jedno pivo".
+Deset | Déset | Dez | | neutro padrao | Para contar dinheiro, minutos e anos. Fácil de lembrar, parecido com o nosso "dez".
+Dvadeset | Dvádeset | Vinte | | neutro padrao | Depois do vinte, é só juntar com "i": "dvadeset i jedan".
+Sto | Sto | Cem | | neutro padrao | Cuidado para não confundir: "sto" é cem, "što" é "o quê".
+Koliko je sati? | Kolíko ie sáti | Que horas são? | | neutro padrao | Com desconhecido, comece com "oprostite".
+Tri su sata. | Tri su sáta | São três horas. | | neutro padrao | De duas a quatro horas se diz "sata"; daí em diante, "sati": "pet je sati".
 U pola devet | U póla dévet | Às oito e meia | | neutro padrao | Em croata, a meia hora conta para a próxima: "meia para as nove".
-Danas, sutra, jučer | Dánas, sútra, iútcher | Hoje, amanhã, ontem | | neutro padrao
-Imate li sitno? | Ímate li sítno | Tem trocado? | | neutro padrao
+Danas, sutra, jučer | Dánas, sútra, iútcher | Hoje, amanhã, ontem | | neutro padrao | Para ir mais longe: "prekosutra" é depois de amanhã e "prekjučer", anteontem.
+Imate li sitno? | Ímate li sítno | Tem trocado? | | neutro padrao | O caixa pergunta quando a nota é grande. Ande com umas moedas.
 Euro | Éuro | Euro | | neutro padrao | A Croácia usa o euro desde 2023.

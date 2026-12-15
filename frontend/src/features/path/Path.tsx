@@ -7,7 +7,7 @@ import { Solo } from '../characters/Character'
 import type { CharacterId } from '../characters/characters'
 import { useCourse } from '../courses/CourseProvider'
 import { useStoryProgress } from '../story/progress'
-import { inLanguage, progressKey, seasonOf } from '../story/story'
+import { inLanguage, isLocked, progressKey, seasonOf } from '../story/story'
 import styles from './Path.module.css'
 import { StopIcon } from './StopIcon'
 
@@ -31,7 +31,7 @@ export function Path({ decks, lead }: { decks: Deck[]; lead: CharacterId }) {
         const enter = step ? t.story.resume : finished ? t.story.replay : t.story.start
         // An episode opens once the one before it is over.
         const before = season && episode && season.episodes[season.episodes.indexOf(episode) - 1]
-        const locked = Boolean(season && before && !progress[progressKey(season, code, before)]?.finished)
+        const locked = Boolean(season && episode && isLocked(season, code, episode, progress))
         return (
           <li
             key={deck.id}

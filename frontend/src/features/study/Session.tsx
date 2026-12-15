@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import type { Deck } from '../../api/decks'
 import type { Grade, StudyQueue } from '../../api/study'
 import { Button } from '../../components/Button'
@@ -8,6 +9,7 @@ import { CharacterInteraction } from '../characters/CharacterInteraction'
 import { castOf } from '../characters/interactions'
 import { useLead } from '../characters/useLead'
 import { useCourse, useTexts } from '../courses/CourseProvider'
+import { sceneOf, seasonOf } from '../story/story'
 import { prepare, stopSpeaking } from '../voice/speak'
 import { Switch } from '../voice/Switch'
 import { useSpeaker, useSpeaking, useVoiceSettings } from '../voice/useVoice'
@@ -51,7 +53,10 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
   const speaker = useSpeaker(lang)
   const speaking = useSpeaking()
   const lead = useLead(lang)
-  const cast = castOf(useCourse().course)
+  const { code, course } = useCourse()
+  const cast = castOf(course)
+  // Where the card is said in the story, once the answer shows.
+  const scene = revealed && card && deck?.official ? sceneOf(seasonOf(code), code, deck.situation, card.front, lang) : undefined
 
   const answers = useAnswers((results) => {
     setCards((current) => applyResults(current, results))
@@ -173,6 +178,11 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
             <div className={styles.flip}>
               <Button onClick={reveal}>{t.flip}</Button>
             </div>
+          )}
+          {scene && (
+            <p className={styles.scene}>
+              <Link to={`/historia/${scene.episode.id}?passo=${encodeURIComponent(scene.step.id)}`}>{t.story.seeInStory}</Link>
+            </p>
           )}
           <div className={styles.voice}>
             {mode !== 'listen' && (

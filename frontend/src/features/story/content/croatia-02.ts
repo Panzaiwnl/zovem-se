@@ -1,9 +1,10 @@
 import type { Episode } from '../types'
+import { ask, note, say, tell } from './croatia-steps'
 
 /** A draft: a native speaker still has to review the Croatian. */
 export const byTram: Episode = {
   id: 'croatia-02',
-  number: 2,
+  number: 12,
   title: {
     'pt-BR': 'De bonde pelo centro',
   },
@@ -16,6 +17,9 @@ export const byTram: Episode = {
       'Koliko košta karta?',
       'Ide li ovaj tramvaj u centar?',
       'Izgubio sam se.',
+      'Gdje je kolodvor?',
+      'Možete mi pozvati taksi?',
+      'Stanite ovdje, molim.',
     ],
   },
   steps: [
@@ -232,5 +236,40 @@ export const byTram: Episode = {
         'pt-BR': 'Sem você, eu ia me perder!',
       },
     },
+    tell(
+      'station',
+      'No centro, os dois se separam: Kat vai trabalhar, e Julian quer ir sozinho à estação de trem ver os horários para o litoral.',
+    ),
+    say('kolodvor', 'julian', 'Gdje je kolodvor?', 'Onde fica a estação?'),
+    say('kolodvor-way', 'kat', 'Ravno pa desno. Deset minuta pješice.', 'Reto e depois à direita. Dez minutos a pé.'),
+    note(
+      'kolodvor-note',
+      '“Kolodvor” é a estação de trem. A rodoviária é o “autobusni kolodvor”, e o ponto de ônibus, a “autobusna stanica”.',
+    ),
+    tell('alone', 'Meia hora depois, Julian andou demais e não sabe mais onde está. Ele liga para a Kat.'),
+    ask('lost-call', {
+      speaker: 'kat',
+      said: ['Halo? Julian?', 'Alô? Julian?'],
+      prompt: 'Como Julian diz que se perdeu?',
+      answerIn: 'target',
+      options: [
+        ['Izgubila sam se.', 'Me perdi.', 'Essa é a forma de mulher. Julian diz “izgubio”.'],
+        ['Izgubio sam se.', 'Me perdi.'],
+        ['Ide li ovaj tramvaj u centar?', 'Esse bonde vai pro centro?', 'Ele nem está num bonde. Primeiro precisa contar que se perdeu.'],
+      ],
+      cards: ['Izgubio sam se.'],
+    }),
+    say(
+      'ask-someone',
+      'kat',
+      'Nema frke! Pitaj nekoga: „Gdje je autobusna stanica?“',
+      'Sem estresse! Pergunta pra alguém: “Onde fica o ponto de ônibus?”',
+    ),
+    tell('rain', 'Começa a chover forte. Julian entra num café e pede ajuda ao garçom, que ele não conhece.'),
+    say('taxi', 'julian', 'Možete mi pozvati taksi?', 'Pode chamar um táxi pra mim?'),
+    note('taxi-note', 'Com quem ele não conhece, Julian usa “možete”, a forma de “Vi”. É o jeito educado de pedir.'),
+    tell('ride', 'No táxi, Julian reconhece o prédio amarelo da estação e pede para descer.'),
+    say('stop', 'julian', 'Stanite ovdje, molim.', 'Pare aqui, por favor.'),
+    say('thanks', 'julian', 'Hvala! Doviđenja!', 'Obrigado! Até logo!'),
   ],
 }

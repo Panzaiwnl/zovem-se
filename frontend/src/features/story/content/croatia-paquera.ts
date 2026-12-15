@@ -1,0 +1,88 @@
+import type { Episode } from '../types'
+import { ask, note, say, tell } from './croatia-steps'
+
+/** A draft: a native speaker still has to review the Croatian. */
+export const flirting: Episode = {
+  id: 'croatia-paquera',
+  number: 10,
+  title: { 'pt-BR': 'Treino para falar com a Ana' },
+  situation: 'paquera',
+  vocabulary: {
+    'pt-hr': [
+      'Sviđaš mi se',
+      'Jesi za piće?',
+      'Daš mi broj?',
+      'Slobodan sam',
+      'Imaš dečka?',
+      'Imaš curu?',
+      'Dobro izgledaš',
+      'Baš si slatka',
+      'Ljubim te',
+      'Volim te',
+      'Nisam zainteresirana',
+    ],
+  },
+  steps: [
+    tell(
+      'ana',
+      'Na festa, Julian conheceu a Ana, amiga do Ivan. Antes de revê-la, ele pede uma ajudinha à Kat.',
+    ),
+    say('help', 'julian', 'Kat, trebam pomoć… s Anom.', 'Kat, preciso de ajuda… com a Ana.'),
+    say('game', 'kat', 'Ha! Ajmo vježbati. Ja sam Ana.', 'Haha! Bora treinar. Finge que eu sou a Ana.'),
+    note('game-note', 'É só um ensaio entre amigos: a Kat faz o papel da Ana, e o Julian treina o que dizer.'),
+    say('izgledas', 'julian', 'Bok! Dobro izgledaš!', 'Oi! Você está bonita!'),
+    note('izgledas-note', '“Dobro izgledaš” é elogio seguro, para qualquer um. “Baš si slatka” já tem mais carinho.'),
+    say('svidas', 'julian', 'Sviđaš mi se!', 'Eu gosto de você!'),
+    note('svidas-note', '“Sviđaš mi se” é uma declaração: “eu gosto de você”. Dita cedo demais, assusta.'),
+    ask('drink', {
+      speaker: 'kat',
+      said: ['Polako! Prvo piće.', 'Calma! Primeiro uma bebida.'],
+      prompt: 'Julian quer convidar a “Ana” para beber alguma coisa. O que ele diz?',
+      answerIn: 'target',
+      options: [
+        ['Račun, molim.', 'A conta, por favor.', 'Isso é pedir a conta! Para convidar, “jesi za piće?”.'],
+        ['Jesi za piće?', 'Aceita uma bebida?'],
+        ['Imaš curu?', 'Você tem namorada?', 'Isso pergunta se a pessoa tem namorada. Para convidar, “jesi za piće?”.'],
+      ],
+      cards: ['Jesi za piće?'],
+    }),
+    say('moze', 'kat', 'Može! A ti… imaš curu?', 'Pode ser! E você… tem namorada?'),
+    ask('free', {
+      speaker: 'kat',
+      said: ['Imaš curu?', 'Tem namorada?'],
+      prompt: 'Julian não tem namorada. Como ele responde?',
+      answerIn: 'target',
+      options: [
+        ['Ne, slobodna sam.', 'Não, tô livre.', '“Slobodna” é a forma de mulher. Julian diz “slobodan”.'],
+        ['Nisam zainteresirana.', 'Não estou interessada.', 'Isso é recusar, e no feminino! Ele quer dizer que está livre.'],
+        ['Ne, slobodan sam.', 'Não, tô livre.'],
+      ],
+      cards: ['Slobodan sam'],
+    }),
+    say('decko', 'julian', 'A ti? Imaš dečka?', 'E você? Tem namorado?'),
+    note('decko-note', '“Dečko” é namorado; “cura”, namorada. Perguntar logo de cara é direto demais.'),
+    say('number', 'julian', 'Daš mi broj?', 'Me passa teu número?'),
+    say('no', 'kat', 'Hmm… nisam zainteresirana!', 'Hmm… não tô a fim!'),
+    ask('refused', {
+      speaker: 'kat',
+      said: ['Nisam zainteresirana.', 'Não estou interessada.'],
+      prompt: 'O que a “Ana” respondeu?',
+      answerIn: 'base',
+      options: [
+        ['Poslat ću ti broj.', 'Que vai mandar o número.', 'Não foi dessa vez: “nisam zainteresirana” é “não estou interessada”.'],
+        ['Nisam zainteresirana.', 'Que não está interessada.'],
+        ['Imam dečka.', 'Que já tem namorado.', 'Ela não falou de namorado. Ela disse que não está interessada.'],
+      ],
+      cards: ['Nisam zainteresirana'],
+    }),
+    say('joking', 'kat', 'Šalim se! Ali ako ona to kaže: nema frke, ajde dalje.', 'Brincadeira! Mas, se ela disser isso, sem estresse: segue em frente.'),
+    note('respect', 'Um “nisam zainteresirana” (de homem, “nisam zainteresiran”) é para ser respeitado de primeira. Insistir não é charme.'),
+    tell('call', 'O telefone da Kat toca. É a mãe dela.', { interaction: 'phone_discovery' }),
+    say('mama', 'kat', 'Da, mama… Ljubim te! Bok!', 'Sim, mãe… Beijo! Tchau!'),
+    say('ljubim', 'julian', '„Ljubim te“? To je „volim te“?', '“Ljubim te”? Isso é “eu te amo”?'),
+    say('volim', 'kat', 'Ne! „Ljubim te“ je za kraj razgovora. „Volim te“ je ljubav.', 'Não! “Ljubim te” é pra fechar a ligação. “Volim te” é amor.'),
+    note('volim-note', '“Ljubim te” fecha ligação com a família e os amigos. “Volim te” é “eu te amo”, de verdade.'),
+    say('slatka', 'julian', 'Baš si slatka, Kat. Hvala!', 'Você é um amor, Kat. Valeu!'),
+    say('go', 'kat', 'Ajde, idi kod Ane!', 'Vai, vai falar com a Ana!'),
+  ],
+}
