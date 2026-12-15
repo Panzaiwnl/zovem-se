@@ -1,26 +1,38 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { Choices } from '../../components/Choices'
 import { Flag } from '../../components/Flag'
-import { errorText } from '../../i18n'
+import { errorText, textsFor } from '../../i18n'
 import { cityOf } from './city'
 import styles from './CoursePicker.module.css'
 import { useCourse } from './CourseProvider'
 
-/** "I speak" and "I want to learn". Choosing applies right away. */
-export function CoursePicker() {
+interface Props {
+  /**
+   * Changes the course only once a course is chosen: choosing "I speak" just
+   * lists what that language can learn. Without it, every choice applies.
+   */
+  waitForCourse?: boolean
+}
+
+/** "I speak" and "I want to learn". */
+export function CoursePicker({ waitForCourse = false }: Props) {
   const id = useId()
-  const { code, course, courses, choose, error, t } = useCourse()
+  const { code, course, courses, choose, error, t: current } = useCourse()
+  const [wanted, setWanted] = useState<string>()
 
   // One entry per base language, pointing to its first course.
   const bases = courses.filter((c, i) => courses.findIndex((o) => o.base_language === c.base_language) === i)
-  const options = courses.filter((c) => c.base_language === course?.base_language)
+  const base = (waitForCourse && wanted) || course?.base_language
+  const options = courses.filter((c) => c.base_language === base)
+  // Whoever picks another language they speak reads the rest in it.
+  const t = base && base !== course?.base_language ? textsFor(base) : current
 
   return (
     <div className={styles.picker}>
       {bases.length > 1 && (
         <Choices
           legend={t.iSpeak}
-          value={course?.base_language}
+          value={base}
           options={bases.map((b) => ({
             value: b.base_language,
             label: b.base_language_name,
@@ -28,14 +40,16 @@ export function CoursePicker() {
             icon: <Flag language={b.base_language} />,
           }))}
           onChange={(language) => {
-            const base = bases.find((b) => b.base_language === language)
-            if (base) choose(base.code)
+            if (waitForCourse) return setWanted(language)
+            const first = bases.find((b) => b.base_language === language)
+            if (first) choose(first.code)
           }}
         />
       )}
 
       <fieldset className={styles.courses}>
         <legend>{t.iWantToLearn}</legend>
+        {base !== course?.base_language && <p className={styles.next}>{t.chooseCourse}</p>}
         {options.map((option) => (
           <label key={option.code} data-city={cityOf(option.target_language)}>
             <input

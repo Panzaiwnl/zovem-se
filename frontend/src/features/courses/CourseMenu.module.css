@@ -20,6 +20,20 @@
   background: var(--city-bg);
 }
 
+.flags {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.flags > svg {
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .button > svg {
   flex: none;
   fill: none;

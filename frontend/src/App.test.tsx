@@ -179,6 +179,28 @@ test('a logged in user switches course from home', async () => {
   expect(sentTo('/api/me/settings')).toEqual({ course_code: 'pt-es' })
 })
 
+test('in the menu, the language spoken only lists its courses until one is chosen', async () => {
+  let saved = me
+  routes['GET /api/me'] = () => json(200, saved)
+  routes['PATCH /api/me/settings'] = (init) => {
+    saved = { ...me, settings: { ...me.settings, ...JSON.parse(String(init?.body)) } }
+    return json(200, saved.settings)
+  }
+  open('/')
+  expect(await screen.findByText('Cumprimentos')).toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Trocar de idioma: Croata' }))
+  await userEvent.click(screen.getByRole('radio', { name: 'Hrvatski' }))
+
+  // Nothing changed yet: the menu stays open, in Croatian, asking for a course.
+  expect(screen.getByText('Sad odaberi što želiš naučiti.')).toBeInTheDocument()
+  expect(screen.getByText('Cumprimentos')).toBeInTheDocument()
+  expect(fetchMock.mock.calls.some(([url]) => url === '/api/me/settings')).toBe(false)
+
+  await userEvent.click(screen.getByRole('radio', { name: /Brazilski portugalski/ }))
+  await waitFor(() => expect(sentTo('/api/me/settings')).toEqual({ course_code: 'hr-pt' }))
+  expect(screen.queryByRole('radio')).not.toBeInTheDocument()
+})
+
 test('settings are saved as soon as they are chosen', async () => {
   let saved = me
   routes['GET /api/me'] = () => json(200, saved)

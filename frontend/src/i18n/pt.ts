@@ -15,6 +15,7 @@ export const pt = {
   headline: 'Fale como quem é de lá.',
   iSpeak: 'Eu falo',
   iWantToLearn: 'Quero aprender',
+  chooseCourse: 'Agora escolha o que quer aprender.',
   cardCount: (n: number) => (n === 1 ? '1 ficha' : `${n} fichas`),
 
   loginSubtitle: 'Suas fichas estão onde você parou.',

@@ -12,6 +12,7 @@ export const it: Texts = {
   headline: 'Parla come la gente del posto.',
   iSpeak: 'Parlo',
   iWantToLearn: 'Voglio imparare',
+  chooseCourse: 'Ora scegli cosa vuoi imparare.',
   cardCount: (n: number) => (n === 1 ? '1 scheda' : `${n} schede`),
 
   loginSubtitle: 'Le tue schede sono dove le hai lasciate.',
