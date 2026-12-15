@@ -1,3 +1,4 @@
+import type { BadgeId } from '../features/progress/progress'
 import { type Texts } from './pt'
 
 /** Interface texts for people who speak British English. */
@@ -157,6 +158,36 @@ export const en: Texts = {
     score: (right: number, total: number) => `You got ${right} out of ${total} first time.`,
     again: 'Practise again',
     tooFew: "This deck hasn't got any phrases to practise yet.",
+  },
+  progress: {
+    title: 'Your progress',
+    level: (n: number) => `Level ${n}`,
+    toNext: (n: number) => `${n} XP to the next level`,
+    goal: 'Today’s goal',
+    goalAnswers: (done: number, goal: number) => `${done} of ${goal} answers today`,
+    goalMet: 'Today’s goal done!',
+    chooseGoal: 'Answers a day',
+    badges: 'Badges',
+    mistakes: 'My mistakes',
+    mistakesHelp: 'Practise the cards you got wrong in the last 30 days again.',
+    noMistakes: 'No mistakes in the last 30 days. Brilliant!',
+    totals: (days: number, known: number) => `${days} days of study · ${known} cards well learnt`,
+    see: 'See progress',
+    locked: (n: number) => `Finish episode ${n} to open this one.`,
+    lockedShort: 'Locked',
+    badge: {
+      'first-answer': ['First step', 'Answer your first card.'],
+      'streak-3': ['Three days running', 'Study three days in a row.'],
+      'streak-7': ['A whole week', 'Study seven days in a row.'],
+      'streak-30': ['A whole month', 'Study thirty days in a row.'],
+      'answers-100': ['A hundred answers', 'Answer 100 cards.'],
+      'answers-500': ['Five hundred', 'Answer 500 cards.'],
+      'answers-1000': ['A thousand answers', 'Answer 1000 cards.'],
+      'known-10': ['Ten for keeps', 'Learn 10 cards well.'],
+      'known-50': ['Fifty for keeps', 'Learn 50 cards well.'],
+      'first-episode': ['First episode', 'Finish an episode of the story.'],
+      'goal-met': ['Goal reached', 'Reach the goal of the day.'],
+    } as Record<BadgeId, [name: string, how: string]>,
   },
   story: {
     mode: 'Story mode',

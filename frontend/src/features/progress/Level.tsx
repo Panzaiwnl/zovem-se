@@ -1,0 +1,24 @@
+import { Link } from 'react-router-dom'
+import type { StudyStats } from '../../api/study'
+import { useTexts } from '../courses/CourseProvider'
+import styles from './Level.module.css'
+import { levelOf, useDailyGoal, xpOf } from './progress'
+
+/** Level and today's goal, in short, on the home page. */
+export function LevelSummary({ stats }: { stats: StudyStats | undefined }) {
+  const t = useTexts().progress
+  const [goal] = useDailyGoal()
+  if (!stats) return null
+  const { level, into, needed } = levelOf(xpOf(stats))
+  const met = stats.answers_today >= goal
+  return (
+    <div className={styles.summary}>
+      <p className={styles.level}>
+        <strong>{t.level(level)}</strong> <span>{t.toNext(needed - into)}</span>
+      </p>
+      <progress value={Math.min(stats.answers_today, goal)} max={goal} aria-label={t.goal} />
+      <p>{met ? t.goalMet : t.goalAnswers(stats.answers_today, goal)}</p>
+      <Link to="/progresso">{t.see}</Link>
+    </div>
+  )
+}

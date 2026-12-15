@@ -29,6 +29,9 @@ export function Path({ decks, lead }: { decks: Deck[]; lead: CharacterId }) {
         const episode = season?.episodes.find((e) => e.situation === deck.situation)
         const { step, finished } = (season && episode && progress[progressKey(season, code, episode)]) || {}
         const enter = step ? t.story.resume : finished ? t.story.replay : t.story.start
+        // An episode opens once the one before it is over.
+        const before = season && episode && season.episodes[season.episodes.indexOf(episode) - 1]
+        const locked = Boolean(season && before && !progress[progressKey(season, code, before)]?.finished)
         return (
           <li
             key={deck.id}
@@ -67,10 +70,15 @@ export function Path({ decks, lead }: { decks: Deck[]; lead: CharacterId }) {
                 <Link to={`/baralhos/${deck.id}`} className={styles.browse} aria-label={`${t.seeCards}: ${deck.name}`}>
                   {t.seeCards}
                 </Link>
-                {episode && !isHere && (
+                {episode && !isHere && !locked && (
                   <Link to={`/historia/${episode.id}`} className={styles.browse}>
                     {t.story.episode(episode.number)}: {enter}
                   </Link>
+                )}
+                {episode && !isHere && locked && before && (
+                  <span className={styles.locked}>
+                    {t.story.episode(episode.number)}: {t.progress.locked(before.number)}
+                  </span>
                 )}
               </div>
               {isHere && episode && course && (
@@ -81,9 +89,13 @@ export function Path({ decks, lead }: { decks: Deck[]; lead: CharacterId }) {
                     <h3>
                       {t.story.episode(episode.number)}: {inLanguage(episode.title, course.base_language)}
                     </h3>
-                    <Link to={`/historia/${episode.id}`} className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
-                      {enter}
-                    </Link>
+                    {locked && before ? (
+                      <p className={styles.locked}>{t.progress.locked(before.number)}</p>
+                    ) : (
+                      <Link to={`/historia/${episode.id}`} className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
+                        {enter}
+                      </Link>
+                    )}
                   </div>
                 </div>
               )}

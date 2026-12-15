@@ -2,11 +2,12 @@ import { useQuery } from '@tanstack/react-query'
 import { type FormEvent, useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import type { Card } from '../api/decks'
-import { fetchDeckCards } from '../api/decks'
+import { type DeckCards, fetchDeckCards } from '../api/decks'
+import { fetchMistakes } from '../api/study'
 import { AccountHeader } from '../components/AccountHeader'
 import { Button } from '../components/Button'
 import buttonStyles from '../components/Button.module.css'
-import { useTexts } from '../features/courses/CourseProvider'
+import { useCourse, useTexts } from '../features/courses/CourseProvider'
 import { buildPractice, cardsOf, compare, type Exercise, saidRight } from '../features/practice/exercises'
 import { canRecognize, useRecognition } from '../features/practice/speech'
 import { useAnswers } from '../features/study/useAnswers'
@@ -26,9 +27,25 @@ const recognitionTag = (lang: string) => ({ hr: 'hr-HR', it: 'it-IT' })[lang] ??
  * its card, like a review, so practising also moves the cards along.
  */
 export function PracticePage() {
-  const t = useTexts()
+  const { code, course, t } = useCourse()
   const { deck: id = '' } = useParams()
-  const deck = useQuery({ queryKey: ['account', 'cards', id], queryFn: () => fetchDeckCards(id) })
+  // "erros" is not a deck: it is the cards of the course answered wrong lately.
+  const isMistakes = id === 'erros'
+  const deck = useQuery({
+    queryKey: ['account', isMistakes ? 'mistakes' : 'cards', isMistakes ? code : id],
+    queryFn: isMistakes
+      ? async (): Promise<DeckCards> => ({
+          id,
+          name: t.progress.mistakes,
+          official: true,
+          target_language: course?.target_language ?? '',
+          cards: (await fetchMistakes(code)).cards,
+          hidden_count: 0,
+        })
+      : () => fetchDeckCards(id),
+    enabled: !isMistakes || course !== undefined,
+  })
+  const back = isMistakes ? '/progresso' : `/baralhos/${id}`
   const [round, setRound] = useState(0)
   const exercises = useMemo(
     () => (deck.data ? buildPractice(deck.data.cards, { canSpeak: canRecognize() }) : []),
@@ -63,12 +80,12 @@ export function PracticePage() {
     <>
       <AccountHeader />
       <main className={styles.main}>
-        <Link to={`/baralhos/${id}`} className={styles.back}>
+        <Link to={back} className={styles.back}>
           {deck.data?.name ?? t.backToDecks}
         </Link>
         {deck.isPending && <p role="status">{t.loading}</p>}
         {deck.error && <p role="alert">{errorText(t, deck.error)}</p>}
-        {deck.data && exercises.length === 0 && <p>{t.practice.tooFew}</p>}
+        {deck.data && exercises.length === 0 && <p>{isMistakes ? t.progress.noMistakes : t.practice.tooFew}</p>}
 
         {exercise && (
           <section className={styles.exercise} aria-labelledby="kind">
@@ -94,7 +111,7 @@ export function PracticePage() {
             <p>{t.practice.score(outcomes.filter((o) => o?.right).length, exercises.length)}</p>
             <div className={styles.actions}>
               <Button onClick={again}>{t.practice.again}</Button>
-              <Link to={`/baralhos/${id}`} className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
+              <Link to={back} className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
                 {t.backToDecks}
               </Link>
             </div>

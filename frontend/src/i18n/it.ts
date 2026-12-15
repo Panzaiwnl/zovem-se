@@ -1,3 +1,4 @@
+import type { BadgeId } from '../features/progress/progress'
 import { lower, type Texts } from './pt'
 
 /** Interface texts for people who speak Italian, using "tu". A draft: a native speaker still has to review it. */
@@ -158,6 +159,36 @@ export const it: Texts = {
     score: (right: number, total: number) => `Ne hai azzeccate ${right} su ${total} al primo colpo.`,
     again: 'Ricomincia',
     tooFew: 'Questo mazzo non ha ancora frasi per esercitarsi.',
+  },
+  progress: {
+    title: 'I tuoi progressi',
+    level: (n: number) => `Livello ${n}`,
+    toNext: (n: number) => `Mancano ${n} XP al prossimo livello`,
+    goal: 'Obiettivo del giorno',
+    goalAnswers: (done: number, goal: number) => `${done} risposte su ${goal} oggi`,
+    goalMet: 'Obiettivo di oggi raggiunto!',
+    chooseGoal: 'Risposte al giorno',
+    badges: 'Traguardi',
+    mistakes: 'I miei errori',
+    mistakesHelp: 'Ripassa le schede che hai sbagliato negli ultimi 30 giorni.',
+    noMistakes: 'Nessun errore negli ultimi 30 giorni. Bravo!',
+    totals: (days: number, known: number) => `${days} giorni di studio · ${known} schede ben memorizzate`,
+    see: 'Vedi i progressi',
+    locked: (n: number) => `Finisci l’episodio ${n} per aprire questo.`,
+    lockedShort: 'Bloccato',
+    badge: {
+      'first-answer': ['Primo passo', 'Rispondi alla prima scheda.'],
+      'streak-3': ['Tre giorni di fila', 'Studia tre giorni di fila.'],
+      'streak-7': ['Una settimana', 'Studia sette giorni di fila.'],
+      'streak-30': ['Un mese', 'Studia trenta giorni di fila.'],
+      'answers-100': ['Cento risposte', 'Rispondi a 100 schede.'],
+      'answers-500': ['Cinquecento', 'Rispondi a 500 schede.'],
+      'answers-1000': ['Mille risposte', 'Rispondi a 1000 schede.'],
+      'known-10': ['Dieci in memoria', 'Memorizza bene 10 schede.'],
+      'known-50': ['Cinquanta in memoria', 'Memorizza bene 50 schede.'],
+      'first-episode': ['Primo episodio', 'Finisci un episodio della storia.'],
+      'goal-met': ['Obiettivo raggiunto', 'Raggiungi l’obiettivo del giorno.'],
+    } as Record<BadgeId, [name: string, how: string]>,
   },
   story: {
     mode: 'Modalità Storia',

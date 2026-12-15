@@ -56,4 +56,29 @@ func TestStudyStats(t *testing.T) {
 	if got["streak"] != 2.0 || got["studied_today"] != true || got["answers_today"] != 2.0 || got["right_today"] != 1.0 {
 		t.Errorf("stats = %v", got)
 	}
+	if got["total_answers"] != 3.0 || got["total_right"] != 2.0 || got["days_studied"] != 2.0 || got["best_streak"] != 2.0 || got["known_cards"] != 0.0 {
+		t.Errorf("totals = %v", got)
+	}
+}
+
+func TestStudyMistakes(t *testing.T) {
+	c := newStudent(t)
+	if got := c.do("GET", "/api/study/mistakes", "", 200)["cards"].([]any); len(got) != 0 {
+		t.Errorf("mistakes of a new account = %v", got)
+	}
+	cards, _, _ := c.queue("all")
+	now := time.Now()
+	c.submit(
+		newAnswer(cards[0], 1, now.Add(-2*time.Hour)), newAnswer(cards[0], 1, now.Add(-time.Hour)),
+		newAnswer(cards[1], 1, now), newAnswer(cards[2], 3, now),
+		newAnswer(cards[3], 1, now.AddDate(0, 0, -40)),
+	)
+	got := c.do("GET", "/api/study/mistakes", "", 200)["cards"].([]any)
+	if len(got) != 2 || got[0].(map[string]any)["id"] != cards[0]["id"] || got[1].(map[string]any)["id"] != cards[1]["id"] {
+		t.Errorf("mistakes = %v", got)
+	}
+	if other := c.do("GET", "/api/study/mistakes?course=pt-es", "", 200)["cards"].([]any); len(other) != 0 {
+		t.Errorf("mistakes of another course = %v", other)
+	}
+	c.wantError("GET", "/api/study/mistakes?course=xx-yy", "", 422, "unknown_course")
 }
