@@ -86,6 +86,73 @@ const icons: Record<string, ReactNode> = {
       <path className={plain} d="M22 14h5l-1 12h-3zM24.500 30a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z" />
     </>
   ),
+  // Building blocks
+  basicos: (
+    <>
+      <rect className={brand} x="6" y="26" width="16" height="14" rx="2" />
+      <rect className={city} x="26" y="26" width="16" height="14" rx="2" />
+      <rect className={plain} x="16" y="10" width="16" height="14" rx="2" />
+    </>
+  ),
+  // A bus
+  transporte: (
+    <>
+      <rect className={brand} x="8" y="8" width="32" height="28" rx="5" />
+      <rect className={plain} x="12" y="12" width="24" height="11" rx="2" />
+      <path className={thin} d="M14 30h.01M34 30h.01" />
+      <path className={plain} d="M12 36v4h6v-4M30 36v4h6v-4" />
+    </>
+  ),
+  // A shopping bag
+  compras: (
+    <>
+      <path className={thin} d="M18 17v-4a6 6 0 0 1 12 0v4" />
+      <path className={brand} d="M9 17h30l-2 24H11z" />
+      <circle className={city} cx="24" cy="29" r="4" />
+    </>
+  ),
+  // A first aid box
+  saude: (
+    <>
+      <path className={plain} d="M18 13V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" />
+      <rect className={brand} x="6" y="13" width="36" height="27" rx="5" />
+      <path className={plain} d="M21 19h6v5h5v6h-5v5h-6v-5h-5v-6h5z" />
+    </>
+  ),
+  // A bed
+  hospedagem: (
+    <>
+      <path className={brand} d="M6 22h36a2 2 0 0 1 2 2v10H4V24a2 2 0 0 1 2-2z" />
+      <rect className={plain} x="8" y="15" width="12" height="7" rx="3" />
+      <path className={thin} d="M4 10v30M44 34v6" />
+    </>
+  ),
+  // A siren
+  emergencia: (
+    <>
+      <path className={brand} d="M12 38V26a12 12 0 0 1 24 0v12z" />
+      <rect className={plain} x="8" y="38" width="32" height="5" rx="2" />
+      <path className={thin} d="M24 4v5M8 12l4 3M40 12l-4 3" />
+      <path className={city} d="M20 27a4 4 0 0 1 8 0v6h-8z" />
+    </>
+  ),
+  // A briefcase
+  trabalho: (
+    <>
+      <path className={plain} d="M17 14V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5" />
+      <rect className={brand} x="5" y="14" width="38" height="26" rx="5" />
+      <path className={thin} d="M5 25h38" />
+      <rect className={city} x="20" y="22" width="8" height="6" rx="1.500" />
+    </>
+  ),
+  // A clock and a coin
+  numeros: (
+    <>
+      <circle className={brand} cx="20" cy="22" r="15" />
+      <path className={thin} d="M20 13v9l6 4" />
+      <circle className={city} cx="35" cy="35" r="8" />
+    </>
+  ),
   // A map with a place marked
   il_primo_incontro: (
     <>

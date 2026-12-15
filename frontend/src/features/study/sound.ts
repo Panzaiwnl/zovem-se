@@ -17,8 +17,8 @@ export interface Sound {
   }
 }
 
-// "Ex.:" in Portuguese, "Ej.:" in Spanish, "Npr." in Croatian, "e.g." in English.
-const exampleMark = /\s*\b(?:Ex\.:?|Ej\.:?|Npr\.:?|e\.g\.)\s+/
+// "Ex.:" in Portuguese, "Ej.:" in Spanish, "Npr." in Croatian, "e.g." in English, "Es.:" in Italian.
+const exampleMark = /\s*\b(?:Ex\.:?|Ej\.:?|Es\.:?|Npr\.:?|e\.g\.)\s+/
 
 /** Null for any card that is not about a sound. */
 export function soundOf(card: Pick<Card, 'front' | 'translation' | 'speak_text'>): Sound | null {

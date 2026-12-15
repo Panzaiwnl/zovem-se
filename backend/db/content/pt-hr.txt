@@ -45,6 +45,29 @@ Dobar dan | Dóbar dan | Boa tarde | | neutro padrao | Serve do meio da manhã a
 Dobra večer | Dóbra vétcher | Boa noite, ao chegar | | neutro padrao
 Laku noć | Láku notch | Boa noite, ao ir dormir | | neutro padrao
 
+# basicos | basicos | Básicos
+Ja | Iá | Eu | | neutro padrao
+Ti | Ti | Você | Tu | neutro padrao | Com quem você não conhece, use "Vi".
+Vi | Vi | O senhor / A senhora / Vocês | | formal padrao
+Mi | Mi | Nós | A gente | neutro padrao
+On / Ona | Ón / Óna | Ele / Ela | | neutro padrao
+Biti | Bíti | Ser / Estar | | neutro padrao | Um verbo só para "ser" e "estar".
+Imati | Ímati | Ter | | neutro padrao
+Htjeti | Htiéti | Querer | | neutro padrao
+Ići | Ítchi | Ir | | neutro padrao | O "ć" soa como um "tch" bem macio.
+Moći | Mótchi | Poder | | neutro padrao
+Znati | Znáti | Saber | | neutro padrao
+Trebati | Trébati | Precisar | | neutro padrao
+Tko? | Tkó | Quem? | | neutro padrao
+Što? | Chtó | O quê? | | neutro padrao | Em Zagreb se ouve muito "Kaj?".
+Gdje? | Gdié | Onde? | | neutro padrao
+Kada? | Káda | Quando? | | neutro padrao
+Zašto? | Záchto | Por quê? | | neutro padrao
+Koliko? | Kolíko | Quanto? | | neutro padrao
+Ali | Áli | Mas | | neutro padrao
+Jer | Iér | Porque | | neutro padrao
+Može | Móje | Pode ser | Fechou | rua padrao | Resposta curta para aceitar qualquer proposta.
+
 # girias | girias | Gírias do dia a dia
 Fakat | Fákat | De verdade | Papo reto | rua padrao
 Vrh! | Vrh | Topo! | Maneiro demais! | rua padrao
@@ -150,3 +173,75 @@ Kreten | Kréten | Cretino | Babaca | rua padrao 2 | Dito na cara, ofende. Só u
 Zajebavaš me? | Zaiebávash me | Você está me sacaneando? | Tá de sacanagem comigo? | rua padrao 2 | Só entre amigos. A versão leve é "zezaš me?".
 Boli me kurac | Bóli me kúrats | Não dou a mínima | Tô pouco me fodendo | rua padrao 3 | Muito vulgar. Aprenda para reconhecer, não para dizer.
 Odjebi | Ódiebi | Suma daqui | Vai se foder | rua padrao 3 | Ofende de verdade e pode dar briga. Aprenda para reconhecer, não para dizer.
+
+# transporte | transporte | Transporte
+Gdje je autobusna stanica? | Gdié ie áutobusna stánitsa | Onde fica o ponto de ônibus? | | neutro padrao
+Ide li ovaj tramvaj u centar? | Íde li óvai trámvai u tséntar | Esse bonde vai pro centro? | | neutro zagreb | Em Zagreb, quem leva a cidade são os bondes azuis.
+Jednu kartu, molim. | Iédnu kártu, mólim | Uma passagem, por favor. | | neutro padrao
+Koliko košta karta? | Kolíko kóchta kárta | Quanto custa a passagem? | | neutro padrao
+Stanite ovdje, molim. | Stánite óvdie, mólim | Pare aqui, por favor. | Pode parar aqui. | neutro padrao
+Možete mi pozvati taksi? | Mójete mi pózvati táksi | Pode chamar um táxi pra mim? | | formal padrao
+Gdje je kolodvor? | Gdié ie kólodvor | Onde fica a estação? | | neutro padrao | "Kolodvor" é a estação de trem; a rodoviária é o "autobusni kolodvor".
+Izgubio sam se. | Izgúbio sam se | Me perdi. | Tô perdido. | neutro padrao | Uma mulher diz "Izgubila sam se".
+
+# compras | compras | Compras
+Koliko košta? | Kolíko kóchta | Quanto custa? | | neutro padrao
+Mogu li platiti karticom? | Mógu li plátiti kártitsom | Posso pagar com cartão? | Aceita cartão? | neutro padrao
+Imate li manji broj? | Ímate li mánhi brói | Tem um número menor? | | neutro padrao | "Broj" serve para roupa e sapato.
+Samo gledam. | Sámo glédam | Só estou olhando. | Só tô olhando. | neutro padrao
+Mogu li probati? | Mógu li próbati | Posso provar? | | neutro padrao
+Preskupo je. | Préskupo ie | Está caro demais. | Tá muito caro. | neutro padrao
+Vrećicu, molim. | Vrétchitsu, mólim | Uma sacola, por favor. | | neutro padrao | No mercado, a sacola costuma ser cobrada.
+Gdje je najbliži dućan? | Gdié ie náiblije dútchan | Onde fica a loja mais perto? | | neutro padrao
+
+# saude | saude | Farmácia e médico
+Loše mi je. | Lóche mi ie | Estou passando mal. | Tô passando mal. | neutro padrao
+Boli me glava. | Bóli me gláva | Estou com dor de cabeça. | | neutro padrao
+Gdje je ljekarna? | Gdié ie lhékarna | Onde fica a farmácia? | | neutro padrao
+Trebam liječnika. | Trébam lietchníka | Preciso de um médico. | | neutro padrao
+Alergičan sam na penicilin. | Alérguitchan sam na penitsílin | Sou alérgico a penicilina. | | neutro padrao | Uma mulher diz "Alergična sam".
+Imate li nešto protiv prehlade? | Ímate li néchto prótiv prehláde | Tem alguma coisa pra resfriado? | | neutro padrao
+Ovdje me boli. | Óvdie me bóli | Dói aqui. | | neutro padrao
+Imam temperaturu. | Ímam temperatúru | Estou com febre. | Tô com febre. | neutro padrao | Em croata, "ter temperatura" é ter febre.
+
+# hospedagem | hospedagem | Hospedagem
+Imam rezervaciju. | Ímam rezervátsiiu | Tenho uma reserva. | | neutro padrao
+Koja je lozinka za wifi? | Kóia ie lozínka za váifai | Qual é a senha do Wi-Fi? | | neutro padrao | | Koja je lozinka za vajfaj?
+Kada je doručak? | Káda ie dórutchak | Que horas é o café da manhã? | | neutro padrao
+Do kada se treba odjaviti? | Do káda se tréba ódiaviti | Até que horas é o check-out? | | neutro padrao
+Tuš ne radi. | Túch ne rádi | O chuveiro não funciona. | O chuveiro tá quebrado. | neutro padrao
+Mogu li ostaviti kofer ovdje? | Mógu li óstaviti kófer óvdie | Posso deixar a mala aqui? | | neutro padrao
+Možete li mi dati još jedan ručnik? | Mójete li mi dáti iótch iédan rútchnik | Pode me dar outra toalha? | | formal padrao
+Za dvije noći. | Za dvíie nótchi | Para duas noites. | | neutro padrao
+
+# emergencia | emergencia | Emergência
+Upomoć! | Úpomotch | Socorro! | | neutro padrao
+Zovite policiju! | Zóvite politsíiu | Chamem a polícia! | | neutro padrao | O número de emergência na Croácia é 112.
+Zovite hitnu! | Zóvite hítnu | Chamem uma ambulância! | | neutro padrao | "Hitna" é o nome curto da ambulância.
+Izgubio sam putovnicu. | Izgúbio sam pútovnitsu | Perdi meu passaporte. | | neutro padrao | Uma mulher diz "Izgubila sam".
+Ukrali su mi mobitel. | Ukráli su mi móbitel | Roubaram meu celular. | | neutro padrao
+Gdje je bolnica? | Gdié ie bólnitsa | Onde fica o hospital? | | neutro padrao
+Hitno je! | Hítno ie | É urgente! | | neutro padrao
+Ostavi me na miru! | Óstavi me na míru | Me deixa em paz! | | rua padrao
+
+# trabalho | trabalho | Trabalho
+Drago mi je. | Drágo mi ie | Muito prazer. | | neutro padrao
+Čime se baviš? | Tchíme se bávich | Você trabalha com quê? | | neutro padrao | Literalmente: "com o que você se ocupa?".
+Radim od kuće. | Rádim od kútche | Trabalho de casa. | | neutro padrao
+Imam sastanak. | Ímam sástanak | Tenho uma reunião. | | neutro padrao
+Čujemo se kasnije? | Tchúiemo se kásnie | A gente se fala depois? | | neutro padrao
+Poslat ću ti mail. | Póslat tchu ti meil | Te mando um e-mail. | | neutro padrao | | Poslat ću ti mejl.
+Ja sam student. | Iá sam stúdent | Sou estudante. | | neutro padrao | Uma mulher diz "studentica".
+Kad završavaš s poslom? | Kad zavrchávach s póslom | Que horas você sai do trabalho? | | neutro padrao
+
+# numeros | numeros | Números, horas e dinheiro
+Jedan, dva, tri | Iédan, dva, tri | Um, dois, três | | neutro padrao
+Deset | Déset | Dez | | neutro padrao
+Dvadeset | Dvádeset | Vinte | | neutro padrao
+Sto | Sto | Cem | | neutro padrao
+Koliko je sati? | Kolíko ie sáti | Que horas são? | | neutro padrao
+Tri su sata. | Tri su sáta | São três horas. | | neutro padrao
+U pola devet | U póla dévet | Às oito e meia | | neutro padrao | Em croata, a meia hora conta para a próxima: "meia para as nove".
+Danas, sutra, jučer | Dánas, sútra, iútcher | Hoje, amanhã, ontem | | neutro padrao
+Imate li sitno? | Ímate li sítno | Tem trocado? | | neutro padrao
+Euro | Éuro | Euro | | neutro padrao | A Croácia usa o euro desde 2023.

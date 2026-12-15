@@ -1,5 +1,59 @@
 @ it-pt | it | pt-BR | Portoghese del Brasile | Rio de Janeiro | E aí, beleza?
 
+# sons | alfabeto | I suoni di Rio
+S final | sc | In fondo alla parola, la "s" suona come "sc" di "scena". Es.: mais (più) | | neutro rio | | mais
+R inicial | h aspirata | All'inizio della parola, la "r" suona come una "h" aspirata. Es.: Rio | | neutro rio | | Rio
+Ti ti | ci | Come "ci" di "ciao". Es.: tia (zia) | | neutro rio | | tia
+Di di | gi | Come "gi" di "giro". Es.: dia (giorno) | | neutro rio | | dia
+Ão ão | au, dal naso | Non esiste in italiano: "au" detto con il naso. Es.: pão (pane) | | neutro padrao | | pão
+Lh lh | gli | Uguale a "gli" di "figlio". Es.: filho (figlio) | | neutro padrao | | filho
+Nh nh | gn | Uguale a "gn" di "bagno". Es.: banho (bagno) | | neutro padrao | | banho
+L final | u | In fondo alla parola, la "l" suona come "u". Es.: Brasil | | neutro padrao | | Brasil
+J j | j francese | Come la "j" francese di "jour". Es.: janela (finestra) | | neutro padrao | | janela
+
+# cumprimentos | cumprimentos | Saluti
+Oi | ói | Ciao | | neutro padrao
+E aí? | i aí | Come va? | Ehi, tutto bene? | rua padrao
+Coé? | cué | Che succede? | Ehi, come butta? | rua rio | Viene da "qual é". È tipico di Rio. | Cohé?
+Fala, mermão! | fála, mermãu | Parla, fratello! | Ehi, fra'! | rua rio
+Tudo bem? | túdu béin | Tutto bene? | | neutro padrao
+Tranquilo | trancuílu | Tranquillo | Tutto a posto | rua padrao
+Como é que tu tá? | cômu é ki tu tá | Come stai? | | rua rio | A Rio si dice "tu", ma con il verbo di "você".
+Tô bem | to béin | Sto bene | | neutro padrao | "Tô" è la forma corta di "estou".
+Qual é a boa? | cuáu é a bôa | Qual è la buona? | Che si fa stasera? | rua rio
+Valeu | valéu | È valso | Grazie! | rua padrao | È un grazie rilassato, e serve anche per salutare.
+Tamo junto | tâmu júntu | Siamo insieme | Ci sono io | rua padrao
+Já é | já é | È già | Andata! | rua rio
+Foi mal | fói máu | È andata male | Scusa, colpa mia | rua padrao
+Qual é o seu nome? | cuáu é u séu nômi | Come ti chiami? | | neutro padrao
+Eu me chamo Ana | éu mi sciâmu âna | Mi chiamo Ana | | neutro padrao
+Prazer | prazér | Piacere | | neutro padrao
+A gente se vê | a jénci si vé | Ci vediamo | | neutro padrao | "A gente" sembra "la gente", ma nel parlato vuol dire "noi".
+Falou! | faló | Ha parlato! | Ciao, a dopo! | rua padrao
+
+# basicos | basicos | Le basi
+Eu | éu | Io |  | neutro padrao
+Você | vossé | Tu / Lei |  | neutro padrao | "Você" va bene con tutti; a Rio si dice anche "tu".
+A gente | a jénci | Noi |  | rua padrao | Nel parlato "a gente" sostituisce "nós", con il verbo di "ele".
+Ele / Ela | éli / éla | Lui / Lei |  | neutro padrao
+Ser | ser | Essere |  | neutro padrao
+Estar | isstár | Stare |  | neutro padrao | Nel parlato "estou" diventa "tô".
+Ter | ter | Avere |  | neutro padrao
+Querer | kerér | Volere |  | neutro padrao
+Ir | ir | Andare |  | neutro padrao
+Poder | podér | Potere |  | neutro padrao
+Saber | sabér | Sapere |  | neutro padrao
+Precisar | presizár | Avere bisogno |  | neutro padrao
+Quem? | kéin | Chi? |  | neutro padrao
+O quê? | u ké | Che cosa? |  | neutro padrao
+Onde? | óngi | Dove? |  | neutro padrao
+Quando? | cuándu | Quando? |  | neutro padrao
+Por quê? | pur ké | Perché? |  | neutro padrao
+Quanto? | cuántu | Quanto? |  | neutro padrao
+Mas | máisc | Ma |  | neutro padrao
+Porque | púrke | Perché |  | neutro padrao
+Né? | né | No? / Vero? |  | rua padrao | Si mette in fondo alla frase, come un "vero?".
+
 # primo-incontro | il_primo_incontro | 1. Il primo incontro
 Oi! Precisa de uma ajuda? | Ói! Presísa gi úma ajúda? | Ciao! Ti serve una mano? |  | neutro padrao
 Sim, valeu! Eu me chamo Julian. E você? | Sin, valéu! Éu mi sciàmu Júlian. I vossê? | Sì, grazie! Mi chiamo Julian. E tu? |  | rua padrao | “Valeu” è un grazie informale.
@@ -81,3 +135,178 @@ Quero conhecer o Rio! | Kéru cognessêr u Híu! | Voglio conoscere Rio! |  | ne
 A gente se fala! | A jênci si fála! | Ci sentiamo! |  | neutro padrao
 Boa viagem! Até breve! | Bôa viájein! Até brévi! | Buon viaggio! A presto! |  | neutro padrao
 Valeu por tudo! | Valéu pur túdu! | Grazie di tutto! |  | rua padrao
+
+# girias | girias | Gergo carioca
+Maneiro | manéiru | Molto bello | Figo | rua rio
+Caô | caó | Bugia, frottola | Balla | rua rio | | Cahô
+Sem caô | séin caó | Senza bugie | Giuro | rua rio | | Sem cahôô
+Papo reto | pápu hétu | Discorso diretto | Senza giri di parole | rua rio
+Sinistro | siníscitru | Sinistro | Pazzesco | rua rio | Può voler dire bellissimo o terribile, dipende dal tono.
+Bolado | boládu | Preoccupato o arrabbiato | Incazzato | rua rio
+Cara | cára | Faccia | Tizio, tipo | rua padrao | Si usa come "tipo" o "amico", per chiunque.
+Mermão | mermãu | Fratello mio | Fra' | rua rio | È "meu irmão" detto tutto attaccato.
+Parada | paráda | Cosa | Roba | rua padrao | Può essere qualsiasi cosa: un oggetto, una faccenda, una situazione.
+Mó calor | mó calór | Un caldo enorme | Un caldo pazzesco | rua rio | "Mó" viene da "maior" e rinforza tutto.
+Partiu praia! | parcíu práia | Partiti, spiaggia! | Si va al mare! | rua rio
+Mete o pé | méci u pé | Metti il piede | Vattene! | rua rio 1
+Tô duro | to dúru | Sono duro | Sono al verde | rua padrao | Attenzione: in Brasile "duro" vuol dire senza soldi.
+Busão | buzãu | Autobus | | rua padrao
+Coroa | coróa | Corona | Il vecchio, la vecchia | rua padrao | Si dice di una persona anziana o dei genitori.
+Vacilão | vassilãu | Uno che fa casini | Pirla | rua rio 1
+
+# bar-e-praia | bar | Bar e spiaggia
+Me vê um chope, por favor | mi vé un sciópi, pur favôr | Mi dà una birra alla spina, per favore | | neutro padrao
+Desce mais uma | déssi máisc úma | Scendi un'altra | Un altro giro! | rua padrao
+Uma gelada | úma jeláda | Una ghiacciata | Una birra bella fredda | rua padrao
+Saúde! | saúgi | Salute! | Cin cin! | neutro padrao
+É por minha conta | é pur mígna cónta | È a mio conto | Offro io | neutro padrao
+A conta, por favor | a cónta, pur favôr | Il conto, per favore | | neutro padrao
+Quanto é? | cuántu é | Quant'è? | | neutro padrao
+Fica com o troco | fíca con u trócu | Tenga il resto | | neutro padrao
+Mate com limão | máci con limãu | Tè mate freddo con limone | | neutro rio | Lo vendono ghiacciato in spiaggia, in bidoni di metallo.
+Biscoito Globo | bisscóitu glóbu | Ciambelline leggere di fecola | | neutro rio | Con il mate ghiacciato, è il classico della spiaggia di Rio.
+Canga | cánga | Pareo | | neutro padrao | A Rio si usa per sedersi sulla sabbia, al posto dell'asciugamano.
+Água de coco | água gi cócu | Acqua di cocco | | neutro padrao
+
+# comida | comida | Cibo
+Tô com fome | to con fômi | Ho fame | | neutro padrao
+Tô morto de fome | to mórtu gi fômi | Sono morto di fame | Muoio di fame | rua padrao | Una donna dice "morta".
+Bora comer? | bóra comér | Andiamo a mangiare? | | rua padrao
+Tá bom demais | tá bon gimáisc | È troppo buono | È buonissimo | rua padrao
+Churrasco | sciuhásscu | Grigliata di carne | | neutro padrao
+Podrão | podrãu | Panino da bancarella | | rua rio | Alla lettera "marcione". Si mangia all'alba, dopo una serata.
+PF | pé éfi | Piatto del giorno | | rua padrao | È la sigla di "prato feito": riso, fagioli, carne e insalata. | prato feito
+Pão de queijo | pãu gi kéiju | Panino al formaggio | | neutro padrao
+Açaí | assaí | Crema gelata di açaí | | neutro padrao
+Sem carne, por favor | séin cárni, pur favôr | Senza carne, per favore | | neutro padrao
+
+# whatsapp | whatsapp | WhatsApp
+blz | beléza | Bellezza | Ok | rua padrao | Abbreviazione di "beleza". | beleza
+vc | vossé | Tu | | rua padrao | Abbreviazione di "você". | você
+tb | tambéin | Anche | Anke | rua padrao | Abbreviazione di "também". | também
+pq | purké | Perché | Xké | rua padrao | Abbreviazione di "por que" e "porque". | porque
+kkkk | cacacá | Ahahah | | rua padrao
+fds | fin gi semâna | Fine settimana | Weekend | rua padrao | Attenzione al contesto: la stessa sigla può essere la parolaccia "foda-se". | fim de semana
+tmj | tâmu júntu | Siamo insieme | Ci sono io | rua padrao | Abbreviazione di "tamo junto". | tamo junto
+Tô chegando | to scegándu | Sto arrivando | Arrivo! | neutro padrao | A Rio spesso vuol dire: sto appena uscendo di casa.
+Me dá um toque | mi dá un tóki | Dammi un tocco | Fammi uno squillo | rua padrao
+Manda a loc | mánda a lóki | Manda la posizione | | rua padrao
+Me deixou no vácuo | mi deiscióu nu vácuu | Mi ha lasciato nel vuoto | Mi ha lasciato sul visualizzato | rua padrao
+
+# futebol | futebol | Calcio
+Tu torce pra quem? | tu tórssi pra kéin | Per chi tifi? | | rua rio
+Sou Flamengo | sóu flaméngu | Sono Flamengo | Tifo Flamengo | neutro rio | Le quattro grandi di Rio sono Flamengo, Fluminense, Vasco e Botafogo.
+Maraca | maráca | Lo stadio Maracanã | | rua rio | È il soprannome affettuoso.
+Pelada | peláda | Partita tra amici | Partitella | rua padrao | Attenzione: vuol dire anche "nuda".
+Golaço! | golássu | Golazo! | Gran gol! | neutro padrao
+Caneta | canéta | Penna | Tunnel | neutro padrao
+Tá quanto? | tá cuántu | Quanto sta? | Come siamo? | neutro padrao
+Frangou | frangóu | Il portiere ha fatto una papera | | rua padrao | Viene da "frango", pollo.
+Pipoqueiro | pipokéiru | Venditore di popcorn | Uno che sparisce nelle partite importanti | rua padrao 1
+Juiz ladrão! | juísc ladrãu | Arbitro ladro! | | rua padrao 1
+
+# balada | balada | La serata
+Bora pra night? | bóra pra náici | Andiamo in serata? | Usciamo? | rua rio
+Dar um rolé | dár un holé | Fare un giro | | rua rio
+Cadê a galera? | cadé a galéra | Dov'è la compagnia? | Dove sono gli altri? | rua padrao
+Resenha | heségna | Recensione | La rimpatriata | rua padrao
+Esquenta | isschénta | Riscaldamento | Il pre-serata | rua padrao
+Roda de samba | hóda gi sámba | Cerchio di samba | | neutro padrao | I musicisti suonano intorno a un tavolo e la gente canta e balla attorno.
+Baile funk | báili fánki | Festa funk | | rua rio | Non è il funk americano: è la musica nata nelle favelas di Rio.
+Tá bombando | tá bombándu | Sta esplodendo | È pienissimo | rua padrao
+Tô bebaço | to bebássu | Sono ubriachissimo | Sono sbronzo | rua padrao 1
+Tô de ressaca | to gi hessáca | Ho i postumi | | neutro padrao
+
+# paquera | paquera | Rimorchiare
+Tô a fim de você | to a fin gi vossé | Mi piaci | | neutro padrao
+Tu é mó gata | tu é mó gáta | Sei bellissima | | rua rio | In Brasile "gata" (gatta) è un complimento.
+Tô na pista | to na píssta | Sono in pista | Sono single | rua rio
+Me passa o teu zap? | mi pássa u téu zápi | Mi passi il tuo WhatsApp? | | rua padrao
+Ficar | ficár | Restare | Pomiciare | neutro padrao | Non è un fidanzamento: può durare una sola notte.
+Crush | cráshi | La persona che ti piace | | rua padrao
+Não tô a fim | nãu to a fin | Non mi va | | neutro padrao
+Te amo | ci âmu | Ti amo | | neutro padrao
+
+# xingamentos | xingamentos | Parolacce leggere
+Caraca! | caráca | Accidenti! | Caspita! | rua rio | È il sostituto educato di "caralho". Si può dire davanti a chiunque.
+Otário | otáriu | Stupido | Pirla | rua padrao 1
+Tá de sacanagem? | tá gi sacanájein | Mi prendi in giro? | Ma dai? | rua padrao 1
+Tô nem aí | to néin aí | Non me ne importa | Me ne frego | rua padrao
+Porra! | póha | Sperma | Cazzo! | rua padrao 2 | A Rio, tra amici, è quasi un intercalare. Evitala al lavoro e con le persone anziane.
+Caralho! | caráliu | Membro maschile | Cazzo! | rua padrao 2 | Esprime stupore o rabbia. Evitala con chi non conosci.
+Que merda | ki mérda | Che merda | | rua padrao 2 | Evitala al lavoro e con le persone anziane.
+Babaca | babáca | Idiota | Coglione | rua padrao 2 | Detto sul serio, offende. Usala solo per scherzo con amici stretti.
+Foda-se | fóda si | Fanculo | Chissenefrega | rua padrao 3 | Molto volgare. Imparala per riconoscerla, non per dirla.
+Filho da puta | fíliu da púta | Figlio di puttana | | rua padrao 3 | Offende sul serio. Imparala per riconoscerla, non per dirla.
+
+# transporte | transporte | Trasporti
+Onde fica o ponto de ônibus? | óngi fíca u pónciu gi ónibus | Dov'è la fermata dell'autobus? |  | neutro padrao
+Esse ônibus vai pro Centro? | éssi ónibus vái pru séntru | Questo autobus va in centro? |  | neutro rio
+Uma passagem, por favor. | úma passájein, pur favôr | Un biglietto, per favore. |  | neutro padrao
+Quanto é a passagem? | cuántu é a passájein | Quanto costa il biglietto? |  | neutro padrao
+Pode parar aqui, por favor. | pógi parár akí, pur favôr | Si fermi qui, per favore. |  | neutro padrao
+Pode chamar um táxi pra mim? | pógi sciamár un táksi pra min | Mi chiama un taxi? |  | neutro padrao
+Onde fica a estação de metrô? | óngi fíca a isstassãu gi metró | Dov'è la stazione della metro? |  | neutro padrao
+Tô perdido. | to pergídu | Mi sono perso. |  | rua padrao | Una donna dice "Tô perdida".
+
+# compras | compras | Fare acquisti
+Quanto custa? | cuántu cústa | Quanto costa? |  | neutro padrao
+Aceita cartão? | asséita kartãu | Accettate la carta? |  | neutro padrao
+Tem um tamanho menor? | téin un tamágnu menôr | Avete una taglia più piccola? |  | neutro padrao
+Só tô olhando. | só to olhándu | Sto solo guardando. |  | rua padrao
+Posso provar? | pósso provár | Posso provarlo? |  | neutro padrao
+Tá muito caro. | tá múintu cáru | È troppo caro. |  | rua padrao
+Me dá uma sacola? | mi dá úma sacóla | Mi dà un sacchetto? |  | rua padrao
+Onde tem um mercado? | óngi téin un mercádu | Dove c'è un supermercato? |  | neutro padrao
+
+# saude | saude | Farmacia e medico
+Tô passando mal. | to passándu máu | Mi sento male. |  | rua padrao
+Tô com dor de cabeça. | to con dor gi cabéssa | Ho mal di testa. |  | rua padrao
+Onde tem uma farmácia? | óngi téin úma farmássia | Dove c'è una farmacia? |  | neutro padrao
+Preciso de um médico. | presízu gi un médicu | Ho bisogno di un medico. |  | neutro padrao
+Sou alérgico a penicilina. | sóu alérjicu a penissilína | Sono allergico alla penicillina. |  | neutro padrao | Una donna dice "alérgica".
+Tem alguma coisa pra gripe? | téin augúma cóisa pra grípi | Ha qualcosa per l'influenza? |  | neutro padrao
+Dói aqui. | dói akí | Mi fa male qui. |  | neutro padrao
+Tô com febre. | to con fébri | Ho la febbre. |  | rua padrao
+
+# hospedagem | hospedagem | Dove dormire
+Tenho uma reserva. | tégnu úma hesérva | Ho una prenotazione. |  | neutro padrao
+Qual é a senha do Wi-Fi? | cuáu é a ségna du uái-fái | Qual è la password del wi-fi? |  | neutro padrao |  | Qual é a senha do uai-fai?
+Que horas é o café da manhã? | ki óras é u caffé da magnã | A che ora è la colazione? |  | neutro padrao
+Que horas é o check-out? | ki óras é u tchek-áut | A che ora si lascia la camera? |  | neutro padrao |  | Que horas é o tchequi-auti?
+O chuveiro não tá funcionando. | u sciuvéiru nãu tá funssionándu | La doccia non funziona. |  | rua padrao
+Posso deixar a mala aqui? | pósso deisciár a mála akí | Posso lasciare qui la valigia? |  | neutro padrao
+Pode me dar outra toalha? | pógi mi dár óutra toálha | Mi dà un altro asciugamano? |  | neutro padrao
+Pra duas noites. | pra dúasc nóicisc | Per due notti. |  | neutro padrao
+
+# emergencia | emergencia | Emergenze
+Socorro! | socóhu | Aiuto! |  | neutro padrao
+Chama a polícia! | sciáma a políssia | Chiama la polizia! |  | neutro padrao | In Brasile la polizia risponde al 190.
+Chama uma ambulância! | sciáma úma ambulânsia | Chiama un'ambulanza! |  | neutro padrao | In Brasile l'ambulanza è il 192.
+Perdi meu passaporte. | pergí méu passapórci | Ho perso il passaporto. |  | neutro padrao
+Roubaram meu celular. | houbáraun méu selulár | Mi hanno rubato il telefono. |  | neutro padrao
+Onde fica o hospital? | óngi fíca u osspitáu | Dov'è l'ospedale? |  | neutro padrao
+É uma emergência. | é úma emerjênsia | È un'emergenza. |  | neutro padrao
+Me deixa em paz! | mi déiscia ein páisc | Lasciami in pace! |  | rua padrao
+
+# trabalho | trabalho | Lavoro
+Muito prazer. | múintu prazér | Piacere. |  | neutro padrao
+Você trabalha com quê? | vossé trabálha con ké | Che lavoro fai? |  | neutro padrao
+Trabalho de casa. | trabálhu gi cása | Lavoro da casa. |  | neutro padrao
+Tenho uma reunião. | tégnu úma heunjãu | Ho una riunione. |  | neutro padrao
+A gente se fala depois? | a jénci si fála depóisc | Ne parliamo dopo? |  | rua padrao
+Te mando um e-mail. | ci mándu un i-méiu | Ti mando una mail. |  | neutro padrao |  | Te mando um i-mêiu.
+Sou estudante. | sóu isstudánci | Sono studente. |  | neutro padrao
+Que horas tu sai do trabalho? | ki órasc tu sái du trabálhu | A che ora esci dal lavoro? |  | rua rio | A Rio "tu" va con il verbo di "você".
+
+# numeros | numeros | Numeri, ore e soldi
+Um, dois, três | un, dóisc, tréisc | Uno, due, tre |  | neutro padrao
+Dez | déisc | Dieci |  | neutro padrao
+Vinte | vínci | Venti |  | neutro padrao
+Cem | séin | Cento |  | neutro padrao
+Que horas são? | ki órasc sãu | Che ore sono? |  | neutro padrao
+São três horas. | sãu tréisc órasc | Sono le tre. |  | neutro padrao
+Às oito e meia | áisc óitu i méia | Alle otto e mezza |  | neutro padrao
+Hoje, amanhã, ontem | óji, amagnã, óntein | Oggi, domani, ieri |  | neutro padrao
+Tem troco? | téin trócu | Ha il resto? |  | neutro padrao
+A conta, por favor. | a cónta, pur favôr | Il conto, per favore. |  | neutro padrao

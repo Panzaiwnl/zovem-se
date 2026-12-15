@@ -133,6 +133,7 @@ export const en: Texts = {
     'buenos-aires': 'Buenos Aires',
     rio: 'Rio de Janeiro',
     londres: 'London',
+    torino: 'Turin',
   },
   profanity: ['', 'Informal', 'Swearing', 'Offensive'],
 

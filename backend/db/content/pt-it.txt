@@ -1,5 +1,51 @@
 @ pt-it | pt-BR | it | Italiano | Turim | Ciao! Ti serve una mano?
 
+# sons | alfabeto | Sons do italiano
+C ci | tch | Antes de "i" e "e", o "c" soa "tch". Ex.: ciao (oi) | | neutro padrao | | ciao
+Ch ch | k | "Ch" soa sempre como "k". Ex.: chiesa (igreja) | | neutro padrao | | chiesa
+G ge | dj | Antes de "i" e "e", o "g" soa "dj". Ex.: gelato (sorvete) | | neutro padrao | | gelato
+Gh gh | g | "Gh" soa como o "g" de "gato". Ex.: spaghetti | | neutro padrao | | spaghetti
+Gl gli | lh | Igual ao nosso "lh". Ex.: figlio (filho) | | neutro padrao | | figlio
+Gn gn | nh | Igual ao nosso "nh". Ex.: bagno (banheiro) | | neutro padrao | | bagno
+Sc sce | ch | Antes de "i" e "e", soa como o nosso "ch". Ex.: scena (cena) | | neutro padrao | | scena
+Z z | ts | Soa "ts" ou "dz", nunca como o nosso "z". Ex.: pizza | | neutro padrao | | pizza
+R r | vibrado | O "r" vibra na ponta da língua, até no começo da palavra. Ex.: Roma | | neutro padrao | | Roma
+E final | e | O "e" do fim soa "e" mesmo, nunca "i". Ex.: sole (sol) | | neutro padrao | | sole
+
+# cumprimentos | cumprimentos | Cumprimentos
+Ciao | Tchau | Oi / Tchau | | neutro padrao | Serve para chegar e para ir embora, com quem você trata por "tu".
+Buongiorno | Buondjórno | Bom dia | | neutro padrao | Vale até o começo da tarde.
+Buonasera | Buonaséra | Boa tarde / Boa noite | | neutro padrao | Já se usa a partir do meio da tarde.
+Salve | Sálve | Olá | | neutro padrao | Fica no meio do caminho entre "ciao" e "buongiorno".
+Come stai? | Kôme stái | Como você está? | Como é que tu tá? | neutro padrao
+Come va? | Kôme va | Como vai? | E aí, como tá? | neutro padrao
+Tutto bene, grazie. | Tútto béne, grátsie | Tudo bem, obrigado. | Tudo certo, valeu. | neutro padrao
+Bene, e tu? | Béne, e tu | Bem, e você? | | neutro padrao
+Arrivederci | Arrivedértchi | Até logo | | neutro padrao
+Buona giornata! | Buóna djornáta | Tenha um bom dia! | | neutro padrao
+
+# basicos | basicos | Básicos
+Io | Ío | Eu | | neutro padrao
+Tu | Tu | Você | Tu | neutro padrao | É informal, para amigos e gente da sua idade.
+Lei | Léi | O senhor / A senhora | | formal padrao | Também quer dizer "ela".
+Noi | Nói | Nós | A gente | neutro padrao
+Lui / Lei | Lúi / Léi | Ele / Ela | | neutro padrao
+Essere | Éssere | Ser | | neutro padrao
+Stare | Stáre | Estar | | neutro padrao | Também se usa em "Come stai?": "como você está?".
+Avere | Avêre | Ter | | neutro padrao
+Volere | Volêre | Querer | | neutro padrao
+Andare | Andáre | Ir | | neutro padrao
+Potere | Potêre | Poder | | neutro padrao
+Sapere | Sapêre | Saber | | neutro padrao
+Chi? | Ki | Quem? | | neutro padrao
+Che cosa? | Ke kóza | O quê? | | neutro padrao | Na conversa, muita gente diz só "Cosa?".
+Dove? | Dôve | Onde? | | neutro padrao
+Quando? | Kuándo | Quando? | | neutro padrao
+Perché? | Perké | Por quê? | | neutro padrao | Também quer dizer "porque".
+Quanto? | Kuánto | Quanto? | | neutro padrao
+Ma | Ma | Mas | | neutro padrao
+Dai! | Dái | Vai! / Qual é! | Bora! | rua padrao | Serve para animar, apressar ou reclamar.
+
 # primeiro-encontro | il_primo_incontro | 1. O primeiro encontro
 Ciao! Ti serve una mano? | Tchau! Ti sérve úna máno? | Oi! Precisa de uma ajuda? |  | neutro padrao | Literalmente: “te serve uma mão?”.
 Sì, grazie! Mi chiamo Julian. E tu? | Si, grátsie! Mi kiámo Júlian. E tu? | Sim, valeu! Eu me chamo Julian. E você? |  | neutro padrao
@@ -80,3 +126,165 @@ Voglio conoscere Rio! | Vólho konóchere Río! | Quero conhecer o Rio! |  | neu
 Ci sentiamo! | Tchi sentiámo! | A gente se fala! |  | neutro padrao
 Buon viaggio! A presto! | Buón viádjo! A présto! | Boa viagem! Até breve! |  | neutro padrao
 Grazie di tutto! | Grátsie di tútto! | Valeu por tudo! |  | neutro padrao
+
+# girias | girias | Gírias do dia a dia
+Figo! | Fígo | Legal! | Massa! | rua padrao
+Che figata! | Ke figáta | Que demais! | Que irado! | rua padrao
+Boh | Bó | Sei lá | | rua padrao | Vem quase sempre com um dar de ombros.
+Magari! | Magári | Quem dera! | | neutro padrao
+Che palle! | Ke pálle | Que saco! | | rua padrao 1
+Mi raccomando! | Mi rakkomándo | Não esquece, hein! | | neutro padrao | Pedido carinhoso para alguém tomar cuidado ou não esquecer algo.
+Neh? | Né | Né? | | rua torino | Muita gente em Turim fecha a frase com "neh", herança do piemontês.
+Ci sta! | Tchi stá | Faz sentido! | Tá valendo! | rua padrao
+Non mi va. | Non mi va | Não estou a fim. | Não tô a fim. | neutro padrao
+Che casino! | Ke kazíno | Que bagunça! | Que zona! | rua padrao
+
+# bar | bar | No café e no aperitivo
+Un caffè | Un kaffé | Um café | | neutro padrao | Na Itália, "un caffè" é um expresso.
+Un cappuccino | Un kapputchíno | Um cappuccino | | neutro padrao | Para os italianos, cappuccino é coisa da manhã.
+Un caffè macchiato | Un kaffé makkiáto | Um café pingado | | neutro padrao
+Facciamo un aperitivo? | Fatchámo un aperitívo | Vamos tomar um aperitivo? | Bora um happy hour? | neutro torino | O aperitivo nasceu em Turim, com o vermute, no fim da tarde.
+Uno spritz, per favore. | Úno sprits, per favôre | Um spritz, por favor. | | neutro padrao
+Un bicchiere di vino rosso | Un bikkiêre di víno rósso | Uma taça de vinho tinto | | neutro padrao
+Una birra media | Úna bírra média | Um chope médio | | neutro padrao
+Offro io! | Ófro ío | Eu pago! | Essa é minha! | neutro padrao
+Cin cin! | Tchin tchin | Saúde! | | neutro padrao
+Al banco o al tavolo? | Al bánko o al távolo | No balcão ou na mesa? | | neutro padrao | No balcão, o café costuma sair mais barato.
+
+# comida | comida | Comida
+Ho fame. | Ó fáme | Estou com fome. | Tô com fome. | neutro padrao | O "h" de "ho" não soa.
+Che cosa mi consiglia? | Ke kóza mi konsílha | O que o senhor me recomenda? | | formal padrao
+Sono vegetariano. | Sôno vedjetariáno | Sou vegetariano. | | neutro padrao | Uma mulher diz "vegetariana".
+Buonissimo! | Buoníssimo | Uma delícia! | Muito bom! | neutro padrao
+Una pizza margherita | Úna pítsa marguerita | Uma pizza margherita | | neutro padrao
+Il gelato | Il djeláto | O sorvete | | neutro padrao
+Gli agnolotti | Lhi anholótti | Os agnolotti | | neutro torino | Massa recheada típica do Piemonte.
+Il bicerin | Il bitcherín | O bicerin | | neutro torino | Bebida de Turim: café, chocolate e creme, em camadas.
+I grissini | I grissíni | Os grissini | | neutro torino | Os palitinhos de pão nasceram em Turim.
+Senza glutine | Séntsa glútine | Sem glúten | | neutro padrao
+
+# whatsapp | whatsapp | WhatsApp
+Dove sei? | Dôve sêi | Onde você está? | Tu tá onde? | neutro padrao
+Arrivo! | Arrívo | Tô chegando! | | neutro padrao | Pode querer dizer "daqui a meia hora".
+Sono in ritardo. | Sôno in ritárdo | Estou atrasado. | Tô atrasado. | neutro padrao | Uma mulher diz "in ritardo" também.
+Tvb | Ti vólho béne | Gosto muito de você | | rua padrao | Abreviação de "ti voglio bene", para amigos e família. | Ti voglio bene
+Cmq | Komúnkue | De qualquer jeito | | rua padrao | Abreviação de "comunque". | comunque
+Xké? | Perké | Por quê? | Pq? | rua padrao | O "x" é o sinal de vezes, que se lê "per". | Perché?
+Nn lo so | Non lo só | Não sei | Sei lá | rua padrao | Abreviação de "non lo so". | Non lo so
+Scusa il ritardo! | Skúza il ritárdo | Desculpa a demora! | | neutro padrao
+Mi chiami? | Mi kiámi | Me liga? | | neutro padrao
+Un bacio | Un bátcho | Um beijo | Bjs | neutro padrao | Jeito comum de terminar mensagem entre amigos.
+
+# futebol | futebol | Futebol
+Che partita! | Ke partíta | Que jogo! | | neutro padrao
+Gol! | Gól | Gol! | | neutro padrao
+Forza Toro! | Fórtsa Tóro | Vai, Torino! | | rua torino | "Toro" é o apelido do Torino, o time grená.
+Forza Juve! | Fórtsa Iúve | Vai, Juventus! | | rua torino | A outra metade da cidade torce pela Juventus.
+Il derby della Mole | Il dérbi déla Môle | O clássico de Turim | | neutro torino | Torino contra Juventus.
+Rigore! | Rigôre | Pênalti! | | neutro padrao
+Fuorigioco | Fuoridjóko | Impedimento | | neutro padrao
+L'arbitro è cieco! | Lárbitro é tchéko | O juiz é cego! | | rua padrao
+Chi vince? | Ki víntche | Quem está ganhando? | Quanto tá? | neutro padrao
+Abbiamo vinto! | Abbiámo vínto | Ganhamos! | | neutro padrao
+
+# balada | balada | Balada
+Usciamo stasera? | Uchámo stasséra | Vamos sair hoje à noite? | Bora sair hoje? | neutro padrao
+Dove andiamo? | Dôve andiámo | Aonde a gente vai? | | neutro padrao
+C'è la fila. | Tché la fíla | Tem fila. | | neutro padrao
+Andiamo a ballare! | Andiámo a balláre | Vamos dançar! | | neutro padrao
+Facciamo tardi. | Fatchámo tárdi | Vamos virar a noite. | | rua padrao
+L'ultimo giro | Lúltimo djíro | A saideira | | rua padrao
+Sono distrutto. | Sôno distrútto | Estou acabado. | Tô morto. | rua padrao | Uma mulher diz "distrutta".
+Ti accompagno a casa. | Ti akkompánho a kása | Te levo em casa. | | neutro padrao
+
+# paquera | paquera | Paquera
+Sei carina. | Sêi karína | Você é bonita. | Tu é linda. | neutro padrao | Para um homem: "Sei carino".
+Posso offrirti qualcosa? | Pósso offrírti kualkóza | Posso te pagar uma bebida? | | neutro padrao
+Mi dai il tuo numero? | Mi dái il túo número | Me passa teu número? | | neutro padrao
+Usciamo insieme? | Uchámo insiéme | Vamos sair juntos? | | neutro padrao
+Mi piaci. | Mi piátchi | Gosto de você. | | neutro padrao
+Sei single? | Sêi síngol | Você está solteiro? | | neutro padrao
+Che occhi! | Ke ókki | Que olhos! | | rua padrao
+Ci vediamo ancora? | Tchi vediámo ankôra | A gente se vê de novo? | | neutro padrao
+
+# xingamentos | xingamentos | Xingamentos leves
+Cavolo! | Kávolo | Caramba! | | rua padrao 1 | Literalmente, "repolho".
+Mannaggia! | Mannádja | Droga! | | rua padrao 1
+Che schifo! | Ke skífo | Que nojo! | | rua padrao 1
+Stupido! | Stúpido | Idiota! | | rua padrao 1
+Che cavolo vuoi? | Ke kávolo vuói | Que diabos você quer? | | rua padrao 1
+Vaffa! | Váffa | Vai se ferrar! | | rua padrao 2 | Forma curta de um palavrão pesado. Não use com quem você não conhece bem.
+Cazzo! | Káttso | Porra! | | rua padrao 2 | Muito comum, mas é palavrão. Evite no trabalho e com desconhecidos.
+Stronzo | Strôntso | Babaca | | rua padrao 3 | Ofensivo. Dito a alguém, pode acabar em briga.
+
+# transporte | transporte | Transporte
+Dov'è la fermata dell'autobus? | Dové la fermáta delláutobus | Onde fica o ponto de ônibus? | | neutro padrao
+Questo autobus va in centro? | Kuésto áutobus va in tchéntro | Esse ônibus vai pro centro? | | neutro padrao
+Un biglietto, per favore. | Un bilhétto, per favôre | Uma passagem, por favor. | | neutro padrao | Em Turim, o bilhete do ônibus se compra antes, na banca ou na tabacaria.
+Quanto costa il biglietto? | Kuánto kósta il bilhétto | Quanto custa a passagem? | | neutro padrao
+Si fermi qui, per favore. | Si férmi kuí, per favôre | Pare aqui, por favor. | | formal padrao
+Mi chiama un taxi? | Mi kiáma un táksi | Pode me chamar um táxi? | | formal padrao
+Dov'è la metro? | Dové la métro | Onde fica o metrô? | | neutro padrao | Turim tem uma linha de metrô só.
+Mi sono perso. | Mi sôno pérso | Me perdi. | Tô perdido. | neutro padrao | Uma mulher diz "persa".
+
+# compras | compras | Compras
+Quanto costa? | Kuánto kósta | Quanto custa? | | neutro padrao
+Posso pagare con la carta? | Pósso pagáre kon la kárta | Posso pagar com cartão? | Aceita cartão? | neutro padrao
+Avete una taglia più piccola? | Avéte úna tálha piú píkkola | Tem um tamanho menor? | | neutro padrao
+Sto solo guardando. | Sto sôlo guardándo | Só estou olhando. | Só tô olhando. | neutro padrao
+Posso provarlo? | Pósso provárlo | Posso provar? | | neutro padrao
+È troppo caro. | É tróppo káro | Está caro demais. | Tá muito caro. | neutro padrao
+Mi dà un sacchetto? | Mi dá un sakkétto | Me dá uma sacola? | | formal padrao | A sacola costuma ser cobrada.
+Dov'è il supermercato? | Dové il supermerkáto | Onde fica o mercado? | | neutro padrao
+
+# saude | saude | Farmácia e médico
+Mi sento male. | Mi sénto mále | Estou passando mal. | Tô passando mal. | neutro padrao
+Ho mal di testa. | Ó mal di tésta | Estou com dor de cabeça. | | neutro padrao
+Dov'è la farmacia? | Dové la farmatchía | Onde fica a farmácia? | | neutro padrao | A farmácia italiana tem uma cruz verde na porta.
+Ho bisogno di un medico. | Ó bizônho di un médiko | Preciso de um médico. | | neutro padrao
+Sono allergico alla penicillina. | Sôno allérdjiko álla penitchillína | Sou alérgico a penicilina. | | neutro padrao | Uma mulher diz "allergica".
+Ha qualcosa per il raffreddore? | A kualkóza per il raffreddôre | Tem algo pra resfriado? | | formal padrao
+Mi fa male qui. | Mi fa mále kuí | Dói aqui. | | neutro padrao
+Ho la febbre. | Ó la fébbre | Estou com febre. | Tô com febre. | neutro padrao
+
+# hospedagem | hospedagem | Hospedagem
+Ho una prenotazione. | Ó úna prenotatsiône | Tenho uma reserva. | | neutro padrao
+Qual è la password del wi-fi? | Kualé la pássuord del uáifai | Qual é a senha do Wi-Fi? | | neutro padrao | | Qual è la password del uaifai?
+A che ora è la colazione? | A ke ôra é la kolatsiône | Que horas é o café da manhã? | | neutro padrao
+A che ora si lascia la camera? | A ke ôra si lácha la kámera | Que horas é o check-out? | | neutro padrao
+La doccia non funziona. | La dótcha non funtsiôna | O chuveiro não funciona. | O chuveiro tá quebrado. | neutro padrao
+Posso lasciare qui le valigie? | Pósso lacháre kuí le valídje | Posso deixar as malas aqui? | | neutro padrao
+Mi dà un altro asciugamano? | Mi dá un áltro achugamáno | Pode me dar outra toalha? | | formal padrao
+Per due notti. | Per dúe nótti | Para duas noites. | | neutro padrao
+
+# emergencia | emergencia | Emergência
+Aiuto! | Aiúto | Socorro! | | neutro padrao
+Chiamate la polizia! | Kiamáte la politsía | Chamem a polícia! | | neutro padrao | O número de emergência na Itália é 112.
+Chiamate un'ambulanza! | Kiamáte unambulántsa | Chamem uma ambulância! | | neutro padrao
+Ho perso il passaporto. | Ó pérso il passapórto | Perdi o passaporte. | | neutro padrao
+Mi hanno rubato il telefono. | Mi ánno rubáto il teléfono | Roubaram meu celular. | | neutro padrao
+Dov'è l'ospedale? | Dové lospedále | Onde fica o hospital? | | neutro padrao
+È un'emergenza. | É unemerdjéntsa | É uma emergência. | | neutro padrao
+Lasciami in pace! | Láchami in pátche | Me deixa em paz! | | rua padrao
+
+# trabalho | trabalho | Trabalho
+Piacere di conoscerla. | Piatchêre di konócherla | Muito prazer em conhecer o senhor. | | formal padrao | Com "Lei", a forma educada. Entre jovens, basta "Piacere".
+Che lavoro fai? | Ke lavôro fái | Você trabalha com quê? | | neutro padrao
+Lavoro da casa. | Lavôro da kása | Trabalho de casa. | | neutro padrao
+Ho una riunione. | Ó úna riuniône | Tenho uma reunião. | | neutro padrao
+Ne parliamo dopo? | Ne parliámo dôpo | A gente conversa depois? | | neutro padrao
+Ti mando una mail. | Ti mándo úna méil | Te mando um e-mail. | | neutro padrao
+Sono studente. | Sôno studénte | Sou estudante. | | neutro padrao | Uma mulher diz "studentessa".
+A che ora finisci di lavorare? | A ke ôra finíchi di lavoráre | Que horas você sai do trabalho? | | neutro padrao
+
+# numeros | numeros | Números, horas e dinheiro
+Uno, due, tre | Úno, dúe, tre | Um, dois, três | | neutro padrao
+Dieci | Diétchi | Dez | | neutro padrao
+Venti | Vénti | Vinte | | neutro padrao
+Cento | Tchénto | Cem | | neutro padrao
+Che ore sono? | Ke ôre sôno | Que horas são? | | neutro padrao
+Sono le tre. | Sôno le tre | São três horas. | | neutro padrao
+Alle otto e mezza | Álle ótto e méddza | Às oito e meia | | neutro padrao
+Oggi, domani, ieri | Ódji, dománi, iéri | Hoje, amanhã, ontem | | neutro padrao
+Ha da cambiare? | A da kambiáre | Tem troco? | | formal padrao
+Il conto, per favore. | Il kônto, per favôre | A conta, por favor. | | neutro padrao

@@ -41,6 +41,29 @@ Take care | Têik kéa | Se cuida | Fica com Deus | neutro padrao
 Good morning | Gud mónin | Bom dia | | neutro padrao
 Goodnight | Gud-náit | Boa noite, ao ir dormir | | neutro padrao
 
+# basicos | basicos | Básicos
+I | Ái | Eu | | neutro padrao | Sempre com letra maiúscula.
+You | Iú | Você / Vocês | | neutro padrao
+We | Uí | Nós | A gente | neutro padrao
+He / She | Hí / Chí | Ele / Ela | | neutro padrao
+To be | Tu bí | Ser / Estar | | neutro padrao | Um verbo só para "ser" e "estar".
+To have | Tu hév | Ter | | neutro padrao
+To want | Tu uónt | Querer | | neutro padrao
+To go | Tu gôu | Ir | | neutro padrao
+Can | Kén | Poder / Conseguir | | neutro padrao
+To know | Tu nôu | Saber / Conhecer | | neutro padrao | O "k" do começo não soa.
+To need | Tu níd | Precisar | | neutro padrao
+Who? | Hú | Quem? | | neutro padrao
+What? | Uót | O quê? | | neutro padrao
+Where? | Uéa | Onde? | | neutro padrao
+When? | Uén | Quando? | | neutro padrao
+Why? | Uái | Por quê? | | neutro padrao
+How much? | Ráu mâtch | Quanto? | | neutro padrao
+And | Énd | E | | neutro padrao
+But | Bât | Mas | | neutro padrao
+Because | Bikóz | Porque | | neutro padrao
+Innit? | Ínit | Né? | | rua londres | Vem de "isn't it?" e fecha a frase em Londres, como o nosso "né?".
+
 # girias | girias | Gírias de Londres
 Mate | Mêit | Amigo | Mermão | rua padrao
 Bruv | Brâv | Irmão | Brother | rua londres
@@ -171,3 +194,75 @@ Taking the piss | Têikin dha pís | Tirando sarro | Zoando | rua padrao 2 | Ent
 Wanker | Uénka | Babaca | Babaca | rua padrao 2 | Ofende de verdade. Não use com quem você não conhece.
 Minger | Mínga | Pessoa feia | Mocreia | rua padrao 2 | Ofensivo. Não use para falar de alguém de verdade.
 Twat | Tuót | Babaca | Otário | rua padrao 3 | Bem ofensivo. Aprenda para reconhecer, não para dizer.
+
+# transporte | transporte | Transporte
+Where's the bus stop? | Uéaz dha bâs stóp | Onde fica o ponto de ônibus? | | neutro padrao
+Does this bus go to the city centre? | Dâz dhis bâs gôu tu dha síti sénta | Esse ônibus vai pro centro? | | neutro padrao | No Reino Unido se escreve "centre".
+A single to Victoria, please. | A síngol tu Victória, plíz | Uma passagem só de ida para Victoria, por favor. | | neutro londres | "Single" é só ida; ida e volta é "return".
+How much is a ticket? | Ráu mâtch iz a tíket | Quanto é a passagem? | | neutro padrao
+Could you stop here, please? | Kúd iu stóp hía, plíz | Pode parar aqui, por favor? | | formal padrao
+Could you call me a cab? | Kúd iu kól mi a kéb | Pode me chamar um táxi? | | neutro padrao | O táxi preto de Londres é o "black cab".
+Where's the nearest Tube station? | Uéaz dha níarest tiúb stêichan | Onde fica a estação de metrô mais perto? | | neutro londres | O metrô de Londres é o "Tube".
+I'm lost. | Áim lóst | Estou perdido. | Tô perdido. | neutro padrao
+
+# compras | compras | Compras
+How much is this? | Ráu mâtch iz dhis | Quanto custa isso? | | neutro padrao
+Can I pay by card? | Kén ái pêi bái kárd | Posso pagar com cartão? | Aceita cartão? | neutro padrao
+Have you got a smaller size? | Hév iu gót a smóla sáiz | Tem um tamanho menor? | | neutro padrao | "Have you got" é bem britânico.
+I'm just looking, thanks. | Áim djâst lúkin, fénks | Só estou olhando, obrigado. | Só tô olhando, valeu. | neutro padrao
+Can I try it on? | Kén ái trái it ón | Posso provar? | | neutro padrao
+That's a bit pricey. | Dhéts a bit práissi | Está meio caro. | Tá salgado. | rua padrao | O britânico suaviza tudo: "a bit" pode querer dizer "muito".
+Do you need a bag? | Du iu níd a bég | Vai querer sacola? | | neutro padrao | A sacola costuma ser cobrada.
+Where's the nearest supermarket? | Uéaz dha níarest súpamarket | Onde fica o mercado mais perto? | | neutro padrao
+
+# saude | saude | Farmácia e médico
+I feel a bit poorly. | Ái fíl a bit púali | Não estou me sentindo bem. | Tô meio mal. | rua padrao | "Poorly" é bem britânico para "doente".
+I've got a headache. | Áiv gót a hédeik | Estou com dor de cabeça. | | neutro padrao
+Where's the nearest chemist? | Uéaz dha níarest kémist | Onde fica a farmácia mais perto? | | neutro padrao | No Reino Unido, farmácia é "chemist" ou "pharmacy".
+I need to see a doctor. | Ái níd tu sí a dókta | Preciso ver um médico. | | neutro padrao | O clínico geral é o "GP".
+I'm allergic to penicillin. | Áim alérdjik tu penissílin | Sou alérgico a penicilina. | | neutro padrao
+Have you got anything for a cold? | Hév iu gót énifin for a kôuld | Tem alguma coisa pra resfriado? | | neutro padrao
+It hurts here. | It hérts hía | Dói aqui. | | neutro padrao
+I've got a temperature. | Áiv gót a témpratcha | Estou com febre. | Tô com febre. | neutro padrao | Literalmente: "tenho uma temperatura".
+
+# hospedagem | hospedagem | Hospedagem
+I've got a booking. | Áiv gót a búkin | Tenho uma reserva. | | neutro padrao | Reserva de hotel ou restaurante é "booking".
+What's the wifi password? | Uóts dha uáifai pássuerd | Qual é a senha do Wi-Fi? | | neutro padrao
+What time's breakfast? | Uót táimz brékfast | Que horas é o café da manhã? | | neutro padrao
+What time's check-out? | Uót táimz tchék-áut | Que horas é o check-out? | | neutro padrao
+The shower's not working. | Dha cháuaz nót uérkin | O chuveiro não está funcionando. | O chuveiro tá quebrado. | neutro padrao
+Can I leave my bags here? | Kén ái lív mái bégz hía | Posso deixar as malas aqui? | | neutro padrao
+Could I have another towel? | Kúd ái hév anâdha táuel | Pode me dar outra toalha? | | formal padrao
+For two nights. | For tu náits | Para duas noites. | | neutro padrao
+
+# emergencia | emergencia | Emergência
+Help! | Hélp | Socorro! | | neutro padrao
+Call the police! | Kól dha polís | Chame a polícia! | | neutro padrao | O número de emergência no Reino Unido é 999.
+Call an ambulance! | Kól an émbiulans | Chame uma ambulância! | | neutro padrao
+I've lost my passport. | Áiv lóst mái pásport | Perdi meu passaporte. | | neutro padrao
+Someone's nicked my phone. | Sâmuanz níkt mái fôun | Roubaram meu celular. | | rua londres | "Nick" é gíria britânica para roubar.
+Where's the hospital? | Uéaz dha hóspital | Onde fica o hospital? | | neutro padrao
+It's an emergency. | Its an imérdjenssi | É uma emergência. | | neutro padrao
+Leave me alone! | Lív mi alôun | Me deixa em paz! | | rua padrao
+
+# trabalho | trabalho | Trabalho
+Pleased to meet you. | Plízd tu mít iu | Muito prazer. | | formal padrao
+What do you do? | Uót du iu dú | Você trabalha com quê? | | neutro padrao | Pergunta sobre a profissão, não sobre o momento.
+I work from home. | Ái uérk from hôum | Trabalho de casa. | | neutro padrao
+I've got a meeting. | Áiv gót a mítin | Tenho uma reunião. | | neutro padrao
+Can we catch up later? | Kén uí kétch âp lêita | A gente se fala depois? | | neutro padrao
+I'll drop you an email. | Áil dróp iu an ímeil | Te mando um e-mail. | | neutro padrao
+I'm a student. | Áim a stiúdent | Sou estudante. | | neutro padrao
+What time do you finish work? | Uót táim du iu fínich uérk | Que horas você sai do trabalho? | | neutro padrao
+
+# numeros | numeros | Números, horas e dinheiro
+One, two, three | Uân, tú, frí | Um, dois, três | | neutro londres | Em Londres, o "th" de "three" vira "f".
+Ten | Tén | Dez | | neutro padrao
+Twenty | Tuênti | Vinte | | neutro padrao
+A hundred | A hândred | Cem | | neutro padrao
+What's the time? | Uóts dha táim | Que horas são? | | neutro padrao | Mais britânico que "What time is it?".
+It's three o'clock. | Its frí oklók | São três horas. | | neutro padrao
+At half eight | Ét háf êit | Às oito e meia | | rua padrao | No Reino Unido, "half eight" é 8h30, não 7h30.
+Today, tomorrow, yesterday | Tudêi, tumórou, iéstadei | Hoje, amanhã, ontem | | neutro padrao
+Have you got any change? | Hév iu gót éni tchêindj | Tem trocado? | | neutro padrao
+A tenner | A téna | Uma nota de dez libras | | rua padrao | Cinco libras é "a fiver".
