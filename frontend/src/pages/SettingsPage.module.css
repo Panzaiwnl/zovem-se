@@ -65,3 +65,10 @@
   color: var(--ink-soft);
   font-size: 0.9375rem;
 }
+
+/* Leaving the account, also the way out on phones, where the header has no room for it. */
+.leave {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--border);
+}

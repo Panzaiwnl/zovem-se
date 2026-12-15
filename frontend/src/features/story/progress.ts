@@ -6,6 +6,8 @@ export interface EpisodeProgress {
   finished?: boolean
   /** Questions that already counted for the cards. */
   answered?: string[]
+  /** The person chose to go to the cards without the story. */
+  skipped?: boolean
 }
 
 type Progress = Record<string, EpisodeProgress>

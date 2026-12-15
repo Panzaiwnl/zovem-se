@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { type Course, fetchDeckCards, fetchDecks } from '../api/decks'
 import { Button } from '../components/Button'
 import buttonStyles from '../components/Button.module.css'
@@ -70,10 +70,13 @@ function Player({ user, season, episode, course }: PlayerProps) {
   const client = useQueryClient()
   const { progress, update } = useStoryProgress(user)
   const { deck, cards } = useEpisodeCards(course.code, episode.situation)
-  const steps = stepsFor(episode, course.code)
+  const profanity = useMe().data?.settings.show_profanity
+  const steps = stepsFor(episode, course.code, profanity)
   // Each course goes through the same episode at its own pace.
   const key = progressKey(season, course.code, episode)
-  const [index, setIndex] = useState(() => positionOf(steps, progress[key]?.step))
+  // A card can open the story where it is said.
+  const [query] = useSearchParams()
+  const [index, setIndex] = useState(() => positionOf(steps, query.get('passo') ?? progress[key]?.step))
   const [picked, setPicked] = useState<number[]>([])
   const [translated, setTranslated] = useState(false)
   const voice = useVoiceSettings()
@@ -234,20 +237,21 @@ function Player({ user, season, episode, course }: PlayerProps) {
               <Button variant="quiet" onClick={() => goTo(0)}>
                 {t.story.replay}
               </Button>
-              {deck && (
-                <Link to={`/estudar/${deck.id}`} className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
-                  {t.story.practise}
+              {following && (
+                <Link to={`/historia/${following.id}`} className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
+                  {t.story.nextEpisode}
                 </Link>
               )}
               <div className={styles.next}>
-                {following && (
-                  <Link to={`/historia/${following.id}`} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
-                    {t.story.nextEpisode}
-                  </Link>
-                )}
-                <Link to="/" className={`${buttonStyles.button} ${following ? buttonStyles.quiet : buttonStyles.primary}`}>
+                <Link to="/" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
                   {t.backToDecks}
                 </Link>
+                {/* The story shows the words, and the cards keep them. */}
+                {deck && (
+                  <Link to={`/estudar/${deck.id}`} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
+                    {t.story.practise}
+                  </Link>
+                )}
               </div>
             </div>
           </>

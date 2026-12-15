@@ -7,6 +7,7 @@ import { croatia } from './content/croatia'
 import { london } from './content/london'
 import { rio } from './content/rio'
 import { torino } from './content/torino'
+import type { EpisodeProgress } from './progress'
 import type { Choice, Episode, Localized, Season, Step } from './types'
 
 export const seasons: Season[] = [croatia, rio, torino, buenosAires, london]
@@ -15,9 +16,9 @@ export const seasonOf = (course: string) => seasons.find((season) => season.cour
 
 export const inLanguage = (text: Localized, language: string) => text[language as keyof Localized] ?? ''
 
-/** The steps that whoever studies this course goes through. */
-export const stepsFor = (episode: Episode, course: string) =>
-  episode.steps.filter((step) => !step.courses || step.courses.includes(course))
+/** The steps that whoever studies this course goes through. Swearing only for who asked to see it. */
+export const stepsFor = (episode: Episode, course: string, profanity = false) =>
+  episode.steps.filter((step) => (!step.courses || step.courses.includes(course)) && (profanity || !step.profanity))
 
 /** A step that was renamed or removed sends the person back to the beginning. */
 export const positionOf = (steps: Step[], step: string | undefined) =>
@@ -26,6 +27,42 @@ export const positionOf = (steps: Step[], step: string | undefined) =>
 /** Where progress is kept. Seasons with one course keep the key they always had. */
 export const progressKey = (season: Season, course: string, episode: Pick<Episode, 'id'>) =>
   season.progressByCourse ? `${course}/${episode.id}` : episode.id
+
+/**
+ * An episode opens once the one before it is over. One already begun stays
+ * open, so new episodes put before it do not lock it again.
+ */
+export function isLocked(season: Season, course: string, episode: Episode, progress: Record<string, EpisodeProgress>) {
+  const own = progress[progressKey(season, course, episode)]
+  if (own?.step || own?.finished) return false
+  const before = season.episodes[season.episodes.indexOf(episode) - 1]
+  return Boolean(before && !progress[progressKey(season, course, before)]?.finished)
+}
+
+/** The episode of a deck, to be seen before its cards: open, and not seen or skipped yet. */
+export function storyFirst(season: Season | undefined, course: string, situation: string | undefined, progress: Record<string, EpisodeProgress>) {
+  const episode = season?.episodes.find((e) => e.situation === situation)
+  if (!season || !episode || isLocked(season, course, episode, progress)) return undefined
+  const own = progress[progressKey(season, course, episode)]
+  return own?.finished || own?.skipped ? undefined : episode
+}
+
+/** Letters, spaces and nothing else, to find a phrase inside a text. */
+export const wordsOf = (text: string) =>
+  ` ${text
+    .toLocaleLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()} `
+
+/** Whether the phrase is said, whole, in the text. */
+export const says = (text: string, phrase: string) => wordsOf(phrase).trim() !== '' && wordsOf(text).includes(wordsOf(phrase))
+
+/** The first step where a card is said, to see it in the story. */
+export function sceneOf(season: Season | undefined, course: string, situation: string | undefined, front: string, language: string) {
+  const episode = season?.episodes.find((e) => e.situation === situation)
+  const step = episode && stepsFor(episode, course).find((s) => (s.type === 'line' || s.type === 'choice') && says(inLanguage(s.text, language), front))
+  return episode && step ? { episode, step } : undefined
+}
 
 /** The episode after this one, if there is one. */
 export const nextEpisode = (season: Season, episode: Episode) =>

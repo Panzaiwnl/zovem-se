@@ -2,28 +2,43 @@ import cafe from '../../../assets/scenes/zagreb-cafe.webp'
 import celebration from '../../../assets/scenes/zagreb-comemoracao.webp'
 import meeting from '../../../assets/scenes/zagreb-encontro.webp'
 import type { Episode } from '../types'
+import { ask, note, say, tell } from './croatia-steps'
 
 /** A draft: a native speaker still has to review the Croatian. */
 export const firstMeeting: Episode = {
   id: 'croatia-01',
-  number: 1,
+  number: 2,
   title: { 'pt-BR': 'O primeiro encontro' },
   picture: { image: meeting },
   ending: { image: celebration },
   situation: 'cumprimentos',
   vocabulary: {
-    'pt-hr': ['Bok', 'Kako si?', 'Kak si?', 'Dobro sam', 'A ti?', 'Kako se zoveš?', 'Drago mi je'],
+    'pt-hr': [
+      'Bok',
+      'Kako si?',
+      'Kak si?',
+      'Dobro sam',
+      'A ti?',
+      'Kako se zoveš?',
+      'Drago mi je',
+      'Odakle si?',
+      'Ja sam iz Brazila',
+      'Hvala',
+      'Nema na čemu',
+      'Molim',
+      'Ajde, vidimo se',
+    ],
   },
   steps: [
     {
       type: 'narration',
       id: 'arrival',
-      text: { 'pt-BR': 'Julian acabou de chegar a Zagreb, na Croácia. Ele ainda sabe pouco croata, mas adora puxar conversa.' },
+      text: { 'pt-BR': 'No dia seguinte, Julian sai para conhecer o centro de Zagreb. Ele ainda sabe pouco croata, mas adora puxar conversa.' },
     },
     {
       type: 'narration',
       id: 'sees-kat',
-      text: { 'pt-BR': 'No centro da cidade, ele vê uma moça com a bandeira da Croácia na bolsa. É a chance de treinar.' },
+      text: { 'pt-BR': 'Na praça, ele reconhece a moça com a bandeira da Croácia na bolsa, a que o ajudou com as letras. Desta vez, ele vai puxar conversa.' },
     },
     {
       type: 'line',
@@ -151,5 +166,39 @@ export const firstMeeting: Episode = {
       id: 'kak',
       text: { 'pt-BR': 'Em Zagreb, “kako” costuma virar “kak”. “Kak si?” é o “Kako si?” de todo dia, entre amigos.' },
     },
+    ask('from', {
+      speaker: 'kat',
+      said: ['Odakle si?', 'De onde você é?'],
+      prompt: 'Ajude o Julian a responder.',
+      answerIn: 'target',
+      options: [
+        ['Zovem se Julian.', 'Me chamo Julian.', 'Isso é o nome. A Kat perguntou de onde ele é: “odakle”.'],
+        ['Ja sam iz Brazila.', 'Eu sou do Brasil.'],
+        ['Dobro sam.', 'Estou bem.', 'Isso responde “kako si?”. “Odakle si?” pergunta de onde ele é.'],
+      ],
+      cards: ['Odakle si?', 'Ja sam iz Brazila'],
+    }),
+    say('from-zagreb', 'kat', 'Iz Brazila? Super! Ja sam iz Zagreba.', 'Do Brasil? Que legal! Eu sou de Zagreb.'),
+    tell('paid', 'Na hora de ir embora, a Kat já pagou os dois cafés antes que ele percebesse.'),
+    say('thanks', 'julian', 'Hvala!', 'Obrigado!'),
+    say('welcome', 'kat', 'Nema na čemu.', 'Não há de quê.'),
+    note(
+      'hvala',
+      '“Hvala” é o obrigado de sempre. A resposta mais comum é “nema na čemu”; “molim” também serve, e ainda quer dizer “por favor”.',
+    ),
+    ask('goodbye', {
+      speaker: 'kat',
+      said: ['Ajde, vidimo se!', 'Valeu, a gente se vê!'],
+      prompt: 'O que a Kat quis dizer?',
+      answerIn: 'base',
+      options: [
+        ['Ajde, vidimo se!', 'Valeu, a gente se vê!'],
+        ['Dobar tek!', 'Bom apetite!', '“Dobar tek” se diz antes de comer. “Vidimo se” é “a gente se vê”.'],
+        ['Nema na čemu!', 'De nada!', '“Nema na čemu” responde a um obrigado. A Kat está se despedindo.'],
+      ],
+      cards: ['Ajde, vidimo se', 'Vidimo se'],
+    }),
+    note('ajde', '“Ajde” serve para tudo: para chamar (“bora”), para apressar e, no fim da conversa, para se despedir.'),
+    say('bye-kat', 'julian', 'Bok, Kat! Vidimo se!', 'Tchau, Kat! A gente se vê!'),
   ],
 }

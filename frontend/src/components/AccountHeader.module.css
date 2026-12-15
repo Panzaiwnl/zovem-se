@@ -5,7 +5,8 @@
 }
 
 @media (max-width: 599px) {
-  .email {
+  .email,
+  .logout {
     display: none;
   }
 }

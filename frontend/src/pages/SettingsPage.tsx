@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 import type { Theme } from '../api/me'
 import { AccountHeader } from '../components/AccountHeader'
 import { Choices } from '../components/Choices'
-import { useMe, useSaveSettings } from '../features/auth/useAuth'
+import { useLogout, useMe, useSaveSettings } from '../features/auth/useAuth'
+import { Button } from '../components/Button'
 import { useMotionSetting } from '../features/characters/motion'
 import { cityPhotos } from '../features/courses/city'
 import { useTexts } from '../features/courses/CourseProvider'
@@ -20,6 +21,7 @@ export function SettingsPage() {
   const save = useSaveSettings()
   const voice = useVoiceSettings()
   const [moves, setMoves] = useMotionSetting()
+  const logout = useLogout()
   if (!me) return null
 
   // What was just chosen shows up before the server answers.
@@ -81,6 +83,11 @@ export function SettingsPage() {
         <p role="alert" className={styles.error}>
           {errorText(t, save.error)}
         </p>
+        <div className={styles.leave}>
+          <Button variant="quiet" disabled={logout.isPending} onClick={() => logout.mutate()}>
+            {t.logout}
+          </Button>
+        </div>
       </main>
     </>
   )

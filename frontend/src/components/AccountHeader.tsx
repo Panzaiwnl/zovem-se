@@ -28,9 +28,12 @@ export function AccountHeader() {
           <circle cx="9" cy="17" r="3" />
         </svg>
       </Link>
-      <Button variant="quiet" disabled={logout.isPending} onClick={() => logout.mutate()}>
-        {t.logout}
-      </Button>
+      {/* On phones there is no room: leaving is in the settings. */}
+      <span className={styles.logout}>
+        <Button variant="quiet" disabled={logout.isPending} onClick={() => logout.mutate()}>
+          {t.logout}
+        </Button>
+      </span>
     </Header>
   )
 }

@@ -6,16 +6,30 @@ import ptEn from '../../../../backend/db/content/pt-en.txt?raw'
 import ptEs from '../../../../backend/db/content/pt-es.txt?raw'
 import ptIt from '../../../../backend/db/content/pt-it.txt?raw'
 import { julianAndKat, julianAndMaggie } from '../characters/interactions'
-import { cueOf, gradeOf, isSolved, nextEpisode, positionOf, progressKey, seasonOf, seasons, stepsFor, whoSays } from './story'
+import { cueOf, gradeOf, inLanguage, isLocked, isSolved, nextEpisode, positionOf, progressKey, says, sceneOf, seasonOf, seasons, stepsFor, storyFirst, whoSays } from './story'
 import type { Choice, Localized } from './types'
 
 /** The decks of each course with a story, as the server imports them. */
 const contents: Record<string, string> = { 'pt-hr': ptHr, 'hr-pt': hrPt, 'pt-it': ptIt, 'it-pt': itPt, 'pt-es': ptEs, 'pt-en': ptEn }
 
-function frontsOf(content: string, situation: string) {
+function cardsOf(content: string, situation: string) {
   const deck = content.split(/^# /m).find((part) => part.split('\n')[0].split('|')[1]?.trim() === situation) ?? ''
-  return deck.split('\n').slice(1).map((line) => line.split('|')[0].trim())
+  return deck
+    .split('\n')
+    .slice(1)
+    .filter((line) => line.trim())
+    .map((line) => {
+      const columns = line.split('|').map((c) => c.trim())
+      return { front: columns[0], tags: columns[4] ?? '', speak: columns[6] || columns[0] }
+    })
 }
+
+const frontsOf = (content: string, situation: string) => cardsOf(content, situation).map((card) => card.front)
+
+const situationsOf = (content: string) => [...content.matchAll(/^#[^|]*\|([^|]*)\|/gm)].map((m) => m[1].trim())
+
+/** Courses whose every deck already has its episode. The others still get theirs. */
+const complete = ['pt-hr']
 
 describe('every episode', () => {
   for (const season of seasons) {
@@ -50,6 +64,84 @@ describe('every episode', () => {
       }
     }
   }
+})
+
+describe('a story for every deck', () => {
+  for (const course of complete) {
+    const season = seasonOf(course)!
+    const situations = situationsOf(contents[course])
+
+    test(`${course} has one episode for each deck, in the order of the path`, () => {
+      expect(season.episodes.map((e) => e.situation)).toEqual(situations)
+      expect(season.episodes.map((e) => e.number)).toEqual(situations.map((_, i) => i + 1))
+    })
+
+    for (const episode of season.episodes) {
+      test(`${episode.id} uses the cards of its deck in ${course}`, () => {
+        const target = contents[course].split('\n')[0].split('|')[2].trim()
+        const said = stepsFor(episode, course, true).flatMap((step) => [
+          inLanguage(step.text, target),
+          ...(step.type === 'choice' ? step.options.filter((o) => o.right).map((o) => inLanguage(o.text, target)) : []),
+        ])
+        const deck = cardsOf(contents[course], episode.situation)
+        // Letters are heard in their example words.
+        const heard = (front: string) => {
+          const card = deck.find((c) => c.front === front)
+          return episode.situation === 'alfabeto' && card ? card.speak : front
+        }
+        const used = deck.filter((card) => said.some((text) => says(text, heard(card.front))))
+        expect(used.length).toBeGreaterThanOrEqual(Math.min(10, deck.length))
+        // Whatever a question practises was said in the story by then.
+        for (const step of episode.steps) {
+          if (step.type !== 'choice') continue
+          for (const front of step.cards[course] ?? []) {
+            const before = episode.steps.slice(0, episode.steps.indexOf(step) + 1)
+            const texts = before.flatMap((s) => [inLanguage(s.text, target), ...(s.type === 'choice' ? s.options.map((o) => inLanguage(o.text, target)) : [])])
+            expect(texts.some((text) => says(text, heard(front))), `${step.id}: ${front}`).toBe(true)
+          }
+        }
+        // Swearing of level 2 or 3 only shows to who asked for it.
+        const strong = deck.filter((card) => /\b[23]\b/.test(card.tags))
+        for (const step of stepsFor(episode, course)) {
+          const texts = [inLanguage(step.text, target), ...(step.type === 'choice' ? step.options.map((o) => inLanguage(o.text, target)) : [])]
+          for (const card of strong) expect(texts.some((text) => says(text, card.front)), `${step.id}: ${card.front}`).toBe(false)
+        }
+      })
+    }
+  }
+})
+
+test('the story comes before the cards until it is seen or skipped, and only when it is open', () => {
+  const season = seasonOf('pt-hr')!
+  const [first, second] = season.episodes
+  expect(storyFirst(season, 'pt-hr', first.situation, {})).toBe(first)
+  expect(storyFirst(season, 'pt-hr', first.situation, { [first.id]: { skipped: true } })).toBeUndefined()
+  expect(storyFirst(season, 'pt-hr', first.situation, { [first.id]: { finished: true } })).toBeUndefined()
+  expect(storyFirst(season, 'pt-hr', second.situation, {})).toBeUndefined()
+  expect(storyFirst(season, 'pt-hr', second.situation, { [first.id]: { finished: true } })).toBe(second)
+  expect(storyFirst(season, 'pt-hr', 'nothing', {})).toBeUndefined()
+})
+
+test('an episode already begun stays open when new ones come before it', () => {
+  const season = seasonOf('pt-hr')!
+  const later = season.episodes.find((e) => e.id === 'croatia-02')!
+  expect(isLocked(season, 'pt-hr', later, {})).toBe(true)
+  expect(isLocked(season, 'pt-hr', later, { 'croatia-02': { step: 'tram' } })).toBe(false)
+  expect(isLocked(season, 'pt-hr', later, { 'croatia-02': { finished: true } })).toBe(false)
+})
+
+test('a card leads to where the story says it', () => {
+  const found = sceneOf(seasonOf('pt-hr'), 'pt-hr', 'cumprimentos', 'Drago mi je', 'hr')
+  expect(found?.episode.id).toBe('croatia-01')
+  expect(says(inLanguage(found!.step.text, 'hr'), 'Drago mi je')).toBe(true)
+  expect(sceneOf(seasonOf('pt-hr'), 'pt-hr', 'cumprimentos', 'Nothing like it', 'hr')).toBeUndefined()
+})
+
+test('a phrase is found whole, whatever the punctuation', () => {
+  expect(says('Bok! Kako si?', 'Kako si?')).toBe(true)
+  expect(says('Jednu kartu, molim!', 'Jednu kartu, molim.')).toBe(true)
+  expect(says('Dobro sam', 'Dobro')).toBe(true)
+  expect(says('Dobrodošli', 'Dobro')).toBe(false)
 })
 
 const choice: Choice = {

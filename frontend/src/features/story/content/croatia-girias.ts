@@ -1,0 +1,105 @@
+import walk from '../../../assets/scenes/zagreb-passeio.webp'
+import type { Episode } from '../types'
+import { ask, note, say, tell } from './croatia-steps'
+
+/** A draft: a native speaker still has to review the Croatian. */
+export const slang: Episode = {
+  id: 'croatia-girias',
+  number: 4,
+  title: { 'pt-BR': 'Papo reto na Tkalčićeva' },
+  place: 'Tkalčićeva',
+  picture: { image: walk },
+  situation: 'girias',
+  vocabulary: {
+    'pt-hr': [
+      'Fakat',
+      'Vrh!',
+      'Kul',
+      'Nema frke',
+      'Lova',
+      'Nemam love',
+      'Moji starci',
+      'Šljaka',
+      'Pun mi je kufer',
+      'Pomalo',
+      'Fjaka',
+      'Purger',
+    ],
+  },
+  steps: [
+    tell(
+      'street',
+      'Sábado à tarde. Kat leva Julian para a Tkalčićeva, a rua dos cafés, onde meia Zagreb vai para ver e ser vista.',
+    ),
+    say('vrh', 'kat', 'Ulica je vrh, ne?', 'A rua é demais, né?'),
+    note('vrh-note', '“Vrh” quer dizer “topo”, “cume”. Na rua vira elogio: “vrh!” é “maneiro demais!”. Para algo só legal, “kul” também serve.'),
+    say('kul', 'julian', 'Da, jako je kul!', 'É, é muito legal!'),
+    tell('poster', 'Num cartaz, Julian vê um show no fim de semana. O ingresso custa 60 euros.'),
+    say('broke', 'julian', 'Šezdeset eura? Nemam love…', 'Sessenta euros? Tô duro…'),
+    ask('broke-q', {
+      speaker: 'julian',
+      said: ['Nemam love.', 'Tô duro.'],
+      prompt: 'O que Julian quis dizer?',
+      answerIn: 'base',
+      options: [
+        ['Nemam ljubavi.', 'Não tenho amor.', 'Amor é “ljubav”, das letras. “Love”, aqui, é a grana.'],
+        ['Nemam love.', 'Estou sem dinheiro.'],
+        ['Nemam vremena.', 'Não tenho tempo.', 'Tempo é “vrijeme”. “Lova” é a gíria para dinheiro.'],
+      ],
+      cards: ['Nemam love'],
+    }),
+    say('lova', 'kat', 'Ha! Lova je uvijek problem.', 'Haha! Grana é sempre o problema.'),
+    say('starci', 'kat', 'Moji starci misle da imam puno love.', 'Meus coroas acham que eu tenho muita grana.'),
+    note('starci-note', '“Moji starci” é carinhoso e meio debochado, como “meus coroas”. Dá para dizer na frente dos pais: eles vão rir.'),
+    say('work', 'kat', 'Cijeli tjedan šljaka. Pun mi je kufer!', 'A semana toda no batente. Tô de saco cheio!'),
+    ask('kufer', {
+      speaker: 'kat',
+      said: ['Pun mi je kufer!', 'Tô de saco cheio!'],
+      prompt: 'Como a Kat está?',
+      answerIn: 'base',
+      options: [
+        ['Spremna za put.', 'Pronta para viajar.', '“Kufer” é mala, mas “a mala está cheia” quer dizer que ela não aguenta mais.'],
+        ['Sretna na poslu.', 'Feliz com o trabalho.', 'Ela reclamou da “šljaka”, o batente. Mala cheia é estar farta.'],
+        ['Pun mi je kufer.', 'Cansada, de saco cheio.'],
+      ],
+      cards: ['Pun mi je kufer', 'Šljaka'],
+    }),
+    note('kufer-note', 'Ao pé da letra, “pun mi je kufer” é “minha mala está cheia”. É informal, mas não é palavrão.'),
+    say('fakat', 'julian', 'Fakat?', 'Sério?'),
+    say('fakat-2', 'kat', 'Fakat. Ali sutra je nedjelja!', 'Papo reto. Mas amanhã é domingo!'),
+    tell('spill', 'Julian se empolga, gesticula demais e derruba café na mesa.'),
+    ask('nema-frke', {
+      speaker: 'julian',
+      said: ['Oprosti!', 'Desculpa!'],
+      prompt: 'A Kat quer dizer que está tudo tranquilo. O que ela diz?',
+      answerIn: 'target',
+      options: [
+        ['Nema frke!', 'Tranquilo, sem estresse!'],
+        ['Pun mi je kufer!', 'Tô de saco cheio!', 'Isso diria que ela não aguenta mais. Para acalmar, “nema frke”.'],
+        ['Nemam love!', 'Tô duro!', 'Isso é “estou sem dinheiro”. Para acalmar, “nema frke”.'],
+      ],
+      cards: ['Nema frke'],
+    }),
+    tell('neighbour', 'Na mesa ao lado, um senhor conta para todo mundo que nasceu ali, a duas ruas, e o avô também.'),
+    say('purger', 'kat', 'On je pravi purger.', 'Ele é zagrebense de raiz.'),
+    note('purger-note', '“Purger” é quem é de Zagreb há gerações. Vem do alemão “Bürger”, cidadão. A Kat também é, e tem orgulho disso.'),
+    say('summer', 'kat', 'Ljeti idem na more. Tamo je sve pomalo.', 'No verão eu vou pra praia. Lá é tudo devagar.'),
+    note(
+      'pomalo',
+      'No litoral, “pomalo” é quase filosofia: devagar, sem pressa. E “fjaka” é a moleza boa de depois da praia.',
+    ),
+    ask('fjaka', {
+      speaker: 'kat',
+      said: ['Poslije plaže: fjaka!', 'Depois da praia: fjaka!'],
+      prompt: 'O que é “fjaka”?',
+      answerIn: 'base',
+      options: [
+        ['Piće s plaže.', 'Uma bebida de praia.', 'Nada de bebida: “fjaka” é a preguiça boa, de não fazer nada.'],
+        ['Fjaka.', 'Aquela moleza gostosa.'],
+        ['Žurba.', 'Pressa para voltar.', 'É o contrário: “fjaka” é a moleza de depois da praia.'],
+      ],
+      cards: ['Fjaka'],
+    }),
+    say('pomalo-2', 'julian', 'Pomalo i fjaka? Može!', 'Devagar e moleza? Tô dentro!'),
+  ],
+}

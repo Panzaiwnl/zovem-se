@@ -14,7 +14,7 @@ func TestCardsAreRecorded(t *testing.T) {
 		speaker tts.Speaker
 		decks   []string // none for all of them
 	}{
-		"pt-hr": {tts.Julian, []string{"cumprimentos", "transporte", "compras"}},
+		"pt-hr": {tts.Julian, nil},
 		"hr-pt": {tts.Kat, nil},
 		"pt-it": {tts.Julian, nil},
 		"it-pt": {tts.Maggie, nil},

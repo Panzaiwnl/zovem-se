@@ -1,0 +1,88 @@
+import type { Episode } from '../types'
+import { ask, note, say, tell } from './croatia-steps'
+
+/** A draft: a native speaker still has to review the Croatian. */
+export const messages: Episode = {
+  id: 'croatia-whatsapp',
+  number: 7,
+  title: { 'pt-BR': 'Tô chegando!' },
+  situation: 'whatsapp',
+  vocabulary: {
+    'pt-hr': [
+      'nzm',
+      'nmg',
+      'bzvz',
+      'pozz',
+      'lp',
+      'Može',
+      'Nema šanse',
+      'Javi se',
+      'Čujemo se',
+      'Stižem',
+      'Kasnim pet minuta',
+      'Pošalji lokaciju',
+    ],
+  },
+  steps: [
+    tell(
+      'phone',
+      'Sexta-feira. Julian e Kat combinam a noite pelo WhatsApp. Por mensagem, o croata fica ainda mais curto.',
+      { interaction: 'phone_discovery' },
+    ),
+    say('plan', 'kat', 'Večeras u osam na Trgu?', 'Hoje às oito na Praça?'),
+    say('ok', 'julian', 'Može! Gdje točno?', 'Pode ser! Onde exatamente?'),
+    ask('nzm', {
+      speaker: 'kat',
+      said: ['nzm još', 'sei lá ainda'],
+      prompt: 'O que a Kat respondeu?',
+      answerIn: 'base',
+      options: [
+        ['Ne mogu još.', 'Ainda não posso.', '“Não posso” seria “nmg”. “Nzm” é “ne znam”, não sei.'],
+        ['Ne znam još.', 'Ainda não sei.'],
+        ['Već stižem.', 'Já estou chegando.', 'Isso seria “stižem”. “Nzm” é “não sei”.'],
+      ],
+      cards: ['nzm'],
+    }),
+    note('abbrev', 'Por mensagem tudo encolhe: “nzm” é “ne znam”, “nmg” é “ne mogu”, “bzvz” é “bezveze”.'),
+    say('tomorrow', 'julian', 'A sutra? Idemo na Sljeme?', 'E amanhã? Vamos ao Sljeme?'),
+    say('nmg', 'kat', 'nmg, sutra šljaka', 'não dá, amanhã tem batente'),
+    say('bzvz', 'julian', 'Šljaka u subotu? bzvz!', 'Trabalho no sábado? Nada a ver!'),
+    tell('eight', 'Oito horas. Julian está na praça. A Kat, não.', { interaction: 'phone_discovery' }),
+    say('late', 'kat', 'Kasnim pet minuta! Stižem!', 'Tô atrasada cinco minutos! Tô chegando!'),
+    ask('stizem', {
+      speaker: 'kat',
+      said: ['Stižem!', 'Tô chegando!'],
+      prompt: 'O que a Kat quis dizer com “stižem”?',
+      answerIn: 'base',
+      options: [
+        ['Ne dolazim.', 'Que não vem mais.', 'É o contrário: “stižem” é “estou chegando”.'],
+        ['Tu sam.', 'Que já chegou.', 'Ainda não: “stižem” é “estou chegando”. “Já cheguei” é “tu sam”.'],
+        ['Stižem.', 'Que está chegando.'],
+      ],
+      cards: ['Stižem'],
+    }),
+    note('kasnim', 'Os cinco minutos de “kasnim pet minuta” costumam virar quinze. É o mesmo “tô chegando” que a gente conhece.'),
+    ask('location', {
+      speaker: 'julian',
+      said: ['Ne vidim te!', 'Não tô te vendo!'],
+      prompt: 'Julian não acha a Kat. O que ele pede por mensagem?',
+      answerIn: 'target',
+      options: [
+        ['Pošalji lokaciju.', 'Manda a localização.'],
+        ['Javi se.', 'Me dá notícias.', 'Serve para pedir notícias com calma. Agora ele precisa saber onde ela está.'],
+        ['Čujemo se.', 'A gente se fala.', 'Isso encerra a conversa. Ele quer a localização.'],
+      ],
+      cards: ['Pošalji lokaciju'],
+    }),
+    say('behind', 'kat', 'Evo me, iza tebe!', 'Tô aqui, atrás de você!'),
+    tell('home', 'Fim da noite. Cada um vai para casa, e a conversa continua pelo celular.', { interaction: 'phone_discovery' }),
+    say('javi', 'kat', 'Javi se kad dođeš doma!', 'Me dá um toque quando chegar em casa!'),
+    say('again', 'julian', 'Doma sam! Idemo sutra opet van?', 'Cheguei! Vamos sair de novo amanhã?'),
+    say('no-way', 'kat', 'Nema šanse! Spavam do podne.', 'Nem ferrando! Vou dormir até o meio-dia.'),
+    note('nema-sanse', '“Nema šanse” é um não firme, mas sem grosseria. Entre amigos, soa até engraçado.'),
+    say('cujemo', 'kat', 'Čujemo se sutra. Pozz!', 'A gente se fala amanhã. Abs!'),
+    say('lp', 'julian', 'Laku noć! Lp, Julian', 'Boa noite! Um abraço, Julian'),
+    say('lp-joke', 'kat', 'Lp? Ha! To je za mailove, ne za mene!', 'Lp? Rá! Isso é pra e-mail, não pra mim!'),
+    note('pozz-lp', '“Pozz” é tchau entre amigos. Para e-mail ou quem não é íntimo, “lp”, de “lijep pozdrav”.'),
+  ],
+}

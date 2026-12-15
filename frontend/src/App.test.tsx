@@ -374,10 +374,12 @@ describe('the story', () => {
   const next = () => userEvent.click(screen.getByRole('button', { name: 'Continuar' }))
 
   test('starts at home, teaches, counts for the cards and remembers the place', async () => {
+    // The letters come first, and were seen.
+    localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-letras': { finished: true } }))
     open('/')
     await screen.findByText('Cumprimentos')
     await userEvent.click(screen.getByRole('link', { name: 'Começar' }))
-    expect(await screen.findByText(/Julian acabou de chegar a Zagreb/)).toBeInTheDocument()
+    expect(await screen.findByText(/No dia seguinte, Julian sai/)).toBeInTheDocument()
     await next()
     await next()
     expect(screen.getByText('Bok! Kako si?')).toHaveAttribute('lang', 'hr')
@@ -412,14 +414,43 @@ describe('the story', () => {
   })
 
   test('ends with the words of the episode', async () => {
-    localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-01': { step: 'kak' } }))
+    localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-01': { step: 'ajde' } }))
     open('/historia/croatia-01')
-    expect(await screen.findByText(/“Kak si\?” é o/)).toBeInTheDocument()
+    expect(await screen.findByText(/“Ajde” serve para tudo/)).toBeInTheDocument()
+    await next()
     await next()
     expect(screen.getByRole('heading', { name: 'Episódio concluído!' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Praticar essas fichas' })).toHaveAttribute('href', '/estudar/d1')
     expect(await screen.findByRole('button', { name: 'Ouvir: Dobro sam' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('link', { name: 'Voltar aos baralhos' }))
     expect(await screen.findByRole('link', { name: 'Ver de novo' })).toBeInTheDocument()
+  })
+
+  test('a deck shows its episode before the cards, and lets the person skip it', async () => {
+    localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-letras': { finished: true } }))
+    routes['GET /api/study/queue?deck=d1'] = () =>
+      json(200, { target_language: 'hr', cards: [{ ...card('Drago mi je'), deck_id: 'd1', new: true, delays: [60, 60, 60, 60] }], next_due_at: null })
+    open('/estudar/d1')
+    expect(await screen.findByRole('heading', { name: 'Antes das fichas, a história' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Ver a história' })).toHaveAttribute('href', '/historia/croatia-01')
+    await userEvent.click(screen.getByRole('button', { name: 'Ir direto para as fichas' }))
+
+    // Once the answer shows, the card leads to where the story says it.
+    expect(await screen.findByText('Drago mi je')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Ver na história' })).not.toBeInTheDocument()
+    await userEvent.keyboard(' ')
+    expect(screen.getByRole('link', { name: 'Ver na história' })).toHaveAttribute('href', '/historia/croatia-01?passo=kat')
+    expect(JSON.parse(localStorage.getItem('zovemse.story.1') ?? '{}')['croatia-01']).toEqual({ skipped: true })
+  })
+
+  test('swearing in the story only shows to who asked for it', async () => {
+    localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-xingamentos': { step: 'briga' } }))
+    open('/historia/croatia-xingamentos')
+    expect(await screen.findByText('Boli me briga. Ionako smo mokri!')).toBeInTheDocument()
+    await next()
+    await userEvent.click(screen.getByRole('button', { name: 'Que não liga.' }))
+    await next()
+    expect(screen.getByText(/No fim da tarde, o sol volta/)).toBeInTheDocument()
   })
 
   test('goes on without the cards', async () => {

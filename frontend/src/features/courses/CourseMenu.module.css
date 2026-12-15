@@ -74,6 +74,14 @@
     padding: 0 0.5rem;
   }
 
+  /* The whole width of the screen, with the margins of the page. */
+  .list {
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+    padding: 1rem;
+  }
+
   .name {
     display: none;
   }

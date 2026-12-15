@@ -12,6 +12,8 @@ interface Base {
   interaction?: InteractionState
   /** Only for these courses. Without it, for all of them. */
   courses?: string[]
+  /** Has swearing of level 2 or 3: only for who chose to see it. */
+  profanity?: boolean
 }
 
 /** The narrator, in the language of whoever studies. */

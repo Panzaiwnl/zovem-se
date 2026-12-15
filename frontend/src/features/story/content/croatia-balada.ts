@@ -1,0 +1,82 @@
+import type { Episode } from '../types'
+import { ask, note, say, tell } from './croatia-steps'
+
+/** A draft: a native speaker still has to review the Croatian. */
+export const nightOut: Episode = {
+  id: 'croatia-balada',
+  number: 9,
+  title: { 'pt-BR': 'A noite de Zagreb' },
+  situation: 'balada',
+  vocabulary: {
+    'pt-hr': [
+      'Idemo van?',
+      'Ajmo u grad',
+      'Di je ekipa?',
+      'Tulum',
+      'Cuga',
+      'Ludnica!',
+      'Ajmo, gas!',
+      'Pijan sam ko čep',
+      'Mamuran sam',
+    ],
+  },
+  steps: [
+    tell('saturday', 'Sábado à noite. Julian está no albergue quando o telefone toca.', { interaction: 'phone_discovery' }),
+    say('van', 'kat', 'Idemo van?', 'Bora sair?'),
+    say('where', 'julian', 'Može! Gdje?', 'Opa! Onde?'),
+    say('grad', 'kat', 'Ajmo u grad, pa vidimo.', 'Bora pro centro, depois a gente vê.'),
+    note('grad-note', 'Em Zagreb, “ići u grad”, ir para a cidade, é sair à noite pelo centro.'),
+    tell('bar', 'Os dois chegam a um bar cheio. Kat procura os amigos dela no meio do povo.'),
+    say('ekipa', 'kat', 'Di je ekipa?', 'Cadê a galera?'),
+    ask('ekipa-q', {
+      speaker: 'kat',
+      said: ['Di je ekipa?', 'Cadê a galera?'],
+      prompt: 'O que a Kat está procurando?',
+      answerIn: 'base',
+      options: [
+        ['Gdje je WC?', 'O banheiro.', 'Isso seria “gdje je WC?”. “Ekipa” é a turma, a galera.'],
+        ['Di je ekipa?', 'Os amigos dela.'],
+        ['Tko plaća?', 'Quem vai pagar.', 'Ela procura a “ekipa”, a turma de amigos.'],
+      ],
+      cards: ['Di je ekipa?'],
+    }),
+    note('di', '“Di” é o “gdje” falado, bem de rua. Na escrita e em situações formais, só “gdje”.'),
+    tell('invite', 'Chega uma mensagem dos amigos: a festa de verdade é numa casa ali perto.'),
+    say('tulum', 'kat', 'Ima tulum kod Ivana!', 'Tem festa na casa do Ivan!'),
+    say('cuga', 'julian', 'A cuga?', 'E a bebida?'),
+    say('shop', 'kat', 'Kupit ćemo usput.', 'A gente compra no caminho.'),
+    note('tulum-note', '“Tulum” é festa em casa, uma resenha. Levar a própria “cuga”, a bebida, é de bom tom.'),
+    tell('party', 'Na festa, música alta, gente dançando na sala e na varanda.'),
+    say('ludnica', 'julian', 'Ludnica!', 'Sinistro!'),
+    ask('ludnica-q', {
+      speaker: 'julian',
+      said: ['Ludnica!', 'Sinistro!'],
+      prompt: 'O que Julian achou da festa?',
+      answerIn: 'base',
+      options: [
+        ['Idem doma.', 'Que é um hospício e quer ir embora.', 'Ao pé da letra é “hospício”, mas é elogio: a festa está muito animada.'],
+        ['Ludnica!', 'Que está muito animada.'],
+        ['Nema nikoga.', 'Que está vazia.', 'É o contrário: “ludnica” é festa cheia, animada.'],
+      ],
+      cards: ['Ludnica!'],
+    }),
+    say('gas', 'kat', 'Ajmo, gas!', 'Bora com tudo!'),
+    tell('late', 'Três da manhã. Julian exagerou um pouco no gemišt.'),
+    say('cep', 'julian', 'Pijan sam ko čep…', 'Tô bebaço…'),
+    note('cep-note', '“Pijan ko čep”, bêbado como uma rolha, é engraçado e informal. Entre amigos, tudo bem; no trabalho, melhor não.'),
+    tell('noon', 'No dia seguinte, ao meio-dia, chega uma mensagem da Kat.', { interaction: 'phone_discovery' }),
+    ask('mamuran', {
+      speaker: 'kat',
+      said: ['Kak si danas?', 'Como cê tá hoje?'],
+      prompt: 'Julian acordou com dor de cabeça por causa da noite. O que ele responde?',
+      answerIn: 'target',
+      options: [
+        ['Pijan sam ko čep!', 'Tô bebaço!', 'Isso foi ontem à noite. Hoje ele está de ressaca: “mamuran”.'],
+        ['Ludnica!', 'Sinistro!', 'Isso elogia uma festa. Hoje ele está de ressaca.'],
+        ['Mamuran sam…', 'Tô de ressaca…'],
+      ],
+      cards: ['Mamuran sam'],
+    }),
+    say('water', 'kat', 'Ha! Pij vodu i spavaj!', 'Haha! Bebe água e volta a dormir!'),
+  ],
+}

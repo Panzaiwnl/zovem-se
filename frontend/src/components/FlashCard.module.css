@@ -72,7 +72,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 24rem;
+  /* On a phone, the button to flip stays on the screen. */
+  min-height: clamp(15rem, 42dvh, 24rem);
   animation: flip 180ms ease-out;
 }
 

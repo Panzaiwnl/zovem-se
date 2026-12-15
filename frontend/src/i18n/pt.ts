@@ -221,7 +221,13 @@ export const pt = {
     nextEpisode: 'Próximo episódio',
     inTarget: (language: string) => `Em ${lower(language)}`,
     vocabulary: 'O que apareceu neste episódio',
-    practise: 'Praticar com as fichas',
+    practise: 'Praticar essas fichas',
+    before: 'Antes das fichas, a história',
+    beforeText:
+      'Veja quando, com quem e por que essas frases são ditas. Leva uns 4 minutos, e as fichas ficam bem mais fáceis depois.',
+    watch: 'Ver a história',
+    skip: 'Ir direto para as fichas',
+    seeInStory: 'Ver na história',
     notReviewed: 'Este episódio ainda não foi revisado por quem nasceu lá.',
   },
 

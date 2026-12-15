@@ -1,16 +1,26 @@
 import type { Episode } from '../types'
+import { ask, note, say, tell } from './croatia-steps'
 
 /** A draft: a native speaker still has to review the Croatian. */
 export const atTheMarket: Episode = {
   id: 'croatia-03',
-  number: 3,
+  number: 13,
   title: {
     'pt-BR': 'No mercado de Dolac',
   },
   place: 'Dolac',
   situation: 'compras',
   vocabulary: {
-    'pt-hr': ['Koliko košta?', 'Samo gledam.', 'Preskupo je.', 'Mogu li platiti karticom?', 'Vrećicu, molim.'],
+    'pt-hr': [
+      'Koliko košta?',
+      'Samo gledam.',
+      'Preskupo je.',
+      'Mogu li platiti karticom?',
+      'Mogu li probati?',
+      'Imate li manji broj?',
+      'Vrećicu, molim.',
+      'Gdje je najbliži dućan?',
+    ],
   },
   steps: [
     {
@@ -217,5 +227,27 @@ export const atTheMarket: Episode = {
         'pt-BR': 'Muito bem! Agora você é um zagrebino de verdade.',
       },
     },
+    tell('shirt', 'Depois do mercado, Julian quer uma camiseta quadriculada da seleção, para usar no próximo jogo.'),
+    say('ducan', 'julian', 'Gdje je najbliži dućan?', 'Onde fica a loja mais perto?'),
+    say('corner', 'kat', 'Iza ugla. Ajmo!', 'Ali na esquina. Bora!'),
+    tell('shop', 'Na loja, Julian acha a camiseta. Desta vez a vendedora é de verdade.'),
+    say('probati', 'julian', 'Mogu li probati?', 'Posso provar?'),
+    tell('too-big', 'A camiseta ficou enorme.'),
+    ask('smaller', {
+      speaker: 'kat',
+      said: ['Prevelika je!', 'Tá grande demais!'],
+      prompt: 'Julian quer um tamanho menor. O que ele pergunta à vendedora?',
+      answerIn: 'target',
+      options: [
+        ['Preskupo je.', 'Tá caro demais.', 'Isso fala do preço. Ele quer um tamanho menor.'],
+        ['Samo gledam.', 'Só tô olhando.', 'Ele já escolheu! Agora quer um número menor.'],
+        ['Imate li manji broj?', 'Tem um número menor?'],
+      ],
+      cards: ['Imate li manji broj?'],
+    }),
+    note('broj', '“Broj”, número, serve para roupa e sapato. Com quem atende na loja, use “imate”, a forma educada de “Vi”.'),
+    say('bag', 'julian', 'Vrećicu, molim.', 'Uma sacola, por favor.'),
+    note('bag-note', 'No mercado e em muitas lojas, a sacola é cobrada à parte. Por isso tanta gente anda com a própria.'),
+    say('kockasti', 'kat', 'Ha, kockasti! Sad si spreman za utakmicu.', 'Rá, quadriculado! Agora você tá pronto pro jogo.'),
   ],
 }

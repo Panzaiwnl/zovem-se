@@ -217,7 +217,13 @@ export const es: Texts = {
     nextEpisode: 'Próximo episodio',
     inTarget: (language: string) => `En ${lower(language)}`,
     vocabulary: 'Lo que apareció en este episodio',
-    practise: 'Practicar con las tarjetas',
+    practise: 'Practicar estas tarjetas',
+    before: 'Antes de las tarjetas, la historia',
+    beforeText:
+      'Mirá cuándo, con quién y por qué se dicen estas frases. Son unos 4 minutos, y después las tarjetas salen mucho más fácil.',
+    watch: 'Ver la historia',
+    skip: 'Ir directo a las tarjetas',
+    seeInStory: 'Ver en la historia',
     notReviewed: 'Este episodio todavía no fue revisado por alguien de allá.',
   },
 
