@@ -31,6 +31,29 @@ Prazer | prah-ZEHR | Nice to meet you | | neutro padrao
 A gente se vê | ah ZHEN-chee see VEH | See you | See you later | neutro padrao | "A gente" looks like "the people", but in speech it means "we".
 Falou! | fah-LOH | Spoke! | Laters! | rua padrao
 
+# basicos | basicos | The basics
+Eu | EH-oo | I |  | neutro padrao
+Você | voh-SEH | You |  | neutro padrao | "Você" works with anyone; in Rio people also say "tu".
+A gente | ah ZHEN-chee | We |  | rua padrao | In speech, "a gente" replaces "nós", with the verb of "ele".
+Ele / Ela | EH-lee / EH-lah | He / She |  | neutro padrao
+Ser | sehr | To be (permanent) |  | neutro padrao | For what someone is: "Sou brasileiro".
+Estar | ees-TAH | To be (right now) |  | neutro padrao | For how someone is now: "Tô cansado". In speech "estou" is just "tô".
+Ter | tehr | To have |  | neutro padrao
+Querer | keh-REHR | To want |  | neutro padrao
+Ir | eer | To go |  | neutro padrao
+Poder | poh-DEHR | Can / To be able to |  | neutro padrao
+Saber | sah-BEHR | To know |  | neutro padrao
+Precisar | preh-see-ZAH | To need |  | neutro padrao
+Quem? | kayn | Who? |  | neutro padrao
+O quê? | oo KEH | What? |  | neutro padrao
+Onde? | OHN-jee | Where? |  | neutro padrao
+Quando? | KWAHN-doo | When? |  | neutro padrao
+Por quê? | poor KEH | Why? |  | neutro padrao
+Quanto? | KWAHN-too | How much? |  | neutro padrao
+Mas | mash | But |  | neutro padrao
+Porque | POOR-keh | Because |  | neutro padrao
+Né? | neh | Right? | Innit? | rua padrao | It goes at the end of a sentence, like "right?".
+
 # girias | girias | Rio slang
 Maneiro | mah-NAY-roo | Really good | Peng | rua rio
 Caô | kah-OH | A lie, a story | Chatting rubbish | rua rio | | Cahô
@@ -133,3 +156,75 @@ Que merda | kee MEHR-dah | What shit | | rua padrao 2 | Avoid it at work and wit
 Babaca | bah-BAH-kah | Idiot | Prat | rua padrao 2 | Said seriously, it offends. Only use it as a joke with close friends.
 Foda-se | FOH-dah see | Fuck it | | rua padrao 3 | Very vulgar. Learn it to recognise it, not to say it.
 Filho da puta | FEEL-yoo dah POO-tah | Son of a bitch | | rua padrao 3 | A serious insult. Learn it to recognise it, not to say it.
+
+# transporte | transporte | Getting around
+Onde fica o ponto de ônibus? | OHN-jee FEE-kah oo POHN-choo jee OH-nee-boos | Where's the bus stop? |  | neutro padrao
+Esse ônibus vai pro Centro? | EH-see OH-nee-boos vy proo SEN-troo | Does this bus go to the city centre? |  | neutro rio
+Uma passagem, por favor. | OO-mah pah-SAH-zhayn, poor fah-VOH | One ticket, please. |  | neutro padrao
+Quanto é a passagem? | KWAHN-too EH ah pah-SAH-zhayn | How much is the fare? |  | neutro padrao
+Pode parar aqui, por favor. | POH-jee pah-RAH ah-KEE, poor fah-VOH | Could you stop here, please? |  | neutro padrao
+Pode chamar um táxi pra mim? | POH-jee shah-MAH oong TAHK-see prah meeng | Could you call me a cab? |  | neutro padrao
+Onde fica a estação de metrô? | OHN-jee FEE-kah ah ees-tah-SOWNG jee meh-TROH | Where's the Tube station? |  | neutro padrao
+Tô perdido. | toh pehr-JEE-doo | I'm lost. |  | rua padrao | A woman says "Tô perdida".
+
+# compras | compras | Shopping
+Quanto custa? | KWAHN-too KOOS-tah | How much is it? |  | neutro padrao
+Aceita cartão? | ah-SAY-tah kah-TOWNG | Do you take cards? |  | neutro padrao
+Tem um tamanho menor? | tayn oong tah-MAH-nyoo meh-NOH | Have you got a smaller size? |  | neutro padrao
+Só tô olhando. | soh toh oh-LYAHN-doo | I'm just looking. |  | rua padrao
+Posso provar? | POH-soo proh-VAH | Can I try it on? |  | neutro padrao
+Tá muito caro. | tah MWEEN-too KAH-roo | That's way too expensive. |  | rua padrao
+Me dá uma sacola? | mee dah OO-mah sah-KOH-lah | Can I have a bag? |  | rua padrao
+Onde tem um mercado? | OHN-jee tayn oong mehr-KAH-doo | Where's there a supermarket? |  | neutro padrao
+
+# saude | saude | Chemist and doctor
+Tô passando mal. | toh pah-SAHN-doo mow | I feel sick. |  | rua padrao
+Tô com dor de cabeça. | toh kohng dohr jee kah-BEH-sah | I've got a headache. |  | rua padrao
+Onde tem uma farmácia? | OHN-jee tayn OO-mah fah-MAH-see-ah | Where's there a chemist? |  | neutro padrao
+Preciso de um médico. | preh-SEE-zoo jee oong MEH-jee-koo | I need a doctor. |  | neutro padrao
+Sou alérgico a penicilina. | soh ah-LEHR-zhee-koo ah peh-nee-see-LEE-nah | I'm allergic to penicillin. |  | neutro padrao | A woman says "alérgica".
+Tem alguma coisa pra gripe? | tayn ow-GOO-mah KOY-zah prah GREE-pee | Have you got anything for the flu? |  | neutro padrao
+Dói aqui. | doy ah-KEE | It hurts here. |  | neutro padrao
+Tô com febre. | toh kohng FEH-bree | I've got a temperature. |  | rua padrao
+
+# hospedagem | hospedagem | Where to stay
+Tenho uma reserva. | TEH-nyoo OO-mah heh-ZEHR-vah | I've got a booking. |  | neutro padrao
+Qual é a senha do Wi-Fi? | kwow EH ah SEH-nyah doo why-fy | What's the wifi password? |  | neutro padrao |  | Qual é a senha do uai-fai?
+Que horas é o café da manhã? | kee OH-rahs EH oo kah-FEH dah mah-NYAH | What time's breakfast? |  | neutro padrao
+Que horas é o check-out? | kee OH-rahs EH oo check-OUT | What time's check-out? |  | neutro padrao |  | Que horas é o tchequi-auti?
+O chuveiro não tá funcionando. | oo shoo-VAY-roo nowng tah foon-see-oh-NAHN-doo | The shower's not working. |  | rua padrao
+Posso deixar a mala aqui? | POH-soo day-SHAH ah MAH-lah ah-KEE | Can I leave my bag here? |  | neutro padrao
+Pode me dar outra toalha? | POH-jee mee dah OH-trah toh-AH-lyah | Could I have another towel? |  | neutro padrao
+Pra duas noites. | prah DOO-ahs NOY-cheesh | For two nights. |  | neutro padrao
+
+# emergencia | emergencia | Emergencies
+Socorro! | soh-KOH-hoo | Help! |  | neutro padrao
+Chama a polícia! | SHAH-mah ah poh-LEE-see-ah | Call the police! |  | neutro padrao | In Brazil, the police number is 190.
+Chama uma ambulância! | SHAH-mah OO-mah ahm-boo-LAHN-see-ah | Call an ambulance! |  | neutro padrao | In Brazil, the ambulance number is 192.
+Perdi meu passaporte. | pehr-JEE meh-oo pah-sah-POR-chee | I've lost my passport. |  | neutro padrao
+Roubaram meu celular. | hoh-BAH-rowng meh-oo seh-loo-LAH | Someone's nicked my phone. |  | neutro padrao
+Onde fica o hospital? | OHN-jee FEE-kah oo ohs-pee-TOW | Where's the hospital? |  | neutro padrao
+É uma emergência. | EH OO-mah eh-mehr-ZHEN-see-ah | It's an emergency. |  | neutro padrao
+Me deixa em paz! | mee DAY-shah ayn pice | Leave me alone! |  | rua padrao
+
+# trabalho | trabalho | Work
+Muito prazer. | MWEEN-too prah-ZEHR | Pleased to meet you. |  | neutro padrao
+Você trabalha com quê? | voh-SEH trah-BAH-lyah kohng KEH | What do you do? |  | neutro padrao
+Trabalho de casa. | trah-BAH-lyoo jee KAH-zah | I work from home. |  | neutro padrao
+Tenho uma reunião. | TEH-nyoo OO-mah heh-oo-nee-OWNG | I've got a meeting. |  | neutro padrao
+A gente se fala depois? | ah ZHEN-chee see FAH-lah deh-POYS | Shall we talk later? |  | rua padrao
+Te mando um e-mail. | chee MAHN-doo oong ee-MAY-oo | I'll drop you an email. |  | neutro padrao |  | Te mando um i-mêiu.
+Sou estudante. | soh ees-too-DAHN-chee | I'm a student. |  | neutro padrao
+Que horas tu sai do trabalho? | kee OH-rahs too sigh doo trah-BAH-lyoo | What time do you finish work? |  | rua rio | In Rio, "tu" takes the verb of "você".
+
+# numeros | numeros | Numbers, time and money
+Um, dois, três | oong, doys, trace | One, two, three |  | neutro padrao
+Dez | dace | Ten |  | neutro padrao
+Vinte | VEEN-chee | Twenty |  | neutro padrao
+Cem | sayn | A hundred |  | neutro padrao
+Que horas são? | kee OH-rahs sowng | What's the time? |  | neutro padrao
+São três horas. | sowng trace OH-rahs | It's three o'clock. |  | neutro padrao
+Às oito e meia | ice OY-too ee MAY-ah | At half eight |  | neutro padrao
+Hoje, amanhã, ontem | OH-zhee, ah-mah-NYAH, OHN-tayn | Today, tomorrow, yesterday |  | neutro padrao
+Tem troco? | tayn TROH-koo | Have you got change? |  | neutro padrao
+A conta, por favor. | ah KOHN-tah, poor fah-VOH | The bill, please. |  | neutro padrao

@@ -35,6 +35,30 @@ Chau | Tcháu | Tchau | | neutro padrao
 Nos vemos | Nos bémos | Nós nos vemos | A gente se vê | neutro padrao
 Dale, nos vemos | Dále, nos bémos | Combinado, nos vemos | Já é, valeu! | rua padrao
 
+# basicos | basicos | Básicos
+Yo | Chô | Eu | | neutro buenos-aires | Em Buenos Aires, o "y" soa como "ch" ou "j".
+Vos | Bos | Você | Tu | neutro buenos-aires | A Argentina não usa "tú": é "vos", com verbos próprios ("vos tenés").
+Usted | Ustéd | O senhor / A senhora | | formal padrao
+Nosotros | Nossótros | Nós | A gente | neutro padrao
+Él / Ella | Él / Écha | Ele / Ela | | neutro buenos-aires
+Ser | Ser | Ser | | neutro padrao
+Estar | Estár | Estar | | neutro padrao
+Tener | Tenér | Ter | | neutro padrao
+Querer | Kerér | Querer | | neutro padrao
+Ir | Ir | Ir | | neutro padrao
+Poder | Podér | Poder | | neutro padrao
+Saber | Sabér | Saber | | neutro padrao
+Necesitar | Nesessitár | Precisar | | neutro padrao
+¿Quién? | Kién | Quem? | | neutro padrao
+¿Qué? | Ké | O quê? | | neutro padrao
+¿Dónde? | Dónde | Onde? | | neutro padrao
+¿Cuándo? | Kuándo | Quando? | | neutro padrao
+¿Por qué? | Por ké | Por quê? | | neutro padrao
+¿Cuánto? | Kuánto | Quanto? | | neutro padrao
+Pero | Péro | Mas | | neutro padrao
+Porque | Pórke | Porque | | neutro padrao
+Dale | Dále | Beleza / Vamos | Fechou | rua padrao | Serve para concordar, apressar e se despedir.
+
 # girias | girias | Gírias porteñas
 Boludo | Bolúdo | Bobo | Mermão / Otário | rua padrao 1 | Entre amigos é só "cara". Com um desconhecido, vira xingamento.
 Pibe | Píbe | Garoto | Moleque | rua buenos-aires
@@ -150,3 +174,75 @@ Me chupa un huevo | Me tchúpa un uébo | Não me importo nem um pouco | Tô cag
 No me rompas las bolas | No me rómpas las bólas | Não me encha | Não enche o saco | rua padrao 2 | Grosseiro fora de um grupo de amigos.
 La concha de la lora | La kóntcha de la lóra | Desabafo sem tradução literal | Puta que pariu! | rua padrao 3 | Muito vulgar, embora comum na rua. Aprenda para reconhecer, não para dizer.
 Hijo de puta | Írro de púta | Filho da puta | | rua padrao 3 | Ofende de verdade. Aprenda para reconhecer, não para dizer.
+
+# transporte | transporte | Transporte
+¿Dónde para el colectivo? | Dónde pára el kolektívo | Onde para o ônibus? | | neutro buenos-aires | Na Argentina, ônibus é "colectivo" ou "bondi".
+¿Este bondi va al centro? | Éste bôndi va al séntro | Esse ônibus vai pro centro? | | rua buenos-aires
+¿Dónde cargo la SUBE? | Dónde kárgo la súbe | Onde eu carrego o SUBE? | | neutro buenos-aires | SUBE é o cartão do transporte de Buenos Aires.
+¿Cuánto sale el boleto? | Kuánto sále el boléto | Quanto custa a passagem? | | neutro buenos-aires | "Salir" é o jeito argentino de dizer "custar".
+Pará acá, por favor. | Pará aká, por fabôr | Para aqui, por favor. | | neutro buenos-aires | "Pará", com acento no fim, é o imperativo do "vos".
+¿Me pedís un taxi? | Me pedís un táksi | Pode me chamar um táxi? | | neutro buenos-aires
+¿Dónde está el subte? | Dónde está el súbte | Onde fica o metrô? | | neutro buenos-aires | Em Buenos Aires, o metrô se chama "subte".
+Estoy perdido. | Estói perdído | Estou perdido. | Tô perdido. | neutro padrao | Uma mulher diz "perdida".
+
+# compras | compras | Compras
+¿Cuánto sale? | Kuánto sále | Quanto custa? | | neutro buenos-aires
+¿Puedo pagar con tarjeta? | Puédo pagár kon tarréta | Posso pagar com cartão? | Aceita cartão? | neutro padrao
+¿Tenés un talle más chico? | Tenés un táche más tchíko | Tem um tamanho menor? | | neutro buenos-aires | "Talle" é o tamanho da roupa.
+Solo estoy mirando. | Sólo estói mirándo | Só estou olhando. | Só tô olhando. | neutro padrao
+¿Me lo puedo probar? | Me lo puédo probár | Posso provar? | | neutro padrao
+Está carísimo. | Está karíssimo | Está caríssimo. | Tá muito caro. | neutro padrao
+¿Me das una bolsa? | Me das úna bôlsa | Me dá uma sacola? | | neutro buenos-aires
+¿Dónde hay un súper? | Dónde ai un súper | Onde tem um mercado? | | neutro buenos-aires | O mercadinho do bairro, aberto até tarde, é o "chino".
+
+# saude | saude | Farmácia e médico
+Me siento mal. | Me siénto mal | Estou passando mal. | Tô passando mal. | neutro padrao
+Me duele la cabeza. | Me duéle la kabéssa | Estou com dor de cabeça. | | neutro padrao
+¿Dónde hay una farmacia? | Dónde ai úna farmássia | Onde tem uma farmácia? | | neutro padrao
+Necesito un médico. | Nesessíto un médiko | Preciso de um médico. | | neutro padrao
+Soy alérgico a la penicilina. | Sói alérriko a la penissilína | Sou alérgico a penicilina. | | neutro padrao | Uma mulher diz "alérgica".
+¿Tiene algo para el resfrío? | Tiéne álgo pára el resfrío | Tem algo pra resfriado? | | neutro buenos-aires | Na Argentina se diz "resfrío"; em outros países, "resfriado".
+Me duele acá. | Me duéle aká | Dói aqui. | | neutro buenos-aires
+Tengo fiebre. | Téngo fiébre | Estou com febre. | Tô com febre. | neutro padrao
+
+# hospedagem | hospedagem | Hospedagem
+Tengo una reserva. | Téngo úna resérva | Tenho uma reserva. | | neutro padrao
+¿Cuál es la clave del wifi? | Kuál es la kláve del uáifai | Qual é a senha do Wi-Fi? | | neutro padrao | | ¿Cuál es la clave del uaifai?
+¿A qué hora es el desayuno? | A ké óra es el dessachúno | Que horas é o café da manhã? | | neutro buenos-aires
+¿A qué hora hay que dejar la habitación? | A ké óra ai ke dechár la abitassión | Que horas é o check-out? | | neutro padrao
+La ducha no anda. | La dútcha no ánda | O chuveiro não funciona. | O chuveiro tá quebrado. | neutro buenos-aires | "Andar" é o jeito argentino de dizer que algo funciona.
+¿Puedo dejar la valija acá? | Puédo dechár la valírra aká | Posso deixar a mala aqui? | | neutro buenos-aires | Na Argentina, mala é "valija".
+¿Me das otra toalla? | Me das ótra toácha | Me dá outra toalha? | | neutro buenos-aires
+Por dos noches. | Por dos nótches | Para duas noites. | | neutro padrao
+
+# emergencia | emergencia | Emergência
+¡Ayuda! | Achúda | Socorro! | | neutro buenos-aires
+¡Llamen a la policía! | Chámen a la polissía | Chamem a polícia! | | neutro buenos-aires | Em Buenos Aires, a emergência da polícia é o 911.
+¡Llamen a una ambulancia! | Chámen a úna ambulánsia | Chamem uma ambulância! | | neutro buenos-aires | A ambulância na Argentina é o 107.
+Perdí el pasaporte. | Perdí el passapórte | Perdi o passaporte. | | neutro padrao
+Me robaron el celular. | Me robáron el selulár | Roubaram meu celular. | | neutro padrao
+¿Dónde está el hospital? | Dónde está el ospitál | Onde fica o hospital? | | neutro padrao | O "h" é mudo.
+Es una emergencia. | Es úna emerrénsia | É uma emergência. | | neutro padrao
+¡Dejame en paz! | Dechá-me en pás | Me deixa em paz! | | rua buenos-aires | Com "vos", o acento muda: "dejame", e não "déjame".
+
+# trabalho | trabalho | Trabalho
+Mucho gusto. | Mútcho gústo | Muito prazer. | | neutro padrao
+¿A qué te dedicás? | A ké te dedikás | Você trabalha com quê? | | neutro buenos-aires
+Trabajo desde casa. | Trabárro désde kássa | Trabalho de casa. | | neutro padrao
+Tengo una reunión. | Téngo úna reunión | Tenho uma reunião. | | neutro padrao
+¿Hablamos más tarde? | Ablámos más tárde | A gente se fala mais tarde? | | neutro padrao
+Te mando un mail. | Te mándo un méil | Te mando um e-mail. | | neutro buenos-aires
+Soy estudiante. | Sói estudiánte | Sou estudante. | | neutro padrao
+¿A qué hora salís del laburo? | A ké óra salís del labúro | Que horas você sai do trabalho? | Que horas tu sai do trampo? | rua buenos-aires | "Laburo" é trabalho na gíria argentina.
+
+# numeros | numeros | Números, horas e dinheiro
+Uno, dos, tres | Úno, dos, tres | Um, dois, três | | neutro padrao
+Diez | Diés | Dez | | neutro padrao
+Veinte | Béinte | Vinte | | neutro padrao
+Cien | Sién | Cem | | neutro padrao
+¿Qué hora es? | Ké óra es | Que horas são? | | neutro padrao
+Son las tres. | Son las tres | São três horas. | | neutro padrao
+A las ocho y media | A las ótcho i média | Às oito e meia | | neutro padrao
+Hoy, mañana, ayer | Ói, manhána, achér | Hoje, amanhã, ontem | | neutro buenos-aires
+¿Tenés cambio? | Tenés kámbio | Tem troco? | | neutro buenos-aires
+Una luca | Úna lúka | Mil pesos | | rua buenos-aires | Gíria para mil pesos. "Dos lucas" são dois mil.

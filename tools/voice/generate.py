@@ -25,14 +25,14 @@ VOICES = {"julian": 5, "kat": 4, "maggie": 0, "facundo": 9, "archie": 7}
 # down to one deck: course/deck.
 PLAN = {
     "kat/hr": ["pt-hr"],
-    "julian/hr": ["pt-hr/cumprimentos"],
+    "julian/hr": ["pt-hr/cumprimentos", "pt-hr/transporte", "pt-hr/compras"],
     "julian/pt-BR": ["hr-pt", "es-pt", "it-pt", "en-pt"],
     "kat/pt-BR": ["hr-pt"],
     "maggie/pt-BR": ["it-pt"],
     "facundo/es-AR": ["pt-es"],
-    "julian/es-AR": ["pt-es/futebol"],
+    "julian/es-AR": ["pt-es/futebol", "pt-es/transporte", "pt-es/compras"],
     "archie/en-GB": ["pt-en"],
-    "julian/en-GB": ["pt-en/cumprimentos"],
+    "julian/en-GB": ["pt-en/cumprimentos", "pt-en/transporte", "pt-en/pub"],
     "maggie/it": ["pt-it"],
     "julian/it": ["pt-it"],
 }

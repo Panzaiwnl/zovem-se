@@ -134,6 +134,7 @@ export const it: Texts = {
     'buenos-aires': 'Buenos Aires',
     rio: 'Rio de Janeiro',
     londres: 'Londra',
+    torino: 'Torino',
   } as Record<string, string>,
   profanity: ['', 'Informale', 'Parolaccia', 'Offensivo'],
 

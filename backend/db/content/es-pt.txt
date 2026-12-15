@@ -31,6 +31,29 @@ Prazer | prazéj | Un gusto | | neutro padrao
 A gente se vê | a zhénchi si vé | Nos vemos | | neutro padrao | "A gente" parece "la gente", pero en el habla quiere decir "nosotros".
 Falou! | faló | ¡Habló! | ¡Chau, nos vemos! | rua padrao
 
+# basicos | basicos | Lo básico
+Eu | éu | Yo |  | neutro padrao
+Você | vosé | Vos / Usted |  | neutro padrao | "Você" sirve para todos; en Río también se dice "tu".
+A gente | a jénchi | Nosotros |  | rua padrao | En el habla, "a gente" reemplaza a "nós", con el verbo de "ele".
+Ele / Ela | éli / éla | Él / Ella |  | neutro padrao
+Ser | ser | Ser |  | neutro padrao
+Estar | istár | Estar |  | neutro padrao | En el habla, "estou" queda en "tô".
+Ter | ter | Tener |  | neutro padrao
+Querer | kerér | Querer |  | neutro padrao
+Ir | ir | Ir |  | neutro padrao
+Poder | podér | Poder |  | neutro padrao
+Saber | sabér | Saber |  | neutro padrao
+Precisar | presisár | Necesitar |  | neutro padrao
+Quem? | kéin | ¿Quién? |  | neutro padrao
+O quê? | u ké | ¿Qué? |  | neutro padrao
+Onde? | óndchi | ¿Dónde? |  | neutro padrao
+Quando? | kuándu | ¿Cuándo? |  | neutro padrao
+Por quê? | pur ké | ¿Por qué? |  | neutro padrao
+Quanto? | kuántu | ¿Cuánto? |  | neutro padrao
+Mas | máis | Pero |  | neutro padrao
+Porque | púrke | Porque |  | neutro padrao
+Né? | né | ¿No? | ¿Viste? | rua padrao | Va al final de la frase, como un "¿no?".
+
 # girias | girias | Jerga carioca
 Maneiro | manéiru | Muy bueno | Copado | rua rio
 Caô | kaó | Mentira, verso | Chamuyo | rua rio | | Cahô
@@ -133,3 +156,75 @@ Que merda | ki méjda | Qué mierda | | rua padrao 2 | Evitala en el trabajo y c
 Babaca | babáka | Idiota | Pelotudo | rua padrao 2 | Dicho en serio, ofende. Usala solo en broma con amigos íntimos.
 Foda-se | fóda si | A la mierda | Me chupa un huevo | rua padrao 3 | Muy vulgar. Aprendela para reconocerla, no para decirla.
 Filho da puta | fíliu da púta | Hijo de puta | | rua padrao 3 | Ofende en serio. Aprendela para reconocerla, no para decirla.
+
+# transporte | transporte | Transporte
+Onde fica o ponto de ônibus? | óndchi fíka u póntchu dchi ónibus | ¿Dónde para el colectivo? |  | neutro padrao
+Esse ônibus vai pro Centro? | ési ónibus vai pru séntru | ¿Este colectivo va al centro? |  | neutro rio
+Uma passagem, por favor. | úma pasájein, pur favór | Un boleto, por favor. |  | neutro padrao
+Quanto é a passagem? | kuántu é a pasájein | ¿Cuánto sale el boleto? |  | neutro padrao
+Pode parar aqui, por favor. | pódchi parár akí, pur favór | Pará acá, por favor. |  | neutro padrao
+Pode chamar um táxi pra mim? | pódchi chamár un táksi pra min | ¿Me pedís un taxi? |  | neutro padrao
+Onde fica a estação de metrô? | óndchi fíka a istasáun dchi metró | ¿Dónde está la estación de subte? |  | neutro padrao
+Tô perdido. | to perdchídu | Estoy perdido. |  | rua padrao | Una mujer dice "Tô perdida".
+
+# compras | compras | De compras
+Quanto custa? | kuántu kústa | ¿Cuánto sale? |  | neutro padrao
+Aceita cartão? | aséita kartáun | ¿Aceptan tarjeta? |  | neutro padrao
+Tem um tamanho menor? | téin un tamáño menór | ¿Tenés un talle más chico? |  | neutro padrao
+Só tô olhando. | só to olhándu | Solo estoy mirando. |  | rua padrao
+Posso provar? | pósu provár | ¿Me lo puedo probar? |  | neutro padrao
+Tá muito caro. | tá múintu káru | Está carísimo. |  | rua padrao
+Me dá uma sacola? | mi dá úma sakóla | ¿Me das una bolsa? |  | rua padrao
+Onde tem um mercado? | óndchi téin un merkádu | ¿Dónde hay un súper? |  | neutro padrao
+
+# saude | saude | Farmacia y médico
+Tô passando mal. | to pasándu máu | Me siento mal. |  | rua padrao
+Tô com dor de cabeça. | to kon dor dchi kabésa | Me duele la cabeza. |  | rua padrao
+Onde tem uma farmácia? | óndchi téin úma farmásia | ¿Dónde hay una farmacia? |  | neutro padrao
+Preciso de um médico. | presísu dchi un médiku | Necesito un médico. |  | neutro padrao
+Sou alérgico a penicilina. | sóu alérjiku a penisilína | Soy alérgico a la penicilina. |  | neutro padrao | Una mujer dice "alérgica".
+Tem alguma coisa pra gripe? | téin augúma kóisa pra grípi | ¿Tiene algo para la gripe? |  | neutro padrao
+Dói aqui. | dói akí | Me duele acá. |  | neutro padrao
+Tô com febre. | to kon fébri | Tengo fiebre. |  | rua padrao
+
+# hospedagem | hospedagem | Alojamiento
+Tenho uma reserva. | téño úma resérva | Tengo una reserva. |  | neutro padrao
+Qual é a senha do Wi-Fi? | kuáu é a séña du uai-fai | ¿Cuál es la clave del wifi? |  | neutro padrao |  | Qual é a senha do uai-fai?
+Que horas é o café da manhã? | ki óras é u kafé da mañá | ¿A qué hora es el desayuno? |  | neutro padrao
+Que horas é o check-out? | ki óras é u chek-áut | ¿A qué hora es el check-out? |  | neutro padrao |  | Que horas é o tchequi-auti?
+O chuveiro não tá funcionando. | u chuvéiru náun tá funsionándu | La ducha no anda. |  | rua padrao
+Posso deixar a mala aqui? | pósu deichár a mála akí | ¿Puedo dejar la valija acá? |  | neutro padrao
+Pode me dar outra toalha? | pódchi mi dár óutra toálla | ¿Me das otra toalla? |  | neutro padrao
+Pra duas noites. | pra dúas nóichis | Por dos noches. |  | neutro padrao
+
+# emergencia | emergencia | Emergencias
+Socorro! | sokóhu | ¡Ayuda! |  | neutro padrao
+Chama a polícia! | chama a polísia | ¡Llamá a la policía! |  | neutro padrao | En Brasil, la policía atiende en el 190.
+Chama uma ambulância! | chama úma ambulánsia | ¡Llamá una ambulancia! |  | neutro padrao | En Brasil, la ambulancia es el 192.
+Perdi meu passaporte. | perdchí méu pasapórchi | Perdí el pasaporte. |  | neutro padrao
+Roubaram meu celular. | roubáraun méu selulár | Me robaron el celular. |  | neutro padrao
+Onde fica o hospital? | óndchi fíka u ospitáu | ¿Dónde está el hospital? |  | neutro padrao
+É uma emergência. | é úma emerjénsia | Es una emergencia. |  | neutro padrao
+Me deixa em paz! | mi déicha ein páis | ¡Dejame en paz! |  | rua padrao
+
+# trabalho | trabalho | Trabajo
+Muito prazer. | múintu prasér | Mucho gusto. |  | neutro padrao
+Você trabalha com quê? | vosé trabálla kon ké | ¿A qué te dedicás? |  | neutro padrao
+Trabalho de casa. | trabállu dchi kása | Trabajo desde casa. |  | neutro padrao
+Tenho uma reunião. | téño úma reuniáun | Tengo una reunión. |  | neutro padrao
+A gente se fala depois? | a jénchi si fála depóis | ¿Hablamos más tarde? |  | rua padrao
+Te mando um e-mail. | chi mándu un i-méiu | Te mando un mail. |  | neutro padrao |  | Te mando um i-mêiu.
+Sou estudante. | sóu istudánchi | Soy estudiante. |  | neutro padrao
+Que horas tu sai do trabalho? | ki óras tu sái du trabállu | ¿A qué hora salís del laburo? |  | rua rio | En Río, "tu" va con el verbo de "você".
+
+# numeros | numeros | Números, horas y plata
+Um, dois, três | un, dóis, tréis | Uno, dos, tres |  | neutro padrao
+Dez | déis | Diez |  | neutro padrao
+Vinte | vínchi | Veinte |  | neutro padrao
+Cem | séin | Cien |  | neutro padrao
+Que horas são? | ki óras sáun | ¿Qué hora es? |  | neutro padrao
+São três horas. | sáun tréis óras | Son las tres. |  | neutro padrao
+Às oito e meia | ais óitu i méia | A las ocho y media |  | neutro padrao
+Hoje, amanhã, ontem | óje, amañá, óntein | Hoy, mañana, ayer |  | neutro padrao
+Tem troco? | téin tróku | ¿Tenés cambio? |  | neutro padrao
+A conta, por favor. | a kónta, pur favór | La cuenta, por favor. |  | neutro padrao

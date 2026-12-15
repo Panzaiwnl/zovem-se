@@ -31,6 +31,29 @@ Prazer | prazéh | Drago mi je | | neutro padrao
 A gente se vê | a žénći si ve | Vidimo se | | neutro padrao | "A gente" je "ljudi", ali u govoru znači "mi".
 Falou! | faló | Rekao si! | Ajde, bok! | rua padrao
 
+# basicos | basicos | Osnove
+Eu | éu | Ja |  | neutro padrao
+Você | vosé | Ti / Vi |  | neutro padrao | "Você" je za svakoga; u Riju se često kaže i "tu".
+A gente | a žénći | Mi |  | rua padrao | U govoru se "a gente" koristi umjesto "nós", s glagolom kao za "ele".
+Ele / Ela | éli / éla | On / Ona |  | neutro padrao
+Ser | ser | Biti (trajno) |  | neutro padrao | Za ono što netko jest: "Sou brasileiro".
+Estar | istár | Biti (sada) |  | neutro padrao | Za ono kako je netko sada: "Tô cansado". U govoru je "estou" samo "tô".
+Ter | ter | Imati |  | neutro padrao
+Querer | kerér | Htjeti |  | neutro padrao
+Ir | ir | Ići |  | neutro padrao
+Poder | podér | Moći |  | neutro padrao
+Saber | sabér | Znati |  | neutro padrao
+Precisar | presizár | Trebati |  | neutro padrao
+Quem? | kéjn | Tko? |  | neutro padrao
+O quê? | u ké | Što? |  | neutro padrao
+Onde? | ónđi | Gdje? |  | neutro padrao
+Quando? | kuándu | Kada? |  | neutro padrao
+Por quê? | pur ké | Zašto? |  | neutro padrao
+Quanto? | kuántu | Koliko? |  | neutro padrao
+Mas | majš | Ali |  | neutro padrao
+Porque | púrke | Jer |  | neutro padrao
+Né? | né | Zar ne? |  | rua padrao | Stavlja se na kraj rečenice, kao "ne?".
+
 # girias | girias | Rijski sleng
 Maneiro | manéjru | Super | Vrh | rua rio
 Caô | kaó | Laž, prazna priča | Muljaža | rua rio | | Cahô
@@ -133,3 +156,75 @@ Que merda | ki méhda | Kakvo sranje | | rua padrao 2 | Izbjegavaj na poslu i sa
 Babaca | babáka | Budala | Kreten | rua padrao 2 | Vrijeđa ako se kaže ozbiljno. Koristi samo u šali s bliskim prijateljima.
 Foda-se | fóda si | Jebeš to | Boli me kurac | rua padrao 3 | Vrlo vulgarno. Nauči da bi prepoznao, a ne da bi govorio.
 Filho da puta | fílju da púta | Kurvin sin | | rua padrao 3 | Ozbiljno vrijeđa. Nauči da bi prepoznao, a ne da bi govorio.
+
+# transporte | transporte | Prijevoz
+Onde fica o ponto de ônibus? | ónđi fíka u pónću đi ónibus | Gdje je autobusna stanica? |  | neutro padrao
+Esse ônibus vai pro Centro? | ési ónibus vaj pru séntru | Ide li ovaj autobus u centar? |  | neutro rio
+Uma passagem, por favor. | úma pasážejn, pur favór | Jednu kartu, molim. |  | neutro padrao
+Quanto é a passagem? | kuántu e a pasážejn | Koliko košta karta? |  | neutro padrao
+Pode parar aqui, por favor. | póđi parár akí, pur favór | Stanite ovdje, molim. |  | neutro padrao
+Pode chamar um táxi pra mim? | póđi šamár un táksi pra mijn | Možete mi pozvati taksi? |  | neutro padrao
+Onde fica a estação de metrô? | ónđi fíka a istasáun đi metró | Gdje je stanica podzemne? |  | neutro padrao
+Tô perdido. | to perđídu | Izgubio sam se. |  | rua padrao | Žena kaže "Tô perdida".
+
+# compras | compras | Kupovina
+Quanto custa? | kuántu kústa | Koliko košta? |  | neutro padrao
+Aceita cartão? | asejta kartáun | Primate li kartice? |  | neutro padrao
+Tem um tamanho menor? | tejn un tamánju menór | Imate li manji broj? |  | neutro padrao
+Só tô olhando. | so to oljándu | Samo gledam. |  | rua padrao
+Posso provar? | pósu provár | Mogu li probati? |  | neutro padrao
+Tá muito caro. | ta múintu káru | Preskupo je. |  | rua padrao
+Me dá uma sacola? | mi da úma sakóla | Možete mi dati vrećicu? |  | rua padrao
+Onde tem um mercado? | ónđi tejn un merkádu | Gdje ima trgovina? |  | neutro padrao
+
+# saude | saude | Ljekarna i liječnik
+Tô passando mal. | to pasándu mau | Loše mi je. |  | rua padrao
+Tô com dor de cabeça. | to kon dor đi kabésa | Boli me glava. |  | rua padrao
+Onde tem uma farmácia? | ónđi tejn úma farmásija | Gdje ima ljekarna? |  | neutro padrao
+Preciso de um médico. | presízu đi un médiku | Trebam liječnika. |  | neutro padrao
+Sou alérgico a penicilina. | sou aléržiku a penisilína | Alergičan sam na penicilin. |  | neutro padrao | Žena kaže "alérgica".
+Tem alguma coisa pra gripe? | tejn augúma kójza pra grípi | Imate li nešto protiv gripe? |  | neutro padrao
+Dói aqui. | doj akí | Boli me ovdje. |  | neutro padrao
+Tô com febre. | to kon fébri | Imam temperaturu. |  | rua padrao
+
+# hospedagem | hospedagem | Smještaj
+Tenho uma reserva. | ténju úma rezérva | Imam rezervaciju. |  | neutro padrao
+Qual é a senha do Wi-Fi? | kuau e a sénja du uaj-faj | Koja je lozinka za wifi? |  | neutro padrao |  | Qual é a senha do uai-fai?
+Que horas é o café da manhã? | ki óras e u kafé da manjá | Kada je doručak? |  | neutro padrao
+Que horas é o check-out? | ki óras e u ček-áut | Do kada se treba odjaviti? |  | neutro padrao |  | Que horas é o tchequi-auti?
+O chuveiro não tá funcionando. | u šuvéjru náun ta funsionándu | Tuš ne radi. |  | rua padrao
+Posso deixar a mala aqui? | pósu dejšár a mála akí | Mogu li ostaviti kofer ovdje? |  | neutro padrao
+Pode me dar outra toalha? | póđi mi dar óutra toálja | Možete li mi dati još jedan ručnik? |  | neutro padrao
+Pra duas noites. | pra dúas nójćiš | Za dvije noći. |  | neutro padrao
+
+# emergencia | emergencia | Hitni slučaj
+Socorro! | sokóhu | Upomoć! |  | neutro padrao
+Chama a polícia! | šáma a polísija | Zovi policiju! |  | neutro padrao | Hitni broj policije u Brazilu je 190.
+Chama uma ambulância! | šáma úma ambulánsija | Zovi hitnu! |  | neutro padrao | Hitna pomoć u Brazilu je 192.
+Perdi meu passaporte. | perđí meu pasapórći | Izgubio sam putovnicu. |  | neutro padrao
+Roubaram meu celular. | roubáraun meu selulár | Ukrali su mi mobitel. |  | neutro padrao
+Onde fica o hospital? | ónđi fíka u ospitáu | Gdje je bolnica? |  | neutro padrao
+É uma emergência. | e úma emeržénsija | Hitno je. |  | neutro padrao
+Me deixa em paz! | mi déjša ejn pajs | Ostavi me na miru! |  | rua padrao
+
+# trabalho | trabalho | Posao
+Muito prazer. | múintu prazér | Drago mi je. |  | neutro padrao
+Você trabalha com quê? | vosé trabálja kon ké | Čime se baviš? |  | neutro padrao
+Trabalho de casa. | trabálju đi káza | Radim od kuće. |  | neutro padrao
+Tenho uma reunião. | ténju úma reunjáun | Imam sastanak. |  | neutro padrao
+A gente se fala depois? | a žénći si fála đepójs | Čujemo se kasnije? |  | rua padrao
+Te mando um e-mail. | ći mándu un i-méju | Poslat ću ti mail. |  | neutro padrao |  | Te mando um i-mêiu.
+Sou estudante. | sou istudánći | Ja sam student. |  | neutro padrao
+Que horas tu sai do trabalho? | ki óras tu saj du trabálju | Kad završavaš s poslom? |  | rua rio | U Riju "tu" ide s glagolom kao za "você".
+
+# numeros | numeros | Brojevi, sati i novac
+Um, dois, três | un, dojs, trejs | Jedan, dva, tri |  | neutro padrao
+Dez | déjs | Deset |  | neutro padrao
+Vinte | vínći | Dvadeset |  | neutro padrao
+Cem | sejn | Sto |  | neutro padrao
+Que horas são? | ki óras sáun | Koliko je sati? |  | neutro padrao
+São três horas. | sáun trejs óras | Tri su sata. |  | neutro padrao
+Às oito e meia | ajs ójtu i méja | U pola devet |  | neutro padrao
+Hoje, amanhã, ontem | ói, amanjá, óntejn | Danas, sutra, jučer |  | neutro padrao
+Tem troco? | tejn tróku | Imate li sitno? |  | neutro padrao
+A conta, por favor. | a kónta, pur favór | Račun, molim. |  | neutro padrao

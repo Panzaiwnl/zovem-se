@@ -40,16 +40,16 @@ O código do curso é `base-alvo`: `pt-hr` ensina croata a quem fala português.
 
 | Curso | Fichas | História | Cidade do visual |
 | --- | --- | --- | --- |
-| `pt-hr` | 131 | Zagreb, 1 episódio | Zagreb |
-| `pt-es` | 131 | Buenos Aires, 1 episódio | Buenos Aires |
-| `pt-it` | 61 | Turim, 10 episódios | Turim |
-| `pt-en` | 152 | Londres, 1 episódio | Londres |
-| `hr-pt` | 114 | Rio, 1 episódio | Rio |
-| `es-pt` | 114 | não tem | Rio |
-| `it-pt` | 62 | Turim, 10 episódios | Rio (a história mostra Turim) |
-| `en-pt` | 114 | não tem | Rio |
+| `pt-hr` | 210 | Zagreb, 3 episódios | Zagreb |
+| `pt-es` | 211 | Buenos Aires, 3 episódios | Buenos Aires |
+| `pt-it` | 233 | Turim, 10 episódios | Turim |
+| `pt-en` | 231 | Londres, 3 episódios | Londres |
+| `hr-pt` | 193 | Rio, 3 episódios | Rio |
+| `es-pt` | 193 | não tem | Rio |
+| `it-pt` | 255 | Turim, 10 episódios | Rio (a história mostra Turim) |
+| `en-pt` | 193 | não tem | Rio |
 
-Cada curso tem 10 baralhos. Todas as fichas entram como não revisadas por nativo, e a interface avisa isso.
+Cada curso tem 18 baralhos: os 10 temáticos, "Básicos" logo depois dos cumprimentos e 7 de situações práticas no fim (transporte, compras, farmácia e médico, hospedagem, emergência, trabalho, números). Os de italiano têm também os 10 da temporada de Turim. Todas as fichas entram como não revisadas por nativo, e a interface avisa isso.
 
 ## Backend
 
