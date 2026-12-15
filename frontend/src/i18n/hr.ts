@@ -198,6 +198,12 @@ export const hr: Texts = {
       'goal-met': ['Cilj ispunjen', 'Dođi do dnevnog cilja.'],
     } as Record<BadgeId, [name: string, how: string]>,
   },
+  culture: {
+    title: 'Kako je tamo',
+    see: 'Savjeti o kulturi',
+    intro: (place: string) => `Običaji iz grada ${place} uz koje ćeš se osjećati kao kod kuće.`,
+    notReviewed: 'Još nije pregledao netko odande.',
+  },
   story: {
     mode: 'Priča',
     episode: (n) => `${n}. epizoda`,

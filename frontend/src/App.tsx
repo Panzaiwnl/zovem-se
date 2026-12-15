@@ -8,6 +8,7 @@ import { letterWasOpened } from './features/letter/opened'
 import { errorText } from './i18n'
 import { AuthPage } from './pages/AuthPage'
 import { EditCardPage, NewCardPage } from './pages/CardPage'
+import { CulturePage } from './pages/CulturePage'
 import { DeckPage } from './pages/DeckPage'
 import { EpisodePage } from './pages/EpisodePage'
 import { HomePage } from './pages/HomePage'
@@ -42,6 +43,7 @@ export function App() {
           <Route path="/estudar/:deck" element={<StudyPage />} />
           <Route path="/treinar/:deck" element={<PracticePage />} />
           <Route path="/progresso" element={<ProgressPage />} />
+          <Route path="/cultura" element={<CulturePage />} />
         </Route>
         {Gallery && <Route path="/personagens" element={<Suspense><Gallery /></Suspense>} />}
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -194,6 +194,12 @@ export const pt = {
       'goal-met': ['Meta cumprida', 'Chegue à meta do dia.'],
     } as Record<BadgeId, [name: string, how: string]>,
   },
+  culture: {
+    title: 'Como é lá',
+    see: 'Dicas de cultura',
+    intro: (place: string) => `Costumes de ${place} que ajudam a se sentir em casa.`,
+    notReviewed: 'Ainda não revisado por quem é de lá.',
+  },
   story: {
     mode: 'Modo História',
     episode: (n: number) => `Episódio ${n}`,
