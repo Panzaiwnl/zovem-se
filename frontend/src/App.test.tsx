@@ -769,3 +769,64 @@ describe('studying', () => {
     })
   })
 })
+
+describe('practice', () => {
+  let sent: { card_id: string; grade: number }[]
+
+  beforeEach(() => {
+    sent = []
+    routes['GET /api/me'] = () => json(200, me)
+    routes['POST /api/study/review'] = (init) => {
+      sent.push(...JSON.parse(String(init?.body)).reviews)
+      return json(200, { results: [] })
+    }
+  })
+
+  const deckOf = (fronts: string[]) => () =>
+    json(200, { id: 'd1', name: 'Transporte', official: true, target_language: 'hr', cards: fronts.map((f) => card(f)), hidden_count: 0 })
+
+  test('a round asks questions one after the other, and each first answer counts for its card', async () => {
+    // Two phrases: no matching, and both can have a gap.
+    routes['GET /api/decks/d1/cards'] = deckOf(['Koliko košta karta?', 'Jednu kartu, molim.'])
+    open('/treinar/d1')
+    const kinds = ['Monte a frase', 'Ouça e escreva', 'Complete a frase']
+    const first = await screen.findByRole('heading', { level: 1 })
+    expect(kinds).toContain(first.textContent)
+
+    // Whatever the question, skipping to a wrong answer counts as a miss.
+    for (let i = 0; i < 2; i++) {
+      const heading = screen.getByRole('heading', { level: 1 }).textContent
+      if (heading === 'Ouça e escreva') {
+        await userEvent.type(screen.getByLabelText('Escreva o que ouviu'), 'nešto')
+        await userEvent.click(screen.getByRole('button', { name: 'Conferir' }))
+      } else if (heading === 'Monte a frase') {
+        // The words still to place are the enabled ones outside the sentence being built.
+        const free = () => screen.getAllByRole('button').filter((b) => b.closest('p:not([aria-live])') && !(b as HTMLButtonElement).disabled)
+        while (free().length > 0) await userEvent.click(free()[0])
+        await userEvent.click(screen.getByRole('button', { name: 'Conferir' }))
+      } else {
+        await userEvent.click(screen.getAllByRole('listitem')[0].querySelector('button')!)
+      }
+      // The right phrase shows after any answer, with a way to hear it.
+      expect(await screen.findByRole('button', { name: /^Ouvir: / })).toBeInTheDocument()
+      await userEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    }
+    expect(await screen.findByRole('heading', { name: 'Treino concluído!' })).toBeInTheDocument()
+    await waitFor(() => expect(sent).toHaveLength(2))
+    expect(new Set(sent.map((r) => r.card_id))).toEqual(new Set(['Koliko košta karta?', 'Jednu kartu, molim.']))
+  })
+
+  test('a deck of letters has nothing to practise', async () => {
+    routes['GET /api/decks/d1/cards'] = () =>
+      json(200, {
+        id: 'd1',
+        name: 'Letras',
+        official: true,
+        target_language: 'hr',
+        cards: [card('Č č', { translation: 'Soa tch. Npr. čaj (chá)', speak_text: 'čaj' })],
+        hidden_count: 0,
+      })
+    open('/treinar/d1')
+    expect(await screen.findByText('Este baralho ainda não tem frases para treinar.')).toBeInTheDocument()
+  })
+})

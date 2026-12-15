@@ -47,6 +47,11 @@ export function DeckPage() {
                     {t.createCard}
                   </Link>
                 )}
+                {!isOwn && (
+                  <Link to={`/treinar/${id}`} className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
+                    {t.practice.start}
+                  </Link>
+                )}
                 <Link to={`/estudar/${id}`} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
                   {t.study}
                 </Link>
