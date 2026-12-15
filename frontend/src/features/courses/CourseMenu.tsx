@@ -5,7 +5,7 @@ import styles from './CourseMenu.module.css'
 import { CoursePicker } from './CoursePicker'
 import { useCourse } from './CourseProvider'
 
-/** The flag of the current course, which opens the list of all of them. */
+/** The flags of the language spoken and of the one learned, which open the list of all courses. */
 export function CourseMenu() {
   const id = useId()
   const navigate = useNavigate()
@@ -61,14 +61,22 @@ export function CourseMenu() {
         title={t.home.changeCourse}
         onClick={() => setOpen(!open)}
       >
-        {course && <Flag language={course.target_language} />}
+        {course && (
+          <span className={styles.flags}>
+            <Flag language={course.base_language} />
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path d="M5 12h14m-5-5 5 5-5 5" />
+            </svg>
+            <Flag language={course.target_language} />
+          </span>
+        )}
         <span className={styles.name}>{course?.name}</span>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
       <div id={`${id}-list`} className={styles.list} hidden={!open}>
-        {open && <CoursePicker />}
+        {open && <CoursePicker waitForCourse />}
       </div>
     </div>
   )

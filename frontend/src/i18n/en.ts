@@ -12,6 +12,7 @@ export const en: Texts = {
   headline: 'Speak like the locals.',
   iSpeak: 'I speak',
   iWantToLearn: 'I want to learn',
+  chooseCourse: 'Now choose what you want to learn.',
   cardCount: (n) => (n === 1 ? '1 card' : `${n} cards`),
 
   loginSubtitle: 'Your cards are where you left them.',

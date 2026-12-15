@@ -21,6 +21,7 @@ export const hr: Texts = {
   headline: 'Govori kao domaći.',
   iSpeak: 'Govorim',
   iWantToLearn: 'Želim naučiti',
+  chooseCourse: 'Sad odaberi što želiš naučiti.',
   cardCount: (n) => `${n} ${plural(n, 'kartica', 'kartice', 'kartica')}`,
 
   loginSubtitle: 'Tvoje kartice čekaju tamo gdje si stao ili stala.',
