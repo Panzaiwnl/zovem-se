@@ -1,3 +1,4 @@
+import type { BadgeId } from '../features/progress/progress'
 import { lower, type Texts } from './pt'
 
 /** Croatian has three plural forms: 1 kartica, 2 kartice, 5 kartica. */
@@ -167,6 +168,36 @@ export const hr: Texts = {
     score: (right: number, total: number) => `Iz prve si pogodio ${right} od ${total}.`,
     again: 'Vježbaj ponovno',
     tooFew: 'Ovaj špil još nema rečenica za vježbu.',
+  },
+  progress: {
+    title: 'Tvoj napredak',
+    level: (n: number) => `Razina ${n}`,
+    toNext: (n: number) => `Još ${n} XP do sljedeće razine`,
+    goal: 'Današnji cilj',
+    goalAnswers: (done: number, goal: number) => `${done} od ${goal} odgovora danas`,
+    goalMet: 'Današnji cilj je ispunjen!',
+    chooseGoal: 'Odgovora dnevno',
+    badges: 'Postignuća',
+    mistakes: 'Moje greške',
+    mistakesHelp: 'Ponovno vježbaj kartice koje si pogriješio u zadnjih 30 dana.',
+    noMistakes: 'Nijedne greške u zadnjih 30 dana. Bravo!',
+    totals: (days: number, known: number) => `${days} dana učenja · ${known} dobro zapamćenih kartica`,
+    see: 'Pogledaj napredak',
+    locked: (n: number) => `Završi epizodu ${n} da otključaš ovu.`,
+    lockedShort: 'Zaključano',
+    badge: {
+      'first-answer': ['Prvi korak', 'Odgovori na prvu karticu.'],
+      'streak-3': ['Tri dana zaredom', 'Uči tri dana zaredom.'],
+      'streak-7': ['Tjedan dana', 'Uči sedam dana zaredom.'],
+      'streak-30': ['Mjesec dana', 'Uči trideset dana zaredom.'],
+      'answers-100': ['Sto odgovora', 'Odgovori na 100 kartica.'],
+      'answers-500': ['Petsto', 'Odgovori na 500 kartica.'],
+      'answers-1000': ['Tisuću odgovora', 'Odgovori na 1000 kartica.'],
+      'known-10': ['Deset u glavi', 'Dobro zapamti 10 kartica.'],
+      'known-50': ['Pedeset u glavi', 'Dobro zapamti 50 kartica.'],
+      'first-episode': ['Prva epizoda', 'Završi jednu epizodu priče.'],
+      'goal-met': ['Cilj ispunjen', 'Dođi do dnevnog cilja.'],
+    } as Record<BadgeId, [name: string, how: string]>,
   },
   story: {
     mode: 'Priča',

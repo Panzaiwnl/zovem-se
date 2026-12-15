@@ -830,3 +830,40 @@ describe('practice', () => {
     expect(await screen.findByText('Este baralho ainda não tem frases para treinar.')).toBeInTheDocument()
   })
 })
+
+describe('progress', () => {
+  beforeEach(() => {
+    routes['GET /api/me'] = () => json(200, me)
+    routes['GET /api/study/stats'] = () =>
+      json(200, {
+        streak: 2,
+        studied_today: true,
+        answers_today: 12,
+        right_today: 10,
+        total_answers: 40,
+        total_right: 30,
+        known_cards: 3,
+        days_studied: 5,
+        best_streak: 4,
+      })
+  })
+
+  test('shows the level, the goal of the day and the badges, all from the answers', async () => {
+    open('/progresso')
+    // 30 right and 10 wrong answers: 320 points, level 3 with 20 of 300.
+    expect(await screen.findByRole('heading', { name: /Nível 3/ })).toBeInTheDocument()
+    expect(screen.getAllByText('Faltam 280 XP para o próximo nível').length).toBeGreaterThan(0)
+    expect(screen.getByText('12 de 20 respostas hoje')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('radio', { name: '10' }))
+    expect(screen.getByText('Meta de hoje cumprida!')).toBeInTheDocument()
+    expect(localStorage.getItem('zovemse.goal')).toBe('10')
+    const earned = screen.getAllByRole('listitem').filter((li) => li.dataset.earned === 'true')
+    expect(earned.map((li) => li.querySelector('strong')?.textContent)).toEqual(['Primeiro passo', 'Três dias seguidos', 'Meta cumprida'])
+  })
+
+  test('with no mistakes lately, there is nothing to practise again', async () => {
+    routes['GET /api/study/mistakes?course=pt-hr'] = () => json(200, { cards: [] })
+    open('/treinar/erros')
+    expect(await screen.findByText('Nenhum erro nos últimos 30 dias. Muito bem!')).toBeInTheDocument()
+  })
+})

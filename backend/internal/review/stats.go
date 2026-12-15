@@ -18,6 +18,13 @@ type Stats struct {
 	// AnswersToday includes the cards answered more than once.
 	AnswersToday int64
 	RightToday   int64
+	// Totals since the account was made, for experience points and badges.
+	TotalAnswers int64
+	TotalRight   int64
+	// KnownCards were answered right for long enough to wait three weeks.
+	KnownCards  int64
+	DaysStudied int
+	BestStreak  int
 }
 
 func (s *Service) Stats(ctx context.Context, user uuid.UUID, now time.Time) (Stats, error) {
@@ -34,12 +41,42 @@ func (s *Service) Stats(ctx context.Context, user uuid.UUID, now time.Time) (Sta
 	if err != nil {
 		return Stats{}, err
 	}
+	totals, err := s.q.StudyTotals(ctx, user)
+	if err != nil {
+		return Stats{}, err
+	}
 	return Stats{
 		Streak:       streak(days, dayOf(now).Time),
 		StudiedToday: today.Answers > 0,
 		AnswersToday: today.Answers,
 		RightToday:   today.RightAnswers,
+		TotalAnswers: totals.Answers,
+		TotalRight:   totals.RightAnswers,
+		KnownCards:   totals.KnownCards,
+		DaysStudied:  len(days),
+		BestStreak:   bestStreak(days),
 	}, nil
+}
+
+// bestStreak is the longest run of days in a row, at any time. Days come
+// latest first, and all of them are midnights in UTC.
+func bestStreak(days []time.Time) int {
+	best, run := 0, 0
+	for i, day := range days {
+		if i > 0 && day.Equal(days[i-1].AddDate(0, 0, -1)) {
+			run++
+		} else {
+			run = 1
+		}
+		best = max(best, run)
+	}
+	return best
+}
+
+// Mistakes are the cards of a course answered wrong in the last 30 days,
+// the most missed first, to practise them again.
+func (s *Service) Mistakes(ctx context.Context, user uuid.UUID, course string, now time.Time) ([]store.Card, error) {
+	return s.q.ListMistakes(ctx, store.ListMistakesParams{UserID: user, Since: now.AddDate(0, 0, -30), CourseCode: course})
 }
 
 // streak counts the days in a row that end today or yesterday. Days come

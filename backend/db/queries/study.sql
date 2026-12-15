@@ -113,3 +113,23 @@ ORDER BY day DESC;
 SELECT count(*) AS answers, count(*) FILTER (WHERE grade > 1) AS right_answers
 FROM review_log
 WHERE user_id = sqlc.arg(user_id) AND reviewed_at >= sqlc.arg(since) AND reviewed_at < sqlc.arg(until);
+
+-- name: StudyTotals :one
+-- Every answer ever, the right ones, and the cards known for three weeks or more.
+SELECT
+    (SELECT count(*) FROM review_log l WHERE l.user_id = $1) AS answers,
+    (SELECT count(*) FROM review_log l WHERE l.user_id = $1 AND l.grade >= 3) AS right_answers,
+    (SELECT count(*) FROM reviews_state s WHERE s.user_id = $1 AND s."interval" >= 21) AS known_cards;
+
+-- name: ListMistakes :many
+-- Cards of a course answered wrong since a moment, the most missed first.
+SELECT k.* FROM cards k
+JOIN decks d ON d.id = k.deck_id
+JOIN (
+    SELECT card_id, count(*) AS misses, max(reviewed_at) AS last_miss FROM review_log
+    WHERE user_id = sqlc.arg(user_id) AND grade = 1 AND reviewed_at >= sqlc.arg(since)
+    GROUP BY card_id
+) m ON m.card_id = k.id
+WHERE d.course_code = sqlc.arg(course_code) AND (d.owner_id IS NULL OR d.owner_id = sqlc.arg(user_id))
+ORDER BY m.misses DESC, m.last_miss DESC, k.id
+LIMIT 20;

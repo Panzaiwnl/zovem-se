@@ -1,3 +1,4 @@
+import type { BadgeId } from '../features/progress/progress'
 import { lower, type Texts } from './pt'
 
 /** Interface texts for people who speak Argentine Spanish, using "vos". */
@@ -159,6 +160,36 @@ export const es: Texts = {
     score: (right: number, total: number) => `Acertaste ${right} de ${total} a la primera.`,
     again: 'Practicar de nuevo',
     tooFew: 'Este mazo todavía no tiene frases para practicar.',
+  },
+  progress: {
+    title: 'Tu progreso',
+    level: (n: number) => `Nivel ${n}`,
+    toNext: (n: number) => `Te faltan ${n} XP para el próximo nivel`,
+    goal: 'Meta del día',
+    goalAnswers: (done: number, goal: number) => `${done} de ${goal} respuestas hoy`,
+    goalMet: '¡Meta de hoy cumplida!',
+    chooseGoal: 'Respuestas por día',
+    badges: 'Logros',
+    mistakes: 'Mis errores',
+    mistakesHelp: 'Practicá de nuevo las tarjetas que erraste en los últimos 30 días.',
+    noMistakes: 'Ningún error en los últimos 30 días. ¡Muy bien!',
+    totals: (days: number, known: number) => `${days} días de estudio · ${known} tarjetas bien guardadas`,
+    see: 'Ver progreso',
+    locked: (n: number) => `Terminá el episodio ${n} para abrir este.`,
+    lockedShort: 'Bloqueado',
+    badge: {
+      'first-answer': ['Primer paso', 'Respondé la primera tarjeta.'],
+      'streak-3': ['Tres días seguidos', 'Estudiá tres días seguidos.'],
+      'streak-7': ['Una semana', 'Estudiá siete días seguidos.'],
+      'streak-30': ['Un mes', 'Estudiá treinta días seguidos.'],
+      'answers-100': ['Cien respuestas', 'Respondé 100 tarjetas.'],
+      'answers-500': ['Quinientas', 'Respondé 500 tarjetas.'],
+      'answers-1000': ['Mil respuestas', 'Respondé 1000 tarjetas.'],
+      'known-10': ['Diez en la memoria', 'Guardá bien 10 tarjetas.'],
+      'known-50': ['Cincuenta en la memoria', 'Guardá bien 50 tarjetas.'],
+      'first-episode': ['Primer episodio', 'Terminá un episodio de la historia.'],
+      'goal-met': ['Meta cumplida', 'Llegá a la meta del día.'],
+    } as Record<BadgeId, [name: string, how: string]>,
   },
   story: {
     mode: 'Modo Historia',

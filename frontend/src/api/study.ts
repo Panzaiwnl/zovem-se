@@ -35,9 +35,20 @@ export interface StudyStats {
   studied_today: boolean
   answers_today: number
   right_today: number
+  /** Since the account was made. */
+  total_answers: number
+  total_right: number
+  /** Cards that wait three weeks or more to come back. */
+  known_cards: number
+  days_studied: number
+  best_streak: number
 }
 
 export const fetchStats = () => request<StudyStats>('GET', '/study/stats')
+
+/** Cards of a course answered wrong in the last 30 days, the most missed first. */
+export const fetchMistakes = (course: string) =>
+  request<{ cards: Card[] }>('GET', `/study/mistakes?course=${encodeURIComponent(course)}`)
 
 export const fetchQueue = (deck: string) =>
   request<StudyQueue>('GET', `/study/queue?deck=${encodeURIComponent(deck)}`)

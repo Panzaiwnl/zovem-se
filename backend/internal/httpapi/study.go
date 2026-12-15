@@ -183,5 +183,46 @@ func (s *server) studyStats(w http.ResponseWriter, r *http.Request) {
 		"studied_today": stats.StudiedToday,
 		"answers_today": stats.AnswersToday,
 		"right_today":   stats.RightToday,
+		"total_answers": stats.TotalAnswers,
+		"total_right":   stats.TotalRight,
+		"known_cards":   stats.KnownCards,
+		"days_studied":  stats.DaysStudied,
+		"best_streak":   stats.BestStreak,
 	})
+}
+
+// studyMistakes lists the cards of a course answered wrong lately, to practise
+// them again. It uses ?course=, or the course in the user's settings.
+func (s *server) studyMistakes(w http.ResponseWriter, r *http.Request) {
+	user := currentUser(r)
+	settings, err := s.q.GetSettings(r.Context(), user.ID)
+	if err != nil {
+		internalError(w, r, err)
+		return
+	}
+	course := settings.CourseCode
+	if wanted := r.URL.Query().Get("course"); wanted != "" && wanted != course {
+		ok, err := s.q.CourseExists(r.Context(), wanted)
+		if err != nil {
+			internalError(w, r, err)
+			return
+		}
+		if !ok {
+			writeUnknownCourse(w)
+			return
+		}
+		course = wanted
+	}
+	cards, err := s.review.Mistakes(r.Context(), user.ID, course, time.Now())
+	if err != nil {
+		internalError(w, r, err)
+		return
+	}
+	visible := make([]cardResponse, 0, len(cards))
+	for _, c := range cards {
+		if settings.ShowProfanity || c.ProfanityLevel < hiddenProfanity {
+			visible = append(visible, newCardResponse(c))
+		}
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"cards": visible})
 }

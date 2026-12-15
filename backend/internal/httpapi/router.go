@@ -102,6 +102,7 @@ func New(opt Options) http.Handler {
 			r.Delete("/cards/{id}", s.deleteCard)
 			r.Get("/study/queue", s.studyQueue)
 			r.Get("/study/stats", s.studyStats)
+			r.Get("/study/mistakes", s.studyMistakes)
 			r.Get("/study/preview/{cardID}", s.studyPreview)
 			r.Post("/study/review", s.submitReviews)
 			r.Post("/study/reset-today", s.resetToday)

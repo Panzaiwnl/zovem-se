@@ -1,3 +1,4 @@
+import type { BadgeId } from '../features/progress/progress'
 /** Only the first letter: names of countries keep theirs. */
 export const lower = (name: string) => name.charAt(0).toLowerCase() + name.slice(1)
 
@@ -163,6 +164,36 @@ export const pt = {
     score: (right: number, total: number) => `Você acertou ${right} de ${total} de primeira.`,
     again: 'Treinar de novo',
     tooFew: 'Este baralho ainda não tem frases para treinar.',
+  },
+  progress: {
+    title: 'Seu progresso',
+    level: (n: number) => `Nível ${n}`,
+    toNext: (n: number) => `Faltam ${n} XP para o próximo nível`,
+    goal: 'Meta do dia',
+    goalAnswers: (done: number, goal: number) => `${done} de ${goal} respostas hoje`,
+    goalMet: 'Meta de hoje cumprida!',
+    chooseGoal: 'Respostas por dia',
+    badges: 'Conquistas',
+    mistakes: 'Meus erros',
+    mistakesHelp: 'Treine de novo as fichas que você errou nos últimos 30 dias.',
+    noMistakes: 'Nenhum erro nos últimos 30 dias. Muito bem!',
+    totals: (days: number, known: number) => `${days} dias de estudo · ${known} fichas bem guardadas`,
+    see: 'Ver progresso',
+    locked: (n: number) => `Termine o episódio ${n} para abrir este.`,
+    lockedShort: 'Bloqueado',
+    badge: {
+      'first-answer': ['Primeiro passo', 'Responda a primeira ficha.'],
+      'streak-3': ['Três dias seguidos', 'Estude três dias seguidos.'],
+      'streak-7': ['Uma semana', 'Estude sete dias seguidos.'],
+      'streak-30': ['Um mês', 'Estude trinta dias seguidos.'],
+      'answers-100': ['Cem respostas', 'Responda 100 fichas.'],
+      'answers-500': ['Quinhentas', 'Responda 500 fichas.'],
+      'answers-1000': ['Mil respostas', 'Responda 1000 fichas.'],
+      'known-10': ['Dez na memória', 'Guarde bem 10 fichas.'],
+      'known-50': ['Cinquenta na memória', 'Guarde bem 50 fichas.'],
+      'first-episode': ['Primeiro episódio', 'Termine um episódio da história.'],
+      'goal-met': ['Meta cumprida', 'Chegue à meta do dia.'],
+    } as Record<BadgeId, [name: string, how: string]>,
   },
   story: {
     mode: 'Modo História',

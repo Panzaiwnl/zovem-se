@@ -10,6 +10,7 @@ import { useLead } from '../features/characters/useLead'
 import { useCourse } from '../features/courses/CourseProvider'
 import { Path } from '../features/path/Path'
 import { studyModes, useStudyMode } from '../features/study/mode'
+import { LevelSummary } from '../features/progress/Level'
 import { Streak } from '../features/study/Streak'
 import { SpeakButton } from '../features/voice/SpeakButton'
 import { useSpeaker, useVoiceSettings } from '../features/voice/useVoice'
@@ -88,6 +89,7 @@ export function HomePage() {
             {(total > 0 || Boolean(stats.data?.streak)) && (
               <section className={styles.soFar}>
                 <Streak stats={stats.data} />
+                <LevelSummary stats={stats.data} />
                 {total > 0 && (
                   <div className={styles.progress}>
                     <progress value={seen} max={total} aria-hidden="true" />

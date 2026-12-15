@@ -14,6 +14,7 @@ import { HomePage } from './pages/HomePage'
 import { LandingPage } from './pages/LandingPage'
 import { LetterPage } from './pages/LetterPage'
 import { PracticePage } from './pages/PracticePage'
+import { ProgressPage } from './pages/ProgressPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { StudyPage } from './pages/StudyPage'
 
@@ -40,6 +41,7 @@ export function App() {
           <Route path="/estudar" element={<StudyPage />} />
           <Route path="/estudar/:deck" element={<StudyPage />} />
           <Route path="/treinar/:deck" element={<PracticePage />} />
+          <Route path="/progresso" element={<ProgressPage />} />
         </Route>
         {Gallery && <Route path="/personagens" element={<Suspense><Gallery /></Suspense>} />}
         <Route path="*" element={<Navigate to="/" replace />} />
