@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "pair": [
+    "julian",
+    "facundo"
+  ],
+  "animations": [
+    {
+      "id": "greeting",
+      "descriptionPt": "Cumprimento",
+      "webp": "/characters/interactions/facundo/julian_facundo_greeting.webp",
+      "poster": "/characters/interactions/facundo/julian_facundo_greeting_poster.png",
+      "width": 370,
+      "height": 463,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 9,
+          "durationMs": 1080
+        }
+      }
+    },
+    {
+      "id": "high_five",
+      "descriptionPt": "Comemoração",
+      "webp": "/characters/interactions/facundo/julian_facundo_high_five.webp",
+      "poster": "/characters/interactions/facundo/julian_facundo_high_five_poster.png",
+      "width": 349,
+      "height": 449,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 9,
+          "durationMs": 990
+        }
+      }
+    }
+  ]
+}

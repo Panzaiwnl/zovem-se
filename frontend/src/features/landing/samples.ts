@@ -1,3 +1,4 @@
+import alright from '../../assets/voices/alright-mate.mp3'
 import che from '../../assets/voices/che-todo-bien.mp3'
 import ciao from '../../assets/voices/ciao.mp3'
 import beleza from '../../assets/voices/e-ai-beleza.mp3'
@@ -16,6 +17,7 @@ export const voices: Record<string, string> = {
   'Ciao! Ti serve una mano?': ciao,
   'Fala, mermão!': fala,
   'E aí, beleza?': beleza,
+  'Alright, mate?': alright,
 }
 
 /** Everyone who talks in the app, each in their own city. */
@@ -23,6 +25,8 @@ export const people: { id: CharacterId; city: City; phrase: string; lang: string
   { id: 'kat', city: 'zagreb', phrase: 'Kak si, brate?', lang: 'hr' },
   { id: 'julian', city: 'rio', phrase: 'Fala, mermão!', lang: 'pt-BR' },
   { id: 'maggie', city: 'torino', phrase: 'Ciao! Ti serve una mano?', lang: 'it' },
+  { id: 'facundo', city: 'buenos-aires', phrase: 'Che, ¿todo bien?', lang: 'es-AR' },
+  { id: 'archie', city: 'london', phrase: 'Alright, mate?', lang: 'en-GB' },
 ]
 
 let audio: HTMLAudioElement | undefined

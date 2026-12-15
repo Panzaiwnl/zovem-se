@@ -14,7 +14,7 @@ interface Props {
   translationLang?: string
 }
 
-/** What a character says, to place above the two: Julian on the left, Kat or Maggie on the right. */
+/** What a character says, to place above the two: Julian on the left, Kat, Maggie or Facundo on the right. */
 export function DialogueBubble({ speaker, text, lang, translation, translationLabel, translationLang }: Props) {
   return (
     <figure className={styles.bubble} data-speaker={speaker}>

@@ -1,10 +1,11 @@
-export type City = 'zagreb' | 'rio' | 'buenos-aires' | 'torino'
+export type City = 'zagreb' | 'rio' | 'buenos-aires' | 'torino' | 'london'
 
 /** Where the language of a course is spoken the way we teach it. */
 export function cityOf(language: string | undefined): City {
   if (language?.startsWith('pt')) return 'rio'
   if (language?.startsWith('es')) return 'buenos-aires'
   if (language?.startsWith('it')) return 'torino'
+  if (language?.startsWith('en')) return 'london'
   return 'zagreb'
 }
 
@@ -34,5 +35,11 @@ export const cityPhotos = [
     author: 'Abbrey82',
     license: 'CC BY-SA 4.0',
     source: 'https://commons.wikimedia.org/wiki/File:Mole_Antonelliana_di_sera.jpg',
+  },
+  {
+    place: 'London',
+    author: 'Diliff',
+    license: 'CC BY-SA 2.5',
+    source: 'https://commons.wikimedia.org/wiki/File:Palace_of_Westminster,_London_-_Feb_2007.jpg',
   },
 ]

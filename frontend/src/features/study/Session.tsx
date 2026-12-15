@@ -14,6 +14,7 @@ import { useSpeaker, useSpeaking, useVoiceSettings } from '../voice/useVoice'
 import { VoiceNote } from '../voice/VoiceNote'
 import styles from './Session.module.css'
 import { answerFirst, applyResults, readableDelay, type SessionCard } from './cards'
+import { soundOf } from './sound'
 import { studyCue, studyNext } from './companions'
 import type { StudyMode } from './mode'
 import { useAnswers } from './useAnswers'
@@ -39,6 +40,8 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
   const deck = decks?.find((d) => d.id === card?.deck_id)
   // What a letter sounds like cannot be asked the other way around.
   const mode = deck?.situation === 'alfabeto' ? 'read' : chosenMode
+  // The voice of a letter says an example word, which belongs to the answer.
+  const isSound = card ? soundOf(card) !== null : false
   const region = useRef<HTMLDivElement>(null)
   // Counts the cards shown, because the same one may come twice in a row.
   const [turn, setTurn] = useState(0)
@@ -73,14 +76,14 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
 
   const listen = (rate = voice.rate) => {
     // Hearing the phrase would give away the answer.
-    if (card && (mode !== 'speak' || revealed)) void speaker.read(card, rate)
+    if (card && ((mode !== 'speak' && !isSound) || revealed)) void speaker.read(card, rate)
   }
 
   // Runs once for each card shown, with the settings of that moment.
   const onShow = useRef(() => {})
   onShow.current = async () => {
     if (!card) return
-    if (mode === 'speak' || (mode === 'read' && !voice.auto)) return
+    if (mode === 'speak' || isSound || (mode === 'read' && !voice.auto)) return
     const outcome = await speaker.read(card, voice.rate)
     if (outcome?.by === 'server' && cards[1]) prepare(cards[1], lang, voice.rate, lead)
   }
@@ -91,7 +94,7 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
 
   function reveal() {
     setRevealed(true)
-    if (card && mode === 'speak' && voice.auto) void speaker.read(card, voice.rate)
+    if (card && (mode === 'speak' || isSound) && voice.auto) void speaker.read(card, voice.rate)
     region.current?.focus()
   }
 

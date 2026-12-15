@@ -125,6 +125,9 @@ export const pt = {
 
   translation: 'Tradução',
   onTheStreet: 'Na rua',
+  soundPrompt: 'Como soa?',
+  soundsLike: 'Soa como',
+  example: 'Exemplo',
   registers: { rua: 'Gíria, entre amigos', neutro: 'Serve com qualquer pessoa', formal: 'Formal' },
   moreCommonIn: (place: string) => `Mais comum em ${place}`,
   regions: {
@@ -133,6 +136,7 @@ export const pt = {
     eslavonia: 'Osijek e na Eslavônia',
     'buenos-aires': 'Buenos Aires',
     rio: 'Rio de Janeiro',
+    londres: 'Londres',
   } as Record<string, string>,
   profanity: ['', 'Informal', 'Palavrão', 'Ofensivo'],
 
@@ -176,9 +180,11 @@ export const pt = {
     modes: 'jeitos de estudar: ler, ouvir e falar',
     people: 'Quem vai falar com você',
     about: {
-      julian: 'Brasileiro, do Rio. Ensina português e espanhol argentino.',
+      julian: 'Brasileiro, do Rio. Ensina português.',
       kat: 'Croata, de Zagreb. Ensina croata.',
       maggie: 'Italiana, de Turim. Ensina italiano.',
+      facundo: 'Argentino, de Buenos Aires, louco por futebol e torcedor do Boca. Ensina espanhol argentino.',
+      archie: 'Inglês, de Londres. Muito educado e elegante. Ensina inglês britânico.',
     },
     how: 'Como você aprende',
     street: 'A frase que se usa de verdade',

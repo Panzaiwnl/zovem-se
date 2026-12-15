@@ -115,7 +115,8 @@ test('visitors choose what to learn and sign up for that course', async () => {
 
   await fillAndSubmit('Criar conta')
   expect(await screen.findByText('Gírias porteñas')).toBeInTheDocument()
-  expect(document.querySelector('main img[src*="/characters/"]')).toHaveAttribute('src', expect.stringContaining('julian'))
+  // Facundo teaches Argentine Spanish.
+  expect(document.querySelector('main img[src*="/characters/"]')).toHaveAttribute('src', expect.stringContaining('facundo'))
   expect(sentTo('/api/auth/signup')).toEqual({ email: 'ana@exemplo.com', password: 'senha-segura', course: 'pt-es' })
   expect(document.documentElement.dataset.theme).toBe('dark')
 
@@ -673,6 +674,26 @@ describe('studying', () => {
       await userEvent.keyboard(' 3')
       expect(screen.getByText('translation of Hvala')).toBeInTheDocument()
       expect(screen.queryByText('Hvala')).not.toBeInTheDocument()
+    })
+
+    test('a letter keeps its example word, and its sound, for the answer', async () => {
+      const letter = { ...studyCard('R inicial'), pronunciation: 'h', translation: 'Soa como "h". Ex.: Rio', speak_text: 'Rio' }
+      queue.cards = [letter, studyCard('Hvala')]
+      routes['GET /api/tts?card=R inicial&rate=1&voice=kat'] = () => fail(503, 'tts_not_recorded', 'x')
+      open('/estudar')
+      expect(await screen.findByText('R inicial')).toBeInTheDocument()
+      expect(screen.getByText('Como soa?')).toBeInTheDocument()
+      // No button next to the letter: it would say "Rio", as if that were the R.
+      expect(screen.queryByRole('button', { name: /^Ouvir/ })).not.toBeInTheDocument()
+      await userEvent.keyboard('o')
+      expect(spoken).toEqual([])
+
+      await userEvent.keyboard(' ')
+      await waitFor(() => expect(spoken).toEqual([{ text: 'Rio', rate: 1 }]))
+      expect(screen.getByText('Soa como')).toBeInTheDocument()
+      expect(screen.getByText('Exemplo')).toBeInTheDocument()
+      expect(screen.getByText('R', { selector: 'mark' })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Ouvir: Rio' })).toBeInTheDocument()
     })
 
     test('listening shows the phrase when there is no voice', async () => {

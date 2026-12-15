@@ -1,0 +1,59 @@
+/* The example sits in its own box, so the word is never read as the letter. */
+.example {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin: 1.25rem 0;
+  padding: 0.875rem 1rem;
+  border: 2px dashed var(--border-strong);
+  border-radius: 14px;
+}
+
+.example p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.625rem;
+  min-width: 0;
+}
+
+.label {
+  flex-basis: 100%;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.word {
+  font: 700 1.5rem / 1.2 var(--font-title);
+}
+
+.word mark {
+  padding: 0 0.05em;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--city) 22%, transparent);
+  color: inherit;
+  text-decoration: underline 3px var(--city);
+  text-underline-offset: 4px;
+}
+
+.meaning {
+  color: var(--ink-soft);
+}
+
+.meaning::before {
+  content: '= ';
+}
+
+.soundsLike {
+  margin-top: 0.5rem;
+  font-size: 1.125rem;
+}
+
+.soundsLike .label {
+  font-size: 1rem;
+}
+
+.soundsLike strong {
+  color: var(--link);
+  font-size: 1.375rem;
+}

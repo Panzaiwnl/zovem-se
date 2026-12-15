@@ -326,9 +326,13 @@
     padding-block: 4.5rem;
   }
 
-  .people,
   .how {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Four people: two by two, or all in a row when there is room. */
+  .people {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   }
 
   .scenes {

@@ -2,13 +2,15 @@ import { describe, expect, test } from 'vitest'
 import hrPt from '../../../../backend/db/content/hr-pt.txt?raw'
 import itPt from '../../../../backend/db/content/it-pt.txt?raw'
 import ptHr from '../../../../backend/db/content/pt-hr.txt?raw'
+import ptEn from '../../../../backend/db/content/pt-en.txt?raw'
+import ptEs from '../../../../backend/db/content/pt-es.txt?raw'
 import ptIt from '../../../../backend/db/content/pt-it.txt?raw'
 import { julianAndKat, julianAndMaggie } from '../characters/interactions'
 import { cueOf, gradeOf, isSolved, nextEpisode, positionOf, progressKey, seasonOf, seasons, stepsFor, whoSays } from './story'
 import type { Choice, Localized } from './types'
 
 /** The decks of each course with a story, as the server imports them. */
-const contents: Record<string, string> = { 'pt-hr': ptHr, 'hr-pt': hrPt, 'pt-it': ptIt, 'it-pt': itPt }
+const contents: Record<string, string> = { 'pt-hr': ptHr, 'hr-pt': hrPt, 'pt-it': ptIt, 'it-pt': itPt, 'pt-es': ptEs, 'pt-en': ptEn }
 
 function frontsOf(content: string, situation: string) {
   const deck = content.split(/^# /m).find((part) => part.split('\n')[0].split('|')[1]?.trim() === situation) ?? ''
