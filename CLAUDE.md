@@ -82,6 +82,9 @@ A voz das gravações (Supertonic) junta vogais separadas por acento: "caô" sai
 - **Fichas de letras** (baralho `alfabeto`): a voz diz a palavra de exemplo, não a letra. Por isso `features/study/sound.ts` separa o exemplo ("Ex.:", "Ej.:", "Npr.", "e.g.") da explicação, e o exemplo aparece numa caixa própria, com a letra marcada e o botão de ouvir. Ao lado da letra não há som. Ficha nova de letra precisa de exemplo com a letra (`sound.test.ts` confere).
 - **Estudo**: três modos (ler, ouvir, falar). `useAnswers` envia em segundo plano e mantém em memória o que falhou, até a próxima tentativa.
 - **Som no iPhone**: só toca depois do primeiro toque (`unlockSoundOnFirstTouch`).
+- **Treino** (`/treinar/:deck`, `features/practice`): rodada de até 8 perguntas misturando ouvir e escrever, montar a frase, completar a lacuna, ligar pares e falar (só onde o navegador reconhece voz). A primeira resposta de cada pergunta vale nota para a ficha. `/treinar/erros` usa as fichas erradas nos últimos 30 dias (`/api/study/mistakes`).
+- **Progresso** (`/progresso`, `features/progress`): XP (10 por acerto, 2 por erro), nível e conquistas saem dos totais de `/api/study/stats`; a meta diária fica no aparelho. Um episódio só abre no caminho depois do anterior.
+- **Cultura** (`/cultura`, `features/culture/tips.ts`): 6 dicas por curso, na língua de quem estuda.
 
 ### Personagens
 

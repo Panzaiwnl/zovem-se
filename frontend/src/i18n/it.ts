@@ -191,6 +191,12 @@ export const it: Texts = {
       'goal-met': ['Obiettivo raggiunto', 'Raggiungi l’obiettivo del giorno.'],
     } as Record<BadgeId, [name: string, how: string]>,
   },
+  culture: {
+    title: 'Com’è lì',
+    see: 'Consigli di cultura',
+    intro: (place: string) => `Usanze di ${place} per sentirti a casa.`,
+    notReviewed: 'Non ancora rivisto da qualcuno del posto.',
+  },
   story: {
     mode: 'Modalità Storia',
     episode: (n: number) => `Episodio ${n}`,

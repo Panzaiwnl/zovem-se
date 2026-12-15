@@ -190,6 +190,12 @@ export const en: Texts = {
       'goal-met': ['Goal reached', 'Reach the goal of the day.'],
     } as Record<BadgeId, [name: string, how: string]>,
   },
+  culture: {
+    title: 'What it’s like',
+    see: 'Culture tips',
+    intro: (place: string) => `Customs of ${place} to help you feel at home.`,
+    notReviewed: 'Not yet reviewed by someone from there.',
+  },
   story: {
     mode: 'Story mode',
     episode: (n) => `Episode ${n}`,

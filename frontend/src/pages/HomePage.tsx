@@ -8,6 +8,7 @@ import { Solo } from '../features/characters/Character'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
 import { useLead } from '../features/characters/useLead'
 import { useCourse } from '../features/courses/CourseProvider'
+import { tipsOf } from '../features/culture/tips'
 import { Path } from '../features/path/Path'
 import { studyModes, useStudyMode } from '../features/study/mode'
 import { LevelSummary } from '../features/progress/Level'
@@ -119,6 +120,16 @@ export function HomePage() {
                 ))}
               </div>
             </section>
+
+            {tipsOf(code).length > 0 && course && (
+              <section>
+                <h2>{t.culture.title}</h2>
+                <p className={styles.help}>{t.culture.intro(course.place)}</p>
+                <Link to="/cultura" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
+                  {t.culture.see}
+                </Link>
+              </section>
+            )}
 
             <section>
               {own.map((deck) => (
