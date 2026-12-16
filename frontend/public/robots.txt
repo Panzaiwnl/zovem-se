@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+# Screens that only work after signing in.
+Disallow: /api/
+Disallow: /baralhos/
+Disallow: /fichas/
+Disallow: /estudar
+Disallow: /treinar/
+Disallow: /historia/
+Disallow: /progresso
+Disallow: /cultura
+Disallow: /configuracoes
+Disallow: /za-tebe
+
+Sitemap: https://zovem-se.vercel.app/sitemap.xml
