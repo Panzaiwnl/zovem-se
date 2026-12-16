@@ -1,6 +1,7 @@
 .picker {
   display: grid;
   gap: 1.25rem;
+  container-type: inline-size;
 }
 
 .picker fieldset {
@@ -35,7 +36,7 @@
 
 .courses {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  grid-template-columns: 1fr;
   gap: 0.75rem;
 }
 
@@ -82,6 +83,37 @@
 .detail {
   color: var(--ink-soft);
   font-size: 0.9375rem;
+}
+
+/*
+ * With room, as on the first page, every language fits on one row: the flag
+ * goes above the name and all the cards keep the same height. Narrow, as in
+ * the menu or on a phone, each language is a row with the flag beside it.
+ */
+@container (min-width: 36rem) {
+  .courses {
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  }
+
+  .courses label {
+    align-content: start;
+    padding: 0.875rem 1rem 1rem;
+  }
+
+  .courses .flag {
+    position: static;
+    display: flex;
+    width: auto;
+    margin-bottom: 0.5rem;
+  }
+
+  .courses .name {
+    font-size: 1.0625rem;
+  }
+
+  .courses .detail {
+    font-size: 0.875rem;
+  }
 }
 
 /* Always in the page, so screen readers announce it, but takes no room. */
