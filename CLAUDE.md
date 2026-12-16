@@ -40,8 +40,8 @@ O código do curso é `base-alvo`: `pt-hr` ensina croata a quem fala português.
 
 | Curso | Fichas | História | Cidade do visual |
 | --- | --- | --- | --- |
-| `pt-hr` | 210 | Zagreb, 3 episódios | Zagreb |
-| `pt-es` | 211 | Buenos Aires, 3 episódios | Buenos Aires |
+| `pt-hr` | 210 | Zagreb, 18 episódios (um por baralho) | Zagreb |
+| `pt-es` | 211 | Buenos Aires, 18 episódios (um por baralho) | Buenos Aires |
 | `pt-it` | 233 | Turim, 10 episódios | Turim |
 | `pt-en` | 231 | Londres, 3 episódios | Londres |
 | `pt-ja` | 177 | Tóquio, 7 episódios | Kyoto |

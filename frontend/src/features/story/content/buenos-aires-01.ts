@@ -1,11 +1,15 @@
 import stadium from '../../../assets/scenes/la-boca-estadio.webp'
 import walk from '../../../assets/scenes/la-boca-passeio.webp'
 import type { Episode } from '../types'
+import { ask, note, say, tell } from './buenos-aires-steps'
+
+/** Only for who chose to see swearing. */
+const strong = { profanity: true }
 
 /** A draft: a native speaker still has to review the Spanish. */
 export const onTheWayToTheMatch: Episode = {
   id: 'buenos-aires-01',
-  number: 1,
+  number: 8,
   title: { 'pt-BR': 'A caminho da Bombonera' },
   place: 'La Boca',
   // The faces are near the top of these tall drawings.
@@ -13,34 +17,34 @@ export const onTheWayToTheMatch: Episode = {
   ending: { image: stadium, from: 12 },
   situation: 'futebol',
   vocabulary: {
-    'pt-es': ['¿De qué cuadro sos?', 'Soy hincha de Boca', 'La hinchada', '¡Aguante!'],
+    'pt-es': ['¿De qué cuadro sos?', 'Soy hincha de Boca', 'La hinchada', '¡Aguante!', 'El potrero', 'Un caño', '¡Qué golazo!', '¡Vamos, carajo!', 'Pecho frío', 'La Scaloneta', '¿Cómo salió el partido?', 'Un picado'],
   },
   steps: [
     {
       type: 'narration',
       id: 'arrival',
       text: {
-        'pt-BR': 'Julian chegou a Buenos Aires com um ingresso para ver o Boca jogar em casa. Ele sabe que o estádio fica em La Boca, mas não sabe bem o caminho.',
+        'pt-BR': 'Chegou o dia prometido: o Facundo conseguiu ingressos para o Boca em casa. Julian vai encontrá-lo em La Boca, mas se confunde de novo nas ruas coloridas.',
       },
     },
     {
       type: 'narration',
       id: 'sees-facundo',
       text: {
-        'pt-BR': 'No meio das casas coloridas, passa um cara de cachecol azul e amarelo, cantando alto. Só pode estar indo para o jogo.',
+        'pt-BR': 'Até que ouve alguém cantando alto. É o Facundo, de cachecol azul e amarelo, vindo na direção dele.',
       },
     },
     {
       type: 'line',
       id: 'where',
       speaker: 'julian',
-      text: { 'es-AR': '¡Hola! Disculpá, ¿la cancha de Boca queda por acá?', 'pt-BR': 'Oi! Desculpa, o estádio do Boca fica por aqui?' },
+      text: { 'es-AR': '¡Facu! ¿La cancha de Boca queda por acá?', 'pt-BR': 'Facu! O estádio do Boca fica por aqui?' },
     },
     {
       type: 'line',
       id: 'come',
       speaker: 'facundo',
-      text: { 'es-AR': '¡Sí, che! Voy para allá. ¿De qué cuadro sos?', 'pt-BR': 'Fica, sim! Tô indo pra lá. Tu torce pra quem?' },
+      text: { 'es-AR': '¡Sí, che! Vamos juntos. A ver… ¿de qué cuadro sos?', 'pt-BR': 'Fica, sim! Vamos juntos. Quero ver… tu torce pra quem?' },
     },
     {
       type: 'choice',
@@ -87,8 +91,8 @@ export const onTheWayToTheMatch: Episode = {
       id: 'facundo',
       speaker: 'facundo',
       text: {
-        'es-AR': '¡Eso! Me llamo Facundo. Vení conmigo, que la hinchada ya está cantando.',
-        'pt-BR': 'Isso aí! Me chamo Facundo. Vem comigo, que a torcida já tá cantando.',
+        'es-AR': '¡Eso! Ya sos uno de los nuestros. Vení, que la hinchada ya está cantando.',
+        'pt-BR': 'Isso aí! Agora você é um dos nossos. Vem, que a torcida já tá cantando.',
       },
     },
     {
@@ -144,5 +148,45 @@ export const onTheWayToTheMatch: Episode = {
       speaker: 'facundo',
       text: { 'es-AR': 'Esta es la Bombonera, hermano. Acá el fútbol se vive.', 'pt-BR': 'Essa é a Bombonera, irmão. Aqui o futebol se vive.' },
     },
+    say('potrero', 'facundo', 'Yo aprendí a jugar en el potrero, a dos cuadras de acá.', 'Eu aprendi a jogar no campinho de terra, a duas quadras daqui.'),
+    note('potrero-note', '“El potrero” é o campinho de terra do bairro. Para os argentinos, é ali que nascem os craques, como nasceu Maradona.'),
+    tell('kickoff', 'O jogo começa. Aos vinte minutos, o camisa 10 do Boca passa a bola entre as pernas do zagueiro.'),
+    say('cano', 'facundo', '¡Uh, le hizo un caño!', 'Uh, deu uma caneta nele!'),
+    note('cano-note', '“Un caño” é a bola entre as pernas do adversário: a nossa “caneta”.'),
+    tell('goal', 'Logo depois, um chute de fora da área no ângulo. A Bombonera inteira pula.'),
+    ask('golazo', {
+      speaker: 'facundo',
+      said: ['¡Gooool!', 'Gooool!'],
+      prompt: 'Como o Julian comemora um gol bonito desses?',
+      answerIn: 'target',
+      options: [
+        ['¡Qué golazo!', 'Que golaço!'],
+        ['¡Qué caño!', 'Que caneta!', '“Caño” é a bola entre as pernas. Para um gol bonito, “¡qué golazo!”.'],
+        ['¡Salud!', 'Saúde!', 'Isso é brinde, não comemoração de gol.'],
+      ],
+      cards: ['¡Qué golazo!'],
+    }),
+    say('carajo', 'facundo', '¡Vamos, carajo!', 'Vamos, caralho!', strong),
+    note('carajo-note', '“Carajo” é palavrão. No estádio todo mundo grita, mas fora dele, cuidado com quem está perto.', strong),
+    say('pecho', 'facundo', 'El nueve de ellos es un pecho frío. No corre nada.', 'O centroavante deles é um pipoqueiro. Não corre nada.'),
+    note('pecho-note', '“Pecho frío” é o jogador sem raça, que some no jogo grande. É das piores coisas que um torcedor argentino pode dizer.'),
+    say('scaloneta', 'julian', '¿Y la Scaloneta? ¿La seguís?', 'E a Scaloneta? Você acompanha?'),
+    say('campeones', 'facundo', '¡Obvio! Campeones del mundo, hermano.', 'Óbvio! Campeões do mundo, irmão.'),
+    note('scaloneta-note', '“La Scaloneta” é a seleção argentina do técnico Lionel Scaloni, campeã do mundo em 2022. O apelido vem de “scalo” mais “camioneta”.'),
+    tell('end', 'Fim de jogo: 2 a 0 para o Boca. O pai do Facundo liga, ansioso, porque não conseguiu ver.'),
+    ask('result', {
+      speaker: 'facundo',
+      said: ['¿Cómo salió el partido?', 'Como terminou o jogo?'],
+      prompt: 'O que o pai do Facundo quer saber?',
+      answerIn: 'base',
+      options: [
+        ['¿Dónde está la cancha?', 'Onde fica o estádio.', 'Isso seria “¿dónde está la cancha?”. Ele quer o resultado.'],
+        ['¿Cómo salió el partido?', 'Como terminou o jogo.'],
+        ['¿Cuánto sale la entrada?', 'Quanto custa o ingresso.', '“Salir” aqui não é custar: “¿cómo salió?” é “como terminou?”.'],
+      ],
+      cards: ['¿Cómo salió el partido?'],
+    }),
+    say('picado', 'facundo', 'Dos a cero, viejo. Y mañana, un picado con los pibes. ¿Venís, Brasil?', 'Dois a zero, pai. E amanhã, uma pelada com os caras. Vem, Brasil?'),
+    note('picado-note', '“Un picado” é a pelada: o jogo informal entre amigos, na rua, na praça ou no potrero.'),
   ],
 }

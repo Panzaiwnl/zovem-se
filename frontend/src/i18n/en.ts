@@ -237,7 +237,8 @@ export const en: Texts = {
 
   landing: {
     learn: (name) => `Learn ${name} the way it's spoken there.`,
-    intro: 'Everyday phrases to read, hear and say, a little each day.',
+    intro: 'The phrases you hear in cafés, on the street and on the bus, with audio. Study a little each day by reading, listening and speaking.',
+    join: 'Learn your first phrase',
     cards: 'cards to start with',
     episodes: (n) => (n === 1 ? 'story episode' : 'story episodes'),
     modes: 'ways to study: read, listen and speak',

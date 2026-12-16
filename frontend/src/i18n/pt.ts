@@ -245,7 +245,8 @@ export const pt = {
   /** The page for visitors. */
   landing: {
     learn: (name: string) => `Aprenda ${lower(name)} como se fala lá.`,
-    intro: 'Frases do dia a dia para ler, ouvir e falar, um pouco por dia.',
+    intro: 'As frases que se ouvem no café, na rua e no ônibus, com áudio. Você estuda um pouco por dia e usa o que aprendeu numa história que se passa na cidade.',
+    join: 'Aprender a primeira frase',
     cards: 'fichas para começar',
     episodes: (n: number): string => (n === 1 ? 'episódio de história' : 'episódios de história'),
     modes: 'jeitos de estudar: ler, ouvir e falar',

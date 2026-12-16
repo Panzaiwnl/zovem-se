@@ -1,0 +1,135 @@
+import type { Episode } from '../types'
+import { ask, note, say, tell } from './buenos-aires-steps'
+
+/** A draft: a native speaker still has to review the Spanish. */
+export const flirting: Episode = {
+  id: 'buenos-aires-paquera',
+  number: 10,
+  title: { 'pt-BR': 'O ensaio do Facundo' },
+  place: 'Palermo',
+  situation: 'paquera',
+  vocabulary: {
+    'pt-es': [
+      'Me gustás',
+      '¿Estás en pareja?',
+      '¿Tenés novio?',
+      '¿Me pasás tu número?',
+      '¿Te invito algo?',
+      'Sos re linda',
+      'Chamuyero',
+      'Chapar',
+      'Transar',
+      'Te quiero',
+      'No, gracias, estoy bien',
+    ],
+  },
+  steps: [
+    tell(
+      'lucia',
+      'Na balada, o Facundo conheceu a Lucía, amiga do Nico. Desde então, não fala de outra coisa. Hoje ela vai ao mesmo bar que eles.',
+    ),
+    say('nervous', 'facundo', 'Estoy nervioso, boludo. ¿Qué le digo?', 'Tô nervoso, mano. O que eu falo pra ela?'),
+    say('practice', 'julian', 'Practicamos. Yo soy Lucía.', 'Vamos ensaiar. Eu sou a Lucía.'),
+    note('practice-note', 'É só um ensaio entre amigos: o Julian faz o papel da Lucía, e o Facundo treina o que dizer.'),
+    say('linda', 'facundo', 'Hola… sos re linda.', 'Oi… você é muito bonita.'),
+    say('chamuyero', 'julian', 'Uy, ¡qué chamuyero!', 'Ui, que galanteador!'),
+    note(
+      'chamuyero-note',
+      '“Chamuyero” é quem tem muita conversa, o galanteador. Se a Lucía disser isso rindo, é bom sinal. Se revirar os olhos, nem tanto.',
+    ),
+    ask('what-chamuyero', {
+      speaker: 'julian',
+      said: ['¡Qué chamuyero!', 'Que galanteador!'],
+      prompt: 'O que a “Lucía” achou do elogio?',
+      answerIn: 'base',
+      options: [
+        ['Que es tímido.', 'Que ele é tímido.', 'Tímido seria “tímido”. “Chamuyero” é o contrário: cheio de conversa.'],
+        ['Que es un chamuyero.', 'Que ele é cheio de conversa.'],
+        ['Que es aburrido.', 'Que ele é chato.', 'Chato seria “aburrido”. “Chamuyero” é galanteador.'],
+      ],
+      cards: ['Chamuyero'],
+    }),
+    ask('invite', {
+      speaker: 'julian',
+      said: ['¿Y ahora?', 'E agora?'],
+      prompt: 'Facundo quer oferecer uma bebida. O que ele diz?',
+      answerIn: 'target',
+      options: [
+        ['¿Te invito algo?', 'Posso te pagar uma bebida?'],
+        ['¿Tenés novio?', 'Você tem namorado?', 'Calma! Primeiro a bebida.'],
+        ['Invito yo.', 'Eu pago.', '“Invito yo” é para dividir a conta. Para oferecer a alguém, “¿te invito algo?”.'],
+      ],
+      cards: ['¿Te invito algo?'],
+    }),
+    say('novio', 'facundo', 'Y después… ¿tenés novio? ¿Estás en pareja?', 'E depois… tem namorado? Tá namorando?'),
+    note(
+      'pareja-note',
+      '“¿Estás en pareja?” é mais neutro que “¿tenés novio?”: serve para qualquer tipo de relação. E ninguém pergunta isso no primeiro minuto.',
+    ),
+    ask('too-soon', {
+      speaker: 'facundo',
+      said: ['¿Estás en pareja?', 'Tá namorando?'],
+      prompt: 'O que o Facundo perguntou?',
+      answerIn: 'base',
+      options: [
+        ['¿Estás en pareja?', 'Se ela está num relacionamento.'],
+        ['¿Estás cansada?', 'Se ela está cansada.', 'Cansada seria “cansada”. “En pareja” é ter um par.'],
+        ['¿Estás con amigas?', 'Se ela está com amigas.', 'Isso seria “con amigas”. “En pareja” é namorar.'],
+      ],
+      cards: ['¿Estás en pareja?'],
+    }),
+    say('number', 'facundo', 'Y al final: ¿me pasás tu número?', 'E no fim: me passa seu número?'),
+    say('gustas', 'julian', 'Y si todo sale bien, le decís “me gustás”.', 'E se der tudo certo, você diz “gosto de você”.'),
+    ask('what-gustas', {
+      speaker: 'julian',
+      said: ['Me gustás.', 'Gosto de você.'],
+      prompt: 'O que quer dizer “me gustás”?',
+      answerIn: 'base',
+      options: [
+        ['Me gustás.', 'Gosto de você.'],
+        ['Me gusta.', 'Gosto disso.', '“Me gusta” fala de uma coisa. “Me gustás”, com acento, é para a pessoa: “vos”.'],
+        ['Te quiero.', 'Te amo.', '“Te quiero” é carinho forte. “Me gustás” é o primeiro passo.'],
+      ],
+      cards: ['Me gustás'],
+    }),
+    tell('bar', 'No bar, Lucía chega com o Nico. O Facundo respira fundo e vai até ela. Julian fica de longe, torcendo como no estádio.'),
+    tell('later', 'Uma hora depois, o Facundo volta com um sorriso enorme e o celular na mão: conseguiu o número.'),
+    say('chapar', 'julian', '¿Y? ¿Chaparon?', 'E aí? Rolou beijo?'),
+    say('no-chapar', 'facundo', '¡No, chabón! Solo hablamos. Pero me pasó su número.', 'Não, cara! A gente só conversou. Mas ela me passou o número.'),
+    note(
+      'chapar-note',
+      '“Chapar” é beijar na boca. “Transar” já vai mais longe: depende de quem fala, mas muitas vezes é ir para a cama. Use com cuidado.',
+    ),
+    ask('which-kiss', {
+      speaker: 'julian',
+      said: ['¿Chaparon?', 'Rolou beijo?'],
+      prompt: 'Qual palavra os portenhos usam para “beijar na boca”?',
+      answerIn: 'target',
+      options: [
+        ['Transar', 'Transar', '“Transar” vai bem além do beijo. Para beijar, “chapar”.'],
+        ['Chapar', 'Beijar'],
+        ['Chamuyar', 'Jogar conversa', '“Chamuyar” é jogar conversa, antes do beijo.'],
+      ],
+      cards: ['Chapar'],
+    }),
+    say('transar', 'facundo', '¿Transar? ¡Pará, pará! Recién la conozco.', 'Ir pra cama? Calma, calma! Acabei de conhecer.'),
+    say('drink', 'facundo', 'Te invito otra cerveza, para festejar.', 'Te pago outra cerveja, pra comemorar.'),
+    ask('decline', {
+      speaker: 'facundo',
+      said: ['Te invito otra cerveza.', 'Te pago outra cerveja.'],
+      prompt: 'Julian já bebeu o bastante. Como ele recusa com educação?',
+      answerIn: 'target',
+      options: [
+        ['No, gracias, estoy bien.', 'Não, obrigado, estou bem.'],
+        ['Otra ronda.', 'Outra rodada.', 'Isso pede mais! Ele quer recusar.'],
+        ['Rajá de acá.', 'Sai daqui.', 'Isso é grosseiro! Para recusar, “no, gracias, estoy bien”.'],
+      ],
+      cards: ['No, gracias, estoy bien'],
+    }),
+    say('quiero', 'facundo', 'Gracias por la ayuda, Brasil. Te quiero, hermano.', 'Valeu pela ajuda, Brasil. Te adoro, irmão.'),
+    note(
+      'quiero-note',
+      '“Te quiero” é carinho, não declaração de amor: os argentinos dizem para amigos e família. O “te amo” fica para os casais.',
+    ),
+  ],
+}

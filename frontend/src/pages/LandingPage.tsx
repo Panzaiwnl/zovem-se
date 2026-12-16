@@ -32,7 +32,7 @@ export function LandingPage() {
 
   const join = (
     <Link to="/cadastrar" className={`${buttonStyles.button} ${buttonStyles.primary} ${styles.join}`}>
-      {t.signup}
+      {t.landing.join}
     </Link>
   )
 

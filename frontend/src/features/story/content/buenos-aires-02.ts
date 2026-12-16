@@ -1,9 +1,10 @@
 import type { Episode } from '../types'
+import { ask, note, say, tell } from './buenos-aires-steps'
 
 /** A draft: a native speaker still has to review the Spanish. */
 export const byColectivo: Episode = {
   id: 'buenos-aires-02',
-  number: 2,
+  number: 12,
   title: {
     'pt-BR': 'De colectivo por Buenos Aires',
   },
@@ -16,6 +17,9 @@ export const byColectivo: Episode = {
       '¿Dónde cargo la SUBE?',
       '¿Cuánto sale el boleto?',
       'Pará acá, por favor.',
+      'Estoy perdido.',
+      '¿Dónde está el subte?',
+      '¿Me pedís un taxi?',
     ],
   },
   steps: [
@@ -23,9 +27,11 @@ export const byColectivo: Episode = {
       type: 'narration',
       id: 'palermo',
       text: {
-        'pt-BR': 'Facundo quer mostrar Palermo ao Julian. Ele avisa: em Buenos Aires, a cidade se conhece de colectivo.',
+        'pt-BR': 'Até hoje, Julian andou de carona e de táxi. O Facundo decide que chega: vai ensinar a andar de colectivo, a caminho de Palermo.',
       },
     },
+    say('lost', 'julian', 'Estoy perdido. ¿Dónde para el colectivo?', 'Tô perdido. Onde para o ônibus?'),
+    note('parada-note', 'O ponto de ônibus é “la parada”. Em Buenos Aires, cada placa lista as linhas pelo número, e são mais de cem.'),
     {
       type: 'line',
       id: 'sube',
@@ -94,6 +100,10 @@ export const byColectivo: Episode = {
         'pt-BR': 'No quiosque. Vamos, que o ônibus tá vindo.',
       },
     },
+    say('boleto', 'julian', '¿Cuánto sale el boleto?', 'Quanto custa a passagem?'),
+    note('boleto-note', 'O preço da passagem muda com a distância. Em muitas linhas, você diz ao motorista até onde vai antes de encostar o SUBE.'),
+    say('centro', 'julian', '¿Este bondi va al centro?', 'Esse ônibus vai pro centro?'),
+    say('other-way', 'facundo', '¡No, boludo! Vamos a Palermo, para el otro lado.', 'Não, mano! A gente vai pra Palermo, pro outro lado.'),
     {
       type: 'choice',
       id: 'what-comes',
@@ -205,5 +215,20 @@ export const byColectivo: Episode = {
         'pt-BR': 'Muito bem! Você já é bem portenho.',
       },
     },
+    tell('night', 'À noite, na volta, Julian quer pegar o metrô. Mas já passa da meia-noite.'),
+    say('subte', 'julian', '¿Dónde está el subte?', 'Onde fica o metrô?'),
+    say('closed', 'facundo', 'A esta hora el subte está cerrado.', 'A essa hora o metrô tá fechado.'),
+    ask('taxi', {
+      speaker: 'facundo',
+      said: ['A esta hora el subte está cerrado.', 'A essa hora o metrô tá fechado.'],
+      prompt: 'Julian está sem bateria. Como ele pede ao Facundo para chamar um táxi?',
+      answerIn: 'target',
+      options: [
+        ['¿Este bondi va al centro?', 'Esse ônibus vai pro centro?', 'Isso é sobre o ônibus. Ele quer um táxi.'],
+        ['¿Me pedís un taxi?', 'Você me chama um táxi?'],
+        ['Pará acá, por favor.', 'Para aqui, por favor.', 'Isso é para descer. Ele quer chamar um táxi.'],
+      ],
+      cards: ['¿Me pedís un taxi?'],
+    }),
   ],
 }

@@ -1,16 +1,17 @@
 import type { Episode } from '../types'
+import { ask, note, say, tell } from './buenos-aires-steps'
 
 /** A draft: a native speaker still has to review the Spanish. */
 export const atSanTelmo: Episode = {
   id: 'buenos-aires-03',
-  number: 3,
+  number: 13,
   title: {
     'pt-BR': 'Na feira de San Telmo',
   },
   place: 'San Telmo',
   situation: 'compras',
   vocabulary: {
-    'pt-es': ['¿Cuánto sale?', 'Está carísimo.', '¿Puedo pagar con tarjeta?', '¿Me lo puedo probar?', 'Solo estoy mirando.'],
+    'pt-es': ['¿Cuánto sale?', 'Está carísimo.', '¿Puedo pagar con tarjeta?', '¿Me lo puedo probar?', 'Solo estoy mirando.', '¿Tenés un talle más chico?', '¿Me das una bolsa?', '¿Dónde hay un súper?'],
   },
   steps: [
     {
@@ -20,6 +21,9 @@ export const atSanTelmo: Episode = {
         'pt-BR': 'Domingo é dia de feira em San Telmo. Julian quer levar uma camisa do Boca de presente, e Facundo vai junto para ajudar.',
       },
     },
+    tell('stall', 'Na primeira banca, o vendedor já vem oferecendo tudo: copos, discos, bandeiras.'),
+    say('mirando', 'julian', 'Solo estoy mirando, gracias.', 'Só tô olhando, obrigado.'),
+    note('mirando-note', '“Solo estoy mirando” é a frase para andar pela feira em paz. Ninguém se ofende.'),
     {
       type: 'line',
       id: 'price',
@@ -131,6 +135,22 @@ export const atSanTelmo: Episode = {
         'pt-es': ['Está carísimo.'],
       },
     },
+    tell('buzo', 'Ao lado das camisas há um moletom do Boca. Julian se anima.'),
+    say('probar', 'julian', '¿Y este buzo? ¿Me lo puedo probar?', 'E esse moletom? Posso provar?'),
+    tell('big', 'O moletom fica enorme: as mangas cobrem as mãos.'),
+    ask('talle', {
+      speaker: 'facundo',
+      said: ['¡Parecés un fantasma!', 'Você parece um fantasma!'],
+      prompt: 'Como o Julian pede um tamanho menor?',
+      answerIn: 'target',
+      options: [
+        ['¿Tenés un talle más chico?', 'Tem um tamanho menor?'],
+        ['¿Me das una bolsa?', 'Me dá uma sacola?', 'Isso pede sacola. Ele quer um tamanho menor.'],
+        ['Está carísimo.', 'Está caríssimo.', 'Isso é sobre o preço. O problema é o tamanho.'],
+      ],
+      cards: ['¿Tenés un talle más chico?'],
+    }),
+    note('talle-note', 'Tamanho de roupa é “talle” na Argentina, e “talla” em outros países. “Chico” é pequeno.'),
     {
       type: 'line',
       id: 'fifteen',
@@ -192,6 +212,7 @@ export const atSanTelmo: Episode = {
         'pt-es': ['¿Puedo pagar con tarjeta?'],
       },
     },
+    say('bolsa', 'julian', '¿Me das una bolsa?', 'Me dá uma sacola?'),
     {
       type: 'line',
       id: 'aguante',
@@ -201,5 +222,9 @@ export const atSanTelmo: Episode = {
         'pt-BR': 'Vamo, Boca!',
       },
     },
+    tell('water', 'Na volta para o hostel, Julian quer comprar água e frutas para a semana.'),
+    say('super', 'julian', '¿Dónde hay un súper?', 'Onde tem um mercado?'),
+    say('chino', 'facundo', 'Ahí, en la esquina. Le decimos “el chino”.', 'Ali, na esquina. A gente chama de “o chinês”.'),
+    note('chino-note', 'Os mercadinhos de bairro, muitos de famílias chinesas, são chamados de “el chino”. Há um em quase toda esquina.'),
   ],
 }

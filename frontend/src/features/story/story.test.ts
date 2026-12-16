@@ -33,7 +33,7 @@ const frontsOf = (content: string, situation: string) => cardsOf(content, situat
 const situationsOf = (content: string) => [...content.matchAll(/^#[^|]*\|([^|]*)\|/gm)].map((m) => m[1].trim())
 
 /** Courses whose every deck already has its episode. The others still get theirs. */
-const complete = ['pt-hr', 'pt-ja', 'hr-ja', 'ja-pt']
+const complete = ['pt-hr', 'pt-es', 'pt-ja', 'hr-ja', 'ja-pt']
 
 describe('every episode', () => {
   for (const season of seasons) {

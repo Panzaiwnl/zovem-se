@@ -248,7 +248,8 @@ export const hr: Texts = {
   /** The page for visitors. */
   landing: {
     learn: (name: string) => `Nauči ${lower(name)} kako se stvarno govori.`,
-    intro: 'Svakodnevne rečenice za čitanje, slušanje i govor, svaki dan pomalo.',
+    intro: 'Rečenice koje se čuju u kafiću, na ulici i u autobusu, sa zvukom. Učiš svaki dan pomalo, a naučeno koristiš u priči koja se odvija u gradu.',
+    join: 'Nauči prvu rečenicu',
     cards: 'kartica za početak',
     episodes: (n: number) => (n === 1 ? 'epizoda priče' : n < 5 ? 'epizode priče' : 'epizoda priče'),
     modes: 'načina učenja: čitanje, slušanje i govor',

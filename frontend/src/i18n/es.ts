@@ -240,7 +240,8 @@ export const es: Texts = {
   /** The page for visitors. */
   landing: {
     learn: (name: string) => `Aprendé ${lower(name)} como se habla allá.`,
-    intro: 'Frases de todos los días para leer, escuchar y hablar, un poco por día.',
+    intro: 'Las frases que se escuchan en el café, en la calle y en el colectivo, con audio. Estudiás un poco por día, leyendo, escuchando y hablando.',
+    join: 'Aprendé tu primera frase',
     cards: 'tarjetas para empezar',
     episodes: (n: number) => (n === 1 ? 'episodio de historia' : 'episodios de historia'),
     modes: 'formas de estudiar: leer, escuchar y hablar',

@@ -120,7 +120,7 @@ test('visitors choose what to learn and sign up for that course', async () => {
   expect(await screen.findByRole('heading', { name: 'Aprenda croata como se fala lá.' })).toBeInTheDocument()
   await userEvent.click(screen.getByRole('radio', { name: /Espanhol argentino/ }))
   expect(screen.getByRole('heading', { name: 'Aprenda espanhol argentino como se fala lá.' })).toBeInTheDocument()
-  await userEvent.click(screen.getAllByRole('link', { name: 'Criar conta' })[0])
+  await userEvent.click(screen.getAllByRole('link', { name: 'Aprender a primeira frase' })[0])
   // What was chosen comes along.
   expect(await screen.findByRole('radio', { name: /Espanhol argentino/ })).toBeChecked()
   expect(screen.getByText('Che, ¿todo bien?')).toBeInTheDocument()
