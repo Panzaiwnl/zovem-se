@@ -330,9 +330,9 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  /* Four people: two by two, or all in a row when there is room. */
+  /* Six people: three by three, so no row is left half empty. */
   .people {
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .scenes {
