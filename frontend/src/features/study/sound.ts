@@ -17,8 +17,17 @@ export interface Sound {
   }
 }
 
-// "Ex.:" in Portuguese, "Ej.:" in Spanish, "Npr." in Croatian, "e.g." in English, "Es.:" in Italian.
-const exampleMark = /\s*\b(?:Ex\.:?|Ej\.:?|Es\.:?|Npr\.:?|e\.g\.)\s+/
+// "Ex.:" in Portuguese, "Ej.:" in Spanish, "Npr." in Croatian, "e.g." in English, "Es.:" in Italian, "例：" in Japanese.
+const exampleMark = /\s*(?:\b(?:Ex\.:?|Ej\.:?|Es\.:?|Npr\.:?|e\.g\.)\s+|例[：:]\s*)/
+
+/** Decks of letters: the alphabet, and the two alphabets of Japanese. */
+export const letterDecks = ['alfabeto', 'hiragana', 'katakana']
+
+/** A kana card's front, "あ a": the Japanese letter and how it is written in Latin letters. */
+export function kanaOf(front: string): { kana: string; latin: string } | null {
+  const [, kana, latin] = /^([\p{Script=Hiragana}\p{Script=Katakana}]+)\s+([a-z]+)$/u.exec(front) ?? []
+  return kana ? { kana, latin } : null
+}
 
 /** Null for any card that is not about a sound. */
 export function soundOf(card: Pick<Card, 'front' | 'translation' | 'speak_text'>): Sound | null {

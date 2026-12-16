@@ -44,12 +44,15 @@ O código do curso é `base-alvo`: `pt-hr` ensina croata a quem fala português.
 | `pt-es` | 211 | Buenos Aires, 3 episódios | Buenos Aires |
 | `pt-it` | 233 | Turim, 10 episódios | Turim |
 | `pt-en` | 231 | Londres, 3 episódios | Londres |
+| `pt-ja` | 177 | Tóquio, 7 episódios | Kyoto |
+| `hr-ja` | 177 | Kyoto, 7 episódios | Kyoto |
+| `ja-pt` | 76 | Tóquio, 6 episódios | Kyoto (a história se passa em Tóquio) |
 | `hr-pt` | 193 | Rio, 3 episódios | Rio |
 | `es-pt` | 193 | não tem | Rio |
 | `it-pt` | 255 | Turim, 10 episódios | Rio (a história mostra Turim) |
 | `en-pt` | 193 | não tem | Rio |
 
-Cada curso tem 18 baralhos: os 10 temáticos, "Básicos" logo depois dos cumprimentos e 7 de situações práticas no fim (transporte, compras, farmácia e médico, hospedagem, emergência, trabalho, números). Os de italiano têm também os 10 da temporada de Turim. Todas as fichas entram como não revisadas por nativo, e a interface avisa isso.
+Cada curso tem 18 baralhos: os 10 temáticos, "Básicos" logo depois dos cumprimentos e 7 de situações práticas no fim (transporte, compras, farmácia e médico, hospedagem, emergência, trabalho, números). Os de italiano têm também os 10 da temporada de Turim. O japonês começa só com o básico: 7 baralhos, cada um com seu episódio. Os dois primeiros são os alfabetos, hiragana e katakana, uma ficha por sílaba com uma palavra de exemplo (contam como baralhos de letras, igual ao `alfabeto`); depois vêm cumprimentos, básicos, transporte, comida e números. Na ficha de kana ("あ a"), a tela separa a letra japonesa das letras latinas, cada uma com seu rótulo (`kanaOf`). O `ja-pt` tem 6 baralhos (sons do Rio, cumprimentos, básicos, transporte, comida e números), com as mesmas frentes do `hr-pt`, e a interface em japonês (`i18n/ja.ts`). Todas as fichas entram como não revisadas por nativo, e a interface avisa isso.
 
 ## Backend
 
@@ -65,7 +68,7 @@ Fluxo: `cmd/api` → `internal/httpapi` (rotas e validação) → `internal/revi
 
 ### Voz
 
-Cada personagem tem a sua: Julian, Facundo e Archie masculinas, Kat e Maggie femininas. O inglês é o `en-GB`, de Londres (migração `00007_english.sql`). O site diz quem fala em `/api/tts?voice=`. Ordem: gravação do personagem → Azure (se configurada; gera uma vez e guarda em `tts_cache`) → gravação de quem fala a língua → voz do navegador. As fichas oficiais são todas gravadas; só as criadas pelas pessoas chegam à Azure ou ao navegador.
+Cada personagem tem a sua: Julian, Facundo e Archie masculinas, Kat, Maggie e Kimiko femininas. O inglês é o `en-GB`, de Londres (migração `00007_english.sql`). O site diz quem fala em `/api/tts?voice=`. Ordem: gravação do personagem → Azure (se configurada; gera uma vez e guarda em `tts_cache`) → gravação de quem fala a língua → voz do navegador. As fichas oficiais são todas gravadas; só as criadas pelas pessoas chegam à Azure ou ao navegador.
 
 A voz das gravações (Supertonic) junta vogais separadas por acento: "caô" sai "cao", "coé" sai "quê". A saída é a coluna de texto para a voz com um "h" que separa as vogais ("Cahô", "Sem cahôô", "Cohé?"); a tela continua mostrando a grafia certa. A voz também varia de uma tentativa para outra: se o reconhecedor entender errado, grave de novo até sair certo. Mudar só essa coluna mantém o progresso, mas exige rodar `migrate` em produção.
 
@@ -73,13 +76,13 @@ A voz das gravações (Supertonic) junta vogais separadas por acento: "caô" sai
 
 - `pages/` são as telas, `features/` a lógica, `components/` as peças visuais, `api/` as chamadas.
 - **TanStack Query**: o que depende da conta fica sob a chave `['account', ...]`, apagada ao sair e invalidada ao salvar configurações.
-- **Curso e textos**: `useCourse()` e `useTexts()`, do `CourseProvider`. Nada de texto fixo nas telas: ele vai em `i18n/pt.ts` (que define o tipo `Texts`), `hr.ts`, `es.ts`, `it.ts` e `en.ts` (inglês britânico).
-- **Entrada**: `/` é a página inicial para visitantes (`LandingPage`) e os baralhos para quem já entrou; o login fica em `/entrar`. Ela só mostra dados reais do curso escolhido, e as frases que toca são cópias em `assets/voices`, porque `/api/tts` exige conta. Em curso que ensina português, o topo mostra o amigo do país de quem estuda, na cidade dele (Kat em Zagreb, Facundo em Buenos Aires, Maggie em Turim, Archie em Londres), dizendo a frase em português com a própria voz.
+- **Curso e textos**: `useCourse()` e `useTexts()`, do `CourseProvider`. Nada de texto fixo nas telas: ele vai em `i18n/pt.ts` (que define o tipo `Texts`), `hr.ts`, `es.ts`, `it.ts`, `en.ts` (inglês britânico) e `ja.ts`.
+- **Entrada**: `/` é a página inicial para visitantes (`LandingPage`) e os baralhos para quem já entrou; o login fica em `/entrar`. Ela só mostra dados reais do curso escolhido, e as frases que toca são cópias em `assets/voices`, porque `/api/tts` exige conta. Em curso que ensina português, o topo mostra o amigo do país de quem estuda, na cidade dele (Kat em Zagreb, Facundo em Buenos Aires, Maggie em Turim, Archie em Londres, Kimiko em Kyoto), dizendo a frase em português com a própria voz.
 - **Tela depois de entrar** (`HomePage`): os baralhos são paradas de um caminho (`features/path`), cada uma com o episódio da história que tem a mesma `situation`. Baralho novo precisa de um desenho em `StopIcon.tsx` e, se houver episódio, da mesma `situation`.
 - **Trocar de idioma**: `CourseMenu`, no cabeçalho de todas as telas de quem entrou. O botão mostra a bandeira de quem estuda → a da língua estudada. Escolher "Eu falo" só mostra os cursos daquela língua (com os textos nela); o curso muda ao escolher "Quero aprender" (`CoursePicker waitForCourse`). Trocar leva aos baralhos, porque fichas e episódios são de um curso só.
 - **Cores e foto da cidade**: variáveis em `styles/global.css`, trocadas por `data-city`. As fotos exigem crédito (`features/courses/city.ts`).
 - **Bandeiras**: `components/Flag.tsx`, pela língua. São os arquivos oficiais do Wikimedia Commons, em domínio público; não corte nem mude a proporção.
-- **Fichas de letras** (baralho `alfabeto`): a voz diz a palavra de exemplo, não a letra. Por isso `features/study/sound.ts` separa o exemplo ("Ex.:", "Ej.:", "Npr.", "e.g.") da explicação, e o exemplo aparece numa caixa própria, com a letra marcada e o botão de ouvir. Ao lado da letra não há som. Ficha nova de letra precisa de exemplo com a letra (`sound.test.ts` confere).
+- **Fichas de letras** (baralhos `alfabeto`, `hiragana` e `katakana`): a voz diz a palavra de exemplo, não a letra. Por isso `features/study/sound.ts` separa o exemplo ("Ex.:", "Ej.:", "Npr.", "e.g.", "例：") da explicação, e o exemplo aparece numa caixa própria, com a letra marcada e o botão de ouvir. Ao lado da letra não há som. Ficha nova de letra precisa de exemplo com a letra (`sound.test.ts` confere).
 - **Estudo**: três modos (ler, ouvir, falar). `useAnswers` envia em segundo plano e mantém em memória o que falhou, até a próxima tentativa.
 - **Som no iPhone**: só toca depois do primeiro toque (`unlockSoundOnFirstTouch`).
 - **Treino** (`/treinar/:deck`, `features/practice`): rodada de até 8 perguntas misturando ouvir e escrever, montar a frase, completar a lacuna, ligar pares e falar (só onde o navegador reconhece voz). A primeira resposta de cada pergunta vale nota para a ficha. `/treinar/erros` usa as fichas erradas nos últimos 30 dias (`/api/study/mistakes`).
@@ -88,17 +91,19 @@ A voz das gravações (Supertonic) junta vogais separadas por acento: "caô" sai
 
 ### Personagens
 
-Julian, Kat, Maggie, Facundo e Archie. Kat fala croata, Maggie italiano, Facundo espanhol argentino, Archie inglês de Londres e Julian o resto. Cursos com italiano usam Julian e Maggie; com espanhol, Julian e Facundo; com inglês, Julian e Archie; os outros, Julian e Kat.
+Julian, Kat, Maggie, Facundo, Archie e Kimiko. Kat fala croata, Maggie italiano, Facundo espanhol argentino, Archie inglês de Londres, Kimiko japonês e Julian o resto. Cursos com italiano usam Julian e Maggie; com espanhol, Julian e Facundo; com inglês, Julian e Archie; com japonês, Julian e Kimiko, ou Kat e Kimiko para quem fala croata (sem o Julian); os outros, Julian e Kat.
 
 Facundo é argentino, louco por futebol e torcedor do Boca; conheceu o Julian em La Boca, indo para o jogo. Veste jaqueta azul-marinho com listras amarelas, camisa do Boca, cachecol azul e amarelo e jeans. Por enquanto só há o cumprimento e a comemoração (`v3/facundo.json`, feitos de GIFs com fundo branco recortado); nos outros estados ele fica parado como no cumprimento. Nos textos públicos eles são amigos, sem sugerir romance.
 
 Archie é um inglês bem tradicional, de sotaque londrino forte, muito educado e elegante. O visual oficial é o das 16 imagens de referência: barba cheia, boina, sobretudo escuro, colete, gravata vinho e cachecol vinho. Nelas o Julian aparece fora do modelo (moletom azul liso, fones e mochila marrom), e o usuário aceitou assim. Só o cumprimento se mexe; os outros estados são desenhos parados de meio corpo (`v3/archie.json`). A figura solo foi recortada da cena de outono. Não use o desenho em que ele aparece sem barba e com cachecol xadrez bege.
 
+Kimiko é uma jovem de Kyoto, sempre com a raposinha no ombro. Veste jaqueta creme com listras vermelhas e uma raposa bordada, camiseta vermelha, calça larga cinza-escura, tênis creme e presilha vermelha no cabelo. Os desenhos dela são parados: o cumprimento e o estudo com um livro, com o Julian (`v3/kimiko.json`) e com a Kat (`v3/kat-kimiko.json`), recortados do fundo branco. Nos dela, o Julian usa moletom preto e a Kat jaqueta azul-marinho com mangas xadrez e jeans; o usuário mandou assim. Cenários: Shibuya e o lámen com o Julian (`toquio-*`), Fushimi Inari e o matcha com a Kat (`kyoto-*`). A foto de Kyoto é o Kiyomizu-dera (CC BY-SA 3.0).
+
 As animações são WebPs em `public/characters`, descritas em `assets/characters/v3/*.json` e ligadas aos estados em `features/characters/interactions.ts`. Estado sem desenho próprio usa o `idle`. A galeria fica em `/personagens`, só em desenvolvimento. Respeite a opção de desligar o movimento e o `prefers-reduced-motion`.
 
 A Maggie oficial usa jaqueta vinho, jeans e bolsa de couro. Não use desenhos dela com outra roupa junto do Julian. A exceção, a pedido do usuário, é `public/characters/solo/maggie.webp`, a figura que indica o idioma. Como não há animação de conversa sem café com essa roupa, o café serve para conversar, explicar e pensar.
 
-Cenas com fundo ficam em `assets/scenes`: Piazza Castello, o aperto de mãos e o café abrem os episódios 1, 2 e 3 de Turim (`picture`, em `torino.ts`); em Zagreb, o encontro, o café e a comemoração estão no episódio 1 (`picture` e `ending`); Roma, Veneza, Florença, Milão e Amalfi se alternam por dia ao terminar o estudo de italiano, Dubrovnik e Zagreb ao terminar o de croata, La Boca ao terminar o de espanhol e o passeio por Londres e o outono inglês ao terminar o de inglês (`features/study/postcards.ts`). Em Buenos Aires, o passeio por La Boca abre o episódio 1 e o estádio o fecha. Em Londres, o passeio com o Big Ben abre o episódio 1 e o outono com o pub o fecha. Nas da Kat com óculos na cabeça (`zagreb-batida`, `zagreb-celular`, `zagreb-mapa`, `zagreb-selfie` e `dubrovnik`) a roupa varia: use só como cartão. A Kat oficial veste suéter creme com xadrez nas mangas e bolsa preta.
+Cenas com fundo ficam em `assets/scenes`: Piazza Castello, o aperto de mãos e o café abrem os episódios 1, 2 e 3 de Turim (`picture`, em `torino.ts`); em Zagreb, o encontro, o café e a comemoração estão no episódio 1 (`picture` e `ending`); Roma, Veneza, Florença, Milão e Amalfi se alternam por dia ao terminar o estudo de italiano, Dubrovnik e Zagreb ao terminar o de croata, La Boca ao terminar o de espanhol, Shibuya, o lámen, Fushimi Inari e o matcha ao terminar o de japonês e o passeio por Londres e o outono inglês ao terminar o de inglês (`features/study/postcards.ts`). Em Buenos Aires, o passeio por La Boca abre o episódio 1 e o estádio o fecha. Em Londres, o passeio com o Big Ben abre o episódio 1 e o outono com o pub o fecha. Nas da Kat com óculos na cabeça (`zagreb-batida`, `zagreb-celular`, `zagreb-mapa`, `zagreb-selfie` e `dubrovnik`) a roupa varia: use só como cartão. A Kat oficial veste suéter creme com xadrez nas mangas e bolsa preta.
 
 ### História
 

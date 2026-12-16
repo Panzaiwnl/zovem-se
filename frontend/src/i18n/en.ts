@@ -125,6 +125,8 @@ export const en: Texts = {
   soundPrompt: 'How does it sound?',
   soundsLike: 'Sounds like',
   example: 'Example',
+  kana: 'Japanese letter',
+  latin: 'In Latin letters',
   registers: { rua: 'Slang, among friends', neutro: 'Fine with anyone', formal: 'Formal' },
   moreCommonIn: (place) => `More common in ${place}`,
   regions: {
@@ -135,6 +137,7 @@ export const en: Texts = {
     rio: 'Rio de Janeiro',
     londres: 'London',
     torino: 'Turin',
+    kyoto: 'Kyoto',
   },
   profanity: ['', 'Informal', 'Swearing', 'Offensive'],
 
@@ -245,6 +248,7 @@ export const en: Texts = {
       maggie: 'Italian, from Turin. Teaches Italian.',
       facundo: 'Argentine, from Buenos Aires, mad about football and a Boca fan. Teaches Argentine Spanish.',
       archie: 'English, from London. Very polite and elegant. Teaches British English.',
+      kimiko: 'Japanese, from Kyoto, always with her little fox on her shoulder. Teaches Japanese.',
     },
     how: 'How you learn',
     street: 'The phrase people really use',

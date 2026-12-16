@@ -8,7 +8,7 @@ import { AccountHeader } from '../components/AccountHeader'
 import { Button } from '../components/Button'
 import buttonStyles from '../components/Button.module.css'
 import { useCourse, useTexts } from '../features/courses/CourseProvider'
-import { buildPractice, cardsOf, compare, type Exercise, saidRight } from '../features/practice/exercises'
+import { buildPractice, cardsOf, check, compare, type Exercise, joined, saidRight } from '../features/practice/exercises'
 import { canRecognize, useRecognition } from '../features/practice/speech'
 import { useAnswers } from '../features/study/useAnswers'
 import { SpeakButton } from '../features/voice/SpeakButton'
@@ -160,7 +160,7 @@ function Listen({ card, lang, outcome, onSettle }: { card: Card; lang: string; o
 
   function submit(event: FormEvent) {
     event.preventDefault()
-    const result = compare(text, card.front)
+    const result = check(text, card)
     onSettle({ right: result !== 'wrong', accents: result === 'accents' })
   }
 
@@ -214,7 +214,7 @@ function Order({ card, words, lang, outcome, onSettle }: { card: Card; words: st
         </Button>
         <Button
           disabled={!full || outcome !== undefined}
-          onClick={() => onSettle({ right: compare(chosen.map((i) => words[i]).join(' '), card.front) === 'right' })}
+          onClick={() => onSettle({ right: compare(joined(chosen.map((i) => words[i])), card.front) === 'right' })}
         >
           {t.check}
         </Button>

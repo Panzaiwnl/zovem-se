@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { Card } from '../../api/decks'
-import { buildPractice, cardsOf, compare, likeness, saidRight } from './exercises'
+import { buildPractice, cardsOf, check, compare, joined, likeness, saidRight, words } from './exercises'
 
 const card = (front: string, translation = `tr ${front}`, extra: Partial<Card> = {}): Card => ({
   id: front,
@@ -93,4 +93,21 @@ test('a deck with few cards still gets a round, without matching', () => {
   const round = buildPractice(deck.slice(0, 3), { random: seeded() })
   expect(round.length).toBe(3)
   expect(round.some((e) => e.kind === 'match')).toBe(false)
+})
+
+test('splits Japanese into words, though it has no spaces, and puts it back together', () => {
+  const parts = words('お水ください')
+  expect(parts.length).toBeGreaterThan(1)
+  expect(joined(parts)).toBe('お水ください')
+  expect(words('Nice to meet you')).toEqual(['Nice', 'to', 'meet', 'you'])
+})
+
+test('takes Japanese written the way it sounds', () => {
+  const genki = card('元気？', 'Tudo bem?', { pronunciation: 'guenki?' })
+  expect(check('元気', genki)).toBe('right')
+  expect(check('guenki', genki)).toBe('right')
+  expect(check('genki da yo', genki)).toBe('wrong')
+  // Other languages still have to be written as they are.
+  expect(check('dobar dan', card('Dobar dan', 'Bom dia', { pronunciation: 'dobar dan' }))).toBe('right')
+  expect(check('dóbar dán', card('Dobar dan', 'Bom dia', { pronunciation: 'dóbar dán' }))).toBe('accents')
 })

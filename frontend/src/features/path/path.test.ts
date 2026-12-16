@@ -12,11 +12,14 @@ const situations = Object.entries(contents)
     situations: [...String(text).matchAll(/^#[^|]*\|([^|]*)\|/gm)].map((m) => m[1].trim()),
   }))
 
+// Japanese starts with the basics only, for now.
+const startingOut = /-ja$|^ja-/
+
 test('every official deck has its own drawing on the path', () => {
-  expect(situations).toHaveLength(8)
-  for (const { situations: all } of situations) {
+  expect(situations).toHaveLength(11)
+  for (const { course, situations: all } of situations) {
     // The ten of every course, the practical ones and, in Italian, the story.
-    expect(all.length).toBeGreaterThanOrEqual(18)
+    expect(all.length).toBeGreaterThanOrEqual(startingOut.test(course) ? 6 : 18)
     expect(new Set(all).size).toBe(all.length)
     expect(all.filter((situation) => !hasIcon(situation))).toEqual([])
   }

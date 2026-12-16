@@ -1,0 +1,192 @@
+@ hr-ja | hr | ja | Japanski | Kyoto | 元気？
+
+# hiragana | hiragana | Hiragana: prvo pismo
+あ a | a | Čita se "a". Npr. あめ (kiša) | | neutro padrao |  | あめ
+い i | i | Čita se "i". Npr. いぬ (pas) | | neutro padrao |  | いぬ
+う u | u | "U" s jedva zaobljenim usnama. Npr. うみ (more) | | neutro padrao |  | うみ
+え e | e | Čita se "e". Npr. えき (stanica) | | neutro padrao |  | えき
+お o | o | Čita se "o". Npr. おかね (novac) | | neutro padrao |  | おかね
+か ka | ka | Čita se "ka". Npr. かさ (kišobran) | | neutro padrao |  | かさ
+き ki | ki | Čita se "ki". Npr. きのこ (gljiva) | | neutro padrao |  | きのこ
+く ku | ku | Čita se "ku". Npr. くるま (auto) | | neutro padrao |  | くるま
+け ke | ke | Čita se "ke". Npr. けいたい (mobitel) | | neutro padrao |  | けいたい
+こ ko | ko | Čita se "ko". Npr. ここ (ovdje) | | neutro padrao |  | ここ
+さ sa | sa | Čita se "sa". Npr. さかな (riba) | | neutro padrao |  | さかな
+し shi | ši | Mekše od našeg "ši". Npr. すし (suši) | | neutro padrao | Iznimka u retku "s": nikad nije "si". | すし。
+す su | su | Čita se "su". Npr. すいか (lubenica) | | neutro padrao |  | すいか
+せ se | se | Čita se "se". Npr. せんせい (učitelj) | | neutro padrao |  | せんせい
+そ so | so | Čita se "so". Npr. そら (nebo) | | neutro padrao |  | そら
+た ta | ta | Čita se "ta". Npr. たまご (jaje) | | neutro padrao |  | たまご
+ち chi | či | Mekše od našeg "či", gotovo "ći". Npr. ちず (karta) | | neutro padrao | U retku "t", baš se "ti" mijenja. | ちず
+つ tsu | cu | Kao naše "cu". Npr. つき (mjesec) | | neutro padrao |  | つき
+て te | te | Čita se "te". Npr. てがみ (pismo) | | neutro padrao |  | てがみ
+と to | to | Čita se "to". Npr. とけい (sat) | | neutro padrao |  | とけい
+な na | na | Čita se "na". Npr. なつ (ljeto) | | neutro padrao |  | なつ
+に ni | ni | Čita se "ni". Npr. にく (meso) | | neutro padrao |  | にく
+ぬ nu | nu | Čita se "nu". Npr. ぬいぐるみ (plišana igračka) | | neutro padrao |  | ぬいぐるみ
+ね ne | ne | Čita se "ne". Npr. ねこ (mačka) | | neutro padrao |  | ねこ
+の no | no | Čita se "no". Npr. のみもの (piće) | | neutro padrao |  | のみもの
+は ha | ha | S "h" kao u "hvala". Npr. はな (cvijet) | | neutro padrao | Kao čestica, iza imenice, čita se "va". | はな
+ひ hi | hi | S mekim "h". Npr. ひと (osoba) | | neutro padrao |  | ひと
+ふ fu | fu | Između "f" i "h": zubi ne dodiruju usnu. Npr. ふゆ (zima) | | neutro padrao |  | ふゆ
+へ he | he | S mekim "h". Npr. へや (soba) | | neutro padrao | Kao čestica smjera, čita se "e". | へや
+ほ ho | ho | S mekim "h". Npr. ほし (zvijezda) | | neutro padrao |  | ほし
+ま ma | ma | Čita se "ma". Npr. まど (prozor) | | neutro padrao |  | まど
+み mi | mi | Čita se "mi". Npr. みず (voda) | | neutro padrao |  | みず
+む mu | mu | Čita se "mu". Npr. むし (kukac) | | neutro padrao |  | むし
+め me | me | Čita se "me". Npr. めがね (naočale) | | neutro padrao |  | めがね
+も mo | mo | Čita se "mo". Npr. もも (breskva) | | neutro padrao |  | もも
+や ya | ja | Čita se "ja". Npr. やま (planina) | | neutro padrao |  | やま
+ゆ yu | ju | Čita se "ju". Npr. ゆき (snijeg) | | neutro padrao |  | ゆき
+よ yo | jo | Čita se "jo". Npr. よる (noć) | | neutro padrao |  | よる
+ら ra | ra | "R" je uvijek mekan, gotovo kao "l". Npr. さくら (trešnja) | | neutro padrao | Cijeli redak "r" ima taj zvuk. | さくら
+り ri | ri | Mekano "r". Npr. りんご (jabuka) | | neutro padrao |  | りんご
+る ru | ru | Mekano "r". Npr. はる (proljeće) | | neutro padrao |  | はる
+れ re | re | Mekano "r". Npr. れいぞうこ (hladnjak) | | neutro padrao |  | れいぞうこ
+ろ ro | ro | Mekano "r". Npr. いろ (boja) | | neutro padrao |  | いろ
+わ wa | va | Brzo "u" prije "a". Npr. わたし (ja) | | neutro padrao |  | わたし
+を o | o | Zvuči kao お, ali dolazi samo kao čestica, iza objekta. Npr. ほんをよむ (čitati knjigu) | | neutro padrao |  | ほんをよむ
+ん n | n | Jedini suglasnik koji stoji sam i broji se kao cijeli slog. Npr. ほん (knjiga) | | neutro padrao |  | ほん
+
+# katakana | katakana | Katakana: strane riječi
+ア a | a | Čita se "a". Npr. アイス (sladoled) | | neutro padrao |  | アイス
+イ i | i | Čita se "i". Npr. イタリア (Italija) | | neutro padrao |  | イタリア
+ウ u | u | Čita se "u". Npr. ウイスキー (viski) | | neutro padrao |  | ウイスキー
+エ e | e | Čita se "e". Npr. エレベーター (dizalo) | | neutro padrao |  | エレベーター
+オ o | o | Čita se "o". Npr. オレンジ (naranča) | | neutro padrao |  | オレンジ
+カ ka | ka | Čita se "ka". Npr. カメラ (fotoaparat) | | neutro padrao |  | カメラ
+キ ki | ki | Čita se "ki". Npr. キス (poljubac) | | neutro padrao |  | キス
+ク ku | ku | Čita se "ku". Npr. クラス (razred) | | neutro padrao |  | クラス
+ケ ke | ke | Čita se "ke". Npr. ケーキ (torta) | | neutro padrao |  | ケーキ
+コ ko | ko | Čita se "ko". Npr. コーヒー (kava) | | neutro padrao |  | コーヒー
+サ sa | sa | Čita se "sa". Npr. サッカー (nogomet) | | neutro padrao |  | サッカー
+シ shi | ši | Mekše od našeg "ši". Npr. タクシー (taksi) | | neutro padrao | Pazi: シ i ツ su gotovo isti. U シ kratke crtice leže više vodoravno. | タクシー
+ス su | su | Čita se "su". Npr. スープ (juha) | | neutro padrao |  | スープ
+セ se | se | Čita se "se". Npr. セーター (džemper) | | neutro padrao |  | セーター
+ソ so | so | Čita se "so". Npr. ソファー (kauč) | | neutro padrao | Pazi: ソ i ン su gotovo isti. Crta u ソ ide odozgo. | ソファー
+タ ta | ta | Čita se "ta". Npr. タオル (ručnik) | | neutro padrao |  | タオル
+チ chi | či | Gotovo kao "ći". Npr. チーズ (sir) | | neutro padrao |  | チーズ
+ツ tsu | cu | Kao naše "cu". Npr. ツアー (tura) | | neutro padrao | Crtice u ツ stoje uspravnije nego u シ. | ツアー
+テ te | te | Čita se "te". Npr. テレビ (televizija) | | neutro padrao |  | テレビ
+ト to | to | Čita se "to". Npr. トマト (rajčica) | | neutro padrao |  | トマト
+ナ na | na | Čita se "na". Npr. バナナ (banana) | | neutro padrao |  | バナナ
+ニ ni | ni | Čita se "ni". Npr. テニス (tenis) | | neutro padrao |  | テニス
+ヌ nu | nu | Čita se "nu". Npr. カヌー (kanu) | | neutro padrao |  | カヌー
+ネ ne | ne | Čita se "ne". Npr. ネクタイ (kravata) | | neutro padrao |  | ネクタイ
+ノ no | no | Čita se "no". Npr. ノート (bilježnica) | | neutro padrao |  | ノート
+ハ ha | ha | S mekim "h". Npr. ハンバーガー (hamburger) | | neutro padrao |  | ハンバーガー
+ヒ hi | hi | S mekim "h". Npr. ヒーロー (junak) | | neutro padrao |  | ヒーロー
+フ fu | fu | Između "f" i "h". Npr. ナイフ (nož) | | neutro padrao |  | ナイフ
+ヘ he | he | S mekim "h". Npr. ヘリコプター (helikopter) | | neutro padrao | Ista je kao へ u hiragani. | ヘリコプター
+ホ ho | ho | S mekim "h". Npr. ホテル (hotel) | | neutro padrao |  | ホテル
+マ ma | ma | Čita se "ma". Npr. マンガ (manga) | | neutro padrao |  | マンガ
+ミ mi | mi | Čita se "mi". Npr. ミルク (mlijeko) | | neutro padrao |  | ミルク
+ム mu | mu | Čita se "mu". Npr. ゲーム (videoigra) | | neutro padrao |  | ゲーム
+メ me | me | Čita se "me". Npr. メール (e-mail) | | neutro padrao |  | メール
+モ mo | mo | Čita se "mo". Npr. メモ (bilješka) | | neutro padrao |  | メモ
+ヤ ya | ja | Čita se "ja". Npr. タイヤ (guma) | | neutro padrao |  | タイヤ
+ユ yu | ju | Čita se "ju". Npr. ユニフォーム (dres) | | neutro padrao |  | ユニフォーム
+ヨ yo | jo | Čita se "jo". Npr. ヨーグルト (jogurt) | | neutro padrao |  | ヨーグルト
+ラ ra | ra | Mekano "r". Npr. ラーメン (ramen) | | neutro padrao | Crtica ー produži samoglasnik ispred: "raamen". | ラーメン
+リ ri | ri | Mekano "r". Npr. リモコン (daljinski) | | neutro padrao |  | リモコン
+ル ru | ru | Mekano "r". Npr. ビール (pivo) | | neutro padrao |  | ビール
+レ re | re | Mekano "r". Npr. レストラン (restoran) | | neutro padrao |  | レストラン
+ロ ro | ro | Mekano "r". Npr. ロボット (robot) | | neutro padrao |  | ロボット
+ワ wa | va | Brzo "u" prije "a". Npr. ワイン (vino) | | neutro padrao |  | ワイン
+ン n | n | Suglasnik koji stoji sam i vrijedi kao slog. Npr. パン (kruh) | | neutro padrao | "Pan" je došao iz portugalskog, s pomorcima u 16. stoljeću. | パン
+
+# pozdravi | cumprimentos | Pozdravi
+こんにちは | konničiva | Bok / Dobar dan | | neutro padrao | Govori se od kasnog jutra. Ono "va" na kraju piše se znakom は, ali zvuči "va". | こんにちは
+おはよう | ohajoo | Dobro jutro | Jutro! | rua padrao | Među prijateljima. Strancu reci "ohajoo gozaimasu".
+おはようございます | ohajoo gozaimas | Dobro jutro (pristojno) | | formal padrao | To je i pozdrav kad dođeš na posao, bez obzira na doba dana.
+こんばんは | konbanva | Dobra večer | | neutro padrao | Kad nekoga sretneš navečer. Za laku noć je druga riječ.
+やあ | jaa | Ej! | Kaj ima! | rua padrao | Opušteno, samo s prijateljima.
+元気？ | genki? | Kako si? | Kak si? | rua padrao | Prijateljski. Odgovara se "genki da jo". | げんき？
+元気だよ | genki da jo | Dobro sam | Dobro sam, sve 5 | rua padrao | Ono "jo" na kraju daje veseli ton, kao da javljaš novost. | げんきだよ
+はじめまして | hadžimemašite | Drago mi je | | neutro padrao | Samo kad se vidite prvi put. Dolazi prije imena.
+よろしくね | jorošiku ne | Drago mi je! / Računam na tebe | | rua padrao | Zatvara upoznavanje među vršnjacima. Nema točan prijevod: znači otprilike "bit ćemo dobri".
+よろしくお願いします | jorošiku onegaišimas | Drago mi je (pristojno) | | formal padrao | Inačica za starije, šefa ili nepoznate. | よろしくおねがいします
+カットです | Katto des | Ja sam Kat | | neutro padrao | Za predstavljanje dovoljno je ime i "desu". Ono "ja" se gotovo nikad ne kaže.
+ありがとう | arigatoo | Hvala | Fala | neutro padrao | Među prijateljima. Strancima "arigatoo gozaimas".
+おおきに | ookini | Hvala (u Kyotu) | Fala | rua kyoto | Hvala iz Kyota i Osake. U Tokiju zvuči kao naglasak s juga.
+すみません | sumimasen | Oprostite / Ispričavam se | | neutro padrao | Služi za ispriku, za dozivanje konobara, pa čak i za zahvalu.
+ごめんね | gomen ne | Sori | Sori | rua padrao | Isprika među prijateljima. Strancima "sumimasen".
+じゃあね | džaa ne | Bok (na odlasku) | Ajde bok! | rua padrao | Svakodnevni "bok". "Sajonara" zvuči kao dugi rastanak, gotovo zbogom.
+またね | mata ne | Vidimo se | Vidimo se | rua padrao
+おやすみ | ojasumi | Laku noć | | rua padrao | Vrijedi i kao "laku noć" na kraju dopisivanja.
+
+# osnove | basicos | Osnove
+はい | hai | Da | | neutro padrao | Znači i "slušam te", pa nije uvijek pravi "da".
+うん | un | Aha / Da | Aha | rua padrao | "Da" među prijateljima.
+いいえ | iie | Ne | | neutro padrao | Zvuči grubo. U razgovoru Japanci radije kažu "čotto…" i ostave rečenicu da visi.
+ううん | uun | Ne (opušteno) | Ne-ne | rua padrao | Izgovara se uz odmahivanje glavom.
+大丈夫 | daidžoobu | U redu je / Ne treba | Sve 5 | rua padrao | Znači "dobro sam", "ne, hvala" i "bit će". Ton kaže koje. | だいじょうぶ
+わかった | vakatta | Razumijem / Može | Važi | rua padrao | Odgovor na dogovoreni plan, kao "važi".
+わからない | vakaranai | Ne razumijem / Ne znam | | rua padrao | Strancima "vakarimasen".
+もう一回 | moo ikkai | Još jednom | | rua padrao | Dodaj "onegai" da zamoliš da ponove: "moo ikkai onegai". | もういっかい
+ゆっくり話して | jukkuri hanašite | Govori polako | | rua padrao | Među prijateljima. Strancima "jukkuri hanašite kudasai". | ゆっくりはなして
+何？ | nani? | Što? | Kaj? | rua padrao | Ovako kratko zna zvučati grubo. Strancima radije "sumimasen?". | なに？
+どこ？ | doko? | Gdje? | | neutro padrao
+いつ？ | icu? | Kada? | | neutro padrao
+誰？ | dare? | Tko? | | neutro padrao | | だれ？
+なんで？ | nande? | Zašto? | Kaj? Zakaj? | rua padrao | "Zašto" iz razgovora. U pisanom jeziku je "naze".
+いくら？ | ikura? | Koliko košta? | Kolko? | rua padrao | Prodavaču "ikura des ka?".
+これ | kore | Ovo / Ovo ovdje | | neutro padrao | Za ono što je blizu tebe. Za ono daleko, "are".
+ほんま？ | honma? | Stvarno? (u Kyotu) | Ozbiljno? | rua kyoto | U Tokiju se kaže "hontoo?". U Kyotu i Osaki, "honma". | ほんま？
+ちょっと待って | čotto matte | Čekaj malo | Čekaj sekundu | rua padrao | Samo "čotto" služi i da nešto pristojno odbiješ. | ちょっとまって
+
+# prijevoz | transporte | Prijevoz
+駅 | eki | Stanica (vlaka) | | neutro padrao | | えき
+駅はどこですか？ | eki va doko des ka? | Gdje je stanica? | | neutro padrao | Pristojno pitanje za neznanca. Umjesto "eki" stavi mjesto koje tražiš. | えきはどこですか？
+電車 | denša | Vlak | | neutro padrao | Vlakovi i metro voze cijeli Tokio. | でんしゃ
+地下鉄 | čikatecu | Metro | | neutro padrao | Doslovno "željeznica pod zemljom". | ちかてつ
+バス | basu | Autobus | | neutro padrao | U Kyotu autobus stiže na više mjesta od metroa.
+タクシー | takušii | Taksi | | neutro padrao | Stražnja vrata se otvaraju i zatvaraju sama. Ne vuci ih!
+切符 | kippu | Karta | | neutro padrao | U praksi gotovo svi koriste karticu koja se puni. | きっぷ
+右 | migi | Desno | | neutro padrao | | みぎ
+左 | hidari | Lijevo | | neutro padrao | | ひだり
+まっすぐ | massugu | Ravno | | neutro padrao
+次の駅 | cugi no eki | Sljedeća stanica | | neutro padrao | U vlaku ćeš čuti: "cugi va Kjooto", sljedeća je Kyoto. | つぎのえき
+乗り換え | norikae | Presjedanje | | neutro padrao | Mjesto gdje mijenjaš liniju. | のりかえ
+伏見稲荷まで | Fušimi Inari made | Do Fushimi Inarija | | neutro padrao | Sa "made", do, kažeš taksistu kamo ideš. | ふしみいなりまで
+迷った | majotta | Izgubila sam se | | rua padrao | | まよった
+遠い？ | tooi? | Je li daleko? | | rua padrao | | とおい？
+近い | čikai | Blizu | | neutro padrao | | ちかい
+
+# hrana | comida | Hrana
+いただきます | itadakimas | (govori se prije jela) | Dobar tek | neutro padrao | Zahvala na hrani i onome tko ju je pripremio. Svi to kažu, čak i kad jedu sami.
+ごちそうさま | gočisoosama | (govori se nakon jela) | | neutro padrao | Reci to kad izlaziš iz restorana. Kuhar obično odgovori.
+おいしい！ | oišii! | Fino! | Fino je! | neutro padrao
+うまい！ | umai! | Odlično! | Ovo je top! | rua padrao | Opuštenije od "oišii". Za stolom među prijateljima, paše.
+ラーメン | raamen | Ramen | | neutro padrao | Smije se srkati: to znači da je fino.
+お水ください | omizu kudasai | Vodu, molim | | neutro padrao | Voda je besplatna i hladna, obično stiže i bez pitanja. | おみずください
+これください | kore kudasai | Ovo, molim | | neutro padrao | Pokaži na jelovnik ili izlog. Radi posvuda.
+おすすめは？ | osusume va? | Što preporučuješ? | | neutro padrao | Dobro pitanje kad jelovnik ima samo slova koja ne znaš čitati.
+辛い | karai | Ljuto | | neutro padrao | | からい
+お箸 | ohaši | Štapići | | neutro padrao | Nikad ne zabij štapiće uspravno u rižu: podsjeća na sprovod. | おはし
+お会計お願いします | okaikei onegaišimas | Račun, molim | | formal padrao | U malim lokalima plaća se na blagajni. Napojnice nema. | おかいけいおねがいします
+抹茶 | matča | Matcha (zeleni čaj) | | neutro padrao | Kyoto je dom matche: ide u sladoled, kolače, pa čak i u ramen. | まっちゃ
+コンビニ | konbini | Dućan (non-stop) | | neutro padrao | Otvoren dan i noć, s dobrom i jeftinom hranom. Mnogi ručaju iz konbinija.
+お腹すいた | onaka suita | Gladna sam | Umirem od gladi | rua padrao | | おなかすいた
+お腹いっぱい | onaka ippai | Sita sam | Puna sam ko šipak | rua padrao | | おなかいっぱい
+乾杯！ | kanpai! | Živjeli! | | neutro padrao | Pričekaj da svi drže čašu prije nego što počneš piti. | かんぱい！
+
+# brojevi | numeros | Brojevi, sati i novac
+一 | iči | Jedan | | neutro padrao | | いち
+二 | ni | Dva | | neutro padrao | | に
+三 | san | Tri | | neutro padrao | | さん、
+四 | jon | Četiri | | neutro padrao | Postoji i "ši", ali zvuči kao "smrt". Zato gotovo svi kažu "jon". | よん
+五 | go | Pet | | neutro padrao | | ご
+六 | roku | Šest | | neutro padrao | | ろく
+七 | nana | Sedam | | neutro padrao | Postoji i "šiči", ali "nana" se lakše razumije. | なな
+八 | hači | Osam | | neutro padrao | | はち
+九 | kjuu | Devet | | neutro padrao | | きゅう
+十 | džuu | Deset | | neutro padrao | Dalje se samo zbraja: "džuu iči" je jedanaest. | じゅう
+百 | hjaku | Sto | | neutro padrao | | ひゃく
+千 | sen | Tisuću | | neutro padrao | | せん
+円 | en | Jen | | neutro padrao | Mi kažemo "jen", Japanci "en". | えん
+千円 | sen en | Tisuću jena | | neutro padrao | Najčešća novčanica u novčaniku. | せんえん
+一つ | hitocu | Jedan (komad) | | neutro padrao | Za naručivanje: "hitocu kudasai", jedan, molim. | ひとつ
+二つ | futacu | Dva (komada) | | neutro padrao | | ふたつ
+何時？ | nandži? | Koliko je sati? | | rua padrao | Služi i za "u koliko sati?". | なんじ？
+三時半 | sandži han | Pola četiri | | neutro padrao | "Han" je pola sata, nakon punog sata: "sandži han" je 3:30. | さんじはん

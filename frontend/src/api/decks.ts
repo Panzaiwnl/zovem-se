@@ -33,7 +33,7 @@ export interface Deck {
   name: string
   /** False for the cards the user wrote. */
   official: boolean
-  /** What the deck is about. 'alfabeto' explains sounds instead of phrases. */
+  /** What the deck is about. 'alfabeto', 'hiragana' and 'katakana' explain sounds instead of phrases. */
   situation: string
   card_count: number
   seen_count: number

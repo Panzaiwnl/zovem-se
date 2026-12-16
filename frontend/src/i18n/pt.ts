@@ -130,6 +130,9 @@ export const pt = {
   soundPrompt: 'Como soa?',
   soundsLike: 'Soa como',
   example: 'Exemplo',
+  /** The labels of a kana card: the Japanese letter, and how it is written in Latin letters. */
+  kana: 'Letra japonesa',
+  latin: 'Em letras latinas',
   registers: { rua: 'Gíria, entre amigos', neutro: 'Serve com qualquer pessoa', formal: 'Formal' },
   moreCommonIn: (place: string) => `Mais comum em ${place}`,
   regions: {
@@ -140,6 +143,7 @@ export const pt = {
     rio: 'Rio de Janeiro',
     londres: 'Londres',
     torino: 'Turim',
+    kyoto: 'Kyoto',
   } as Record<string, string>,
   profanity: ['', 'Informal', 'Palavrão', 'Ofensivo'],
 
@@ -252,6 +256,7 @@ export const pt = {
       maggie: 'Italiana, de Turim. Ensina italiano.',
       facundo: 'Argentino, de Buenos Aires, louco por futebol e torcedor do Boca. Ensina espanhol argentino.',
       archie: 'Inglês, de Londres. Muito educado e elegante. Ensina inglês britânico.',
+      kimiko: 'Japonesa, de Kyoto, sempre com a raposinha no ombro. Ensina japonês.',
     },
     how: 'Como você aprende',
     street: 'A frase que se usa de verdade',

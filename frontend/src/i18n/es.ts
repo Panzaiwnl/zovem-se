@@ -126,6 +126,8 @@ export const es: Texts = {
   soundPrompt: '¿Cómo suena?',
   soundsLike: 'Suena como',
   example: 'Ejemplo',
+  kana: 'Letra japonesa',
+  latin: 'En letras latinas',
   registers: { rua: 'Jerga, entre amigos', neutro: 'Sirve con cualquiera', formal: 'Formal' },
   moreCommonIn: (place) => `Más común en ${place}`,
   regions: {
@@ -136,6 +138,7 @@ export const es: Texts = {
     rio: 'Río de Janeiro',
     londres: 'Londres',
     torino: 'Turín',
+    kyoto: 'Kioto',
   },
   profanity: ['', 'Informal', 'Mala palabra', 'Ofensivo'],
 
@@ -248,6 +251,7 @@ export const es: Texts = {
       maggie: 'Italiana, de Turín. Enseña italiano.',
       facundo: 'Argentino, de Buenos Aires, loco por el fútbol e hincha de Boca. Enseña español argentino.',
       archie: 'Inglés, de Londres. Muy educado y elegante. Enseña inglés británico.',
+      kimiko: 'Japonesa, de Kioto, siempre con su zorrita en el hombro. Enseña japonés.',
     },
     how: 'Cómo aprendés',
     street: 'La frase que se usa de verdad',

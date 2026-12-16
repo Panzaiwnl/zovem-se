@@ -32,6 +32,10 @@ func ownDeckName(course string) string {
 		return "Mis tarjetas"
 	case strings.HasPrefix(course, "it-"):
 		return "Le mie schede"
+	case strings.HasPrefix(course, "en-"):
+		return "My cards"
+	case strings.HasPrefix(course, "ja-"):
+		return "マイカード"
 	default:
 		return "Minhas fichas"
 	}

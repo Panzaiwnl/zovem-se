@@ -1,0 +1,90 @@
+import type { Episode } from '../types'
+import { stepsOf } from './japan-steps'
+
+const { tell, note, say, ask } = stepsOf('hr', 'hr-ja')
+
+/** A draft: a native speaker still has to review the Japanese and the Croatian. */
+export const greetings: Episode = {
+  id: 'kyoto-pozdravi',
+  number: 3,
+  title: { hr: 'Dobro jutro, i to pristojno!' },
+  place: 'Kafić bake Kimiko',
+  situation: 'cumprimentos',
+  vocabulary: {
+    'hr-ja': [
+      'おはようございます',
+      'おはよう',
+      'やあ',
+      '元気？',
+      '元気だよ',
+      'はじめまして',
+      'カットです',
+      'よろしくお願いします',
+      'よろしくね',
+      'ありがとう',
+      'おおきに',
+      'すみません',
+      'じゃあね',
+      'またね',
+    ],
+  },
+  steps: [
+    tell('cafe', 'Sljedećeg jutra Kimiko vodi Kat u mali kafić svoje bake, u staroj ulici Kyota.', { interaction: 'greeting' }),
+    say('good-morning', 'kat', 'おはようございます！', 'Dobro jutro!'),
+    say('formal', 'kimiko', 'おはよう！ていねいだね。', 'Jutro! Baš si pristojna.'),
+    note('ohayo-note', 'Među prijateljima je dovoljno "ohajoo". "Gozaimas" ostavi za one s kojima si još na "vi".'),
+    say('genki', 'kimiko', 'やあ、元気？', 'Ej, kako si?'),
+    ask('reply', {
+      speaker: 'kimiko',
+      said: ['元気？', 'Kako si?'],
+      prompt: 'Kako Kat odgovara, u njezinom tonu?',
+      answerIn: 'target',
+      options: [
+        ['おやすみ', 'Laku noć!', '"Ojasumi" je laku noć prije spavanja, a sad je jutro.'],
+        ['元気だよ', 'Dobro sam!'],
+        ['はじめまして', 'Drago mi je.', 'To se kaže samo pri prvom susretu, a one se znaju od jučer.'],
+      ],
+      cards: ['元気だよ'],
+    }),
+    say('fine', 'kat', '元気だよ！', 'Dobro sam!'),
+    tell('grandma', 'Iz kuhinje izlazi Kimikina baka. Kimiko joj predstavlja Kat.'),
+    say('this-is', 'kimiko', 'おばあちゃん、こちらはカット。', 'Bako, ovo je Kat.'),
+    say('introduce', 'kat', 'はじめまして。カットです。よろしくお願いします。', 'Drago mi je. Ja sam Kat. Drago mi je što vas upoznajem.'),
+    note('intro-note', 'Ovo je potpuno predstavljanje: "hadžimemašite", ime s "desu" i "jorošiku onegaišimas", uz lagani naklon. Baka je oduševljena.'),
+    say('relax', 'kimiko', 'わたしには、よろしくね、でいいよ！', 'Meni je dosta "jorošiku ne"!'),
+    ask('yoroshiku', {
+      speaker: 'kimiko',
+      said: ['よろしくね', 'Drago mi je!'],
+      prompt: 'Kada je "jorošiku ne" u redu?',
+      answerIn: 'base',
+      options: [
+        ['よろしくね', 'S bakom, prvi put', 'Za starije ide puna inačica, "jorošiku onegaišimas".'],
+        ['よろしくね', 'Na odlasku, navečer', 'To zatvara upoznavanje. Na odlasku je "džaa ne" ili "mata ne".'],
+        ['よろしくね', 'S vršnjacima, opušteno'],
+      ],
+      cards: ['よろしくね'],
+    }),
+    tell('tea', 'Baka donosi čaj. Kat želi zahvaliti.'),
+    say('thanks', 'kat', 'ありがとう！', 'Hvala!'),
+    say('ookini', 'kimiko', 'おおきに！', 'Fala!'),
+    ask('kyoto', {
+      speaker: 'kimiko',
+      said: ['おおきに', 'Fala!'],
+      prompt: 'Što je Kimiko rekla s "ookini"?',
+      answerIn: 'base',
+      options: [
+        ['おおきに', 'Hvala, na način Kyota'],
+        ['おおきに', 'Doviđenja', 'Nije pozdrav: to je "hvala" iz Kyota i Osake.'],
+        ['おおきに', 'Kako veliko!', 'Slično je "ookii", velik, ali to je "hvala" iz Kyota.'],
+      ],
+      cards: ['おおきに'],
+    }),
+    note('ookini-note', 'U Kyotu se zahvaljuje s "ookini". Baka ga kaže svakom gostu na odlasku.'),
+    tell('bump', 'Kat brzo ustane i zakači susjedni stol.'),
+    say('sorry', 'kat', 'すみません！', 'Oprostite!'),
+    note('sumimasen-note', 'Strancima "sumimasen". "Gomen ne" ostavi za prijatelje.'),
+    tell('later', 'Kimiko mora na posao. Dogovore se za večer.'),
+    say('bye', 'kimiko', 'じゃあね！またね！', 'Bok! Vidimo se!'),
+    say('see-you', 'kat', 'またね！', 'Vidimo se!'),
+  ],
+}

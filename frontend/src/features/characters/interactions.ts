@@ -1,4 +1,6 @@
 import archieManifest from '../../assets/characters/v3/archie.json'
+import katKimikoManifest from '../../assets/characters/v3/kat-kimiko.json'
+import kimikoManifest from '../../assets/characters/v3/kimiko.json'
 import katManifest from '../../assets/characters/v3/kat.json'
 import facundoManifest from '../../assets/characters/v3/facundo.json'
 import maggieManifest from '../../assets/characters/v3/maggie.json'
@@ -185,12 +187,48 @@ export const julianAndArchie: Cast = {
   speaking: { julian: 'conversation', archie: 'conversation' },
 }
 
+/** Kimiko's drawings stand still: the greeting, and the study with a book. */
+function withKimiko(drawings: ReturnType<typeof animations>): Cast['clips'] {
+  const greeting = drawings.still('greeting')
+  const study = drawings.still('study')
+  return {
+    idle: greeting,
+    greeting,
+    julian_talking: greeting,
+    kat_listening: greeting,
+    conversation: greeting,
+    walking: greeting,
+    explaining: study,
+    learning: study,
+    reading: study,
+    thinking: study,
+    pronunciation: study,
+    encouragement: study,
+  }
+}
+
+/** Julian and Kimiko, a young woman from Kyoto who always has her little fox on her shoulder. */
+export const julianAndKimiko: Cast = {
+  clips: withKimiko(animations(kimikoManifest)),
+  speaking: { julian: 'conversation', kimiko: 'conversation' },
+}
+
+/** Kat and Kimiko, for who speaks Croatian and learns Japanese. Julian is not there. */
+export const katAndKimiko: Cast = {
+  clips: withKimiko(animations(katKimikoManifest)),
+  speaking: { kat: 'conversation', kimiko: 'conversation' },
+}
+
 const speaks = (course: { base_language: string; target_language: string } | undefined, language: string) =>
   !!course && (course.base_language.startsWith(language) || course.target_language.startsWith(language))
 
-/** Maggie lives in Turin, Facundo in Buenos Aires, Archie in London: the courses with their language. Kat goes everywhere else. */
+/** Maggie lives in Turin, Facundo in Buenos Aires, Archie in London, Kimiko in Kyoto: the courses with their language. Kat goes everywhere else. */
 export const castOf = (course: { base_language: string; target_language: string } | undefined) =>
-  speaks(course, 'it')
+  speaks(course, 'ja')
+    ? course?.base_language.startsWith('hr')
+      ? katAndKimiko
+      : julianAndKimiko
+    : speaks(course, 'it')
     ? julianAndMaggie
     : speaks(course, 'es')
       ? julianAndFacundo

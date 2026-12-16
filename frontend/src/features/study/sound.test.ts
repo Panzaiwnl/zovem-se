@@ -3,11 +3,14 @@ import esPt from '../../../../backend/db/content/es-pt.txt?raw'
 import hrPt from '../../../../backend/db/content/hr-pt.txt?raw'
 import ptEn from '../../../../backend/db/content/pt-en.txt?raw'
 import ptEs from '../../../../backend/db/content/pt-es.txt?raw'
+import ptJa from '../../../../backend/db/content/pt-ja.txt?raw'
+import jaPt from '../../../../backend/db/content/ja-pt.txt?raw'
+import hrJa from '../../../../backend/db/content/hr-ja.txt?raw'
 import ptHr from '../../../../backend/db/content/pt-hr.txt?raw'
 import { describe, expect, it } from 'vitest'
-import { findLetter, soundOf } from './sound'
+import { findLetter, letterDecks, soundOf } from './sound'
 
-const files: Record<string, string> = { 'en-pt': enPt, 'es-pt': esPt, 'hr-pt': hrPt, 'pt-en': ptEn, 'pt-es': ptEs, 'pt-hr': ptHr }
+const files: Record<string, string> = { 'en-pt': enPt, 'es-pt': esPt, 'hr-pt': hrPt, 'pt-en': ptEn, 'pt-es': ptEs, 'pt-hr': ptHr, 'pt-ja': ptJa, 'hr-ja': hrJa, 'ja-pt': jaPt }
 
 /** The official cards of every deck about sounds, from the files the server loads. */
 function soundCards() {
@@ -15,7 +18,7 @@ function soundCards() {
   for (const [file, text] of Object.entries(files)) {
     let isSoundDeck = false
     for (const line of text.split('\n')) {
-      if (line.startsWith('#')) isSoundDeck = line.split('|')[1]?.trim() === 'alfabeto'
+      if (line.startsWith('#')) isSoundDeck = letterDecks.includes(line.split('|')[1]?.trim())
       else if (isSoundDeck && line.includes('|')) {
         const columns = line.split('|').map((c) => c.trim())
         cards.push({ file, front: columns[0], translation: columns[2], speak_text: columns[6] })
@@ -49,7 +52,8 @@ describe('soundOf', () => {
 
   it.each(soundCards())('shows the example of $front ($file) apart from the letter', (card) => {
     const sound = soundOf(card)
-    expect(sound?.example.word).toBe(card.speak_text)
+    // The voice may need a stop after a short Japanese word to say it right.
+    expect(sound?.example.word).toBe(card.speak_text.replace(/[。、]$/, ''))
     expect(sound?.example.parts).toBeDefined()
     expect(sound?.explanation).not.toMatch(/Ex\.|Ej\.|Npr\.|e\.g\./)
   })

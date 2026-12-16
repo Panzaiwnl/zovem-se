@@ -4,13 +4,17 @@ import itPt from '../../../../backend/db/content/it-pt.txt?raw'
 import ptHr from '../../../../backend/db/content/pt-hr.txt?raw'
 import ptEn from '../../../../backend/db/content/pt-en.txt?raw'
 import ptEs from '../../../../backend/db/content/pt-es.txt?raw'
+import jaPt from '../../../../backend/db/content/ja-pt.txt?raw'
+import hrJa from '../../../../backend/db/content/hr-ja.txt?raw'
+import ptJa from '../../../../backend/db/content/pt-ja.txt?raw'
 import ptIt from '../../../../backend/db/content/pt-it.txt?raw'
 import { julianAndKat, julianAndMaggie } from '../characters/interactions'
+import { letterDecks } from '../study/sound'
 import { cueOf, gradeOf, inLanguage, isLocked, isSolved, nextEpisode, positionOf, progressKey, says, sceneOf, seasonOf, seasons, stepsFor, storyFirst, whoSays } from './story'
 import type { Choice, Localized } from './types'
 
 /** The decks of each course with a story, as the server imports them. */
-const contents: Record<string, string> = { 'pt-hr': ptHr, 'hr-pt': hrPt, 'pt-it': ptIt, 'it-pt': itPt, 'pt-es': ptEs, 'pt-en': ptEn }
+const contents: Record<string, string> = { 'pt-hr': ptHr, 'hr-pt': hrPt, 'pt-it': ptIt, 'it-pt': itPt, 'pt-es': ptEs, 'pt-en': ptEn, 'pt-ja': ptJa, 'hr-ja': hrJa, 'ja-pt': jaPt }
 
 function cardsOf(content: string, situation: string) {
   const deck = content.split(/^# /m).find((part) => part.split('\n')[0].split('|')[1]?.trim() === situation) ?? ''
@@ -29,7 +33,7 @@ const frontsOf = (content: string, situation: string) => cardsOf(content, situat
 const situationsOf = (content: string) => [...content.matchAll(/^#[^|]*\|([^|]*)\|/gm)].map((m) => m[1].trim())
 
 /** Courses whose every deck already has its episode. The others still get theirs. */
-const complete = ['pt-hr']
+const complete = ['pt-hr', 'pt-ja', 'hr-ja', 'ja-pt']
 
 describe('every episode', () => {
   for (const season of seasons) {
@@ -87,7 +91,7 @@ describe('a story for every deck', () => {
         // Letters are heard in their example words.
         const heard = (front: string) => {
           const card = deck.find((c) => c.front === front)
-          return episode.situation === 'alfabeto' && card ? card.speak : front
+          return letterDecks.includes(episode.situation) && card ? card.speak : front
         }
         const used = deck.filter((card) => said.some((text) => says(text, heard(card.front))))
         expect(used.length).toBeGreaterThanOrEqual(Math.min(10, deck.length))
@@ -243,4 +247,10 @@ describe('Turin', () => {
       }
     }
   })
+})
+
+test('finds a Japanese phrase inside a line, though Japanese has no spaces', () => {
+  expect(says('すみません、駅はどこですか？', '駅')).toBe(true)
+  expect(says('ちょっと待って！もう電車の時間！', 'ちょっと待って')).toBe(true)
+  expect(says('おはよう！', 'おはようございます')).toBe(false)
 })

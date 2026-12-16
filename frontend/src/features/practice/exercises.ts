@@ -19,13 +19,39 @@ export type Kind = Exercise['kind']
 /** The cards of an exercise, to grade each of them. */
 export const cardsOf = (exercise: Exercise) => (exercise.kind === 'match' ? exercise.cards : [exercise.card])
 
-const words = (text: string) => text.split(/\s+/).filter(Boolean)
+/** Japanese has no spaces between words: the browser knows where they end. */
+const segmenter = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmenter('ja', { granularity: 'word' }) : undefined
+const japanese = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
+
+export function words(text: string) {
+  if (!japanese.test(text) || !segmenter) return text.split(/\s+/).filter(Boolean)
+  // Punctuation stays with the word before it, as it does between spaces.
+  const out: string[] = []
+  for (const { segment, isWordLike } of segmenter.segment(text.replace(/\s+/g, ''))) {
+    if (isWordLike || out.length === 0) out.push(segment)
+    else out[out.length - 1] += segment
+  }
+  return out
+}
+
+/** How a phrase is put back together from its words. */
+export const joined = (parts: string[]) => parts.join(parts.some((w) => japanese.test(w)) ? '' : ' ')
 
 /** Letters and digits only, in lower case: punctuation and spaces do not count. */
 const bare = (text: string, keepAccents: boolean) => {
   const lower = text.toLocaleLowerCase()
   const plain = keepAccents ? lower : lower.normalize('NFD').replace(/\p{M}/gu, '')
   return plain.replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+}
+
+/**
+ * How close a written answer to a card is. Japanese may also be written the way
+ * it sounds, as in the pronunciation of the card, for who has no Japanese keyboard.
+ */
+export function check(answer: string, card: Pick<Card, 'front' | 'pronunciation'>) {
+  const result = compare(answer, card.front)
+  if (result !== 'wrong' || !japanese.test(card.front) || !card.pronunciation) return result
+  return compare(answer, card.pronunciation) === 'wrong' ? 'wrong' : 'right'
 }
 
 /** How close a written answer is: the same, the same but for accents, or not. */
@@ -140,8 +166,8 @@ function make(kind: Kind, card: Card, parts: string[], allWords: string[], rando
       return {
         kind,
         card,
-        before: [...parts.slice(0, at), lead].join(' ').replace(/ $/, ''),
-        after: [trail, ...parts.slice(at + 1)].join(' ').replace(/^ /, ''),
+        before: joined([...parts.slice(0, at), lead]).replace(/ $/, ''),
+        after: joined([trail, ...parts.slice(at + 1)]).replace(/^ /, ''),
         answer,
         options: shuffle([answer, ...others], random),
       }

@@ -1,0 +1,86 @@
+import ramen from '../../../assets/scenes/toquio-ramen.webp'
+import type { Episode } from '../types'
+import { stepsOf } from './japan-steps'
+
+const { tell, note, say, ask } = stepsOf('pt-BR', 'pt-ja')
+
+/** A draft: a native speaker still has to review the Japanese. */
+export const food: Episode = {
+  id: 'japao-comida',
+  number: 6,
+  title: { 'pt-BR': 'Lámen no balcão' },
+  place: 'Uma casa de lámen em Shibuya',
+  picture: { image: ramen },
+  situation: 'comida',
+  vocabulary: {
+    'pt-ja': [
+      'お腹すいた',
+      'ラーメン',
+      'おすすめは？',
+      '辛い',
+      'これください',
+      'お水ください',
+      'いただきます',
+      'うまい！',
+      'おいしい！',
+      'お箸',
+      '乾杯！',
+      'お腹いっぱい',
+      'ごちそうさま',
+      'お会計お願いします',
+      '抹茶',
+      'コンビニ',
+    ],
+  },
+  steps: [
+    tell('walk', 'Depois de rodar por Shibuya, os dois estão com fome. Kimiko conhece um lámen escondido numa rua estreita.'),
+    say('hungry', 'julian', 'お腹すいた…', 'Tô com fome...'),
+    say('lets-go', 'kimiko', 'ラーメン、行こう！', 'Bora de lámen!'),
+    tell('menu', 'No balcão, o cardápio só tem letras que Julian não lê.'),
+    say('recommend', 'julian', 'おすすめは？', 'O que você recomenda?'),
+    say('spicy', 'kimiko', 'これ！辛いのは大丈夫？', 'Este! Apimentado tudo bem pra você?'),
+    say('order', 'julian', 'うん！これください。', 'Sim! Quero este, por favor.'),
+    ask('water', {
+      speaker: 'kimiko',
+      said: ['お水は？', 'E a água?'],
+      prompt: 'Julian quer pedir água ao cozinheiro. O que ele diz?',
+      answerIn: 'target',
+      options: [
+        ['お水ください', 'Uma água, por favor'],
+        ['お会計お願いします', 'A conta, por favor', 'Essa é para o fim. Ele estaria pedindo a conta antes de comer.'],
+        ['お腹いっぱい', 'Tô cheio', 'É o contrário: ele ainda nem comeu.'],
+      ],
+      cards: ['お水ください'],
+    }),
+    say('water-please', 'julian', 'お水ください！', 'Uma água, por favor!'),
+    note('water-note', 'A água vem de graça e gelada. Em muitos lugares, fica numa jarra no balcão para você se servir.'),
+    tell('bowls', 'Chegam as tigelas, fumegando. Antes de pegar os hashis, Kimiko junta as mãos.'),
+    say('itadakimasu', 'kimiko', 'いただきます！', '(antes de comer)'),
+    ask('why-itadakimasu', {
+      speaker: 'kimiko',
+      said: ['いただきます', '(antes de comer)'],
+      prompt: 'Por que ela diz "itadakimass"?',
+      answerIn: 'base',
+      options: [
+        ['いただきます', 'Para chamar o garçom', 'Para chamar alguém é "sumimasen". "Itadakimass" agradece pela comida.'],
+        ['いただきます', 'Para fazer um brinde', 'O brinde é "kanpai!". "Itadakimass" vem antes da primeira mordida.'],
+        ['いただきます', 'Para agradecer pela comida, antes de comer'],
+      ],
+      cards: ['いただきます'],
+    }),
+    say('itadakimasu-too', 'julian', 'いただきます！', '(antes de comer)'),
+    tell('slurp', 'Kimiko puxa o lámen fazendo barulho. Julian arregala os olhos.'),
+    say('umai', 'kimiko', 'うまい！', 'Bom demais!'),
+    say('oishii', 'julian', 'おいしい！', 'Que delícia!'),
+    note('slurp-note', 'Fazer barulho com o lámen não é falta de educação. Mostra que está gostoso e ainda esfria o macarrão.'),
+    say('chopsticks', 'kimiko', 'お箸、上手だね！', 'Você é bom de hashi, hein!'),
+    note('compliment-note', 'Todo estrangeiro ouve esse elogio. Responda sorrindo, com um "iie, iie", que é um "imagina".'),
+    tell('toast', 'O vizinho de balcão levanta o copo de cerveja para eles.'),
+    say('kanpai', 'kimiko', '乾杯！', 'Saúde!'),
+    say('full', 'julian', 'お腹いっぱい…', 'Tô cheio...'),
+    say('bill', 'kimiko', 'ごちそうさま！お会計お願いします。', 'Estava ótimo! A conta, por favor.'),
+    note('bill-note', 'No Japão não se dá gorjeta. Se você deixar troco na mesa, alguém vai correr atrás para devolver.'),
+    say('dessert', 'kimiko', 'デザートは、コンビニの抹茶アイス！', 'A sobremesa é sorvete de matcha da konbini!'),
+    note('matcha-note', 'Kyoto é a terra do matcha, e Kimiko leva isso a sério. Sorvete de matcha da konbini é sobremesa respeitada.'),
+  ],
+}

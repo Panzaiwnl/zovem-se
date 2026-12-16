@@ -1,0 +1,85 @@
+import matcha from '../../../assets/scenes/kyoto-matcha.webp'
+import type { Episode } from '../types'
+import { stepsOf } from './japan-steps'
+
+const { tell, note, say, ask } = stepsOf('hr', 'hr-ja')
+
+/** A draft: a native speaker still has to review the Japanese and the Croatian. */
+export const food: Episode = {
+  id: 'kyoto-hrana',
+  number: 6,
+  title: { hr: 'Matcha i ramen' },
+  place: 'Čajana u Kyotu',
+  picture: { image: matcha },
+  situation: 'comida',
+  vocabulary: {
+    'hr-ja': [
+      'お腹すいた',
+      'おすすめは？',
+      '抹茶',
+      'これください',
+      'お水ください',
+      'いただきます',
+      'おいしい！',
+      'うまい！',
+      'お箸',
+      'ラーメン',
+      '辛い',
+      '乾杯！',
+      'お腹いっぱい',
+      'ごちそうさま',
+      'お会計お願いします',
+      'コンビニ',
+    ],
+  },
+  steps: [
+    tell('climb', 'Nakon penjanja kroz crvena vrata, obje su gladne. Kimiko vodi Kat u čajanu s pogledom na vrt.'),
+    say('hungry', 'kat', 'お腹すいた…', 'Gladna sam...'),
+    say('recommend', 'kat', 'おすすめは？', 'Što preporučuješ?'),
+    say('matcha', 'kimiko', 'もちろん、抹茶！', 'Matchu, naravno!'),
+    note('matcha-note', 'Kyoto je dom matche. Ovdje se pije iz zdjelice, ne iz šalice, i miješa se bambusovom metlicom.'),
+    say('order', 'kat', 'これください。', 'Ovo, molim.'),
+    ask('water', {
+      speaker: 'kimiko',
+      said: ['お水は？', 'A voda?'],
+      prompt: 'Kat želi zamoliti vodu. Što kaže?',
+      answerIn: 'target',
+      options: [
+        ['お水ください', 'Vodu, molim'],
+        ['お会計お願いします', 'Račun, molim', 'To je za kraj. Tražila bi račun prije jela.'],
+        ['お腹いっぱい', 'Sita sam', 'Obrnuto: još nije ništa pojela.'],
+      ],
+      cards: ['お水ください'],
+    }),
+    say('water-please', 'kat', 'お水ください！', 'Vodu, molim!'),
+    tell('bowls', 'Stižu matcha i slatkiši. Prije nego što uzme zdjelicu, Kimiko sklopi ruke.'),
+    say('itadakimasu', 'kimiko', 'いただきます！', '(prije jela)'),
+    ask('why-itadakimasu', {
+      speaker: 'kimiko',
+      said: ['いただきます', '(prije jela)'],
+      prompt: 'Zašto kaže "itadakimas"?',
+      answerIn: 'base',
+      options: [
+        ['いただきます', 'Da zove konobara', 'Za to je "sumimasen". "Itadakimas" je zahvala na hrani.'],
+        ['いただきます', 'Za zdravicu', 'Zdravica je "kanpai!". "Itadakimas" dolazi prije prvog zalogaja.'],
+        ['いただきます', 'Da zahvali na hrani, prije jela'],
+      ],
+      cards: ['いただきます'],
+    }),
+    say('itadakimasu-too', 'kat', 'いただきます！', '(prije jela)'),
+    say('oishii', 'kat', 'おいしい！', 'Fino!'),
+    note('bitter-note', 'Matcha je gorka, zato se uz nju jede slatkiš. Prvo zalogaj, onda gutljaj.'),
+    tell('evening', 'Navečer, gladne opet, sjednu za šank male ramen kuhinje.'),
+    say('ramen', 'kimiko', 'ラーメン、辛いのは大丈夫？', 'Ramen, može ljuto?'),
+    say('yes-spicy', 'kat', 'うん！', 'Može!'),
+    say('umai', 'kimiko', 'うまい！', 'Odlično!'),
+    note('slurp-note', 'Srkanje ramena nije nepristojno. Znači da je fino, a i hladi rezance.'),
+    say('chopsticks', 'kimiko', 'お箸、上手だね！', 'Baš znaš sa štapićima!'),
+    note('compliment-note', 'Svaki stranac čuje taj kompliment. Odgovori s osmijehom: "iie, iie", ma kakvi.'),
+    say('kanpai', 'kimiko', '乾杯！', 'Živjeli!'),
+    say('full', 'kat', 'お腹いっぱい…', 'Sita sam...'),
+    say('bill', 'kimiko', 'ごちそうさま！お会計お願いします。', 'Bilo je odlično! Račun, molim.'),
+    note('bill-note', 'U Japanu nema napojnice. Ako ostaviš sitniš na stolu, netko će trčati za tobom da ti ga vrati.'),
+    say('dessert', 'kimiko', 'デザートは、コンビニのアイス！', 'Desert je sladoled iz konbinija!'),
+  ],
+}

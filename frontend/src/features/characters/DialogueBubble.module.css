@@ -26,7 +26,8 @@
 .bubble[data-speaker='kat']::after,
 .bubble[data-speaker='maggie']::after,
 .bubble[data-speaker='facundo']::after,
-.bubble[data-speaker='archie']::after {
+.bubble[data-speaker='archie']::after,
+.bubble[data-speaker='kimiko']::after {
   left: var(--tail, 60%);
 }
 

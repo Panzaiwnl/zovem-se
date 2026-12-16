@@ -1,0 +1,192 @@
+@ pt-ja | pt-BR | ja | Japonês | Kyoto e Tóquio | 元気？
+
+# hiragana | hiragana | Hiragana: o primeiro alfabeto
+あ a | a | Soa "a". Ex.: あめ (chuva) | | neutro padrao |  | あめ
+い i | i | Soa "i". Ex.: いぬ (cachorro) | | neutro padrao |  | いぬ
+う u | u | Um "u" com os lábios quase sem bico. Ex.: うみ (mar) | | neutro padrao |  | うみ
+え e | ê | Soa "ê". Ex.: えき (estação) | | neutro padrao |  | えき
+お o | ô | Soa "ô". Ex.: おかね (dinheiro) | | neutro padrao |  | おかね
+か ka | ka | Soa "ka". Ex.: かさ (guarda-chuva) | | neutro padrao |  | かさ
+き ki | ki | Soa "ki". Ex.: きのこ (cogumelo) | | neutro padrao |  | きのこ
+く ku | ku | Soa "ku". Ex.: くるま (carro) | | neutro padrao |  | くるま
+け ke | kê | Soa "kê". Ex.: けいたい (celular) | | neutro padrao |  | けいたい
+こ ko | kô | Soa "kô". Ex.: ここ (aqui) | | neutro padrao |  | ここ
+さ sa | sa | Soa "sa". Ex.: さかな (peixe) | | neutro padrao |  | さかな
+し shi | xi | Como o "xi" de "xícara". Ex.: すし (sushi) | | neutro padrao | É a exceção da linha do "s": nunca é "si". | すし。
+す su | su | Soa "su". Ex.: すいか (melancia) | | neutro padrao |  | すいか
+せ se | sê | Soa "sê". Ex.: せんせい (professor) | | neutro padrao |  | せんせい
+そ so | sô | Soa "sô". Ex.: そら (céu) | | neutro padrao |  | そら
+た ta | ta | Soa "ta". Ex.: たまご (ovo) | | neutro padrao |  | たまご
+ち chi | tchi | Como o "ti" carioca de "tia". Ex.: ちず (mapa) | | neutro padrao | Na linha do "t", é o "ti" que muda de som. | ちず
+つ tsu | tsu | Um "t" e um "s" juntos, como em "tsunami". Ex.: つき (lua) | | neutro padrao |  | つき
+て te | tê | Soa "tê". Ex.: てがみ (carta) | | neutro padrao |  | てがみ
+と to | tô | Soa "tô". Ex.: とけい (relógio) | | neutro padrao |  | とけい
+な na | na | Soa "na". Ex.: なつ (verão) | | neutro padrao |  | なつ
+に ni | ni | Soa "ni". Ex.: にく (carne) | | neutro padrao |  | にく
+ぬ nu | nu | Soa "nu". Ex.: ぬいぐるみ (bicho de pelúcia) | | neutro padrao |  | ぬいぐるみ
+ね ne | nê | Soa "nê". Ex.: ねこ (gato) | | neutro padrao |  | ねこ
+の no | nô | Soa "nô". Ex.: のみもの (bebida) | | neutro padrao |  | のみもの
+は ha | ha | Com o "h" soprado do inglês "house". Ex.: はな (flor) | | neutro padrao | Como partícula, depois de um nome, se lê "wa". | はな
+ひ hi | hi | Com o "h" soprado. Ex.: ひと (pessoa) | | neutro padrao |  | ひと
+ふ fu | fu | Entre "f" e "h": o ar sai pelos lábios, sem tocar nos dentes. Ex.: ふゆ (inverno) | | neutro padrao |  | ふゆ
+へ he | hê | Com o "h" soprado. Ex.: へや (quarto) | | neutro padrao | Como partícula de direção, se lê "e". | へや
+ほ ho | hô | Com o "h" soprado. Ex.: ほし (estrela) | | neutro padrao |  | ほし
+ま ma | ma | Soa "ma". Ex.: まど (janela) | | neutro padrao |  | まど
+み mi | mi | Soa "mi". Ex.: みず (água) | | neutro padrao |  | みず
+む mu | mu | Soa "mu". Ex.: むし (inseto) | | neutro padrao |  | むし
+め me | mê | Soa "mê". Ex.: めがね (óculos) | | neutro padrao |  | めがね
+も mo | mô | Soa "mô". Ex.: もも (pêssego) | | neutro padrao |  | もも
+や ya | ia | Soa "ia". Ex.: やま (montanha) | | neutro padrao |  | やま
+ゆ yu | iu | Soa "iu". Ex.: ゆき (neve) | | neutro padrao |  | ゆき
+よ yo | iô | Soa "iô". Ex.: よる (noite) | | neutro padrao |  | よる
+ら ra | ra | O "r" é sempre leve, como em "caro", nunca como em "rato". Ex.: さくら (cerejeira) | | neutro padrao | Toda a linha do "r" segue esse som. | さくら
+り ri | ri | O "r" leve de "caro". Ex.: りんご (maçã) | | neutro padrao |  | りんご
+る ru | ru | O "r" leve de "caro". Ex.: はる (primavera) | | neutro padrao |  | はる
+れ re | rê | O "r" leve de "caro". Ex.: れいぞうこ (geladeira) | | neutro padrao |  | れいぞうこ
+ろ ro | rô | O "r" leve de "caro". Ex.: いろ (cor) | | neutro padrao |  | いろ
+わ wa | ua | Um "u" rápido antes do "a". Ex.: わたし (eu) | | neutro padrao |  | わたし
+を o | ô | Soa igual a お, mas só aparece como partícula, depois do objeto. Ex.: ほんをよむ (ler um livro) | | neutro padrao |  | ほんをよむ
+ん n | n | A única consoante sozinha, e conta como uma sílaba inteira. Ex.: ほん (livro) | | neutro padrao |  | ほん
+
+# katakana | katakana | Katakana: palavras de fora
+ア a | a | Soa "a". Ex.: アイス (sorvete) | | neutro padrao |  | アイス
+イ i | i | Soa "i". Ex.: イタリア (Itália) | | neutro padrao |  | イタリア
+ウ u | u | Soa "u". Ex.: ウイスキー (uísque) | | neutro padrao |  | ウイスキー
+エ e | ê | Soa "ê". Ex.: エレベーター (elevador) | | neutro padrao |  | エレベーター
+オ o | ô | Soa "ô". Ex.: オレンジ (laranja) | | neutro padrao |  | オレンジ
+カ ka | ka | Soa "ka". Ex.: カメラ (câmera) | | neutro padrao |  | カメラ
+キ ki | ki | Soa "ki". Ex.: キス (beijo) | | neutro padrao |  | キス
+ク ku | ku | Soa "ku". Ex.: クラス (turma) | | neutro padrao |  | クラス
+ケ ke | kê | Soa "kê". Ex.: ケーキ (bolo) | | neutro padrao |  | ケーキ
+コ ko | kô | Soa "kô". Ex.: コーヒー (café) | | neutro padrao |  | コーヒー
+サ sa | sa | Soa "sa". Ex.: サッカー (futebol) | | neutro padrao |  | サッカー
+シ shi | xi | Como o "xi" de "xícara". Ex.: タクシー (táxi) | | neutro padrao | Cuidado: シ e ツ são quase iguais. Em シ, os traços curtos ficam mais deitados. | タクシー
+ス su | su | Soa "su". Ex.: スープ (sopa) | | neutro padrao |  | スープ
+セ se | sê | Soa "sê". Ex.: セーター (suéter) | | neutro padrao |  | セーター
+ソ so | sô | Soa "sô". Ex.: ソファー (sofá) | | neutro padrao | Cuidado: ソ e ン são quase iguais. O traço de ソ desce de cima. | ソファー
+タ ta | ta | Soa "ta". Ex.: タオル (toalha) | | neutro padrao |  | タオル
+チ chi | tchi | Como o "ti" carioca de "tia". Ex.: チーズ (queijo) | | neutro padrao |  | チーズ
+ツ tsu | tsu | Um "t" e um "s" juntos. Ex.: ツアー (excursão) | | neutro padrao | Os tracinhos de ツ ficam mais em pé que os de シ. | ツアー
+テ te | tê | Soa "tê". Ex.: テレビ (televisão) | | neutro padrao |  | テレビ
+ト to | tô | Soa "tô". Ex.: トマト (tomate) | | neutro padrao |  | トマト
+ナ na | na | Soa "na". Ex.: バナナ (banana) | | neutro padrao |  | バナナ
+ニ ni | ni | Soa "ni". Ex.: テニス (tênis (esporte)) | | neutro padrao |  | テニス
+ヌ nu | nu | Soa "nu". Ex.: カヌー (canoa) | | neutro padrao |  | カヌー
+ネ ne | nê | Soa "nê". Ex.: ネクタイ (gravata) | | neutro padrao |  | ネクタイ
+ノ no | nô | Soa "nô". Ex.: ノート (caderno) | | neutro padrao |  | ノート
+ハ ha | ha | Com o "h" soprado do inglês "house". Ex.: ハンバーガー (hambúrguer) | | neutro padrao |  | ハンバーガー
+ヒ hi | hi | Com o "h" soprado. Ex.: ヒーロー (herói) | | neutro padrao |  | ヒーロー
+フ fu | fu | Entre "f" e "h", sem tocar nos dentes. Ex.: ナイフ (faca) | | neutro padrao |  | ナイフ
+ヘ he | hê | Com o "h" soprado. Ex.: ヘリコプター (helicóptero) | | neutro padrao | Igualzinha à へ do hiragana. | ヘリコプター
+ホ ho | hô | Com o "h" soprado. Ex.: ホテル (hotel) | | neutro padrao |  | ホテル
+マ ma | ma | Soa "ma". Ex.: マンガ (mangá) | | neutro padrao |  | マンガ
+ミ mi | mi | Soa "mi". Ex.: ミルク (leite) | | neutro padrao |  | ミルク
+ム mu | mu | Soa "mu". Ex.: ゲーム (videogame) | | neutro padrao |  | ゲーム
+メ me | mê | Soa "mê". Ex.: メール (e-mail) | | neutro padrao |  | メール
+モ mo | mô | Soa "mô". Ex.: メモ (anotação) | | neutro padrao |  | メモ
+ヤ ya | ia | Soa "ia". Ex.: タイヤ (pneu) | | neutro padrao |  | タイヤ
+ユ yu | iu | Soa "iu". Ex.: ユニフォーム (uniforme) | | neutro padrao |  | ユニフォーム
+ヨ yo | iô | Soa "iô". Ex.: ヨーグルト (iogurte) | | neutro padrao |  | ヨーグルト
+ラ ra | ra | O "r" leve de "caro". Ex.: ラーメン (lámen) | | neutro padrao | O traço ー estica a vogal de antes: "raamen". | ラーメン
+リ ri | ri | O "r" leve de "caro". Ex.: リモコン (controle remoto) | | neutro padrao |  | リモコン
+ル ru | ru | O "r" leve de "caro". Ex.: ビール (cerveja) | | neutro padrao |  | ビール
+レ re | rê | O "r" leve de "caro". Ex.: レストラン (restaurante) | | neutro padrao |  | レストラン
+ロ ro | rô | O "r" leve de "caro". Ex.: ロボット (robô) | | neutro padrao |  | ロボット
+ワ wa | ua | Um "u" rápido antes do "a". Ex.: ワイン (vinho) | | neutro padrao |  | ワイン
+ン n | n | A consoante sozinha, que vale uma sílaba. Ex.: パン (pão) | | neutro padrao | "Pan" veio do português, trazido pelos navegantes no século 16. | パン
+
+# cumprimentos | cumprimentos | Cumprimentos
+こんにちは | konnitchiwa | Oi / Boa tarde | | neutro padrao | Serve a partir do fim da manhã. O "wa" do fim se escreve com は, mas soa "wa". | こんにちは
+おはよう | ohayô | Bom dia | | rua padrao | Entre amigos. Com quem você não conhece, diga "ohayô gozaimasu".
+おはようございます | ohayô gozaimass | Bom dia (educado) | | formal padrao | Também é o "oi" de quem chega no trabalho, a qualquer hora.
+こんばんは | konbanwa | Boa noite (ao chegar) | | neutro padrao | Para cumprimentar. Na hora de ir dormir é outra palavra.
+やあ | yaa | E aí! | Coé! | rua padrao | Bem solto, só com amigos.
+元気？ | guenki? | Tudo bem? | Beleza? | rua padrao | O jeito de amigo. Responda "genki da yo". | げんき？
+元気だよ | guenki da yo | Tô bem | Tô bem, tranquilo | rua padrao | O "yo" no fim dá um tom animado, de quem conta uma novidade. | げんきだよ
+はじめまして | hadjimemaxite | Muito prazer | | neutro padrao | Só na primeira vez que vocês se veem. Vem antes do nome.
+よろしくね | yoroxiku ne | Prazer! / Conto com você | | rua padrao | Fecha uma apresentação entre gente da mesma idade. Não tem tradução exata: é um "vamos nos dar bem".
+よろしくお願いします | yoroxiku onegaiximass | Muito prazer (educado) | | formal padrao | A versão para quem é mais velho, chefe ou desconhecido. | よろしくおねがいします
+ジュリアンです | Djúrian dess | Sou o Julian | | neutro padrao | Para se apresentar basta o nome e "desu". O "eu" quase nunca é dito.
+ありがとう | arigatô | Obrigado | Valeu | neutro padrao | Entre amigos. Com estranhos, "arigatô gozaimass".
+おおきに | ôkini | Obrigado (em Kyoto) | Valeu | rua kyoto | O obrigado de Kyoto e de Osaka. Em Tóquio, soa a sotaque do interior.
+すみません | sumimasen | Com licença / Desculpa | | neutro padrao | Serve para pedir licença, se desculpar, chamar o garçom e até agradecer.
+ごめんね | gomen ne | Foi mal | Foi mal | rua padrao | Desculpa entre amigos. Com estranhos, "sumimasen".
+じゃあね | djaa ne | Tchau | Falou! | rua padrao | O tchau de todo dia. "Sayonara" soa a despedida longa, quase um adeus.
+またね | mata ne | Até mais | Até mais | rua padrao
+おやすみ | oyassumi | Boa noite (ao ir dormir) | | rua padrao | Também vale como "boa noite" no fim de uma conversa de mensagem.
+
+# basicos | basicos | Básicos
+はい | hai | Sim | | neutro padrao | Também quer dizer "estou ouvindo", então nem sempre é um "sim" de verdade.
+うん | un | É / Aham | Aham | rua padrao | O "sim" entre amigos.
+いいえ | iie | Não | | neutro padrao | Soa duro. Na conversa, o japonês prefere dizer "chotto…" e deixar no ar.
+ううん | uun | Não (informal) | Não, não | rua padrao | Fale balançando a cabeça, como um "nã-nã".
+大丈夫 | daidjôbu | Tá tudo bem / Não precisa | Suave | rua padrao | Serve para "estou bem", "não, obrigado" e "dá certo". O tom diz qual é. | だいじょうぶ
+わかった | wakatta | Entendi / Beleza | Fechou | rua padrao | Responde a um plano combinado, como um "fechou".
+わからない | wakaranai | Não entendo / Não sei | | rua padrao | Com estranhos, "wakarimasen".
+もう一回 | mô ikkai | Mais uma vez | De novo | rua padrao | Junte "onegai" para pedir que repitam: "mô ikkai onegai". | もういっかい
+ゆっくり話して | yukkuri hanaxite | Fala devagar | | rua padrao | Entre amigos. Para estranhos, "yukkuri hanaxite kudassai". | ゆっくりはなして
+何？ | nani? | O quê? | Hã? | rua padrao | Curto assim pode soar brusco. Com estranhos, "sumimasen?". | なに？
+どこ？ | doko? | Onde? | | neutro padrao
+いつ？ | itsu? | Quando? | | neutro padrao
+誰？ | dare? | Quem? | | neutro padrao | | だれ？
+なんで？ | nande? | Por quê? | Por quê? | rua padrao | O "por quê" da conversa. Por escrito aparece "naze".
+いくら？ | ikura? | Quanto custa? | Quanto é? | rua padrao | Com o vendedor, "ikura dess ka?".
+これ | kore | Isto / Este aqui | | neutro padrao | Para o que está perto de você. Para o que está longe, "are".
+ほんま？ | honma? | Sério? (em Kyoto) | Jura? | rua kyoto | Em Tóquio se diz "hontô?". Em Kyoto e Osaka, é "honma". | ほんま？
+ちょっと待って | tchotto matte | Peraí | Pera aí | rua padrao | O "tchotto" sozinho também serve para recusar com jeito. | ちょっとまって
+
+# transporte | transporte | Transporte
+駅 | eki | Estação | | neutro padrao | | えき
+駅はどこですか？ | eki wa doko dess ka? | Onde fica a estação? | | neutro padrao | A pergunta educada para um estranho. Troque "eki" pelo lugar que quiser. | えきはどこですか？
+電車 | denxa | Trem | | neutro padrao | Em Tóquio, o trem e o metrô levam a cidade inteira. | でんしゃ
+地下鉄 | tchikatetsu | Metrô | | neutro padrao | Quer dizer, ao pé da letra, "ferrovia debaixo da terra". | ちかてつ
+バス | bassu | Ônibus | | neutro padrao | Em Kyoto, o ônibus vai a mais lugares que o metrô.
+タクシー | takuxii | Táxi | | neutro padrao | A porta de trás abre e fecha sozinha. Não puxe!
+切符 | kippu | Bilhete | | neutro padrao | Na prática, quase todo mundo usa um cartão recarregável. | きっぷ
+右 | migui | Direita | | neutro padrao | | みぎ
+左 | hidari | Esquerda | | neutro padrao | | ひだり
+まっすぐ | massugu | Reto / Em frente | | neutro padrao
+次の駅 | tsugui no eki | A próxima estação | | neutro padrao | Você vai ouvir no trem: "tsugui wa Xibuya", a próxima é Shibuya. | つぎのえき
+乗り換え | norikae | Baldeação | | neutro padrao | Onde se troca de linha. Em Shinjuku, pode levar dez minutos andando. | のりかえ
+渋谷まで | Xibuya made | Até Shibuya | | neutro padrao | Com "made", até, você diz ao taxista para onde vai. | しぶやまで
+迷った | mayotta | Me perdi | | rua padrao | | まよった
+遠い？ | tôi? | É longe? | | rua padrao | | とおい？
+近い | tchikai | Perto | | neutro padrao | | ちかい
+
+# comida | comida | Comida
+いただきます | itadakimass | (dito antes de comer) | Bom apetite | neutro padrao | Agradece pela comida e por quem a fez. Todo mundo diz, até comendo sozinho.
+ごちそうさま | gotchissôsama | (dito depois de comer) | | neutro padrao | Diga ao sair do restaurante. O cozinheiro costuma responder.
+おいしい！ | oishii! | Gostoso! | Que delícia! | neutro padrao
+うまい！ | umai! | Bom demais! | Tá bom demais! | rua padrao | Mais solto que "oishii". Na mesa entre amigos, combina.
+ラーメン | raamen | Lámen | | neutro padrao | Pode fazer barulho ao comer: é sinal de que está gostoso.
+お水ください | omizu kudassai | Uma água, por favor | | neutro padrao | A água é de graça e vem gelada, quase sempre sem precisar pedir. | おみずください
+これください | kore kudassai | Quero este, por favor | | neutro padrao | Aponte para o cardápio ou para a vitrine. Funciona em qualquer lugar.
+おすすめは？ | ossussume wa? | O que você recomenda? | | neutro padrao | Pergunta boa quando o cardápio só tem letras que você não lê.
+辛い | karai | Apimentado | | neutro padrao | Também serve para "salgado demais" em algumas regiões. | からい
+お箸 | ohaxi | Hashi | | neutro padrao | Nunca espete o hashi em pé no arroz: lembra os funerais. | おはし
+お会計お願いします | okaikei onegaiximass | A conta, por favor | | formal padrao | Num lugar pequeno, quem paga vai até o caixa. Gorjeta não existe. | おかいけいおねがいします
+抹茶 | mattcha | Matcha (chá verde) | | neutro padrao | Kyoto é a terra do matcha: vai em sorvete, bolo e até em lámen. | まっちゃ
+コンビニ | konbini | Loja de conveniência | | neutro padrao | Aberta dia e noite, com comida boa e barata. Muita gente almoça de konbini.
+お腹すいた | onaka suita | Tô com fome | Tô morrendo de fome | rua padrao | | おなかすいた
+お腹いっぱい | onaka ippai | Tô cheio | Tô estufado | rua padrao | | おなかいっぱい
+乾杯！ | kanpai! | Saúde! (no brinde) | | neutro padrao | Espere todos terem copo na mão para começar a beber. | かんぱい！
+
+# numeros | numeros | Números, horas e dinheiro
+一 | itchi | Um | | neutro padrao | | いち
+二 | ni | Dois | | neutro padrao | | に
+三 | san | Três | | neutro padrao | | さん、
+四 | yon | Quatro | | neutro padrao | Também existe "xi", mas soa como "morte". Por isso quase todo mundo diz "yon". | よん
+五 | go | Cinco | | neutro padrao | | ご
+六 | roku | Seis | | neutro padrao | | ろく
+七 | nana | Sete | | neutro padrao | Também existe "xitchi", mas "nana" é mais fácil de entender. | なな
+八 | hatchi | Oito | | neutro padrao | | はち
+九 | kyuu | Nove | | neutro padrao | | きゅう
+十 | djuu | Dez | | neutro padrao | Daqui para a frente é só somar: "djuu itchi" é onze. | じゅう
+百 | hyaku | Cem | | neutro padrao | | ひゃく
+千 | sen | Mil | | neutro padrao | | せん
+円 | en | Iene | | neutro padrao | O "yen" que a gente fala, os japoneses dizem "en". | えん
+千円 | sen en | Mil ienes | | neutro padrao | A nota mais comum na carteira. | せんえん
+一つ | hitotsu | Um (de alguma coisa) | | neutro padrao | Para pedir coisas: "hitotsu kudassai", um, por favor. | ひとつ
+二つ | futatsu | Dois (de alguma coisa) | | neutro padrao | | ふたつ
+何時？ | nandji? | Que horas são? | | rua padrao | Também serve para "a que horas?". | なんじ？
+三時半 | sandji han | Três e meia | | neutro padrao | "Han" é a meia hora. | さんじはん

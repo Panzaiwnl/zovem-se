@@ -1,0 +1,89 @@
+@ ja-pt | ja | pt-BR | ブラジルのポルトガル語 | リオデジャネイロ | Fala, mermão!
+
+# sons | alfabeto | リオの音
+S final | シュ | 語末の s は「シュ」に近い音。例：mais (もっと) |  | neutro rio | リオらしい音のひとつです。 | mais
+R inicial | ハ | 語頭の r は「ハ」行に近い、のどの音。例：Rio |  | neutro rio | 日本語の「ラ」とはまったく違います。 | Rio
+Ti ti | チ | ti は「チ」と読みます。例：tia (おば) |  | neutro rio |  | tia
+Di di | ジ | di は「ジ」と読みます。例：dia (日) |  | neutro rio |  | dia
+Ão ão | アォン | 鼻に抜ける「アウン」。日本語にない音です。例：pão (パン) |  | neutro padrao | 日本語の「パン」も、この pão から来ました。 | pão
+Lh lh | リャ行 | 「リャ、リュ、リョ」に近い音。例：filho (息子) |  | neutro padrao |  | filho
+Nh nh | ニャ行 | 「ニャ、ニュ、ニョ」と同じ音。例：banho (お風呂) |  | neutro padrao |  | banho
+L final | ウ | 語末の l は「ウ」になります。例：Brasil |  | neutro padrao | だから Brasil は「ブラジウ」と聞こえます。 | Brasil
+J j | ジュ | j は「ジュ」の音。例：janela (窓) |  | neutro padrao |  | janela
+
+# cumprimentos | cumprimentos | あいさつ
+Oi | オイ | やあ、こんにちは |  | neutro padrao
+E aí? | イ アイ | で、どう？ | 元気？ | rua padrao
+Coé? | コエ | どう？ | よう！ | rua rio | qual é の略で、リオらしい言い方です。 | Cohé?
+Fala, mermão! | ファラ、メルマォン | 話せよ、兄弟！ | よう、兄弟！ | rua rio
+Tudo bem? | トゥードゥ ベン | 元気？ |  | neutro padrao
+Tranquilo | トランクィーロ | 落ち着いてる、大丈夫 | 問題なし | rua padrao
+Como é que tu tá? | コム エ キ トゥ タ | 元気にしてる？ |  | rua rio | リオでは tu を使いますが、動詞は você の形のままです。
+Tô bem | ト ベン | 元気だよ |  | neutro padrao | tô は estou の短い形です。
+Qual é a boa? | クァウ エ ア ボア | 何かいいことある？ | 今日は何する？ | rua rio
+Valeu | ヴァレウ | 価値があった | ありがとう！ | rua padrao | 軽い「ありがとう」で、別れのあいさつにも使います。
+Tamo junto | タム ジュント | 一緒にいるよ | 味方だよ | rua padrao
+Já é | ジャ エ | もうそうだ | 了解！ | rua rio
+Foi mal | フォイ マウ | 悪かった | ごめん | rua padrao
+Qual é o seu nome? | クァウ エ ウ セウ ノーミ | お名前は？ |  | neutro padrao
+Eu me chamo Ana | エウ ミ シャム アナ | アナといいます |  | neutro padrao
+Prazer | プラゼー | はじめまして |  | neutro padrao
+A gente se vê | ア ジェンチ シ ヴェ | また会おうね |  | neutro padrao | a gente は「人々」ですが、会話では「私たち」の意味です。
+Falou! | ファロウ | 言ったね！ | じゃあね！ | rua padrao
+
+# basicos | basicos | 基本
+Eu | エウ | 私 |  | neutro padrao
+Você | ヴォセ | あなた |  | neutro padrao
+A gente | ア ジェンチ | 私たち |  | rua padrao | 会話では nós より a gente が普通です。
+Ele / Ela | エリ / エラ | 彼 / 彼女 |  | neutro padrao
+Ser | セール | 〜である（変わらないこと） |  | neutro padrao
+Estar | イスター | 〜である、いる（今の状態） |  | neutro padrao | Tô bem の tô は、この estar から来ています。
+Ter | テール | 持っている、ある |  | neutro padrao
+Querer | ケレール | ほしい、〜したい |  | neutro padrao
+Ir | イール | 行く |  | neutro padrao
+Poder | ポデール | 〜できる、〜してもいい |  | neutro padrao
+Saber | サベール | 知っている |  | neutro padrao
+Precisar | プレシザール | 〜が必要だ |  | neutro padrao
+Quem? | ケン | 誰？ |  | neutro padrao
+O quê? | ウ ケ | 何？ |  | neutro padrao
+Onde? | オンジ | どこ？ |  | neutro padrao
+Quando? | クァンドゥ | いつ？ |  | neutro padrao
+Por quê? | プル ケ | なぜ？ |  | neutro padrao
+Quanto? | クァントゥ | いくら？ どのくらい？ |  | neutro padrao
+Mas | マイス | でも |  | neutro padrao
+Porque | プルキ | なぜなら |  | neutro padrao
+Né? | ネ | 〜でしょ？ | 〜ね？ | rua padrao | 日本語の「ね」とそっくりな使い方をします。
+
+# transporte | transporte | 交通
+Onde fica o ponto de ônibus? | オンジ フィカ ウ ポンチ ジ オニブス | バス停はどこですか？ |  | neutro padrao
+Esse ônibus vai pro Centro? | エシ オニブス ヴァイ プル セントル | このバスはセントロに行きますか？ |  | neutro rio | リオの中心街は Centro と呼ばれます。
+Uma passagem, por favor. | ウマ パサジェン、プル ファヴォール | 切符を1枚お願いします |  | neutro padrao
+Quanto é a passagem? | クァントゥ エ ア パサジェン | 運賃はいくらですか？ |  | neutro padrao
+Pode parar aqui, por favor. | ポジ パラール アキ、プル ファヴォール | ここで止めてください |  | neutro padrao | リオのバスでは、降りたいところで声をかけたりボタンを押したりします。
+Pode chamar um táxi pra mim? | ポジ シャマール ウン タクシ プラ ミン | タクシーを呼んでもらえますか？ |  | neutro padrao
+Onde fica a estação de metrô? | オンジ フィカ ア イスタサォン ジ メトロ | 地下鉄の駅はどこですか？ |  | neutro padrao
+Tô perdido. | ト ペルジードゥ | 道に迷った |  | rua padrao | 女性なら perdida と言います。
+
+# comida | comida | 食べ物
+Tô com fome | ト コン フォミ | おなかすいた |  | neutro padrao
+Tô morto de fome | ト モフトゥ ジ フォミ | おなかがすいて死にそう | 腹ぺこ | rua padrao
+Bora comer? | ボラ コメー | 食べに行こうか？ |  | rua padrao | bora は vamos embora の短い形です。
+Tá bom demais | タ ボン ジマイス | すごくおいしい | うますぎ | rua padrao
+Churrasco | シュハスク | シュラスコ、バーベキュー |  | neutro padrao
+Podrão | ポドラォン | 屋台のジャンクフード |  | rua rio | リオの言葉。安くて、夜遅くまで食べられます。
+PF | ペー エフィ | 定食 |  | rua padrao | prato feito の略。ご飯、豆、肉、サラダがのった一皿です。 | prato feito
+Pão de queijo | パォン ジ ケイジュ | チーズパン |  | neutro padrao
+Açaí | アサイー | アサイー |  | neutro padrao | ブラジルでは凍らせて、デザートとして食べます。
+Sem carne, por favor | セン カフニ、プル ファヴォール | 肉なしでお願いします |  | neutro padrao
+
+# numeros | numeros | 数字、時間、お金
+Um, dois, três | ウン、ドイス、トレイス | 1、2、3 |  | neutro padrao
+Dez | デイス | 10 |  | neutro padrao
+Vinte | ヴィンチ | 20 |  | neutro padrao
+Cem | セン | 100 |  | neutro padrao
+Que horas são? | キ オラス サォン | 何時ですか？ |  | neutro padrao
+São três horas. | サォン トレイス オラス | 3時です |  | neutro padrao
+Às oito e meia | アイス オイトゥ イ メイア | 8時半に |  | neutro padrao
+Hoje, amanhã, ontem | オジ、アマニャン、オンテン | 今日、明日、昨日 |  | neutro padrao
+Tem troco? | テン トロク | おつりはありますか？ |  | neutro padrao | 大きなお札は、小さなお店では嫌がられることがあります。
+A conta, por favor. | ア コンタ、プル ファヴォール | お会計お願いします |  | neutro padrao | ブラジルではサービス料10%がよく入っています。

@@ -134,6 +134,8 @@ export const hr: Texts = {
   soundPrompt: 'Kako zvuči?',
   soundsLike: 'Zvuči kao',
   example: 'Primjer',
+  kana: 'Japansko slovo',
+  latin: 'Latinicom',
   registers: { rua: 'Sleng, među prijateljima', neutro: 'Za svakoga', formal: 'Formalno' },
   moreCommonIn: (place) => `Tipično za: ${place}`,
   regions: {
@@ -144,6 +146,7 @@ export const hr: Texts = {
     rio: 'Rio de Janeiro',
     londres: 'London',
     torino: 'Torino',
+    kyoto: 'Kyoto',
   },
   profanity: ['', 'Neformalno', 'Psovka', 'Uvredljivo'],
 
@@ -256,6 +259,7 @@ export const hr: Texts = {
       maggie: 'Talijanka iz Torina. Uči te talijanski.',
       facundo: 'Argentinac iz Buenos Airesa, lud za nogometom i navijač Boce. Uči te argentinski španjolski.',
       archie: 'Englez iz Londona. Vrlo pristojan i elegantan. Uči te britanski engleski.',
+      kimiko: 'Japanka iz Kyota, uvijek s malom lisicom na ramenu. Uči te japanski.',
     },
     how: 'Kako učiš',
     street: 'Rečenice koje se stvarno koriste',
