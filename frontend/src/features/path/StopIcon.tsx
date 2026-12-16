@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import styles from './StopIcon.module.css'
 
-const { brand, city, plain, thin } = styles
+const { brand, city, kana, plain, thin } = styles
 
 /** Drawn with the same ink line as the logo, by what the deck is about. */
 const icons: Record<string, ReactNode> = {
@@ -11,6 +11,26 @@ const icons: Record<string, ReactNode> = {
       <rect className={brand} x="6" y="12" width="20" height="24" rx="4" />
       <rect className={plain} x="22" y="8" width="20" height="24" rx="4" />
       <path className={thin} d="M27.500 26 32 14l4.500 12M29 22h6" />
+    </>
+  ),
+  // A card with a letter of hiragana, the rounder alphabet of Japanese
+  hiragana: (
+    <>
+      <rect className={brand} x="6" y="12" width="20" height="24" rx="4" />
+      <rect className={plain} x="20" y="8" width="22" height="28" rx="4" />
+      <text className={kana} x="31" y="29">
+        あ
+      </text>
+    </>
+  ),
+  // A card with a letter of katakana, the straighter one, for words from abroad
+  katakana: (
+    <>
+      <rect className={city} x="6" y="12" width="20" height="24" rx="4" />
+      <rect className={plain} x="20" y="8" width="22" height="28" rx="4" />
+      <text className={kana} x="31" y="29">
+        ア
+      </text>
     </>
   ),
   // A waving hand

@@ -1,7 +1,7 @@
 import type { Card } from '../api/decks'
 import type { StudyMode } from '../features/study/mode'
 import { useTexts } from '../features/courses/CourseProvider'
-import { soundOf, type Sound } from '../features/study/sound'
+import { kanaOf, soundOf, type Sound } from '../features/study/sound'
 import { SoundExample, SoundsLike } from '../features/study/SoundExample'
 import { SpeakButton } from '../features/voice/SpeakButton'
 import { CardTags } from './CardTags'
@@ -68,6 +68,24 @@ export function StudyCard({ card, lang, mode, revealed, isOwn, onSpeak }: StudyP
 }
 
 function CardFront({ card, lang }: Props) {
+  const t = useTexts()
+  const kana = kanaOf(card.front)
+  // A kana and its Latin letters side by side read like one word: each gets its label.
+  if (kana)
+    return (
+      <dl className={styles.kana}>
+        <div>
+          <dt>{t.kana}</dt>
+          <dd className={styles.front} lang={lang}>
+            {kana.kana}
+          </dd>
+        </div>
+        <div>
+          <dt>{t.latin}</dt>
+          <dd className={styles.latin}>{kana.latin}</dd>
+        </div>
+      </dl>
+    )
   return (
     <p className={styles.front} lang={lang}>
       {card.front}

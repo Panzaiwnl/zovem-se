@@ -23,3 +23,12 @@
 .thin {
   fill: none;
 }
+
+/* A letter of Japanese, written rather than drawn. */
+.kana {
+  fill: #202322;
+  stroke: none;
+  font-size: 17px;
+  font-weight: 700;
+  text-anchor: middle;
+}

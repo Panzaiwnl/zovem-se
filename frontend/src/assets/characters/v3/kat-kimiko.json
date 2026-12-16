@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "pair": [
+    "kat",
+    "kimiko"
+  ],
+  "animations": [
+    {
+      "id": "greeting",
+      "descriptionPt": "Cumprimento",
+      "webp": "/characters/interactions/kat-kimiko/kat_kimiko_greeting.webp",
+      "poster": "/characters/interactions/kat-kimiko/kat_kimiko_greeting_poster.png",
+      "width": 420,
+      "height": 353,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 1,
+          "durationMs": 1000
+        }
+      }
+    },
+    {
+      "id": "study",
+      "descriptionPt": "Primeira aula de japonês",
+      "webp": "/characters/interactions/kat-kimiko/kat_kimiko_study.webp",
+      "poster": "/characters/interactions/kat-kimiko/kat_kimiko_study_poster.png",
+      "width": 420,
+      "height": 462,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 1,
+          "durationMs": 1000
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "pair": [
+    "julian",
+    "kimiko"
+  ],
+  "animations": [
+    {
+      "id": "greeting",
+      "descriptionPt": "Cumprimento",
+      "webp": "/characters/interactions/kimiko/julian_kimiko_greeting.webp",
+      "poster": "/characters/interactions/kimiko/julian_kimiko_greeting_poster.png",
+      "width": 420,
+      "height": 349,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 1,
+          "durationMs": 1000
+        }
+      }
+    },
+    {
+      "id": "study",
+      "descriptionPt": "Primeira aula de japonês",
+      "webp": "/characters/interactions/kimiko/julian_kimiko_study.webp",
+      "poster": "/characters/interactions/kimiko/julian_kimiko_study_poster.png",
+      "width": 420,
+      "height": 393,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 1,
+          "durationMs": 1000
+        }
+      }
+    }
+  ]
+}

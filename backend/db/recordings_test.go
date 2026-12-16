@@ -20,6 +20,9 @@ func TestCardsAreRecorded(t *testing.T) {
 		"it-pt": {tts.Maggie, nil},
 		"pt-es": {tts.Julian, []string{"futebol", "transporte", "compras"}},
 		"pt-en": {tts.Julian, []string{"cumprimentos", "transporte", "pub"}},
+		"pt-ja": {tts.Julian, nil},
+		"hr-ja": {tts.Kat, nil},
+		"ja-pt": {tts.Kimiko, nil},
 	}
 	for _, code := range courseFiles {
 		c, err := loadCourse(contentFiles, code)

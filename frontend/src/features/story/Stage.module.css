@@ -33,7 +33,8 @@
 .words[data-speaker='kat'],
 .words[data-speaker='maggie'],
 .words[data-speaker='facundo'],
-.words[data-speaker='archie'] {
+.words[data-speaker='archie'],
+.words[data-speaker='kimiko'] {
   --tail: 68%;
 }
 

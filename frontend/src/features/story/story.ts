@@ -4,13 +4,16 @@ import type { CharacterId } from '../characters/characters'
 import { type Cast, clipOf, type Cue, sayingMs } from '../characters/interactions'
 import { buenosAires } from './content/buenos-aires'
 import { croatia } from './content/croatia'
+import { japan } from './content/japan'
+import { kimikoPt } from './content/kimiko-pt'
+import { kyoto } from './content/kyoto'
 import { london } from './content/london'
 import { rio } from './content/rio'
 import { torino } from './content/torino'
 import type { EpisodeProgress } from './progress'
 import type { Choice, Episode, Localized, Season, Step } from './types'
 
-export const seasons: Season[] = [croatia, rio, torino, buenosAires, london]
+export const seasons: Season[] = [croatia, rio, torino, buenosAires, london, japan, kyoto, kimikoPt]
 
 export const seasonOf = (course: string) => seasons.find((season) => season.courses.includes(course))
 
@@ -54,8 +57,16 @@ export const wordsOf = (text: string) =>
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()} `
 
+/** Japanese writes its words together, so its phrases are found anywhere in the text. */
+const unspaced = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
+
 /** Whether the phrase is said, whole, in the text. */
-export const says = (text: string, phrase: string) => wordsOf(phrase).trim() !== '' && wordsOf(text).includes(wordsOf(phrase))
+export function says(text: string, phrase: string) {
+  const wanted = wordsOf(phrase)
+  if (wanted.trim() === '') return false
+  if (unspaced.test(wanted)) return wordsOf(text).replace(/ /g, '').includes(wanted.replace(/ /g, ''))
+  return wordsOf(text).includes(wanted)
+}
 
 /** The first step where a card is said, to see it in the story. */
 export function sceneOf(season: Season | undefined, course: string, situation: string | undefined, front: string, language: string) {

@@ -3,10 +3,12 @@ import che from '../../assets/voices/che-todo-bien.mp3'
 import ciao from '../../assets/voices/ciao.mp3'
 import belezaMaggie from '../../assets/voices/e-ai-beleza-maggie.mp3'
 import beleza from '../../assets/voices/e-ai-beleza.mp3'
+import genki from '../../assets/voices/genki-kimiko.mp3'
 import fala from '../../assets/voices/fala-mermao.mp3'
 import falaArchie from '../../assets/voices/fala-mermao-archie.mp3'
 import falaFacundo from '../../assets/voices/fala-mermao-facundo.mp3'
 import falaKat from '../../assets/voices/fala-mermao-kat.mp3'
+import falaKimiko from '../../assets/voices/fala-mermao-kimiko.mp3'
 import kakSi from '../../assets/voices/kak-si.mp3'
 import type { CharacterId } from '../characters/characters'
 import type { City } from '../courses/city'
@@ -22,6 +24,7 @@ export const voices: Record<string, string> = {
   'Fala, mermão!': fala,
   'E aí, beleza?': beleza,
   'Alright, mate?': alright,
+  '元気？': genki,
 }
 
 /** Everyone who talks in the app, each in their own city. */
@@ -31,6 +34,7 @@ export const people: { id: CharacterId; city: City; phrase: string; lang: string
   { id: 'maggie', city: 'torino', phrase: 'Ciao! Ti serve una mano?', lang: 'it' },
   { id: 'facundo', city: 'buenos-aires', phrase: 'Che, ¿todo bien?', lang: 'es-AR' },
   { id: 'archie', city: 'london', phrase: 'Alright, mate?', lang: 'en-GB' },
+  { id: 'kimiko', city: 'kyoto', phrase: '元気？', lang: 'ja' },
 ]
 
 /**
@@ -41,6 +45,7 @@ const inTheirVoice: Record<string, string> = {
   'kat Fala, mermão!': falaKat,
   'facundo Fala, mermão!': falaFacundo,
   'archie Fala, mermão!': falaArchie,
+  'kimiko Fala, mermão!': falaKimiko,
   'maggie E aí, beleza?': belezaMaggie,
 }
 

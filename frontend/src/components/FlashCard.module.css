@@ -106,3 +106,31 @@
 .front + .prompt {
   margin-top: 0.75rem;
 }
+
+/* A kana card: the Japanese letter big, its Latin letters beside it, each with a label. */
+.card .kana {
+  display: flex;
+  align-items: flex-end;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.card .kana dt {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.card .kana dd {
+  margin: 0.25rem 0 0;
+}
+
+.card .kana .front {
+  font-size: clamp(3rem, 14vw, 4rem);
+  line-height: 1;
+}
+
+.card .kana .latin {
+  font: 650 1.75rem / 1.1 var(--font-title);
+}

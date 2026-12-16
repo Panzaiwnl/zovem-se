@@ -19,22 +19,26 @@ ROOT = Path(__file__).resolve().parents[2] / "backend"
 TTS = "sherpa-onnx-supertonic-3-tts-int8-2026-05-11"
 ASR = "sherpa-onnx-whisper-small"
 # Which of the ten voices of the model each character has. 0 to 4 are women.
-VOICES = {"julian": 5, "kat": 4, "maggie": 0, "facundo": 9, "archie": 7}
+VOICES = {"julian": 5, "kat": 4, "maggie": 0, "facundo": 9, "archie": 7, "kimiko": 2}
 # Who says the cards of each course. Whoever the language belongs to says all of
 # them, and the others only where they talk in the story. A course may be cut
 # down to one deck: course/deck.
 PLAN = {
     "kat/hr": ["pt-hr"],
     "julian/hr": ["pt-hr"],
-    "julian/pt-BR": ["hr-pt", "es-pt", "it-pt", "en-pt"],
+    "julian/pt-BR": ["hr-pt", "es-pt", "it-pt", "en-pt", "ja-pt"],
     "kat/pt-BR": ["hr-pt"],
     "maggie/pt-BR": ["it-pt"],
+    "kimiko/pt-BR": ["ja-pt"],
     "facundo/es-AR": ["pt-es"],
     "julian/es-AR": ["pt-es/futebol", "pt-es/transporte", "pt-es/compras"],
     "archie/en-GB": ["pt-en"],
     "julian/en-GB": ["pt-en/cumprimentos", "pt-en/transporte", "pt-en/pub"],
     "maggie/it": ["pt-it"],
     "julian/it": ["pt-it"],
+    "kimiko/ja": ["pt-ja", "hr-ja"],
+    "kat/ja": ["hr-ja"],
+    "julian/ja": ["pt-ja"],
 }
 TAKES = 4
 GOOD_ENOUGH = 0.15
