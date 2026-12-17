@@ -87,13 +87,14 @@ export function Path({ decks, lead }: { decks: Deck[]; lead: CharacterId }) {
                     {t.story.episode(episode.number)}: {enter}
                   </Link>
                 )}
-                {episode && !isHere && locked && before && before === toWatch && (
+                {episode && !isHere && locked && before && (
                   <span className={styles.locked} title={t.progress.locked(before.number)}>
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <rect x="5" y="11" width="14" height="10" rx="2" />
                       <path d="M8 11V8a4 4 0 0 1 8 0v3" />
                     </svg>
                     {t.story.episode(episode.number)}
+                    {course && `: ${inLanguage(episode.title, course.base_language)}`}
                     <span className={styles.hidden}>: {t.progress.locked(before.number)}</span>
                   </span>
                 )}

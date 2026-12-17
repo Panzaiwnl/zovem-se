@@ -137,6 +137,11 @@
   font-size: 0.9375rem;
 }
 
+/* Episodes further on: shown, so the season is visible, but faded. */
+span.locked {
+  opacity: 0.7;
+}
+
 .locked svg {
   width: 1em;
   height: 1em;
