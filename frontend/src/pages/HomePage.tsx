@@ -9,9 +9,14 @@ import { DialogueBubble } from '../features/characters/DialogueBubble'
 import { useLead } from '../features/characters/useLead'
 import { useCourse } from '../features/courses/CourseProvider'
 import { tipsOf } from '../features/culture/tips'
+import { useMe } from '../features/auth/useAuth'
+import { nextStep } from '../features/path/next'
 import { Path } from '../features/path/Path'
 import { studyModes, useStudyMode } from '../features/study/mode'
 import { LevelSummary } from '../features/progress/Level'
+import { useDailyGoal } from '../features/progress/progress'
+import { useStoryProgress } from '../features/story/progress'
+import { inLanguage, seasonOf } from '../features/story/story'
 import { Streak } from '../features/study/Streak'
 import { SpeakButton } from '../features/voice/SpeakButton'
 import { useSpeaker, useVoiceSettings } from '../features/voice/useVoice'
@@ -31,10 +36,23 @@ export function HomePage() {
   const today = useQuery({ queryKey: ['account', 'today', code], queryFn: () => fetchQueue('all'), enabled: !isSaving })
   const stats = useQuery({ queryKey: ['account', 'stats'], queryFn: fetchStats })
 
+  const [goal] = useDailyGoal()
   const fresh = today.data?.cards.filter((c) => c.new).length ?? 0
   const due = (today.data?.cards.length ?? 0) - fresh
-  const tasks = [due > 0 && t.toReview(due), fresh > 0 && t.newCards(fresh)].filter(Boolean).join(', ')
+  // Reviews come first. New cards are many, so only as many as the daily goal are counted.
+  const tasks = due > 0 ? t.toReview(due) : fresh > 0 ? t.newCards(Math.min(fresh, goal)) : ''
   const done = today.data !== undefined && !tasks
+  // One button for the one thing to do now.
+  const story = useStoryProgress(useMe().data?.id ?? '')
+  const next = decks.data && today.data ? nextStep(decks.data.filter((d) => d.official !== false), seasonOf(code), code, story.progress, due) : undefined
+  const go =
+    next?.kind === 'review'
+      ? { to: '/estudar', label: t.home.reviewNow(next.count) }
+      : next?.kind === 'episode'
+        ? { to: `/historia/${next.episode.id}`, label: t.home.watch(next.episode.number), title: next.episode.title }
+        : next?.kind === 'deck'
+          ? { to: `/estudar/${next.deck.id}`, label: t.home.learn(next.deck.name) }
+          : undefined
 
   const seen = decks.data?.reduce((sum, deck) => sum + deck.seen_count, 0) ?? 0
   const total = decks.data?.reduce((sum, deck) => sum + deck.card_count, 0) ?? 0
@@ -52,12 +70,19 @@ export function HomePage() {
             <div className={styles.today}>
               <h1>{course?.name}</h1>
               <p className={styles.tasks}>{today.data && (done ? t.todayDone : `${t.today}: ${tasks}`)}</p>
-              <Link
-                to="/estudar"
-                className={`${buttonStyles.button} ${done ? buttonStyles.quiet : buttonStyles.primary} ${styles.go}`}
-              >
-                {t.studyAll}
-              </Link>
+              <div className={styles.actions}>
+                {go && (
+                  <Link to={go.to} className={`${buttonStyles.button} ${buttonStyles.primary} ${styles.go}`}>
+                    {go.label}
+                  </Link>
+                )}
+                {next?.kind !== 'review' && (
+                  <Link to="/estudar" className={go ? styles.all : `${buttonStyles.button} ${buttonStyles.quiet} ${styles.go}`}>
+                    {t.studyAll}
+                  </Link>
+                )}
+              </div>
+              {go?.title && course && <p className={styles.episode}>{inLanguage(go.title, course.base_language)}</p>}
             </div>
             {course && (
               <div className={styles.stage}>
@@ -93,6 +118,7 @@ export function HomePage() {
                 <LevelSummary stats={stats.data} />
                 {total > 0 && (
                   <div className={styles.progress}>
+                    <h3>{course?.name}</h3>
                     <progress value={seen} max={total} aria-hidden="true" />
                     <p>{t.seenCards(seen, total)}</p>
                   </div>

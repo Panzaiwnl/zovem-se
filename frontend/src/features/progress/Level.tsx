@@ -16,6 +16,7 @@ export function LevelSummary({ stats }: { stats: StudyStats | undefined }) {
       <p className={styles.level}>
         <strong>{t.level(level)}</strong> <span>{t.toNext(needed - into)}</span>
       </p>
+      <h3 className={styles.goal}>{t.goal}</h3>
       <progress value={Math.min(stats.answers_today, goal)} max={goal} aria-label={t.goal} />
       <p>{met ? t.goalMet : t.goalAnswers(stats.answers_today, goal)}</p>
       <Link to="/progresso">{t.see}</Link>

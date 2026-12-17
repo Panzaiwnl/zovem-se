@@ -112,3 +112,10 @@
     padding-inline: 1.5rem;
   }
 }
+
+/* Restarting stays at the end of the list, away from studying. */
+.restart {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}

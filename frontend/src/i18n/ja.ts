@@ -31,7 +31,7 @@ export const ja: Texts = {
   hidePassword: 'パスワードを隠す',
 
   decks: 'デッキ',
-  backToDecks: 'デッキに戻る',
+  backToDecks: '道のりに戻る',
   hiddenCards: (n) => `汚い言葉のカードが${n}枚、非表示になっています。`,
   showProfanity: '汚い言葉を表示',
   hideProfanity: '汚い言葉を隠す',
@@ -201,6 +201,7 @@ export const ja: Texts = {
   story: {
     mode: 'ストーリーモード',
     episode: (n) => `第${n}話`,
+    inOrder: 'エピソードは順番に進みます。ここから続けましょう：',
     start: 'はじめる',
     resume: 'つづける',
     replay: 'もう一度見る',
@@ -231,6 +232,10 @@ export const ja: Texts = {
     path: 'あなたの道のり',
     changeCourse: '言語を変える',
     upToDate: '完了',
+    review: '復習',
+    reviewNow: (n) => `${n}枚を復習`,
+    watch: (n) => `第${n}話を見る`,
+    learn: (deck) => `${deck}を学習`,
   },
 
   landing: {

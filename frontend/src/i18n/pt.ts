@@ -34,12 +34,12 @@ export const pt = {
   hidePassword: 'Ocultar a senha',
 
   decks: 'Baralhos',
-  backToDecks: 'Voltar aos baralhos',
+  backToDecks: 'Voltar ao caminho',
   hiddenCards: (n: number) =>
     n === 1 ? '1 ficha com palavrão está escondida.' : `${n} fichas com palavrão estão escondidas.`,
   showProfanity: 'Mostrar palavrões',
   hideProfanity: 'Esconder palavrões',
-  notReviewed: 'Estas fichas ainda não foram revisadas por quem nasceu lá.',
+  notReviewed: 'Estas fichas ainda não foram revisadas por quem é de lá.',
 
   study: 'Estudar',
   studyAll: 'Estudar tudo',
@@ -58,7 +58,7 @@ export const pt = {
     if (unit === 'month') return n === 1 ? '1 mês' : `${value} meses`
     return n === 1 ? '1 ano' : `${value} anos`
   },
-  shortcuts: 'Espaço vira a ficha, 1 a 4 dão a nota, O repete a voz e Esc faz ela parar.',
+  shortcuts: 'Espaço vira a ficha, 1 a 4 dão a nota, O repete a voz e Esc para a voz.',
   listen: 'Ouvir',
   autoRead: 'Ler em voz alta',
   slow: 'Devagar',
@@ -69,7 +69,7 @@ export const pt = {
   nothingToReview: 'Não há nada para revisar agora.',
   nextReview: (when: string) => `A próxima revisão é ${when}.`,
   unsaved: 'Suas últimas respostas ainda não foram salvas.',
-  notReviewedShort: 'Não revisada por nativo',
+  notReviewedShort: 'Não revisada por quem é de lá',
 
   restart: 'Recomeçar',
   restartTitle: 'O que você quer recomeçar?',
@@ -191,7 +191,7 @@ export const pt = {
       'streak-7': ['Uma semana', 'Estude sete dias seguidos.'],
       'streak-30': ['Um mês', 'Estude trinta dias seguidos.'],
       'answers-100': ['Cem respostas', 'Responda 100 fichas.'],
-      'answers-500': ['Quinhentas', 'Responda 500 fichas.'],
+      'answers-500': ['Quinhentas respostas', 'Responda 500 fichas.'],
       'answers-1000': ['Mil respostas', 'Responda 1000 fichas.'],
       'known-10': ['Dez na memória', 'Guarde bem 10 fichas.'],
       'known-50': ['Cinquenta na memória', 'Guarde bem 50 fichas.'],
@@ -206,8 +206,9 @@ export const pt = {
     notReviewed: 'Ainda não revisado por quem é de lá.',
   },
   story: {
-    mode: 'Modo História',
+    mode: 'Modo história',
     episode: (n: number) => `Episódio ${n}`,
+    inOrder: 'Os episódios vão em ordem. Continue daqui:',
     start: 'Começar',
     resume: 'Continuar',
     replay: 'Ver de novo',
@@ -232,7 +233,7 @@ export const pt = {
     watch: 'Ver a história',
     skip: 'Ir direto para as fichas',
     seeInStory: 'Ver na história',
-    notReviewed: 'Este episódio ainda não foi revisado por quem nasceu lá.',
+    notReviewed: 'Este episódio ainda não foi revisado por quem é de lá.',
   },
 
   /** The page for who logged in. */
@@ -240,6 +241,10 @@ export const pt = {
     path: 'Seu caminho',
     changeCourse: 'Trocar de idioma',
     upToDate: 'Em dia',
+    review: 'Revisar',
+    reviewNow: (n: number) => (n === 1 ? 'Revisar 1 ficha' : `Revisar ${n} fichas`),
+    watch: (n: number) => `Ver o episódio ${n}`,
+    learn: (deck: string) => `Estudar: ${deck}`,
   },
 
   /** The page for visitors. */

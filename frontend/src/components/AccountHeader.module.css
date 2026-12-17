@@ -1,11 +1,4 @@
-.email {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 @media (max-width: 599px) {
-  .email,
   .logout {
     display: none;
   }

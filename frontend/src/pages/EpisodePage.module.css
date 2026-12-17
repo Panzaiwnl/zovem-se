@@ -106,3 +106,15 @@
 .heading .place {
   margin-top: 0.125rem;
 }
+
+/* An episode opened before its turn: what to watch first. */
+.locked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 4rem 1rem;
+  text-align: center;
+}

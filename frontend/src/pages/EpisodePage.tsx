@@ -18,8 +18,10 @@ import { Stage } from '../features/story/Stage'
 import {
   cardsNamed,
   cueOf,
+  episodeToWatch,
   gradeOf,
   inLanguage,
+  isLocked,
   isSolved,
   nextEpisode,
   positionOf,
@@ -43,7 +45,35 @@ export function EpisodePage() {
   const episode = season?.episodes.find((e) => e.id === id)
   if (!season || !episode || error) return <Navigate to="/" replace />
   if (!course || !user) return <Notice>{t.loading}</Notice>
-  return <Player key={episode.id} user={user} season={season} episode={episode} course={course} />
+  return <Gate key={episode.id} user={user} season={season} episode={episode} course={course} />
+}
+
+/** Episodes go in order: a locked one points to the episode to watch first. */
+function Gate(props: PlayerProps) {
+  const { season, episode, course } = props
+  const t = useTexts()
+  const { progress } = useStoryProgress(props.user)
+  if (!isLocked(season, course.code, episode, progress)) return <Player {...props} />
+  const before = season.episodes[season.episodes.indexOf(episode) - 1]
+  const next = episodeToWatch(season, course.code, progress)
+  return (
+    <>
+      <Header>
+        <Link to="/" className={styles.leave}>
+          {t.story.leave}
+        </Link>
+      </Header>
+      <main className={styles.locked}>
+        <h1>{t.story.episode(episode.number)}</h1>
+        <p>{t.progress.locked(before.number)}</p>
+        {next && (
+          <Link to={`/historia/${next.id}`} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
+            {t.story.episode(next.number)}: {inLanguage(next.title, course.base_language)}
+          </Link>
+        )}
+      </main>
+    </>
+  )
 }
 
 /** The official cards of the episode. Without them the story still goes on. */

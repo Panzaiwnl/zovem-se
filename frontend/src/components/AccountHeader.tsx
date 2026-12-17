@@ -12,7 +12,6 @@ export function AccountHeader() {
   const logout = useLogout()
   return (
     <Header>
-      <span className={styles.email}>{me?.email}</span>
       <CourseMenu />
       {me?.letter && (
         <Link to="/za-tebe" className={styles.letter} aria-label="Za tebe" lang="hr">

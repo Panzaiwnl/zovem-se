@@ -40,7 +40,7 @@ export const hr: Texts = {
   hidePassword: 'Sakrij lozinku',
 
   decks: 'Špilovi',
-  backToDecks: 'Natrag na špilove',
+  backToDecks: 'Natrag na put',
   hiddenCards: (n) =>
     `${n} ${plural(n, 'kartica s psovkama je skrivena', 'kartice s psovkama su skrivene', 'kartica s psovkama je skriveno')}.`,
   showProfanity: 'Prikaži psovke',
@@ -194,7 +194,7 @@ export const hr: Texts = {
       'streak-7': ['Tjedan dana', 'Uči sedam dana zaredom.'],
       'streak-30': ['Mjesec dana', 'Uči trideset dana zaredom.'],
       'answers-100': ['Sto odgovora', 'Odgovori na 100 kartica.'],
-      'answers-500': ['Petsto', 'Odgovori na 500 kartica.'],
+      'answers-500': ['Petsto odgovora', 'Odgovori na 500 kartica.'],
       'answers-1000': ['Tisuću odgovora', 'Odgovori na 1000 kartica.'],
       'known-10': ['Deset u glavi', 'Dobro zapamti 10 kartica.'],
       'known-50': ['Pedeset u glavi', 'Dobro zapamti 50 kartica.'],
@@ -211,6 +211,7 @@ export const hr: Texts = {
   story: {
     mode: 'Priča',
     episode: (n) => `${n}. epizoda`,
+    inOrder: 'Epizode idu redom. Nastavi odavde:',
     start: 'Počni',
     resume: 'Nastavi',
     replay: 'Pogledaj ponovno',
@@ -243,6 +244,10 @@ export const hr: Texts = {
     path: 'Tvoj put',
     changeCourse: 'Promijeni jezik',
     upToDate: 'Sve ponovljeno',
+    review: 'Ponovi',
+    reviewNow: (n) => `Ponovi ${n} ${plural(n, 'karticu', 'kartice', 'kartica')}`,
+    watch: (n) => `Pogledaj ${n}. epizodu`,
+    learn: (deck) => `Uči: ${deck}`,
   },
 
   /** The page for visitors. */

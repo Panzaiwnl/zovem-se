@@ -1,6 +1,14 @@
 import amalfi from '../../assets/scenes/amalfi-tramonto.webp'
 import autumn from '../../assets/scenes/inglaterra-outono.webp'
+import londonBorough from '../../assets/scenes/london-borough.webp'
+import londonCamden from '../../assets/scenes/london-camden.webp'
+import londonTea from '../../assets/scenes/london-cha.webp'
+import londonRain from '../../assets/scenes/london-chuva.webp'
+import londonThames from '../../assets/scenes/london-tamisa.webp'
+import londonFootball from '../../assets/scenes/london-futebol.webp'
+import londonTube from '../../assets/scenes/london-metro.webp'
 import londonWalk from '../../assets/scenes/london-passeio.webp'
+import londonPub from '../../assets/scenes/london-pub.webp'
 import dubrovnik from '../../assets/scenes/dubrovnik.webp'
 import firenze from '../../assets/scenes/firenze-tramonto.webp'
 import stadium from '../../assets/scenes/la-boca-estadio.webp'
@@ -27,7 +35,7 @@ const postcards: Record<string, string[]> = {
   it: [roma, venezia, firenze, milano, amalfi],
   hr: [walk, dubrovnik, cafe, selfie, map, highFive, phone],
   es: [laBoca, stadium],
-  en: [londonWalk, autumn],
+  en: [londonWalk, londonTea, londonTube, londonBorough, londonPub, londonFootball, londonCamden, londonRain, londonThames, autumn],
   ja: [shibuya, ramen, fushimi, matcha],
 }
 

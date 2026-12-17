@@ -13,7 +13,6 @@ import { useMe } from '../features/auth/useAuth'
 import { useCourse, useTexts } from '../features/courses/CourseProvider'
 import { studyModes, useStudyMode } from '../features/study/mode'
 import { postcardOf } from '../features/study/postcards'
-import { RestartDialog } from '../features/study/RestartDialog'
 import { Session } from '../features/study/Session'
 import { useStoryProgress } from '../features/story/progress'
 import { inLanguage, progressKey, seasonOf, storyFirst } from '../features/story/story'
@@ -65,7 +64,6 @@ export function StudyPage() {
               </option>
             ))}
           </select>
-          <RestartDialog deck={decks.data?.find((d) => d.id === deck)} onRestart={reload} />
         </div>
 
         {season && episode && course ? (

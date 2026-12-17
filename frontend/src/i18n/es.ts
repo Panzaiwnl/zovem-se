@@ -31,7 +31,7 @@ export const es: Texts = {
   hidePassword: 'Ocultar la contraseña',
 
   decks: 'Mazos',
-  backToDecks: 'Volver a los mazos',
+  backToDecks: 'Volver al camino',
   hiddenCards: (n) =>
     n === 1 ? 'Hay 1 tarjeta con malas palabras escondida.' : `Hay ${n} tarjetas con malas palabras escondidas.`,
   showProfanity: 'Mostrar malas palabras',
@@ -186,7 +186,7 @@ export const es: Texts = {
       'streak-7': ['Una semana', 'Estudiá siete días seguidos.'],
       'streak-30': ['Un mes', 'Estudiá treinta días seguidos.'],
       'answers-100': ['Cien respuestas', 'Respondé 100 tarjetas.'],
-      'answers-500': ['Quinientas', 'Respondé 500 tarjetas.'],
+      'answers-500': ['Quinientas respuestas', 'Respondé 500 tarjetas.'],
       'answers-1000': ['Mil respuestas', 'Respondé 1000 tarjetas.'],
       'known-10': ['Diez en la memoria', 'Guardá bien 10 tarjetas.'],
       'known-50': ['Cincuenta en la memoria', 'Guardá bien 50 tarjetas.'],
@@ -201,8 +201,9 @@ export const es: Texts = {
     notReviewed: 'Todavía no lo revisó alguien de allá.',
   },
   story: {
-    mode: 'Modo Historia',
+    mode: 'Modo historia',
     episode: (n) => `Episodio ${n}`,
+    inOrder: 'Los episodios van en orden. Seguí desde acá:',
     start: 'Empezar',
     resume: 'Seguir',
     replay: 'Ver de nuevo',
@@ -235,6 +236,10 @@ export const es: Texts = {
     path: 'Tu camino',
     changeCourse: 'Cambiar de idioma',
     upToDate: 'Al día',
+    review: 'Repasar',
+    reviewNow: (n) => (n === 1 ? 'Repasar 1 tarjeta' : `Repasar ${n} tarjetas`),
+    watch: (n) => `Ver el episodio ${n}`,
+    learn: (deck) => `Estudiar: ${deck}`,
   },
 
   /** The page for visitors. */

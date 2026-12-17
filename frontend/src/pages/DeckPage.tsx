@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router-dom'
 import { fetchDeckCards, type Card } from '../api/decks'
 import { AccountHeader } from '../components/AccountHeader'
@@ -7,6 +7,7 @@ import buttonStyles from '../components/Button.module.css'
 import { CardTags } from '../components/CardTags'
 import { useMe, useSaveSettings } from '../features/auth/useAuth'
 import { useTexts } from '../features/courses/CourseProvider'
+import { RestartDialog } from '../features/study/RestartDialog'
 import { soundOf } from '../features/study/sound'
 import { SoundExample, SoundsLike } from '../features/study/SoundExample'
 import { SpeakButton } from '../features/voice/SpeakButton'
@@ -18,6 +19,7 @@ import styles from './DeckPage.module.css'
 export function DeckPage() {
   const t = useTexts()
   const { id = '' } = useParams()
+  const client = useQueryClient()
   const deck = useQuery({ queryKey: ['account', 'cards', id], queryFn: () => fetchDeckCards(id) })
   const showProfanity = useMe().data?.settings.show_profanity ?? false
   const save = useSaveSettings()
@@ -108,6 +110,13 @@ export function DeckPage() {
                 </li>
               ))}
             </ul>
+            {/* Out of the way, at the end: undoing the day or erasing the deck. */}
+            <div className={styles.restart}>
+              <RestartDialog
+                deck={{ id, name: deck.data.name }}
+                onRestart={() => void client.invalidateQueries({ queryKey: ['account'] })}
+              />
+            </div>
           </>
         )}
       </main>

@@ -32,14 +32,20 @@ export const progressKey = (season: Season, course: string, episode: Pick<Episod
   season.progressByCourse ? `${course}/${episode.id}` : episode.id
 
 /**
- * An episode opens once the one before it is over. One already begun stays
- * open, so new episodes put before it do not lock it again.
+ * An episode opens once the one before it is over, so they go in order.
+ * One already begun stays open, so new episodes put before it do not lock it
+ * again.
  */
 export function isLocked(season: Season, course: string, episode: Episode, progress: Record<string, EpisodeProgress>) {
   const own = progress[progressKey(season, course, episode)]
   if (own?.step || own?.finished) return false
   const before = season.episodes[season.episodes.indexOf(episode) - 1]
   return Boolean(before && !progress[progressKey(season, course, before)]?.finished)
+}
+
+/** The first episode that is open and not over: the one to watch now. */
+export function episodeToWatch(season: Season, course: string, progress: Record<string, EpisodeProgress>) {
+  return season.episodes.find((e) => !isLocked(season, course, e, progress) && !progress[progressKey(season, course, e)]?.finished)
 }
 
 /** The episode of a deck, to be seen before its cards: open, and not seen or skipped yet. */

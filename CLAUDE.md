@@ -43,7 +43,7 @@ O código do curso é `base-alvo`: `pt-hr` ensina croata a quem fala português.
 | `pt-hr` | 210 | Zagreb, 18 episódios (um por baralho) | Zagreb |
 | `pt-es` | 211 | Buenos Aires, 18 episódios (um por baralho) | Buenos Aires |
 | `pt-it` | 233 | Turim, 10 episódios | Turim |
-| `pt-en` | 231 | Londres, 3 episódios | Londres |
+| `pt-en` | 231 | Londres, 18 episódios (um por baralho) | Londres |
 | `pt-ja` | 177 | Tóquio, 7 episódios | Kyoto |
 | `hr-ja` | 177 | Kyoto, 7 episódios | Kyoto |
 | `ja-pt` | 76 | Tóquio, 6 episódios | Kyoto (a história se passa em Tóquio) |
@@ -103,7 +103,7 @@ As animações são WebPs em `public/characters`, descritas em `assets/character
 
 A Maggie oficial usa jaqueta vinho, jeans e bolsa de couro. Não use desenhos dela com outra roupa junto do Julian. A exceção, a pedido do usuário, é `public/characters/solo/maggie.webp`, a figura que indica o idioma. Como não há animação de conversa sem café com essa roupa, o café serve para conversar, explicar e pensar.
 
-Cenas com fundo ficam em `assets/scenes`: Piazza Castello, o aperto de mãos e o café abrem os episódios 1, 2 e 3 de Turim (`picture`, em `torino.ts`); em Zagreb, o encontro, o café e a comemoração estão no episódio 1 (`picture` e `ending`); Roma, Veneza, Florença, Milão e Amalfi se alternam por dia ao terminar o estudo de italiano, Dubrovnik e Zagreb ao terminar o de croata, La Boca ao terminar o de espanhol, Shibuya, o lámen, Fushimi Inari e o matcha ao terminar o de japonês e o passeio por Londres e o outono inglês ao terminar o de inglês (`features/study/postcards.ts`). Em Buenos Aires, o passeio por La Boca abre o episódio 1 e o estádio o fecha. Em Londres, o passeio com o Big Ben abre o episódio 1 e o outono com o pub o fecha. Nas da Kat com óculos na cabeça (`zagreb-batida`, `zagreb-celular`, `zagreb-mapa`, `zagreb-selfie` e `dubrovnik`) a roupa varia: use só como cartão. A Kat oficial veste suéter creme com xadrez nas mangas e bolsa preta.
+Cenas com fundo ficam em `assets/scenes`: Piazza Castello, o aperto de mãos e o café abrem os episódios 1, 2 e 3 de Turim (`picture`, em `torino.ts`); em Zagreb, o encontro, o café e a comemoração estão no episódio 1 (`picture` e `ending`); Roma, Veneza, Florença, Milão e Amalfi se alternam por dia ao terminar o estudo de italiano, Dubrovnik e Zagreb ao terminar o de croata, La Boca ao terminar o de espanhol, Shibuya, o lámen, Fushimi Inari e o matcha ao terminar o de japonês e as cenas de Londres (`london-*` e `inglaterra-outono`) ao terminar o de inglês (`features/study/postcards.ts`). Em Buenos Aires, o passeio por La Boca abre o episódio 1 e o estádio o fecha. Em Londres, o passeio com o Big Ben abre o episódio 2 (o encontro) e o outono com o pub o fecha; o chá abre o 3, a chuva o 4, o pub à noite o 5, o Borough Market o 6, o futebol no pub o 8, o metrô o 12, Camden o 13 e o Tâmisa o 18 (`london-*`). Nas da Kat com óculos na cabeça (`zagreb-batida`, `zagreb-celular`, `zagreb-mapa`, `zagreb-selfie` e `dubrovnik`) a roupa varia: use só como cartão. A Kat oficial veste suéter creme com xadrez nas mangas e bolsa preta.
 
 ### História
 

@@ -129,9 +129,31 @@
 
 /* An episode that opens after the one before it. */
 .locked {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   padding: 0.375rem 0;
   color: var(--ink-soft);
   font-size: 0.9375rem;
+}
+
+.locked svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Said to screen readers only: the label already shows the lock. */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Where the person is: the one stop with a card around it. */
@@ -243,4 +265,42 @@
   .story:has(img) {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   }
+}
+
+/* Small buttons on each stop: reviewing it, and the episode to watch now. */
+.review,
+.next {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  margin: 0.25rem 0;
+  padding: 0 0.875rem;
+  border: 2px solid var(--outline);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.review {
+  background: var(--surface);
+  color: var(--link);
+}
+
+.next {
+  background: var(--selected);
+  color: #fff;
+}
+
+.next svg {
+  width: 0.9em;
+  height: 0.9em;
+  fill: currentColor;
+}
+
+.review:hover,
+.next:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }

@@ -1,16 +1,34 @@
+import pub from '../../../assets/scenes/london-pub.webp'
 import type { Episode } from '../types'
+import { ask, say, tell } from './london-steps'
 
 /** A draft: a native speaker still has to review the English. */
 export const atThePub: Episode = {
   id: 'london-03',
-  number: 3,
+  number: 5,
   title: {
     'pt-BR': 'Uma noite no pub',
   },
   place: 'Southwark',
+  picture: { image: pub, from: 8 },
   situation: 'bar',
   vocabulary: {
-    'pt-en': ['Fancy a pint?', 'A pint, please', "It's my round", 'My shout', 'Last orders'],
+    'pt-en': [
+      'Fancy a pint?',
+      'A pint, please',
+      'A pint of lager',
+      'A half',
+      'Crisps',
+      'How much is it?',
+      "It's my round",
+      'Pub quiz',
+      "I'm buzzing",
+      "Where's the loo?",
+      'Last orders',
+      'My shout',
+      'Same again?',
+      'Bottoms up!',
+    ],
   },
   steps: [
     {
@@ -88,6 +106,13 @@ export const atThePub: Episode = {
         'pt-BR': 'No pub não tem garçom na mesa: você pede e paga no balcão.',
       },
     },
+    say(
+      'lager',
+      'archie',
+      "A pint of lager for my friend, and I'll just have a half. And some crisps, please.",
+      'Um pint de cerveja clara para o meu amigo, e para mim só meio. E umas batatinhas, por favor.',
+    ),
+    say('how-much', 'julian', 'How much is it?', 'Quanto é?'),
     {
       type: 'line',
       id: 'round',
@@ -140,11 +165,28 @@ export const atThePub: Episode = {
         'pt-en': ["It's my round"],
       },
     },
+    tell('quiz', 'Às oito, o dono do pub liga o microfone. Toda sexta tem jogo de perguntas, e o Archie já tem uma equipe.'),
+    say('pub-quiz', 'archie', "It's pub quiz night! Our team needs someone who knows about football.", 'É noite de pub quiz! A nossa equipe precisa de alguém que entenda de futebol.'),
+    say('buzzing', 'julian', "I'm buzzing! Football is my thing.", 'Tô animadíssimo! Futebol é comigo mesmo.'),
+    ask('what-buzzing', {
+      speaker: 'julian',
+      said: ["I'm buzzing!", 'Tô animadíssimo!'],
+      prompt: 'Como o Julian está?',
+      answerIn: 'base',
+      options: [
+        ["I'm busy!", 'Ocupado.', '“Busy” é ocupado. “Buzzing” é animado, empolgado.'],
+        ["I'm buzzing!", 'Animadíssimo.'],
+        ["I'm drunk!", 'Bêbado.', 'Ainda é o primeiro pint! “Buzzing” é animado.'],
+      ],
+      cards: ["I'm buzzing"],
+    }),
+    say('loo', 'julian', "Before we start… where's the loo?", 'Antes de começar… onde fica o banheiro?'),
+    say('stairs', 'archie', 'Down the stairs, on the left. Be quick, the first question is about football!', 'Descendo a escada, à esquerda. Rápido, a primeira pergunta é de futebol!'),
     {
       type: 'narration',
       id: 'bell',
       text: {
-        'pt-BR': 'Mais tarde, o sino toca: são os últimos pedidos. Julian quer pagar a próxima.',
+        'pt-BR': 'A equipe do Archie termina em segundo, graças ao Julian. Mais tarde, o sino toca: são os últimos pedidos. Julian quer pagar a próxima.',
       },
     },
     {
@@ -195,8 +237,8 @@ export const atThePub: Episode = {
       id: 'bottoms-up',
       speaker: 'archie',
       text: {
-        'en-GB': 'Cheers, mate. Bottoms up!',
-        'pt-BR': 'Valeu, amigo. Vira!',
+        'en-GB': 'Cheers, mate. Same again? Bottoms up!',
+        'pt-BR': 'Valeu, amigo. Mais uma igual? Vira!',
       },
     },
   ],

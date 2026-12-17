@@ -1,11 +1,12 @@
 import autumn from '../../../assets/scenes/inglaterra-outono.webp'
 import walk from '../../../assets/scenes/london-passeio.webp'
 import type { Episode } from '../types'
+import { ask, note, say } from './london-steps'
 
 /** A draft: a native speaker still has to review the English. */
 export const aCuppaInLondon: Episode = {
   id: 'london-01',
-  number: 1,
+  number: 2,
   title: { 'pt-BR': 'Alright, mate?' },
   place: 'Westminster',
   // The faces are near the top of these tall drawings.
@@ -13,14 +14,27 @@ export const aCuppaInLondon: Episode = {
   ending: { image: autumn, from: 6 },
   situation: 'cumprimentos',
   vocabulary: {
-    'pt-en': ['Alright, mate?', 'Where are you from?', 'Nice to meet you', 'Cheers'],
+    'pt-en': [
+      'Alright?',
+      'Alright, mate?',
+      'Excuse me',
+      'Sorry',
+      "How's it going?",
+      'Pardon?',
+      'Not bad, you?',
+      "Can't complain",
+      'Where are you from?',
+      "I'm from Brazil",
+      'Nice to meet you',
+      'Cheers',
+    ],
   },
   steps: [
     {
       type: 'narration',
       id: 'arrival',
       text: {
-        'pt-BR': 'Julian acabou de chegar a Londres. Saiu do metrô perto do Big Ben, com o mapa no celular, e já não sabe para que lado fica o rio.',
+        'pt-BR': 'Na saída do metrô, ao pé do Big Ben, Julian gira o mapa no celular para todos os lados. Já não sabe para que lado fica o rio.',
       },
     },
     {
@@ -72,6 +86,25 @@ export const aCuppaInLondon: Episode = {
         'pt-BR': 'Em Londres, “Alright?” é um oi, não uma pergunta de verdade. A resposta mais natural é outro “Alright?”, ou “Not bad, you?”.',
       },
     },
+    say('hows-it-going', 'archie', "How's it going, then? First time in London?", 'E aí, como vão as coisas? Primeira vez em Londres?'),
+    say('pardon', 'julian', 'Pardon? Sorry, your accent…', 'Como? Desculpa, o seu sotaque…'),
+    note(
+      'pardon-note',
+      '“Pardon?” é o jeito educado de pedir para repetir. Um “what?” seco soa grosseiro para um londrino, ainda mais para um como o Archie.',
+    ),
+    ask('reply-going', {
+      speaker: 'archie',
+      said: ["How's it going?", 'Como vão as coisas?'],
+      prompt: 'Como o Julian responde do jeito de Londres?',
+      answerIn: 'target',
+      options: [
+        ["I'm going to the river.", 'Eu estou indo para o rio.', '“How’s it going?” não pergunta aonde ele vai: é “como vão as coisas?”.'],
+        ['It goes.', 'Vai indo.', 'Ao pé da letra não funciona. A resposta natural é “Not bad, you?”.'],
+        ['Not bad, you?', 'Nada mal, e você?'],
+      ],
+      cards: ["How's it going?", 'Not bad, you?'],
+    }),
+    say('cant-complain', 'archie', "Can't complain, mate. Well, apart from the weather.", 'Não posso reclamar, amigo. Bom, tirando o tempo.'),
     {
       type: 'line',
       id: 'where-from',
@@ -158,8 +191,8 @@ export const aCuppaInLondon: Episode = {
       id: 'pleasure',
       speaker: 'archie',
       text: {
-        'en-GB': "It's a pleasure. Welcome to London, Julian.",
-        'pt-BR': 'É um prazer. Bem-vindo a Londres, Julian.',
+        'en-GB': "Not at all, it's a pleasure. Welcome to London, Julian.",
+        'pt-BR': 'Imagina, é um prazer. Bem-vindo a Londres, Julian.',
       },
     },
   ],

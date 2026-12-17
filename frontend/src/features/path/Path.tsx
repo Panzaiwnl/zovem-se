@@ -7,7 +7,7 @@ import { Solo } from '../characters/Character'
 import type { CharacterId } from '../characters/characters'
 import { useCourse } from '../courses/CourseProvider'
 import { useStoryProgress } from '../story/progress'
-import { inLanguage, isLocked, progressKey, seasonOf } from '../story/story'
+import { episodeToWatch, inLanguage, isLocked, progressKey, seasonOf } from '../story/story'
 import styles from './Path.module.css'
 import { StopIcon } from './StopIcon'
 
@@ -20,6 +20,8 @@ export function Path({ decks, lead }: { decks: Deck[]; lead: CharacterId }) {
   const { progress } = useStoryProgress(useMe().data?.id ?? '')
   const season = seasonOf(code)
   const here = decks.findIndex((deck) => deck.seen_count < deck.card_count)
+  // Episodes go in order: the one to watch now stands out, and only the one after it shows a lock.
+  const toWatch = season && episodeToWatch(season, code, progress)
 
   return (
     <ol className={styles.path}>
@@ -62,6 +64,11 @@ export function Path({ decks, lead }: { decks: Deck[]; lead: CharacterId }) {
                 </span>
               </Link>
               <div className={styles.more}>
+                {!isHere && deck.due_count > 0 && (
+                  <Link to={`/estudar/${deck.id}`} className={styles.review} aria-label={`${t.home.review}: ${deck.name}`}>
+                    {t.home.review}
+                  </Link>
+                )}
                 {isHere && (
                   <Link to={`/estudar/${deck.id}`} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
                     {t.study}
@@ -71,13 +78,23 @@ export function Path({ decks, lead }: { decks: Deck[]; lead: CharacterId }) {
                   {t.seeCards}
                 </Link>
                 {episode && !isHere && !locked && (
-                  <Link to={`/historia/${episode.id}`} className={styles.browse}>
+                  <Link to={`/historia/${episode.id}`} className={episode === toWatch ? styles.next : styles.browse}>
+                    {episode === toWatch && (
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5.5v13l10.5-6.5z" />
+                      </svg>
+                    )}
                     {t.story.episode(episode.number)}: {enter}
                   </Link>
                 )}
-                {episode && !isHere && locked && before && (
-                  <span className={styles.locked}>
-                    {t.story.episode(episode.number)}: {t.progress.locked(before.number)}
+                {episode && !isHere && locked && before && before === toWatch && (
+                  <span className={styles.locked} title={t.progress.locked(before.number)}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="5" y="11" width="14" height="10" rx="2" />
+                      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                    </svg>
+                    {t.story.episode(episode.number)}
+                    <span className={styles.hidden}>: {t.progress.locked(before.number)}</span>
                   </span>
                 )}
               </div>
@@ -90,7 +107,14 @@ export function Path({ decks, lead }: { decks: Deck[]; lead: CharacterId }) {
                       {t.story.episode(episode.number)}: {inLanguage(episode.title, course.base_language)}
                     </h3>
                     {locked && before ? (
-                      <p className={styles.locked}>{t.progress.locked(before.number)}</p>
+                      <>
+                        <p className={styles.locked}>{toWatch && toWatch !== before ? t.story.inOrder : t.progress.locked(before.number)}</p>
+                        {toWatch && (
+                          <Link to={`/historia/${toWatch.id}`} className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
+                            {t.story.episode(toWatch.number)}: {inLanguage(toWatch.title, course.base_language)}
+                          </Link>
+                        )}
+                      </>
                     ) : (
                       <Link to={`/historia/${episode.id}`} className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
                         {enter}

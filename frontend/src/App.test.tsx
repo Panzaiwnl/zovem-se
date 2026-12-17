@@ -344,7 +344,7 @@ test('explains when the server is unreachable and lets the user retry', async ()
 
   routes = { ...working, 'GET /api/me': () => json(200, me) }
   await userEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
-  expect(await screen.findByText('ana@exemplo.com')).toBeInTheDocument()
+  expect(await screen.findByRole('link', { name: 'Configurações' })).toBeInTheDocument()
 })
 
 describe('the story', () => {
@@ -422,7 +422,7 @@ describe('the story', () => {
     expect(screen.getByRole('heading', { name: 'Episódio concluído!' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Praticar essas fichas' })).toHaveAttribute('href', '/estudar/d1')
     expect(await screen.findByRole('button', { name: 'Ouvir: Dobro sam' })).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('link', { name: 'Voltar aos baralhos' }))
+    await userEvent.click(screen.getByRole('link', { name: 'Voltar ao caminho' }))
     expect(await screen.findByRole('link', { name: 'Ver de novo' })).toBeInTheDocument()
   })
 
@@ -619,7 +619,7 @@ describe('studying', () => {
 
   test('home sums up the day', async () => {
     open('/')
-    expect(await screen.findByText('Hoje: 1 para revisar, 1 nova')).toBeInTheDocument()
+    expect(await screen.findByText('Hoje: 1 para revisar')).toBeInTheDocument()
     expect(screen.getByText('3 de 5 fichas vistas')).toBeInTheDocument()
   })
 
@@ -632,7 +632,7 @@ describe('studying', () => {
 
     Object.assign(stats, { streak: 5, studied_today: true, answers_today: 3, right_today: 2 })
     queue = queueOf()
-    await userEvent.click(screen.getByRole('link', { name: 'Estudar tudo' }))
+    await userEvent.click(screen.getByRole('link', { name: /^Revisar \d+ ficha/ }))
     expect(await screen.findByText('5 dias seguidos')).toBeInTheDocument()
     expect(screen.queryByText(/Estude hoje para não perder/)).not.toBeInTheDocument()
     expect(screen.getByText('Hoje você deu 3 respostas e acertou 67%.')).toBeInTheDocument()
@@ -644,16 +644,16 @@ describe('studying', () => {
     expect(await screen.findByText('Tudo em dia por hoje.')).toBeInTheDocument()
   })
 
-  test('restarting a deck asks first and loads the queue again', async () => {
+  test('restarting a deck is at the end of its cards, and asks first', async () => {
     let wasReset = false
-    routes['GET /api/study/queue?deck=d1'] = () => json(200, wasReset ? queueOf(studyCard('Novo')) : queueOf())
+    routes['GET /api/decks/d1/cards'] = () =>
+      json(200, { id: 'd1', name: 'Cumprimentos', official: true, target_language: 'hr', cards: [card(wasReset ? 'Novo' : 'Bok')], hidden_count: 0 })
     routes['POST /api/decks/d1/reset'] = () => {
       wasReset = true
       return new Response(null, { status: 204 })
     }
-    open('/')
-    await userEvent.click(await screen.findByRole('link', { name: /^Cumprimentos/ }))
-    expect(await screen.findByRole('heading', { name: 'Por hoje é só' })).toBeInTheDocument()
+    open('/baralhos/d1')
+    expect(await screen.findByRole('heading', { name: 'Bok' })).toBeInTheDocument()
 
     await userEvent.click(screen.getByRole('button', { name: 'Recomeçar' }))
     await userEvent.click(screen.getByRole('button', { name: 'Cancelar' }))

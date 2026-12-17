@@ -9,7 +9,9 @@ import { CharacterInteraction } from '../characters/CharacterInteraction'
 import { castOf } from '../characters/interactions'
 import { useLead } from '../characters/useLead'
 import { useCourse, useTexts } from '../courses/CourseProvider'
-import { sceneOf, seasonOf } from '../story/story'
+import { useMe } from '../auth/useAuth'
+import { useStoryProgress } from '../story/progress'
+import { isLocked, sceneOf, seasonOf } from '../story/story'
 import { prepare, stopSpeaking } from '../voice/speak'
 import { Switch } from '../voice/Switch'
 import { useSpeaker, useSpeaking, useVoiceSettings } from '../voice/useVoice'
@@ -55,8 +57,11 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
   const lead = useLead(lang)
   const { code, course } = useCourse()
   const cast = castOf(course)
-  // Where the card is said in the story, once the answer shows.
-  const scene = revealed && card && deck?.official ? sceneOf(seasonOf(code), code, deck.situation, card.front, lang) : undefined
+  // Where the card is said in the story, once the answer shows, if that episode is open.
+  const story = useStoryProgress(useMe().data?.id ?? '')
+  const season = seasonOf(code)
+  const found = revealed && card && deck?.official ? sceneOf(season, code, deck.situation, card.front, lang) : undefined
+  const scene = found && season && !isLocked(season, code, found.episode, story.progress) ? found : undefined
 
   const answers = useAnswers((results) => {
     setCards((current) => applyResults(current, results))

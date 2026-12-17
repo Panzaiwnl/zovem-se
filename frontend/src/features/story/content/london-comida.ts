@@ -1,0 +1,145 @@
+import market from '../../../assets/scenes/london-borough.webp'
+import type { Episode } from '../types'
+import { ask, note, say, tell } from './london-steps'
+
+/** A draft: a native speaker still has to review the English. */
+export const food: Episode = {
+  id: 'london-comida',
+  number: 6,
+  title: { 'pt-BR': 'I’m starving!' },
+  place: 'Borough Market',
+  // The faces are near the top of this tall drawing.
+  picture: { image: market, from: 8 },
+  situation: 'comida',
+  vocabulary: {
+    'pt-en': [
+      "I'm starving",
+      'A full English',
+      'Beans on toast',
+      'Pie and mash',
+      'Could I see the menu, please?',
+      'Bangers and mash',
+      'Fish and chips',
+      'Chippy',
+      'Takeaway',
+      'A cup of tea',
+      'Milk and two sugars',
+      'Biscuits',
+      'Pudding',
+      'Sunday roast',
+      'Sarnie',
+    ],
+  },
+  steps: [
+    tell(
+      'saturday',
+      'Sábado de manhã, Borough Market, o mercado de comida mais antigo de Londres. Julian chega atrasado e sem tomar café da manhã.',
+    ),
+    say('starving', 'julian', "I'm starving! I haven't eaten anything.", 'Tô morrendo de fome! Não comi nada.'),
+    say(
+      'full-english',
+      'archie',
+      'No breakfast? You need a full English: eggs, bacon, sausages, beans… or at least beans on toast.',
+      'Sem café da manhã? Você precisa de um full English: ovo, bacon, linguiça, feijão… ou pelo menos feijão na torrada.',
+    ),
+    note(
+      'full-english-note',
+      '“A full English” é o café da manhã inglês completo: ovo, bacon, linguiça, feijão, tomate e torrada. E “beans on toast” é feijão doce na torrada, que todo brasileiro estranha.',
+    ),
+    ask('what-starving', {
+      speaker: 'julian',
+      said: ["I'm starving!", 'Tô morrendo de fome!'],
+      prompt: 'O que o Julian quis dizer?',
+      answerIn: 'base',
+      options: [
+        ["I'm stuffed!", 'Que está cheio.', '“Stuffed” é o contrário: empanturrado.'],
+        ["I'm starving!", 'Que está com muita fome.'],
+        ["I'm starting!", 'Que está começando.', 'Parece, mas “starving” é estar morrendo de fome.'],
+      ],
+      cards: ["I'm starving"],
+    }),
+    tell('stalls', 'Entre as barracas, cheiro de tudo ao mesmo tempo: queijo, pão quente, peixe frito. Archie para numa barraca com fila.'),
+    say(
+      'pie',
+      'archie',
+      'Pie and mash. Proper East End food. My grandad had it every Friday.',
+      'Torta com purê. Comida raiz do East End. Meu avô comia toda sexta.',
+    ),
+    say('menu', 'julian', 'Could I see the menu, please?', 'Posso ver o cardápio, por favor?'),
+    say(
+      'no-menu',
+      'archie',
+      "There's no menu, mate. Pie and mash, or bangers and mash. That's it.",
+      'Não tem cardápio, amigo. Torta com purê, ou linguiça com purê. Só isso.',
+    ),
+    note('mash-note', '“Mash” é purê de batata. E “bangers” são linguiças: o nome vem do estouro que elas davam na frigideira.'),
+    ask('which-bangers', {
+      speaker: 'archie',
+      said: ['Pie and mash, or bangers and mash?', 'Torta com purê, ou linguiça com purê?'],
+      prompt: 'Julian quer linguiça. O que ele pede?',
+      answerIn: 'target',
+      options: [
+        ['Pie and mash, please.', 'Torta com purê, por favor.', 'Essa é a torta. Linguiça é “bangers”.'],
+        ['Fish and chips, please.', 'Peixe com batata frita, por favor.', 'Essa barraca não vende peixe, e ele quer linguiça.'],
+        ['Bangers and mash, please.', 'Linguiça com purê, por favor.'],
+      ],
+      cards: ['Bangers and mash'],
+    }),
+    tell('fish', 'Mesmo depois de comer, Julian vê uma placa de fish and chips e para na frente dela.'),
+    say(
+      'chippy',
+      'archie',
+      "The best fish and chips aren't here, you know. They're at the chippy near my flat.",
+      'O melhor fish and chips não é aqui, sabia? É no chippy perto do meu apartamento.',
+    ),
+    note('chippy-note', '“Chippy” é o lugar que vende fish and chips, quase sempre para viagem: “takeaway”, embrulhado em papel.'),
+    say('takeaway', 'julian', "Then we're getting a takeaway tonight!", 'Então hoje à noite a gente pega para viagem!'),
+    tell('tea', 'Para fechar, Archie compra dois chás numa barraquinha e um pacote de bolachas.'),
+    say(
+      'cup',
+      'archie',
+      'A cup of tea for me: milk and two sugars. And biscuits, for dunking.',
+      'Uma xícara de chá para mim: com leite e dois de açúcar. E bolachas, para molhar.',
+      { interaction: 'coffee' },
+    ),
+    ask('how-tea', {
+      speaker: 'archie',
+      said: ['How do you take your tea?', 'Como você toma o seu chá?'],
+      prompt: 'Julian quer o chá igual ao do Archie. Como ele pede?',
+      answerIn: 'target',
+      options: [
+        ['Two milks and sugar, please.', 'Dois leites e açúcar, por favor.', 'Trocou a ordem: é leite e dois de açúcar.'],
+        ['Milk and two sugars, please.', 'Com leite e dois de açúcar, por favor.'],
+        ['Black, no sugar, please.', 'Puro, sem açúcar, por favor.', 'Assim vem sem leite e sem açúcar.'],
+      ],
+      cards: ['Milk and two sugars'],
+    }),
+    note('biscuits-note', 'Em Londres, “biscuits” são as bolachas que se mergulham no chá. E “pudding” é qualquer sobremesa, não só pudim.'),
+    say('pudding', 'julian', "And what's for pudding?", 'E a sobremesa?'),
+    say(
+      'roast',
+      'archie',
+      "Not today. But tomorrow my nan's making a Sunday roast, and you're invited. There's always pudding.",
+      'Hoje não. Mas amanhã minha avó vai fazer o assado de domingo, e você está convidado. Sempre tem sobremesa.',
+    ),
+    ask('what-roast', {
+      speaker: 'archie',
+      said: ["My nan's making a Sunday roast.", 'Minha avó vai fazer o assado de domingo.'],
+      prompt: 'Para o que o Julian foi convidado?',
+      answerIn: 'base',
+      options: [
+        ['A Sunday roast.', 'Um almoço de domingo, com assado.'],
+        ['A Sunday market.', 'Uma feira de domingo.', 'Feira é o que eles já estão fazendo hoje. “Roast” é o assado.'],
+        ['A Sunday match.', 'Um jogo de domingo.', '“Match” seria jogo. “Roast” é o assado da avó.'],
+      ],
+      cards: ['Sunday roast'],
+    }),
+    say('sarnie', 'julian', 'Brilliant! Should I bring… a sarnie?', 'Demais! Eu levo… um sanduíche?'),
+    say(
+      'bring',
+      'archie',
+      "Just bring yourself, Julian. And don't mention the jam.",
+      'Leve só você, Julian. E nem fale da geleia.',
+    ),
+  ],
+}

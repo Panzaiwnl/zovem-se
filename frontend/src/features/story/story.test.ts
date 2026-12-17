@@ -33,7 +33,7 @@ const frontsOf = (content: string, situation: string) => cardsOf(content, situat
 const situationsOf = (content: string) => [...content.matchAll(/^#[^|]*\|([^|]*)\|/gm)].map((m) => m[1].trim())
 
 /** Courses whose every deck already has its episode. The others still get theirs. */
-const complete = ['pt-hr', 'pt-es', 'pt-ja', 'hr-ja', 'ja-pt']
+const complete = ['pt-hr', 'pt-es', 'pt-en', 'pt-ja', 'hr-ja', 'ja-pt']
 
 describe('every episode', () => {
   for (const season of seasons) {
@@ -132,6 +132,20 @@ test('an episode already begun stays open when new ones come before it', () => {
   expect(isLocked(season, 'pt-hr', later, {})).toBe(true)
   expect(isLocked(season, 'pt-hr', later, { 'croatia-02': { step: 'tram' } })).toBe(false)
   expect(isLocked(season, 'pt-hr', later, { 'croatia-02': { finished: true } })).toBe(false)
+})
+
+test('episodes open in order: each one only after the one before is over', () => {
+  const season = seasonOf('pt-hr')!
+  const [first, second, third] = season.episodes
+  const done = (...episodes: typeof season.episodes) =>
+    Object.fromEntries(episodes.map((e) => [progressKey(season, 'pt-hr', e), { finished: true }]))
+  expect(isLocked(season, 'pt-hr', first, {})).toBe(false)
+  expect(isLocked(season, 'pt-hr', second, {})).toBe(true)
+  expect(isLocked(season, 'pt-hr', third, done(first))).toBe(true)
+  expect(isLocked(season, 'pt-hr', third, done(first, second))).toBe(false)
+  // Skipping the story before the cards does not open the next one.
+  expect(isLocked(season, 'pt-hr', second, { [progressKey(season, 'pt-hr', first)]: { skipped: true } })).toBe(true)
+  expect(storyFirst(season, 'pt-hr', second.situation, {})).toBeUndefined()
 })
 
 test('a card leads to where the story says it', () => {

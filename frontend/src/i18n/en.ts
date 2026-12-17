@@ -31,7 +31,7 @@ export const en: Texts = {
   hidePassword: 'Hide the password',
 
   decks: 'Decks',
-  backToDecks: 'Back to the decks',
+  backToDecks: 'Back to your path',
   hiddenCards: (n) => (n === 1 ? '1 card with swearing is hidden.' : `${n} cards with swearing are hidden.`),
   showProfanity: 'Show swearing',
   hideProfanity: 'Hide swearing',
@@ -185,7 +185,7 @@ export const en: Texts = {
       'streak-7': ['A whole week', 'Study seven days in a row.'],
       'streak-30': ['A whole month', 'Study thirty days in a row.'],
       'answers-100': ['A hundred answers', 'Answer 100 cards.'],
-      'answers-500': ['Five hundred', 'Answer 500 cards.'],
+      'answers-500': ['Five hundred answers', 'Answer 500 cards.'],
       'answers-1000': ['A thousand answers', 'Answer 1000 cards.'],
       'known-10': ['Ten for keeps', 'Learn 10 cards well.'],
       'known-50': ['Fifty for keeps', 'Learn 50 cards well.'],
@@ -202,6 +202,7 @@ export const en: Texts = {
   story: {
     mode: 'Story mode',
     episode: (n) => `Episode ${n}`,
+    inOrder: 'Episodes go in order. Carry on from here:',
     start: 'Start',
     resume: 'Carry on',
     replay: 'Watch again',
@@ -233,6 +234,10 @@ export const en: Texts = {
     path: 'Your path',
     changeCourse: 'Change language',
     upToDate: 'Up to date',
+    review: 'Review',
+    reviewNow: (n) => (n === 1 ? 'Review 1 card' : `Review ${n} cards`),
+    watch: (n) => `Watch episode ${n}`,
+    learn: (deck) => `Study: ${deck}`,
   },
 
   landing: {
