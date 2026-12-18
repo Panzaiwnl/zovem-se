@@ -64,7 +64,7 @@ export function PracticePage() {
   }, [about, wasDone])
   const story = useStoryProgress(useMe().data?.id ?? '')
   const season = seasonOf(code)
-  const episode = lesson ? storyFirst(season, code, about?.situation, story.progress) : undefined
+  const episode = lesson ? storyFirst(season, code, about?.situation, story.progress, decks.data) : undefined
 
   const back = isMistakes ? '/progresso' : lesson ? '/' : `/baralhos/${id}`
   const [round, setRound] = useState(0)

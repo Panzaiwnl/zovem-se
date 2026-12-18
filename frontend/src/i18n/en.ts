@@ -215,7 +215,6 @@ export const en: Texts = {
   story: {
     mode: 'Story mode',
     episode: (n) => `Episode ${n}`,
-    inOrder: 'Episodes go in order. Carry on from here:',
     start: 'Start',
     resume: 'Carry on',
     replay: 'Watch again',

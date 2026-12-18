@@ -46,14 +46,17 @@ export function EpisodePage() {
   return <Gate key={episode.id} user={user} season={season} episode={episode} course={course} />
 }
 
-/** Episodes go in order: a locked one points to the episode to watch first. */
+/** Episodes follow the path: a locked one points to the episode to watch first. */
 function Gate(props: PlayerProps) {
   const { season, episode, course } = props
   const t = useTexts()
   const { progress } = useStoryProgress(props.user)
-  if (!isLocked(season, course.code, episode, progress)) return <Player {...props} />
+  const decks = useQuery({ queryKey: ['account', 'decks', course.code], queryFn: () => fetchDecks(course.code) })
+  if (!isLocked(season, course.code, episode, progress, decks.data)) return <Player {...props} />
+  // Where the person is on the path may still open it.
+  if (decks.isPending) return <Notice>{t.loading}</Notice>
   const before = season.episodes[season.episodes.indexOf(episode) - 1]
-  const next = episodeToWatch(season, course.code, progress)
+  const next = episodeToWatch(season, course.code, progress, decks.data)
   return (
     <>
       <Header>

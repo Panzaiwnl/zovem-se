@@ -23,9 +23,10 @@ test('reviews come before anything else', () => {
   expect(nextStep(decks, season, 'pt-hr', {}, 3)).toEqual({ kind: 'review', count: 3 })
 })
 
-test('then the episode that comes next, once its deck is reached', () => {
-  expect(nextStep(decks, season, 'pt-hr', {}, 0)).toEqual({ kind: 'episode', episode: first })
-  expect(nextStep(decks, season, 'pt-hr', finished(first), 0)).toEqual({ kind: 'episode', episode: second })
+test('then the episode of the deck where the person is, even if older ones were never seen', () => {
+  // Episodes 1 to 3 were added after their decks were studied: the path does not go back to them.
+  expect(nextStep(decks, season, 'pt-hr', {}, 0)).toEqual({ kind: 'episode', episode: season.episodes[3] })
+  expect(nextStep(decks, season, 'pt-hr', finished(second), 0)).toEqual({ kind: 'episode', episode: season.episodes[3] })
 })
 
 test('a deck is behind once its lesson is done, even with cards never seen', () => {
@@ -40,8 +41,14 @@ test('then the exercises of the deck where the person is', () => {
 })
 
 test('an episode skipped on purpose waits for the exercises', () => {
-  const skipped = { [progressKey(season, 'pt-hr', first)]: { skipped: true } }
+  const skipped = { [progressKey(season, 'pt-hr', season.episodes[3])]: { skipped: true } }
   expect(nextStep(decks, season, 'pt-hr', skipped, 0)).toEqual({ kind: 'deck', deck: decks[3] })
+})
+
+test('with every lesson over, the episodes left behind come in order', () => {
+  const all = decks.map((d) => ({ ...d, lesson_done: true }))
+  expect(nextStep(all, season, 'pt-hr', {}, 0)).toEqual({ kind: 'episode', episode: first })
+  expect(nextStep(all, season, 'pt-hr', finished(first), 0)).toEqual({ kind: 'episode', episode: second })
 })
 
 test('nothing left when every card was seen and every episode is over', () => {

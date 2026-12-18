@@ -221,7 +221,6 @@ export const pt = {
   story: {
     mode: 'Modo história',
     episode: (n: number) => `Episódio ${n}`,
-    inOrder: 'Os episódios vão em ordem. Continue daqui:',
     start: 'Começar',
     resume: 'Continuar',
     replay: 'Ver de novo',

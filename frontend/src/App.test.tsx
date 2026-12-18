@@ -404,6 +404,23 @@ describe('the story', () => {
     expect(sent).toEqual([])
   })
 
+  test('home and the path agree on where the person is, whatever episodes were missed', async () => {
+    const stop = (situation: string, lesson_done: boolean) => ({ id: situation, name: situation, official: true, situation, card_count: 5, seen_count: 0, due_count: 0, lesson_done })
+    routes['GET /api/decks?course=pt-hr'] = () =>
+      json(200, { decks: [stop('alfabeto', true), stop('cumprimentos', true), stop('basicos', false), stop('girias', false)] })
+    routes['GET /api/study/queue?deck=all'] = () => json(200, { target_language: 'hr', cards: [], next_due_at: null })
+    localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-letras': { step: 'sign' } }))
+    open('/')
+    const basics = '/historia/croatia-basicos'
+    expect(await screen.findByRole('link', { name: 'Começar' })).toHaveAttribute('href', basics)
+    expect(await screen.findByRole('link', { name: /episódio 3/i })).toHaveAttribute('href', basics)
+    expect(screen.getByRole('link', { name: 'Episódio 1: Continuar' })).toBeInTheDocument()
+    expect(screen.getByText(/Termine o episódio 3 para abrir este/)).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('link', { name: 'Começar' }))
+    expect(await screen.findByRole('link', { name: 'Sair da história' })).toBeInTheDocument()
+    expect(screen.queryByText(/Termine o episódio/)).not.toBeInTheDocument()
+  })
+
   test('ends with the words of the episode', async () => {
     localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-01': { step: 'ajde' } }))
     open('/historia/croatia-01')
@@ -874,6 +891,8 @@ describe('practice', () => {
       finished++
       return new Response(null, { status: 204 })
     }
+    // The episode of this deck was already seen.
+    localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-02': { finished: true } }))
     open('/treinar/d1')
     expect(await screen.findByRole('heading', { name: 'Escreva a frase' })).toBeInTheDocument()
     expect(screen.getByText('Aula: Transporte')).toBeInTheDocument()

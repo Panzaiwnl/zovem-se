@@ -10,7 +10,7 @@ import ptJa from '../../../../backend/db/content/pt-ja.txt?raw'
 import ptIt from '../../../../backend/db/content/pt-it.txt?raw'
 import { julianAndKat, julianAndMaggie } from '../characters/interactions'
 import { letterDecks } from '../study/sound'
-import { cueOf, inLanguage, isLocked, isSolved, nextEpisode, positionOf, progressKey, says, sceneOf, seasonOf, seasons, stepsFor, storyFirst, whoSays } from './story'
+import { cueOf, episodeToWatch, inLanguage, isLocked, isSolved, nextEpisode, positionOf, progressKey, says, sceneOf, seasonOf, seasons, stepsFor, storyFirst, whoSays } from './story'
 import type { Choice, Localized } from './types'
 
 /** The decks of each course with a story, as the server imports them. */
@@ -146,6 +146,25 @@ test('episodes open in order: each one only after the one before is over', () =>
   // Skipping the story before the cards does not open the next one.
   expect(isLocked(season, 'pt-hr', second, { [progressKey(season, 'pt-hr', first)]: { skipped: true } })).toBe(true)
   expect(storyFirst(season, 'pt-hr', second.situation, {})).toBeUndefined()
+})
+
+test('an episode opens once the path reaches its deck, whatever episodes were missed', () => {
+  const season = seasonOf('pt-hr')!
+  const decks = season.episodes.map((e, i) => ({
+    id: e.situation,
+    name: e.situation,
+    official: true,
+    situation: e.situation,
+    card_count: 10,
+    seen_count: 0,
+    due_count: 0,
+    lesson_done: i < 5,
+  }))
+  const locked = season.episodes.map((e) => isLocked(season, 'pt-hr', e, {}, decks))
+  expect(locked.slice(0, 6)).toEqual([false, false, false, false, false, false])
+  expect(locked.slice(6).every(Boolean)).toBe(true)
+  expect(storyFirst(season, 'pt-hr', season.episodes[5].situation, {}, decks)).toBe(season.episodes[5])
+  expect(episodeToWatch(season, 'pt-hr', {}, decks)).toBe(season.episodes[5])
 })
 
 test('a card leads to where the story says it', () => {

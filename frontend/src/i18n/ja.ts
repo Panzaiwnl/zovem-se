@@ -214,7 +214,6 @@ export const ja: Texts = {
   story: {
     mode: 'ストーリーモード',
     episode: (n) => `第${n}話`,
-    inOrder: 'エピソードは順番に進みます。ここから続けましょう：',
     start: 'はじめる',
     resume: 'つづける',
     replay: 'もう一度見る',

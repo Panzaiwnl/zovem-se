@@ -224,7 +224,6 @@ export const hr: Texts = {
   story: {
     mode: 'Priča',
     episode: (n) => `${n}. epizoda`,
-    inOrder: 'Epizode idu redom. Nastavi odavde:',
     start: 'Počni',
     resume: 'Nastavi',
     replay: 'Pogledaj ponovno',

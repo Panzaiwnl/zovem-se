@@ -1,7 +1,8 @@
 import type { Deck } from '../../api/decks'
-import { episodeToWatch, progressKey } from '../story/story'
+import { episodeToWatch, storyFirst } from '../story/story'
 import type { EpisodeProgress } from '../story/progress'
 import type { Episode, Season } from '../story/types'
+import { currentStop } from './stop'
 
 export type NextStep =
   | { kind: 'review'; count: number }
@@ -10,18 +11,10 @@ export type NextStep =
   | { kind: 'done' }
 
 /**
- * Whether the lesson of a deck is behind: its exercises were done, or (from
- * before there were lessons) every card of it was already studied.
- */
-export const lessonOver = (deck: Deck) => deck.lesson_done || deck.seen_count >= deck.card_count
-
-/** Where the person is on the path: the first deck whose lesson is still ahead, or -1. */
-export const currentStop = (decks: Deck[]) => decks.findIndex((deck) => !lessonOver(deck))
-
-/**
- * The one thing to do now: reviews first, then the episode that comes next
- * (once its deck is reached on the path), then the exercises of the deck
- * where the person is. An episode skipped on purpose waits for the exercises.
+ * The one thing to do now: reviews first, then the lesson of the deck where
+ * the person is, its episode before its exercises. An episode skipped on
+ * purpose goes straight to the exercises. Episodes left behind only come up
+ * once every lesson is over.
  */
 export function nextStep(
   decks: Deck[],
@@ -31,13 +24,10 @@ export function nextStep(
   due: number,
 ): NextStep {
   if (due > 0) return { kind: 'review', count: due }
-  const here = currentStop(decks)
-  const episode = season && episodeToWatch(season, course, progress)
-  const at = episode ? decks.findIndex((deck) => deck.situation === episode.situation) : -1
-  const reached = episode && at !== -1 && (here === -1 || at <= here)
-  const skipped = season && episode && progress[progressKey(season, course, episode)]?.skipped
-  if (reached && !skipped) return { kind: 'episode', episode }
-  if (here !== -1) return { kind: 'deck', deck: decks[here] }
-  if (reached) return { kind: 'episode', episode }
-  return { kind: 'done' }
+  const here = decks[currentStop(decks)]
+  const episode = here
+    ? storyFirst(season, course, here.situation, progress, decks)
+    : season && episodeToWatch(season, course, progress, decks)
+  if (episode) return { kind: 'episode', episode }
+  return here ? { kind: 'deck', deck: here } : { kind: 'done' }
 }

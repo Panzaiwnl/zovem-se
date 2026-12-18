@@ -61,7 +61,7 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
   const story = useStoryProgress(useMe().data?.id ?? '')
   const season = seasonOf(code)
   const found = revealed && card && deck?.official ? sceneOf(season, code, deck.situation, card.front, lang) : undefined
-  const scene = found && season && !isLocked(season, code, found.episode, story.progress) ? found : undefined
+  const scene = found && season && !isLocked(season, code, found.episode, story.progress, decks) ? found : undefined
 
   const answers = useAnswers((results) => {
     setCards((current) => applyResults(current, results))

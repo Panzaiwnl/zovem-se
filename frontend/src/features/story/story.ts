@@ -1,6 +1,7 @@
-import type { Card } from '../../api/decks'
+import type { Card, Deck } from '../../api/decks'
 import type { CharacterId } from '../characters/characters'
 import { type Cast, clipOf, type Cue, sayingMs } from '../characters/interactions'
+import { currentStop } from '../path/stop'
 import { buenosAires } from './content/buenos-aires'
 import { croatia } from './content/croatia'
 import { japan } from './content/japan'
@@ -30,27 +31,38 @@ export const positionOf = (steps: Step[], step: string | undefined) =>
 export const progressKey = (season: Season, course: string, episode: Pick<Episode, 'id'>) =>
   season.progressByCourse ? `${course}/${episode.id}` : episode.id
 
+/** Whether the path already got to the deck of this episode. */
+function isReached(episode: Episode, decks: Deck[]) {
+  const official = decks.filter((deck) => deck.official !== false)
+  const here = currentStop(official)
+  const at = official.findIndex((deck) => deck.situation === episode.situation)
+  return at !== -1 && (here === -1 || at <= here)
+}
+
 /**
- * An episode opens once the one before it is over, so they go in order.
- * One already begun stays open, so new episodes put before it do not lock it
- * again.
+ * An episode opens once the path gets to its deck, or the episode before it is
+ * over. One already begun stays open. So new episodes put before the place
+ * where the person is never lock what comes next.
  */
-export function isLocked(season: Season, course: string, episode: Episode, progress: Record<string, EpisodeProgress>) {
+export function isLocked(season: Season, course: string, episode: Episode, progress: Record<string, EpisodeProgress>, decks: Deck[] = []) {
   const own = progress[progressKey(season, course, episode)]
-  if (own?.step || own?.finished) return false
+  if (own?.step || own?.finished || isReached(episode, decks)) return false
   const before = season.episodes[season.episodes.indexOf(episode) - 1]
   return Boolean(before && !progress[progressKey(season, course, before)]?.finished)
 }
 
-/** The first episode that is open and not over: the one to watch now. */
-export function episodeToWatch(season: Season, course: string, progress: Record<string, EpisodeProgress>) {
-  return season.episodes.find((e) => !isLocked(season, course, e, progress) && !progress[progressKey(season, course, e)]?.finished)
+/** The episode to watch now: the one of the deck where the person is or, if it is over, the first open one not seen. */
+export function episodeToWatch(season: Season, course: string, progress: Record<string, EpisodeProgress>, decks: Deck[] = []) {
+  const official = decks.filter((deck) => deck.official !== false)
+  const here = official[currentStop(official)]
+  const ahead = season.episodes.filter((e) => !isLocked(season, course, e, progress, decks) && !progress[progressKey(season, course, e)]?.finished)
+  return ahead.find((e) => e.situation === here?.situation) ?? ahead[0]
 }
 
 /** The episode of a deck, to be seen before its cards: open, and not seen or skipped yet. */
-export function storyFirst(season: Season | undefined, course: string, situation: string | undefined, progress: Record<string, EpisodeProgress>) {
+export function storyFirst(season: Season | undefined, course: string, situation: string | undefined, progress: Record<string, EpisodeProgress>, decks: Deck[] = []) {
   const episode = season?.episodes.find((e) => e.situation === situation)
-  if (!season || !episode || isLocked(season, course, episode, progress)) return undefined
+  if (!season || !episode || isLocked(season, course, episode, progress, decks)) return undefined
   const own = progress[progressKey(season, course, episode)]
   return own?.finished || own?.skipped ? undefined : episode
 }

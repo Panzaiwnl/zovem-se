@@ -8,7 +8,7 @@ import type { CharacterId } from '../characters/characters'
 import { useCourse } from '../courses/CourseProvider'
 import { useStoryProgress } from '../story/progress'
 import { episodeToWatch, inLanguage, isLocked, progressKey, seasonOf } from '../story/story'
-import { currentStop, lessonOver } from './next'
+import { currentStop, lessonOver } from './stop'
 import styles from './Path.module.css'
 import { StopIcon } from './StopIcon'
 
@@ -21,8 +21,8 @@ export function Path({ decks, lead }: { decks: Deck[]; lead: CharacterId }) {
   const { progress } = useStoryProgress(useMe().data?.id ?? '')
   const season = seasonOf(code)
   const here = currentStop(decks)
-  // Episodes go in order: the one to watch now stands out, and only the one after it shows a lock.
-  const toWatch = season && episodeToWatch(season, code, progress)
+  // The episode to watch is the one of the current stop. Those left behind only stand out once every lesson is over.
+  const toWatch = season && here === -1 ? episodeToWatch(season, code, progress, decks) : undefined
 
   return (
     <ol className={styles.path}>
@@ -36,9 +36,8 @@ export function Path({ decks, lead }: { decks: Deck[]; lead: CharacterId }) {
         const episode = season?.episodes.find((e) => e.situation === deck.situation)
         const { step, finished } = (season && episode && progress[progressKey(season, code, episode)]) || {}
         const enter = step ? t.story.resume : finished ? t.story.replay : t.story.start
-        // An episode opens once the one before it is over.
         const before = season && episode && season.episodes[season.episodes.indexOf(episode) - 1]
-        const locked = Boolean(season && episode && isLocked(season, code, episode, progress))
+        const locked = Boolean(season && episode && isLocked(season, code, episode, progress, decks))
         return (
           <li
             key={deck.id}
@@ -118,20 +117,9 @@ export function Path({ decks, lead }: { decks: Deck[]; lead: CharacterId }) {
                     <h3>
                       {t.story.episode(episode.number)}: {inLanguage(episode.title, course.base_language)}
                     </h3>
-                    {locked && before ? (
-                      <>
-                        <p className={styles.locked}>{toWatch && toWatch !== before ? t.story.inOrder : t.progress.locked(before.number)}</p>
-                        {toWatch && (
-                          <Link to={`/historia/${toWatch.id}`} className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
-                            {t.story.episode(toWatch.number)}: {inLanguage(toWatch.title, course.base_language)}
-                          </Link>
-                        )}
-                      </>
-                    ) : (
-                      <Link to={`/historia/${episode.id}`} className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
-                        {enter}
-                      </Link>
-                    )}
+                    <Link to={`/historia/${episode.id}`} className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
+                      {enter}
+                    </Link>
                   </div>
                 </div>
               )}
