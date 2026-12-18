@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useCallback, useEffect, useId } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { type Course, fetchDecks } from '../api/decks'
+import { fetchDecks } from '../api/decks'
 import { fetchQueue, fetchStats, type StudyQueue } from '../api/study'
 import { AccountHeader } from '../components/AccountHeader'
 import { Button } from '../components/Button'
@@ -9,14 +9,12 @@ import buttonStyles from '../components/Button.module.css'
 import { Choices } from '../components/Choices'
 import { CharacterInteraction } from '../features/characters/CharacterInteraction'
 import { castOf } from '../features/characters/interactions'
-import { useMe } from '../features/auth/useAuth'
 import { useCourse, useTexts } from '../features/courses/CourseProvider'
 import { studyModes, useStudyMode } from '../features/study/mode'
 import { postcardOf } from '../features/study/postcards'
 import { Session } from '../features/study/Session'
-import { useStoryProgress } from '../features/story/progress'
-import { inLanguage, progressKey, seasonOf, storyFirst } from '../features/story/story'
-import type { Episode } from '../features/story/types'
+import { LessonFirst } from '../features/story/LessonGate'
+import { lessonOver } from '../features/path/next'
 import { Streak } from '../features/study/Streak'
 import { errorText } from '../i18n'
 import styles from './StudyPage.module.css'
@@ -25,9 +23,8 @@ export function StudyPage() {
   const id = useId()
   const navigate = useNavigate()
   const { deck = 'all' } = useParams()
-  const { code, course, t } = useCourse()
+  const { code, t } = useCourse()
   const [mode, setMode] = useStudyMode()
-  const story = useStoryProgress(useMe().data?.id ?? '')
 
   const decks = useQuery({ queryKey: ['account', 'decks', code], queryFn: () => fetchDecks(code), staleTime: Infinity })
   // Loaded once per session: refreshing halfway would shuffle the cards.
@@ -39,9 +36,9 @@ export function StudyPage() {
   })
   const { refetch } = queue
   const reload = useCallback(() => void refetch(), [refetch])
-  // A deck whose episode was not seen yet starts with an invitation to it.
-  const season = seasonOf(code)
-  const episode = deck === 'all' ? undefined : storyFirst(season, code, decks.data?.find((d) => d.id === deck)?.situation, story.progress)
+  // An official deck whose lesson is still ahead sends there first: its cards come after it.
+  const chosen = deck === 'all' ? undefined : decks.data?.find((d) => d.id === deck)
+  const lessonAhead = chosen?.official && !lessonOver(chosen) && queue.data?.cards.length === 0
 
   return (
     <>
@@ -66,12 +63,8 @@ export function StudyPage() {
           </select>
         </div>
 
-        {season && episode && course ? (
-          <StoryFirst
-            episode={episode}
-            course={course}
-            onSkip={() => story.update(progressKey(season, code, episode), { skipped: true })}
-          />
+        {chosen && lessonAhead ? (
+          <LessonFirst deck={chosen.id} name={chosen.name} />
         ) : (
           <>
         {(queue.isPending || decks.isPending) && <p role="status">{t.loading}</p>}
@@ -103,34 +96,6 @@ export function StudyPage() {
         )}
       </main>
     </>
-  )
-}
-
-/** The story comes before the cards, but who wants only the cards can go on. */
-function StoryFirst({ episode, course, onSkip }: { episode: Episode; course: Course; onSkip: () => void }) {
-  const t = useTexts()
-  return (
-    <section className={styles.storyFirst}>
-      {episode.picture ? (
-        <img src={episode.picture.image} alt="" className={styles.postcard} />
-      ) : (
-        <CharacterInteraction cast={castOf(course)} cue={{ id: 'story', state: 'greeting', rest: 'idle' }} className={styles.companions} />
-      )}
-      <p className={styles.kicker}>{t.story.mode}</p>
-      <h1>{t.story.before}</h1>
-      <h2>
-        {t.story.episode(episode.number)}: {inLanguage(episode.title, course.base_language)}
-      </h2>
-      <p>{t.story.beforeText}</p>
-      <div className={styles.storyActions}>
-        <Link to={`/historia/${episode.id}`} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
-          {t.story.watch}
-        </Link>
-        <Button variant="quiet" onClick={onSkip}>
-          {t.story.skip}
-        </Button>
-      </div>
-    </section>
   )
 }
 

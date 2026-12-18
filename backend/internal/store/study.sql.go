@@ -13,6 +13,44 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const completeLesson = `-- name: CompleteLesson :exec
+INSERT INTO lesson_completions (user_id, deck_id) VALUES ($1, $2) ON CONFLICT DO NOTHING
+`
+
+type CompleteLessonParams struct {
+	UserID uuid.UUID
+	DeckID uuid.UUID
+}
+
+func (q *Queries) CompleteLesson(ctx context.Context, arg CompleteLessonParams) error {
+	_, err := q.db.Exec(ctx, completeLesson, arg.UserID, arg.DeckID)
+	return err
+}
+
+const countAnswersBetween = `-- name: CountAnswersBetween :one
+SELECT count(*) AS answers, count(*) FILTER (WHERE grade > 1) AS right_answers
+FROM review_log
+WHERE user_id = $1 AND reviewed_at >= $2 AND reviewed_at < $3
+`
+
+type CountAnswersBetweenParams struct {
+	UserID uuid.UUID
+	Since  time.Time
+	Until  time.Time
+}
+
+type CountAnswersBetweenRow struct {
+	Answers      int64
+	RightAnswers int64
+}
+
+func (q *Queries) CountAnswersBetween(ctx context.Context, arg CountAnswersBetweenParams) (CountAnswersBetweenRow, error) {
+	row := q.db.QueryRow(ctx, countAnswersBetween, arg.UserID, arg.Since, arg.Until)
+	var i CountAnswersBetweenRow
+	err := row.Scan(&i.Answers, &i.RightAnswers)
+	return i, err
+}
+
 const deleteAnswersBetween = `-- name: DeleteAnswersBetween :exec
 DELETE FROM review_log
 WHERE user_id = $1 AND reviewed_at >= $2 AND reviewed_at < $3
@@ -327,6 +365,61 @@ func (q *Queries) ListKnownAnswers(ctx context.Context, arg ListKnownAnswersPara
 	return items, nil
 }
 
+const listMistakes = `-- name: ListMistakes :many
+SELECT k.id, k.deck_id, k.front, k.pronunciation, k.translation, k.street_equivalent, k.cultural_note, k.register, k.region, k.profanity_level, k.speak_text, k.native_reviewed, k.position, k.updated_at FROM cards k
+JOIN decks d ON d.id = k.deck_id
+JOIN (
+    SELECT card_id, count(*) AS misses, max(reviewed_at) AS last_miss FROM review_log
+    WHERE user_id = $1 AND grade = 1 AND reviewed_at >= $2
+    GROUP BY card_id
+) m ON m.card_id = k.id
+WHERE d.course_code = $3 AND (d.owner_id IS NULL OR d.owner_id = $1)
+ORDER BY m.misses DESC, m.last_miss DESC, k.id
+LIMIT 20
+`
+
+type ListMistakesParams struct {
+	UserID     uuid.UUID
+	Since      time.Time
+	CourseCode string
+}
+
+// Cards of a course answered wrong since a moment, the most missed first.
+func (q *Queries) ListMistakes(ctx context.Context, arg ListMistakesParams) ([]Card, error) {
+	rows, err := q.db.Query(ctx, listMistakes, arg.UserID, arg.Since, arg.CourseCode)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []Card
+	for rows.Next() {
+		var i Card
+		if err := rows.Scan(
+			&i.ID,
+			&i.DeckID,
+			&i.Front,
+			&i.Pronunciation,
+			&i.Translation,
+			&i.StreetEquivalent,
+			&i.CulturalNote,
+			&i.Register,
+			&i.Region,
+			&i.ProfanityLevel,
+			&i.SpeakText,
+			&i.NativeReviewed,
+			&i.Position,
+			&i.UpdatedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listNewCards = `-- name: ListNewCards :many
 SELECT k.id, k.deck_id, k.front, k.pronunciation, k.translation, k.street_equivalent, k.cultural_note, k.register, k.region, k.profanity_level, k.speak_text, k.native_reviewed, k.position, k.updated_at, EXISTS (
     SELECT 1 FROM deck_unlocks u
@@ -337,6 +430,10 @@ JOIN decks d ON d.id = k.deck_id
 WHERE NOT EXISTS (SELECT 1 FROM reviews_state s WHERE s.user_id = $1 AND s.card_id = k.id)
     AND d.course_code = $3 AND (d.owner_id IS NULL OR d.owner_id = $1)
     AND ($4::uuid IS NULL OR d.id = $4)
+    -- New official cards wait for the lesson of their deck.
+    AND (d.owner_id IS NOT NULL OR EXISTS (
+        SELECT 1 FROM lesson_completions lc WHERE lc.user_id = $1 AND lc.deck_id = d.id
+    ))
     AND (k.profanity_level < 2 OR $5::bool)
 ORDER BY (d.owner_id IS NULL), d.position, d.created_at, k.position, k.id
 `
@@ -389,6 +486,38 @@ func (q *Queries) ListNewCards(ctx context.Context, arg ListNewCardsParams) ([]L
 			return nil, err
 		}
 		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listStudyDays = `-- name: ListStudyDays :many
+SELECT DISTINCT (reviewed_at AT TIME ZONE $1::text)::date AS day
+FROM review_log WHERE user_id = $2
+ORDER BY day DESC
+`
+
+type ListStudyDaysParams struct {
+	TimeZone string
+	UserID   uuid.UUID
+}
+
+// Calendar days with at least one answer, latest first.
+func (q *Queries) ListStudyDays(ctx context.Context, arg ListStudyDaysParams) ([]pgtype.Date, error) {
+	rows, err := q.db.Query(ctx, listStudyDays, arg.TimeZone, arg.UserID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []pgtype.Date
+	for rows.Next() {
+		var day pgtype.Date
+		if err := rows.Scan(&day); err != nil {
+			return nil, err
+		}
+		items = append(items, day)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err
@@ -468,77 +597,6 @@ func (q *Queries) RestoreCardsAnsweredBetween(ctx context.Context, arg RestoreCa
 	return err
 }
 
-const unlockDeck = `-- name: UnlockDeck :exec
-INSERT INTO deck_unlocks (user_id, deck_id, day) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING
-`
-
-type UnlockDeckParams struct {
-	UserID uuid.UUID
-	DeckID uuid.UUID
-	Day    pgtype.Date
-}
-
-func (q *Queries) UnlockDeck(ctx context.Context, arg UnlockDeckParams) error {
-	_, err := q.db.Exec(ctx, unlockDeck, arg.UserID, arg.DeckID, arg.Day)
-	return err
-}
-
-const countAnswersBetween = `-- name: CountAnswersBetween :one
-SELECT count(*) AS answers, count(*) FILTER (WHERE grade > 1) AS right_answers
-FROM review_log
-WHERE user_id = $1 AND reviewed_at >= $2 AND reviewed_at < $3
-`
-
-type CountAnswersBetweenParams struct {
-	UserID uuid.UUID
-	Since  time.Time
-	Until  time.Time
-}
-
-type CountAnswersBetweenRow struct {
-	Answers      int64
-	RightAnswers int64
-}
-
-func (q *Queries) CountAnswersBetween(ctx context.Context, arg CountAnswersBetweenParams) (CountAnswersBetweenRow, error) {
-	row := q.db.QueryRow(ctx, countAnswersBetween, arg.UserID, arg.Since, arg.Until)
-	var i CountAnswersBetweenRow
-	err := row.Scan(&i.Answers, &i.RightAnswers)
-	return i, err
-}
-
-const listStudyDays = `-- name: ListStudyDays :many
-SELECT DISTINCT (reviewed_at AT TIME ZONE $1::text)::date AS day
-FROM review_log WHERE user_id = $2
-ORDER BY day DESC
-`
-
-type ListStudyDaysParams struct {
-	TimeZone string
-	UserID   uuid.UUID
-}
-
-// Calendar days with at least one answer, latest first.
-func (q *Queries) ListStudyDays(ctx context.Context, arg ListStudyDaysParams) ([]pgtype.Date, error) {
-	rows, err := q.db.Query(ctx, listStudyDays, arg.TimeZone, arg.UserID)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	var items []pgtype.Date
-	for rows.Next() {
-		var day pgtype.Date
-		if err := rows.Scan(&day); err != nil {
-			return nil, err
-		}
-		items = append(items, day)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return items, nil
-}
-
 const studyTotals = `-- name: StudyTotals :one
 SELECT
     (SELECT count(*) FROM review_log l WHERE l.user_id = $1) AS answers,
@@ -560,57 +618,17 @@ func (q *Queries) StudyTotals(ctx context.Context, userID uuid.UUID) (StudyTotal
 	return i, err
 }
 
-const listMistakes = `-- name: ListMistakes :many
-SELECT k.id, k.deck_id, k.front, k.pronunciation, k.translation, k.street_equivalent, k.cultural_note, k.register, k.region, k.profanity_level, k.speak_text, k.native_reviewed, k.position, k.updated_at FROM cards k
-JOIN decks d ON d.id = k.deck_id
-JOIN (
-    SELECT card_id, count(*) AS misses, max(reviewed_at) AS last_miss FROM review_log
-    WHERE user_id = $1 AND grade = 1 AND reviewed_at >= $2
-    GROUP BY card_id
-) m ON m.card_id = k.id
-WHERE d.course_code = $3 AND (d.owner_id IS NULL OR d.owner_id = $1)
-ORDER BY m.misses DESC, m.last_miss DESC, k.id
-LIMIT 20
+const unlockDeck = `-- name: UnlockDeck :exec
+INSERT INTO deck_unlocks (user_id, deck_id, day) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING
 `
 
-type ListMistakesParams struct {
-	UserID     uuid.UUID
-	Since      time.Time
-	CourseCode string
+type UnlockDeckParams struct {
+	UserID uuid.UUID
+	DeckID uuid.UUID
+	Day    pgtype.Date
 }
 
-// Cards of a course answered wrong since a moment, the most missed first.
-func (q *Queries) ListMistakes(ctx context.Context, arg ListMistakesParams) ([]Card, error) {
-	rows, err := q.db.Query(ctx, listMistakes, arg.UserID, arg.Since, arg.CourseCode)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	var items []Card
-	for rows.Next() {
-		var i Card
-		if err := rows.Scan(
-			&i.ID,
-			&i.DeckID,
-			&i.Front,
-			&i.Pronunciation,
-			&i.Translation,
-			&i.StreetEquivalent,
-			&i.CulturalNote,
-			&i.Register,
-			&i.Region,
-			&i.ProfanityLevel,
-			&i.SpeakText,
-			&i.NativeReviewed,
-			&i.Position,
-			&i.UpdatedAt,
-		); err != nil {
-			return nil, err
-		}
-		items = append(items, i)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return items, nil
+func (q *Queries) UnlockDeck(ctx context.Context, arg UnlockDeckParams) error {
+	_, err := q.db.Exec(ctx, unlockDeck, arg.UserID, arg.DeckID, arg.Day)
+	return err
 }

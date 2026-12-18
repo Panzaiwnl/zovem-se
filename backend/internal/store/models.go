@@ -67,6 +67,12 @@ type Language struct {
 	TtsVoice string
 }
 
+type LessonCompletion struct {
+	UserID      uuid.UUID
+	DeckID      uuid.UUID
+	CompletedAt time.Time
+}
+
 type ReviewLog struct {
 	ID          int64
 	UserID      uuid.UUID

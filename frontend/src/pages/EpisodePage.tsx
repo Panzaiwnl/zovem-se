@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { type Course, fetchDeckCards, fetchDecks } from '../api/decks'
@@ -19,7 +19,6 @@ import {
   cardsNamed,
   cueOf,
   episodeToWatch,
-  gradeOf,
   inLanguage,
   isLocked,
   isSolved,
@@ -32,7 +31,6 @@ import {
 } from '../features/story/story'
 import type { Episode, Localized, Season } from '../features/story/types'
 import { Vocabulary } from '../features/story/Vocabulary'
-import { useAnswers } from '../features/study/useAnswers'
 import { SpeakButton } from '../features/voice/SpeakButton'
 import { useSpeaker, useSpeaking, useVoiceSettings } from '../features/voice/useVoice'
 import styles from './EpisodePage.module.css'
@@ -97,7 +95,6 @@ interface PlayerProps {
 
 function Player({ user, season, episode, course }: PlayerProps) {
   const t = useTexts()
-  const client = useQueryClient()
   const { progress, update } = useStoryProgress(user)
   const { deck, cards } = useEpisodeCards(course.code, episode.situation)
   const profanity = useMe().data?.settings.show_profanity
@@ -115,9 +112,6 @@ function Player({ user, season, episode, course }: PlayerProps) {
   const lead = useLead(course.target_language)
   const cast = castOf(course)
   const following = nextEpisode(season, episode)
-  const answers = useAnswers(() => {
-    for (const key of ['decks', 'today', 'stats']) void client.invalidateQueries({ queryKey: ['account', key] })
-  })
 
   const base = (text: Localized) => inLanguage(text, course.base_language)
   const target = (text: Localized) => inLanguage(text, course.target_language)
@@ -156,13 +150,8 @@ function Player({ user, season, episode, course }: PlayerProps) {
 
   function pick(option: number) {
     if (step?.type !== 'choice') return
+    // The story is a lesson: answers here do not grade the cards, the daily review does.
     const practised = cardsNamed(cards, step.cards[course.code])
-    const answered = progress[key]?.answered ?? []
-    // Only the first try counts, and only once, however often it is played.
-    if (practised.length > 0 && picked.length === 0 && !answered.includes(step.id)) {
-      for (const card of practised) answers.answer(card.id, gradeOf(step, option))
-      update(key, { answered: [...answered, step.id] })
-    }
     if (step.options[option].right && voice.auto && practised[0]) void speaker.read(practised[0], voice.rate, whoSays(cast, step, practised[0].front, course.target_language))
     setPicked([...picked, option])
   }
@@ -183,15 +172,6 @@ function Player({ user, season, episode, course }: PlayerProps) {
           {episode.place && <p className={styles.place}>{episode.place}</p>}
           <progress value={index} max={total} aria-label={t.story.progress} />
         </div>
-
-        {answers.status === 'failed' && (
-          <div role="alert" className={styles.unsaved}>
-            <p>{t.unsaved}</p>
-            <Button variant="quiet" onClick={() => answers.retry()}>
-              {t.retry}
-            </Button>
-          </div>
-        )}
 
         <div ref={scene} tabIndex={-1} className={styles.scene} data-city={season.city}>
           <Stage
@@ -276,9 +256,9 @@ function Player({ user, season, episode, course }: PlayerProps) {
                 <Link to="/" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
                   {t.backToDecks}
                 </Link>
-                {/* The story shows the words, and the cards keep them. */}
+                {/* The story shows the words, the exercises fix them, and then the cards keep them. */}
                 {deck && (
-                  <Link to={`/estudar/${deck.id}`} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
+                  <Link to={`/treinar/${deck.id}`} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
                     {t.story.practise}
                   </Link>
                 )}

@@ -39,7 +39,7 @@ export function HomePage() {
   const [goal] = useDailyGoal()
   const fresh = today.data?.cards.filter((c) => c.new).length ?? 0
   const due = (today.data?.cards.length ?? 0) - fresh
-  // Reviews come first. New cards are many, so only as many as the daily goal are counted.
+  // Reviews come first. New cards come from finished lessons; only as many as the daily goal are counted.
   const tasks = due > 0 ? t.toReview(due) : fresh > 0 ? t.newCards(Math.min(fresh, goal)) : ''
   const done = today.data !== undefined && !tasks
   // One button for the one thing to do now.
@@ -51,7 +51,7 @@ export function HomePage() {
       : next?.kind === 'episode'
         ? { to: `/historia/${next.episode.id}`, label: t.home.watch(next.episode.number), title: next.episode.title }
         : next?.kind === 'deck'
-          ? { to: `/estudar/${next.deck.id}`, label: t.home.learn(next.deck.name) }
+          ? { to: `/treinar/${next.deck.id}`, label: t.home.learn(next.deck.name) }
           : undefined
 
   const seen = decks.data?.reduce((sum, deck) => sum + deck.seen_count, 0) ?? 0

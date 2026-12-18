@@ -1,5 +1,4 @@
 import type { Card } from '../../api/decks'
-import type { Grade } from '../../api/study'
 import type { CharacterId } from '../characters/characters'
 import { type Cast, clipOf, type Cue, sayingMs } from '../characters/interactions'
 import { buenosAires } from './content/buenos-aires'
@@ -86,9 +85,6 @@ export const nextEpisode = (season: Season, episode: Episode) =>
   season.episodes[season.episodes.findIndex((e) => e.id === episode.id) + 1]
 
 export const isSolved = (choice: Choice, picked: number[]) => picked.some((i) => choice.options[i]?.right)
-
-/** What the first try is worth for the cards: good or wrong. */
-export const gradeOf = (choice: Choice, firstPick: number): Grade => (choice.options[firstPick]?.right ? 3 : 1)
 
 /** What the characters do at each moment. Without a step, the episode is over. */
 export function cueOf(cast: Cast, step: Step | undefined, picked: number[], isFirst: boolean, text = ''): Cue {

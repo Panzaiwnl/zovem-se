@@ -97,6 +97,7 @@ func New(opt Options) http.Handler {
 			r.Get("/decks", s.listDecks)
 			r.Get("/decks/{id}/cards", s.listCards)
 			r.Post("/decks/{id}/reset", s.resetDeck)
+			r.Post("/decks/{id}/lesson", s.completeLesson)
 			r.Post("/cards", s.createCard)
 			r.Put("/cards/{id}", s.updateCard)
 			r.Delete("/cards/{id}", s.deleteCard)

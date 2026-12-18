@@ -38,6 +38,8 @@ export interface Deck {
   card_count: number
   seen_count: number
   due_count: number
+  /** The episode and exercises are over, so the new cards join the daily review. */
+  lesson_done: boolean
 }
 
 export interface DeckCards {
@@ -56,6 +58,9 @@ export const fetchCourses = () => request<{ courses: Course[] }>('GET', '/course
 
 export const fetchDecks = (course: string) =>
   request<{ decks: Deck[] }>('GET', `/decks?course=${encodeURIComponent(course)}`).then((r) => r.decks)
+
+/** Called at the end of the exercises of a deck. */
+export const completeLesson = (id: string) => request<void>('POST', `/decks/${encodeURIComponent(id)}/lesson`)
 
 export const fetchDeckCards = (id: string) => request<DeckCards>('GET', `/decks/${encodeURIComponent(id)}/cards`)
 

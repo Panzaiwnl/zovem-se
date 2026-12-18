@@ -10,7 +10,7 @@ import ptJa from '../../../../backend/db/content/pt-ja.txt?raw'
 import ptIt from '../../../../backend/db/content/pt-it.txt?raw'
 import { julianAndKat, julianAndMaggie } from '../characters/interactions'
 import { letterDecks } from '../study/sound'
-import { cueOf, gradeOf, inLanguage, isLocked, isSolved, nextEpisode, positionOf, progressKey, says, sceneOf, seasonOf, seasons, stepsFor, storyFirst, whoSays } from './story'
+import { cueOf, inLanguage, isLocked, isSolved, nextEpisode, positionOf, progressKey, says, sceneOf, seasonOf, seasons, stepsFor, storyFirst, whoSays } from './story'
 import type { Choice, Localized } from './types'
 
 /** The decks of each course with a story, as the server imports them. */
@@ -173,9 +173,7 @@ const choice: Choice = {
   cards: {},
 }
 
-test('only a right first try is worth a good grade', () => {
-  expect(gradeOf(choice, 1)).toBe(3)
-  expect(gradeOf(choice, 0)).toBe(1)
+test('a question is solved once the right option is picked', () => {
   expect(isSolved(choice, [0])).toBe(false)
   expect(isSolved(choice, [0, 1])).toBe(true)
 })

@@ -59,6 +59,7 @@ Cada curso tem 18 baralhos: os 10 temáticos, "Básicos" logo depois dos cumprim
 Fluxo: `cmd/api` → `internal/httpapi` (rotas e validação) → `internal/review`, `auth`, `tts` (regras) → `internal/store` (gerado pelo sqlc, **não editar**).
 
 - **Repetição espaçada** (`internal/srs`): variação do SM-2, pura, sem banco nem relógio. Notas: 1 errei, 2 difícil, 3 bom, 4 fácil. Errar traz a ficha de volta em 1 minuto.
+- **Aulas e revisão**: cada baralho oficial é uma aula (o episódio e os exercícios). Ao terminar os exercícios, o site chama `POST /api/decks/{id}/lesson` (tabela `lesson_completions`), e só então as fichas novas do baralho entram na fila. A revisão (`/estudar`) é só de fichas: exercícios e perguntas do episódio não dão nota. Fichas criadas pela pessoa não têm aula e entram direto.
 - **Respostas** (`internal/review`): o cliente gera o `id` de cada uma, então reenviar não duplica. `review_log.state_before` guarda o estado anterior, o que permite desfazer o dia. As mudanças de cada usuário são serializadas com `LockUser`.
 - **O dia é o do usuário**: vem do cabeçalho `X-Time-Zone`, com `America/Sao_Paulo` de reserva.
 - **Contas** (`internal/auth`): argon2id, cookie HttpOnly de 60 dias, e só o HMAC do token vai para o banco.
@@ -78,14 +79,14 @@ A voz das gravações (Supertonic) junta vogais separadas por acento: "caô" sai
 - **TanStack Query**: o que depende da conta fica sob a chave `['account', ...]`, apagada ao sair e invalidada ao salvar configurações.
 - **Curso e textos**: `useCourse()` e `useTexts()`, do `CourseProvider`. Nada de texto fixo nas telas: ele vai em `i18n/pt.ts` (que define o tipo `Texts`), `hr.ts`, `es.ts`, `it.ts`, `en.ts` (inglês britânico) e `ja.ts`.
 - **Entrada**: `/` é a página inicial para visitantes (`LandingPage`) e os baralhos para quem já entrou; o login fica em `/entrar`. Ela só mostra dados reais do curso escolhido, e as frases que toca são cópias em `assets/voices`, porque `/api/tts` exige conta. Em curso que ensina português, o topo mostra o amigo do país de quem estuda, na cidade dele (Kat em Zagreb, Facundo em Buenos Aires, Maggie em Turim, Archie em Londres, Kimiko em Kyoto), dizendo a frase em português com a própria voz.
-- **Tela depois de entrar** (`HomePage`): os baralhos são paradas de um caminho (`features/path`), cada uma com o episódio da história que tem a mesma `situation`. Baralho novo precisa de um desenho em `StopIcon.tsx` e, se houver episódio, da mesma `situation`.
+- **Tela depois de entrar** (`HomePage`): os baralhos são paradas de um caminho (`features/path`), cada uma com o episódio da história que tem a mesma `situation`. A parada atual é a primeira cuja aula não acabou (`lessonOver`: `lesson_done`, ou todas as fichas já vistas, de antes das aulas existirem). Baralho novo precisa de um desenho em `StopIcon.tsx` e, se houver episódio, da mesma `situation`.
 - **Trocar de idioma**: `CourseMenu`, no cabeçalho de todas as telas de quem entrou. O botão mostra a bandeira de quem estuda → a da língua estudada. Escolher "Eu falo" só mostra os cursos daquela língua (com os textos nela); o curso muda ao escolher "Quero aprender" (`CoursePicker waitForCourse`). Trocar leva aos baralhos, porque fichas e episódios são de um curso só.
 - **Cores e foto da cidade**: variáveis em `styles/global.css`, trocadas por `data-city`. As fotos exigem crédito (`features/courses/city.ts`).
 - **Bandeiras**: `components/Flag.tsx`, pela língua. São os arquivos oficiais do Wikimedia Commons, em domínio público; não corte nem mude a proporção.
 - **Fichas de letras** (baralhos `alfabeto`, `hiragana` e `katakana`): a voz diz a palavra de exemplo, não a letra. Por isso `features/study/sound.ts` separa o exemplo ("Ex.:", "Ej.:", "Npr.", "e.g.", "例：") da explicação, e o exemplo aparece numa caixa própria, com a letra marcada e o botão de ouvir. Ao lado da letra não há som. Ficha nova de letra precisa de exemplo com a letra (`sound.test.ts` confere).
-- **Estudo**: três modos (ler, ouvir, falar). `useAnswers` envia em segundo plano e mantém em memória o que falhou, até a próxima tentativa.
+- **Revisão do dia** (`/estudar`): três modos (ler, ouvir, falar). Baralho oficial com a aula pela frente mostra o convite para ela (`LessonFirst`). `useAnswers` envia em segundo plano e mantém em memória o que falhou, até a próxima tentativa.
 - **Som no iPhone**: só toca depois do primeiro toque (`unlockSoundOnFirstTouch`).
-- **Treino** (`/treinar/:deck`, `features/practice`): rodada de até 8 perguntas misturando ouvir e escrever, montar a frase, completar a lacuna, ligar pares e falar (só onde o navegador reconhece voz). A primeira resposta de cada pergunta vale nota para a ficha. `/treinar/erros` usa as fichas erradas nos últimos 30 dias (`/api/study/mistakes`).
+- **Exercícios** (`/treinar/:deck`, `features/practice`): misturam escrever a frase, arrastar palavras para as lacunas, completar escrevendo, ouvir e escrever, montar a frase, escolher a palavra, ligar pares e falar (só onde o navegador reconhece voz). Em baralho oficial são a aula: o episódio vem antes (`StoryFirst`), há uma pergunta por ficha, o que a pessoa erra volta no fim, e ao terminar a aula é concluída. Baralho de letras não tem frases: a aula mostra as letras e um botão para concluir. Fora da aula, a rodada tem até 8 perguntas. Nada disso dá nota às fichas. `/treinar/erros` usa as fichas erradas nos últimos 30 dias (`/api/study/mistakes`).
 - **Progresso** (`/progresso`, `features/progress`): XP (10 por acerto, 2 por erro), nível e conquistas saem dos totais de `/api/study/stats`; a meta diária fica no aparelho. Um episódio só abre no caminho depois do anterior.
 - **Cultura** (`/cultura`, `features/culture/tips.ts`): 6 dicas por curso, na língua de quem estuda.
 
@@ -107,7 +108,7 @@ Cenas com fundo ficam em `assets/scenes`: Piazza Castello, o aperto de mãos e o
 
 ### História
 
-Temporadas em `features/story/content`, com tipos em `types.ts`. Turim vem de `torino-maggie.story.json`, convertido por `torino.ts`. O progresso fica no `localStorage`, por conta e aparelho. Nas perguntas, só a primeira tentativa vale nota para as fichas.
+Temporadas em `features/story/content`, com tipos em `types.ts`. Turim vem de `torino-maggie.story.json`, convertido por `torino.ts`. O progresso fica no `localStorage`, por conta e aparelho. As perguntas não dão nota às fichas: o episódio é a primeira parte da aula.
 
 ## Cuidados
 

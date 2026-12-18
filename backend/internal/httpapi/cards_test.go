@@ -49,7 +49,7 @@ func TestStudyStats(t *testing.T) {
 	if got := c.do("GET", "/api/study/stats", "", 200); got["streak"] != 0.0 || got["studied_today"] != false {
 		t.Errorf("stats of a new account = %v", got)
 	}
-	cards, _, _ := c.queue("all")
+	cards, _, _ := c.queue(c.lesson("cumprimentos"))
 	now := time.Now()
 	c.submit(newAnswer(cards[0], 3, now.Add(-24*time.Hour)), newAnswer(cards[1], 1, now), newAnswer(cards[2], 4, now))
 	got := c.do("GET", "/api/study/stats", "", 200)
@@ -66,7 +66,7 @@ func TestStudyMistakes(t *testing.T) {
 	if got := c.do("GET", "/api/study/mistakes", "", 200)["cards"].([]any); len(got) != 0 {
 		t.Errorf("mistakes of a new account = %v", got)
 	}
-	cards, _, _ := c.queue("all")
+	cards, _, _ := c.queue(c.lesson("cumprimentos"))
 	now := time.Now()
 	c.submit(
 		newAnswer(cards[0], 1, now.Add(-2*time.Hour)), newAnswer(cards[0], 1, now.Add(-time.Hour)),
