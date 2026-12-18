@@ -53,7 +53,8 @@ type Queue struct {
 }
 
 // Queue returns today's session for the user's current course: overdue cards
-// first, oldest first, then every new one. deck may be nil.
+// first, oldest first, then every new one. deck may be nil. New official cards
+// come in only after the lesson of their deck: see CompleteLesson.
 func (s *Service) Queue(ctx context.Context, user uuid.UUID, deck *uuid.UUID, now time.Time) (Queue, error) {
 	if deck != nil {
 		if err := s.checkDeck(ctx, user, *deck); err != nil {
@@ -329,6 +330,15 @@ func (s *Service) ResetDeck(ctx context.Context, user, deck uuid.UUID, now time.
 		}
 		return q.UnlockDeck(ctx, store.UnlockDeckParams{UserID: user, DeckID: deck, Day: dayOf(now)})
 	})
+}
+
+// CompleteLesson records that the user finished the lesson of a deck (its
+// episode and exercises), so its new cards join the daily review.
+func (s *Service) CompleteLesson(ctx context.Context, user, deck uuid.UUID) error {
+	if err := s.checkDeck(ctx, user, deck); err != nil {
+		return err
+	}
+	return s.q.CompleteLesson(ctx, store.CompleteLessonParams{UserID: user, DeckID: deck})
 }
 
 func (s *Service) checkDeck(ctx context.Context, user, deck uuid.UUID) error {

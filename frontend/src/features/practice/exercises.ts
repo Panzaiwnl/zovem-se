@@ -13,6 +13,20 @@ export type Exercise =
   | { kind: 'match'; cards: Card[]; translations: string[] }
   /** Say the phrase out loud from its translation. */
   | { kind: 'speak'; card: Card }
+  /** Write the phrase from its translation. */
+  | { kind: 'write'; card: Card }
+  /** Drag words into the gaps of the phrase. */
+  | { kind: 'drag'; card: Card; words: string[]; slots: Slot[]; bank: string[] }
+  /** Write the missing word. */
+  | { kind: 'fill'; card: Card; before: string; after: string; answer: string }
+
+/** A gap in the words of a phrase: the word at `at`, between its punctuation. */
+export interface Slot {
+  at: number
+  lead: string
+  answer: string
+  trail: string
+}
 
 export type Kind = Exercise['kind']
 
@@ -34,8 +48,11 @@ export function words(text: string) {
   return out
 }
 
+/** What goes between the words of a phrase: nothing in Japanese, a space elsewhere. */
+export const separator = (parts: string[]) => (parts.some((w) => japanese.test(w)) ? '' : ' ')
+
 /** How a phrase is put back together from its words. */
-export const joined = (parts: string[]) => parts.join(parts.some((w) => japanese.test(w)) ? '' : ' ')
+export const joined = (parts: string[]) => parts.join(separator(parts))
 
 /** Letters and digits only, in lower case: punctuation and spaces do not count. */
 const bare = (text: string, keepAccents: boolean) => {
@@ -107,7 +124,7 @@ function mixed(items: string[], random: () => number) {
 export const practicable = (cards: Card[]) => cards.filter((card) => !soundOf(card) && card.front.trim() !== '')
 
 interface Options {
-  /** How many questions. */
+  /** How many questions. Infinity gives every card one. */
   size?: number
   /** Whether the browser can understand speech in this language. */
   canSpeak?: boolean
@@ -127,7 +144,8 @@ export function buildPractice(all: Card[], { size = 8, canSpeak = false, random 
     out.push({ kind: 'match', cards: pairs, translations: shuffle(pairs.map((c) => c.translation), random) })
   }
   const allWords = [...new Set(cards.flatMap((c) => words(c.front).map((w) => core(w)[2]).filter((w) => w.length > 1)))]
-  const kinds: Kind[] = canSpeak ? ['order', 'listen', 'gap', 'speak'] : ['order', 'listen', 'gap']
+  const kinds: Kind[] = ['write', 'drag', 'order', 'listen', 'fill', 'gap']
+  if (canSpeak) kinds.push('speak')
   let turn = 0
   for (const card of cards) {
     if (out.length >= size) break
@@ -153,11 +171,9 @@ function make(kind: Kind, card: Card, parts: string[], allWords: string[], rando
     case 'order':
       return parts.length >= 3 && parts.length <= 9 ? { kind, card, words: mixed(parts, random) } : undefined
     case 'gap': {
-      if (parts.length < 2) return undefined
-      // The longest word is the one worth remembering.
-      const at = parts.reduce((best, word, i) => (core(word)[2].length > core(parts[best])[2].length ? i : best), 0)
-      const [, lead, answer, trail] = core(parts[at])
-      if (answer.length < 2) return undefined
+      const slot = longest(parts)[0]
+      if (parts.length < 2 || !slot) return undefined
+      const { at, lead, answer, trail } = slot
       const others = shuffle(
         allWords.filter((w) => w.toLocaleLowerCase() !== answer.toLocaleLowerCase()),
         random,
@@ -172,6 +188,28 @@ function make(kind: Kind, card: Card, parts: string[], allWords: string[], rando
         options: shuffle([answer, ...others], random),
       }
     }
+    case 'fill': {
+      const slot = longest(parts)[0]
+      if (parts.length < 2 || !slot) return undefined
+      return { kind, card, ...around(parts, slot), answer: slot.answer }
+    }
+    case 'drag': {
+      if (parts.length < 3) return undefined
+      // Two gaps in longer phrases, kept in the order they are said.
+      const slots = longest(parts)
+        .slice(0, parts.length >= 5 ? 2 : 1)
+        .sort((a, b) => a.at - b.at)
+      if (slots.length === 0) return undefined
+      const answers = slots.map((s) => s.answer.toLocaleLowerCase())
+      const others = shuffle(
+        allWords.filter((w) => !answers.includes(w.toLocaleLowerCase())),
+        random,
+      ).slice(0, 2)
+      if (others.length < 2) return undefined
+      return { kind, card, words: parts, slots, bank: shuffle([...slots.map((s) => s.answer), ...others], random) }
+    }
+    case 'write':
+      return parts.length <= 8 ? { kind, card } : undefined
     case 'listen':
       return parts.length <= 8 ? { kind, card } : undefined
     case 'speak':
@@ -180,3 +218,25 @@ function make(kind: Kind, card: Card, parts: string[], allWords: string[], rando
       return undefined
   }
 }
+
+/** The words worth hiding in a phrase, the longest first: they are the ones worth remembering. */
+function longest(parts: string[]): Slot[] {
+  return parts
+    .map((word, at) => {
+      const [, lead, answer, trail] = core(word)
+      return { at, lead, answer, trail }
+    })
+    .filter((slot) => slot.answer.length >= 2)
+    .sort((a, b) => b.answer.length - a.answer.length || a.at - b.at)
+}
+
+/** The text before and after a gap. */
+function around(parts: string[], { at, lead, trail }: Slot) {
+  return {
+    before: joined([...parts.slice(0, at), lead]).replace(/ $/, ''),
+    after: joined([trail, ...parts.slice(at + 1)]).replace(/^ /, ''),
+  }
+}
+
+/** Whether a word written or placed in a gap is the one missing. Accents count. */
+export const fits = (word: string, answer: string) => compare(word, answer) === 'right'

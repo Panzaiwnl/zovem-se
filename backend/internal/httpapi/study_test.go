@@ -64,12 +64,21 @@ func (c *client) deckID(slug string) string {
 	return ""
 }
 
+// lesson finishes the lesson of a deck, so its cards can be studied, and returns the deck.
+func (c *client) lesson(slug string) string {
+	c.t.Helper()
+	deck := c.deckID(slug)
+	c.do("POST", "/api/decks/"+deck+"/lesson", "", 204)
+	return deck
+}
+
 func TestStudySession(t *testing.T) {
 	c := newStudent(t)
 
-	// There is no daily limit: every new card comes at once.
-	cards, total, raw := c.queue("all")
-	if len(cards) < 100 || total != len(cards) || raw["next_due_at"] != nil {
+	// There is no daily limit: every new card of the lesson comes at once.
+	deck := c.lesson("cumprimentos")
+	cards, total, raw := c.queue(deck)
+	if len(cards) < 20 || total != len(cards) || raw["next_due_at"] != nil {
 		t.Fatalf("first queue: %d cards, %d new, next %v", len(cards), total, raw["next_due_at"])
 	}
 	if got, _ := json.Marshal(cards[0]["delays"]); string(got) != "[60,86400,86400,345600]" {
@@ -84,7 +93,7 @@ func TestStudySession(t *testing.T) {
 		t.Fatalf("results = %v", result)
 	}
 
-	queue, fresh, raw := c.queue("all")
+	queue, fresh, raw := c.queue(deck)
 	if queue[0]["id"] != cards[0]["id"] || queue[0]["new"] != false {
 		t.Errorf("the overdue card must come first: %v", queue[0])
 	}
@@ -106,7 +115,7 @@ func TestStudySession(t *testing.T) {
 	if failed["reps"] != 0.0 || failed["ease"] != 2.3 {
 		t.Errorf("unexpected state after failing: %v", failed)
 	}
-	if _, fresh, _ = c.queue("all"); fresh != total-3 {
+	if _, fresh, _ = c.queue(deck); fresh != total-3 {
 		t.Errorf("%d new cards left, want %d", fresh, total-3)
 	}
 
@@ -122,18 +131,19 @@ func TestStudySession(t *testing.T) {
 
 func TestResetToday(t *testing.T) {
 	c := newStudent(t)
-	cards, total, _ := c.queue("all")
+	deck := c.lesson("cumprimentos")
+	cards, total, _ := c.queue(deck)
 	c.submit(newAnswer(cards[0], 3, time.Now().Add(-48*time.Hour)))
 
 	// Answer the known card twice and a new one once, all today.
 	c.submit(newAnswer(cards[0], 1, time.Now()), newAnswer(cards[1], 3, time.Now()))
 	c.submit(newAnswer(cards[0], 4, time.Now()))
-	if _, fresh, _ := c.queue("all"); fresh != total-2 {
+	if _, fresh, _ := c.queue(deck); fresh != total-2 {
 		t.Fatalf("%d new cards, want %d", fresh, total-2)
 	}
 
 	c.do("POST", "/api/study/reset-today", "", 204)
-	queue, fresh, _ := c.queue("all")
+	queue, fresh, _ := c.queue(deck)
 	if fresh != total-1 {
 		t.Errorf("%d new cards after undoing, want %d", fresh, total-1)
 	}
@@ -146,9 +156,47 @@ func TestResetToday(t *testing.T) {
 	}
 }
 
-func TestResetDeck(t *testing.T) {
+func TestCardsWaitForTheirLesson(t *testing.T) {
 	c := newStudent(t)
 	deck := c.deckID("cumprimentos")
+	if cards, _, _ := c.queue("all"); len(cards) != 0 {
+		t.Fatalf("daily review before any lesson: %d cards", len(cards))
+	}
+	if cards, _, _ := c.queue(deck); len(cards) != 0 {
+		t.Fatalf("deck before its lesson: %d cards", len(cards))
+	}
+	if lessonDone(c, deck) {
+		t.Fatal("lesson done before it was done")
+	}
+
+	// After the lesson, its cards and only them come up as new.
+	c.lesson("cumprimentos")
+	c.lesson("cumprimentos") // twice is harmless
+	cards, fresh, _ := c.queue("all")
+	if len(cards) < 20 || fresh != len(cards) || !lessonDone(c, deck) {
+		t.Fatalf("after the lesson: %d cards, %d new", len(cards), fresh)
+	}
+	for _, card := range cards {
+		if card["deck_id"] != deck {
+			t.Fatalf("card of another deck: %v", card)
+		}
+	}
+	c.wantError("POST", "/api/decks/"+uuid.NewString()+"/lesson", "", 404, "deck_not_found")
+}
+
+func lessonDone(c *client, deck string) bool {
+	c.t.Helper()
+	for _, v := range c.do("GET", "/api/decks", "", 200)["decks"].([]any) {
+		if d := v.(map[string]any); d["id"] == deck {
+			return d["lesson_done"] == true
+		}
+	}
+	return false
+}
+
+func TestResetDeck(t *testing.T) {
+	c := newStudent(t)
+	deck := c.lesson("cumprimentos")
 	cards, _, _ := c.queue(deck)
 	if len(cards) < 20 {
 		t.Fatalf("%d cards, want the whole deck", len(cards))

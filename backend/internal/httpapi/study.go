@@ -171,6 +171,20 @@ func (s *server) resetDeck(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
+// completeLesson is called at the end of the exercises of a deck.
+func (s *server) completeLesson(w http.ResponseWriter, r *http.Request) {
+	id, err := uuid.Parse(chi.URLParam(r, "id"))
+	if err != nil {
+		writeDeckNotFound(w)
+		return
+	}
+	if err := s.review.CompleteLesson(r.Context(), currentUser(r).ID, id); err != nil {
+		s.studyError(w, r, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
 // studyStats has the streak and the answers of the day.
 func (s *server) studyStats(w http.ResponseWriter, r *http.Request) {
 	stats, err := s.review.Stats(r.Context(), currentUser(r).ID, userNow(r))

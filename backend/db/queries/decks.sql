@@ -20,7 +20,10 @@ SELECT EXISTS (SELECT 1 FROM courses WHERE code = $1);
 SELECT d.id, d.name, d.slug, d.situation, (d.owner_id IS NULL)::bool AS official,
     count(k.id) AS card_count,
     count(s.card_id) AS seen_count,
-    count(s.card_id) FILTER (WHERE s.due_at <= sqlc.arg(now)) AS due_count
+    count(s.card_id) FILTER (WHERE s.due_at <= sqlc.arg(now)) AS due_count,
+    EXISTS (
+        SELECT 1 FROM lesson_completions lc WHERE lc.user_id = sqlc.arg(user_id)::uuid AND lc.deck_id = d.id
+    ) AS lesson_done
 FROM decks d
 LEFT JOIN cards k ON k.deck_id = d.id AND (k.profanity_level < 2 OR sqlc.arg(show_profanity)::bool)
 LEFT JOIN reviews_state s ON s.card_id = k.id AND s.user_id = sqlc.arg(user_id)::uuid

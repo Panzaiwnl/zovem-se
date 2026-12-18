@@ -145,38 +145,42 @@ const listDecks = `-- name: ListDecks :many
 SELECT d.id, d.name, d.slug, d.situation, (d.owner_id IS NULL)::bool AS official,
     count(k.id) AS card_count,
     count(s.card_id) AS seen_count,
-    count(s.card_id) FILTER (WHERE s.due_at <= $1) AS due_count
+    count(s.card_id) FILTER (WHERE s.due_at <= $1) AS due_count,
+    EXISTS (
+        SELECT 1 FROM lesson_completions lc WHERE lc.user_id = $2::uuid AND lc.deck_id = d.id
+    ) AS lesson_done
 FROM decks d
-LEFT JOIN cards k ON k.deck_id = d.id AND (k.profanity_level < 2 OR $2::bool)
-LEFT JOIN reviews_state s ON s.card_id = k.id AND s.user_id = $3::uuid
-WHERE d.course_code = $4 AND (d.owner_id IS NULL OR d.owner_id = $3::uuid)
+LEFT JOIN cards k ON k.deck_id = d.id AND (k.profanity_level < 2 OR $3::bool)
+LEFT JOIN reviews_state s ON s.card_id = k.id AND s.user_id = $2::uuid
+WHERE d.course_code = $4 AND (d.owner_id IS NULL OR d.owner_id = $2::uuid)
 GROUP BY d.id
 ORDER BY (d.owner_id IS NULL), d.position, d.created_at
 `
 
 type ListDecksParams struct {
 	Now           time.Time
-	ShowProfanity bool
 	UserID        uuid.UUID
+	ShowProfanity bool
 	CourseCode    string
 }
 
 type ListDecksRow struct {
-	ID        uuid.UUID
-	Name      string
-	Slug      string
-	Situation string
-	Official  bool
-	CardCount int64
-	SeenCount int64
-	DueCount  int64
+	ID         uuid.UUID
+	Name       string
+	Slug       string
+	Situation  string
+	Official   bool
+	CardCount  int64
+	SeenCount  int64
+	DueCount   int64
+	LessonDone bool
 }
 
 func (q *Queries) ListDecks(ctx context.Context, arg ListDecksParams) ([]ListDecksRow, error) {
 	rows, err := q.db.Query(ctx, listDecks,
 		arg.Now,
-		arg.ShowProfanity,
 		arg.UserID,
+		arg.ShowProfanity,
 		arg.CourseCode,
 	)
 	if err != nil {
@@ -195,6 +199,7 @@ func (q *Queries) ListDecks(ctx context.Context, arg ListDecksParams) ([]ListDec
 			&i.CardCount,
 			&i.SeenCount,
 			&i.DueCount,
+			&i.LessonDone,
 		); err != nil {
 			return nil, err
 		}

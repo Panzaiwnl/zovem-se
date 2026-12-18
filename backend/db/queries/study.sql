@@ -26,6 +26,10 @@ JOIN decks d ON d.id = k.deck_id
 WHERE NOT EXISTS (SELECT 1 FROM reviews_state s WHERE s.user_id = sqlc.arg(user_id) AND s.card_id = k.id)
     AND d.course_code = sqlc.arg(course_code) AND (d.owner_id IS NULL OR d.owner_id = sqlc.arg(user_id))
     AND (sqlc.narg(deck_id)::uuid IS NULL OR d.id = sqlc.narg(deck_id))
+    -- New official cards wait for the lesson of their deck.
+    AND (d.owner_id IS NOT NULL OR EXISTS (
+        SELECT 1 FROM lesson_completions lc WHERE lc.user_id = sqlc.arg(user_id) AND lc.deck_id = d.id
+    ))
     AND (k.profanity_level < 2 OR sqlc.arg(show_profanity)::bool)
 ORDER BY (d.owner_id IS NULL), d.position, d.created_at, k.position, k.id;
 
@@ -99,6 +103,9 @@ DELETE FROM daily_counters WHERE user_id = $1 AND day = $2;
 -- name: ForgetDeck :exec
 DELETE FROM reviews_state s USING cards k
 WHERE s.user_id = sqlc.arg(user_id) AND k.id = s.card_id AND k.deck_id = sqlc.arg(deck_id);
+
+-- name: CompleteLesson :exec
+INSERT INTO lesson_completions (user_id, deck_id) VALUES ($1, $2) ON CONFLICT DO NOTHING;
 
 -- name: UnlockDeck :exec
 INSERT INTO deck_unlocks (user_id, deck_id, day) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING;

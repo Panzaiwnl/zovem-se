@@ -13,6 +13,7 @@ const deck = (situation: string, seen: number): Deck => ({
   card_count: 10,
   seen_count: seen,
   due_count: 0,
+  lesson_done: false,
 })
 const decks = season.episodes.map((e, i) => deck(e.situation, i < 3 ? 10 : 0))
 const finished = (...episodes: typeof season.episodes) =>
@@ -27,12 +28,18 @@ test('then the episode that comes next, once its deck is reached', () => {
   expect(nextStep(decks, season, 'pt-hr', finished(first), 0)).toEqual({ kind: 'episode', episode: second })
 })
 
-test('then the new cards of the deck where the person is', () => {
+test('a deck is behind once its lesson is done, even with cards never seen', () => {
+  const done = decks.map((d, i) => (i === 3 ? { ...d, lesson_done: true } : d))
+  const ahead = finished(...season.episodes.slice(0, 5))
+  expect(nextStep(done, season, 'pt-hr', ahead, 0)).toEqual({ kind: 'deck', deck: decks[4] })
+})
+
+test('then the exercises of the deck where the person is', () => {
   const ahead = finished(...season.episodes.slice(0, 4))
   expect(nextStep(decks, season, 'pt-hr', ahead, 0)).toEqual({ kind: 'deck', deck: decks[3] })
 })
 
-test('an episode skipped on purpose waits for the new cards', () => {
+test('an episode skipped on purpose waits for the exercises', () => {
   const skipped = { [progressKey(season, 'pt-hr', first)]: { skipped: true } }
   expect(nextStep(decks, season, 'pt-hr', skipped, 0)).toEqual({ kind: 'deck', deck: decks[3] })
 })

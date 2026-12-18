@@ -35,6 +35,8 @@ type deckResponse struct {
 	CardCount int64     `json:"card_count"`
 	SeenCount int64     `json:"seen_count"`
 	DueCount  int64     `json:"due_count"`
+	// LessonDone is true once the episode and exercises of the deck are over.
+	LessonDone bool `json:"lesson_done"`
 }
 
 type cardResponse struct {
