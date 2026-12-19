@@ -49,10 +49,10 @@
 
 .medal > span {
   position: relative;
-  display: block;
   overflow: hidden;
   height: 100%;
-  padding: 13%;
+  display: grid;
+  place-items: center;
   border: 2px solid var(--outline);
   border-radius: 50%;
   /* Light in the dark theme too: the drawings have dark lines. */
@@ -63,17 +63,6 @@
   position: absolute;
   right: -6px;
   bottom: -4px;
-  width: 26px;
-  height: 26px;
-  padding: 3px;
-  border: 2px solid var(--outline);
-  border-radius: 50%;
-  background: var(--selected);
-  fill: none;
-  stroke: #fff;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .about {
@@ -142,15 +131,6 @@ span.locked {
   opacity: 0.7;
 }
 
-.locked svg {
-  width: 1em;
-  height: 1em;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
 /* Said to screen readers only: the label already shows the lock. */
 .hidden {
   position: absolute;
@@ -213,7 +193,7 @@ span.locked {
   background: var(--surface);
 }
 
-.story img {
+.story > img {
   display: block;
   width: 100%;
   height: 100%;
@@ -296,12 +276,6 @@ span.locked {
 .next {
   background: var(--selected);
   color: #fff;
-}
-
-.next svg {
-  width: 0.9em;
-  height: 0.9em;
-  fill: currentColor;
 }
 
 .review:hover,

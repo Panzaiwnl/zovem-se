@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import type { Deck } from '../../api/decks'
 import buttonStyles from '../../components/Button.module.css'
 import { CityPattern } from '../../components/CityPattern'
+import { hasIcon, Icon } from '../../components/Icon'
 import { useMe } from '../auth/useAuth'
 import { Solo } from '../characters/Character'
 import type { CharacterId } from '../characters/characters'
@@ -10,7 +11,6 @@ import { useStoryProgress } from '../story/progress'
 import { episodeToWatch, inLanguage, isLocked, progressKey, seasonOf } from '../story/story'
 import { currentStop, lessonOver } from './stop'
 import styles from './Path.module.css'
-import { StopIcon } from './StopIcon'
 
 /**
  * The decks as stops along a street of the city, each with its episode of the
@@ -50,12 +50,8 @@ export function Path({ decks, lead }: { decks: Deck[]; lead: CharacterId }) {
               className={styles.medal}
               style={{ '--seen': `${(100 * deck.seen_count) / Math.max(1, deck.card_count)}%` } as React.CSSProperties}
             >
-              <span>{isHere ? <Solo id={lead} className={styles.face} /> : <StopIcon situation={deck.situation} />}</span>
-              {over && (
-                <svg viewBox="0 0 24 24" className={styles.check} aria-hidden="true">
-                  <path d="m6 12.500 4 4 8-9" />
-                </svg>
-              )}
+              <span>{isHere ? <Solo id={lead} className={styles.face} /> : <Icon name={hasIcon(deck.situation) ? deck.situation : 'improvvisazione'} size={2.75} />}</span>
+              {over && <Icon name="done" className={styles.check} />}
             </span>
             <div className={styles.about}>
               <Link to={open} className={styles.deck}>
@@ -89,20 +85,13 @@ export function Path({ decks, lead }: { decks: Deck[]; lead: CharacterId }) {
                 </Link>
                 {episode && !isHere && !locked && (
                   <Link to={`/historia/${episode.id}`} className={episode === toWatch ? styles.next : styles.browse}>
-                    {episode === toWatch && (
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M8 5.5v13l10.5-6.5z" />
-                      </svg>
-                    )}
+                    {episode === toWatch && <Icon name="episode" size={1.5} />}
                     {t.story.episode(episode.number)}: {enter}
                   </Link>
                 )}
                 {episode && !isHere && locked && before && (
                   <span className={styles.locked} title={t.progress.locked(before.number)}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <rect x="5" y="11" width="14" height="10" rx="2" />
-                      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-                    </svg>
+                    <Icon name="locked" size={1.5} />
                     {t.story.episode(episode.number)}
                     {course && `: ${inLanguage(episode.title, course.base_language)}`}
                     <span className={styles.hidden}>: {t.progress.locked(before.number)}</span>
@@ -113,7 +102,9 @@ export function Path({ decks, lead }: { decks: Deck[]; lead: CharacterId }) {
                 <div className={styles.story}>
                   {episode.picture && <img src={episode.picture.image} alt="" />}
                   <div>
-                    <p>{t.story.mode}</p>
+                    <p>
+                      <Icon name="story" size={1.75} /> {t.story.mode}
+                    </p>
                     <h3>
                       {t.story.episode(episode.number)}: {inLanguage(episode.title, course.base_language)}
                     </h3>

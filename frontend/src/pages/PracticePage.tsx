@@ -9,6 +9,7 @@ import { Button } from '../components/Button'
 import buttonStyles from '../components/Button.module.css'
 import { CardTags } from '../components/CardTags'
 import { CityPattern } from '../components/CityPattern'
+import { Icon } from '../components/Icon'
 import { useMe } from '../features/auth/useAuth'
 import { useCourse, useTexts } from '../features/courses/CourseProvider'
 import { lessonOver } from '../features/path/stop'
@@ -294,7 +295,9 @@ export function PracticePage() {
                       {lesson ? (
                         <p className={styles.kicker}>{t.practice.lesson(deck.data!.name)}</p>
                       ) : (
-                        <p className={styles.kicker}>{isStreet ? t.progress.street : t.practice.quickPractice}</p>
+                        <p className={styles.kicker}>
+                          <Icon name={isStreet ? 'street' : 'practice'} size={2} /> {isStreet ? t.progress.street : t.practice.quickPractice}
+                        </p>
                       )}
                       {canRedoFullLesson && (
                         <button type="button" className={styles.modeSwitch} onClick={startFullLesson}>
@@ -343,6 +346,7 @@ export function PracticePage() {
                   <div className={styles.strip} aria-hidden="true">
                     <CityPattern className={styles.pattern} />
                   </div>
+                  <Icon name="done" size={4} />
                   <h1>{lesson ? t.practice.lessonDone : t.practice.done}</h1>
                   <p>{t.practice.score(firstTry, exercises.length)}</p>
                   {finished}

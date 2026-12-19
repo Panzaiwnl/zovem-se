@@ -4,10 +4,8 @@ import { Flag } from '../components/Flag'
 import { Header } from '../components/Header'
 import { Logo } from '../components/Logo'
 import { duoHeaderOf, headers } from '../features/characters/art'
-import { Duo, Solo } from '../features/characters/Character'
 import { characters, speakerOf } from '../features/characters/characters'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
-import { castOf } from '../features/characters/interactions'
 import { cityOf, cityPhotos } from '../features/courses/city'
 import { CoursePicker } from '../features/courses/CoursePicker'
 import { useCourse } from '../features/courses/CourseProvider'
@@ -24,9 +22,11 @@ import styles from './LandingPage.module.css'
 export function LandingPage() {
   const { code, course, t } = useCourse()
   // Who learns Portuguese meets the friend from their own country, in their city.
-  const home = course?.target_language.startsWith('pt') ? course.base_language : course?.target_language
+  const [base, target] = code.split('-')
+  const home = target === 'pt' ? base : target
   const speaker = speakerOf(home)
-  const art = course && duoHeaderOf(course)
+  const art = duoHeaderOf(code)
+  const teacher = headers[speakerOf(target)]
   const sample = course?.sample
   const season = seasonOf(code)
   const scenes = season && scenesOf[season.id]
@@ -38,7 +38,7 @@ export function LandingPage() {
   )
 
   return (
-    <div className={styles.page} data-city={course ? cityOf(home) : undefined}>
+    <div className={styles.page} data-city={cityOf(home)}>
       <Header>
         <Link to="/entrar" className={styles.login}>
           {t.login}
@@ -46,8 +46,8 @@ export function LandingPage() {
       </Header>
 
       <main>
-        <section className={styles.hero} data-art={art && 'duo'} style={{ background: art?.background }}>
-          {art ? <img src={art.image} alt="" className={styles.art} /> : <span className={styles.photo} aria-hidden="true" />}
+        <section className={styles.hero} data-art="duo" style={{ background: art.background }}>
+          <img src={art.image} alt="" className={styles.art} />
           <div className={styles.inside}>
             <div className={styles.pitch}>
               <h1>{course ? t.landing.learn(course.name) : t.headline}</h1>
@@ -68,7 +68,6 @@ export function LandingPage() {
                   )}
                 </div>
               )}
-              {!art && <Solo key={speaker} id={speaker} className={styles.speaker} />}
             </div>
           </div>
         </section>
@@ -121,7 +120,7 @@ export function LandingPage() {
             <div className={styles.section}>
               <h2>{inLanguage(season.title, course.base_language)}</h2>
               <p className={styles.lead}>{t.landing.story}</p>
-              {scenes ? (
+              {scenes && (
                 <ul className={`${styles.scenes} ${scenes.wide ? styles.wide : ''}`}>
                   {scenes.images.map((scene) => (
                     <li key={scene}>
@@ -129,10 +128,6 @@ export function LandingPage() {
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <div className={styles.postcard} data-city={season.city}>
-                  <Duo cast={castOf(course)} className={styles.duo} />
-                </div>
               )}
             </div>
           </section>
@@ -156,14 +151,13 @@ export function LandingPage() {
           </dl>
         </section>
 
-        <section className={`${styles.hero} ${styles.closing}`}>
-          <span className={styles.photo} aria-hidden="true" />
+        <section className={`${styles.hero} ${styles.closing}`} data-art="one" style={{ background: teacher.background }}>
+          <img src={teacher.image} alt="" loading="lazy" className={styles.art} />
           <div className={styles.inside}>
             <div className={styles.pitch}>
               <h2>{t.landing.closing}</h2>
               {join}
             </div>
-            <Duo cast={castOf(course)} state="high_five" className={styles.goodbye} />
           </div>
         </section>
       </main>

@@ -227,20 +227,6 @@
   background: var(--city-bg);
 }
 
-.modes .line {
-  fill: none;
-}
-
-.modes svg {
-  width: 2.25rem;
-  height: 2.25rem;
-  fill: color-mix(in srgb, var(--city) 72%, var(--surface));
-  stroke: var(--outline);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .own {
   display: flex;
   justify-content: space-between;

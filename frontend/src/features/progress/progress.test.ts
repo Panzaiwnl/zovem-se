@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 import type { StudyStats } from '../../api/study'
+import { hasIcon } from '../../components/Icon'
 import { badgesOf, levelOf, xpOf } from './progress'
 
 const stats = (extra: Partial<StudyStats> = {}): StudyStats => ({
@@ -37,4 +38,9 @@ test('badges come from the totals, the best streak and the story', () => {
   expect(earned(stats({ total_answers: 1, answers_today: 10 }), 1, 10)).toEqual(['first-answer', 'first-episode', 'goal-met'])
   const half = badgesOf(stats({ total_answers: 50 }), 0, 20).find((b) => b.id === 'answers-100')!
   expect(half.progress).toBe(0.5)
+})
+
+test('every badge has its medal', () => {
+  const badges = badgesOf(stats(), 0, 10)
+  expect(badges.filter((badge) => !hasIcon(badge.id))).toEqual([])
 })

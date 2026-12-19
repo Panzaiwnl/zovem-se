@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { seasons } from '../story/story'
-import { hasIcon } from './StopIcon'
+import { hasIcon } from '../../components/Icon'
 
 const contents = import.meta.glob('../../../../backend/db/content/*.txt', { query: '?raw', import: 'default', eager: true })
 

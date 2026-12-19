@@ -41,20 +41,23 @@ const withJulian: Record<Exclude<CharacterId, 'julian'>, Header> = {
 }
 const katAndKimiko = header(katKimiko, '#27041d', '#3e0924')
 
-interface Languages {
-  base_language: string
-  target_language: string
+/** The code of a course is known before the rest of it, so the drawings never wait for the server. */
+const languagesOf = (code: string) => {
+  const [base, target] = code.split('-')
+  return { base, target }
 }
 
 /** The two friends of a course: the one on the right comes from the language that is not Portuguese. */
-export function duoHeaderOf({ base_language, target_language }: Languages): Header {
-  const friend = speakerOf(target_language.startsWith('pt') ? base_language : target_language)
-  if (friend === 'kimiko' && base_language.startsWith('hr')) return katAndKimiko
+export function duoHeaderOf(code: string): Header {
+  const { base, target } = languagesOf(code)
+  const friend = speakerOf(target === 'pt' ? base : target)
+  if (friend === 'kimiko' && base === 'hr') return katAndKimiko
   return friend === 'julian' ? headers.julian : withJulian[friend]
 }
 
 /** A tall drawing in the city of the course, for the ones that have it. */
-export function coverOf({ base_language, target_language }: Languages): string | undefined {
-  if (target_language.startsWith('hr')) return julianKatCover
-  return target_language.startsWith('pt') && !base_language.startsWith('it') ? julianCover : undefined
+export function coverOf(code: string): string | undefined {
+  const { base, target } = languagesOf(code)
+  if (target === 'hr') return julianKatCover
+  return target === 'pt' && base !== 'it' ? julianCover : undefined
 }

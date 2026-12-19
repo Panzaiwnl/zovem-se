@@ -136,12 +136,8 @@
   border-width: 1px;
 }
 
-.medal {
-  color: var(--brand);
-  font-size: 1.75rem;
-  line-height: 1;
-}
-
+/* Still to earn. */
 .badges li[data-earned='false'] .medal {
-  color: var(--ink-soft);
+  filter: grayscale(1);
+  opacity: 0.5;
 }

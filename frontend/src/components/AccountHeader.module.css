@@ -20,13 +20,6 @@
   background: var(--bg);
 }
 
-.settings svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-}
-
 .letter svg {
   fill: var(--red);
 }

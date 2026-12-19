@@ -4,7 +4,6 @@ import { Button } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { useEnter, useMe } from '../features/auth/useAuth'
 import { coverOf, duoHeaderOf } from '../features/characters/art'
-import { Solo } from '../features/characters/Character'
 import { speakerOf } from '../features/characters/characters'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
 import { CoursePicker } from '../features/courses/CoursePicker'
@@ -22,10 +21,10 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
 
-  const speaker = speakerOf(course?.target_language)
+  const speaker = speakerOf(code.split('-')[1])
   // A tall drawing fills the panel. Without one, the wide one of the two goes at the bottom.
-  const cover = course && coverOf(course)
-  const header = course && !cover ? duoHeaderOf(course) : undefined
+  const cover = coverOf(code)
+  const header = cover ? undefined : duoHeaderOf(code)
   const art = cover ?? header?.image
 
   if (me.data) return <Navigate to="/" replace />
@@ -38,7 +37,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   return (
     <div className={styles.page}>
       <aside className={styles.brand} data-art={cover ? speaker : header && 'wide'} style={{ background: header?.background }}>
-        {art ? <img src={art} alt="" className={styles.art} /> : <span className={styles.photo} aria-hidden="true" />}
+        <img src={art} alt="" className={styles.art} />
         <Link to="/" className={styles.home}>
           <Logo onBrand />
         </Link>
@@ -54,7 +53,6 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
               />
             </div>
           )}
-          {!art && <Solo id={speaker} className={styles.duo} />}
         </div>
       </aside>
 

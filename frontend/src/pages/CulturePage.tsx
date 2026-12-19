@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { AccountHeader } from '../components/AccountHeader'
+import { Icon } from '../components/Icon'
 import { useCourse } from '../features/courses/CourseProvider'
 import { tipsOf } from '../features/culture/tips'
 import styles from './CulturePage.module.css'
@@ -15,7 +16,9 @@ export function CulturePage() {
         <Link to="/" className={styles.back}>
           {t.backToDecks}
         </Link>
-        <h1>{t.culture.title}</h1>
+        <h1>
+          <Icon name="culture" size={3} /> {t.culture.title}
+        </h1>
         {course && <p className={styles.intro}>{t.culture.intro(course.place)}</p>}
         <ul className={styles.tips}>
           {tips.map((tip) => (

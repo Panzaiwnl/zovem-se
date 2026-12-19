@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Theme } from '../api/me'
 import { AccountHeader } from '../components/AccountHeader'
+import { Icon } from '../components/Icon'
 import { Choices } from '../components/Choices'
 import { useLogout, useMe, useSaveSettings } from '../features/auth/useAuth'
 import { Button } from '../components/Button'
@@ -47,7 +48,9 @@ export function SettingsPage() {
             onChange={(theme) => save.mutate({ theme })}
           />
           <section>
-            <h2>{t.voice}</h2>
+            <h2>
+              <Icon name="sound" /> {t.voice}
+            </h2>
             <Switch label={t.autoRead} checked={voice.auto} onChange={voice.setAuto} />
             <Switch label={t.slow} checked={voice.slow} onChange={voice.setSlow} />
             <Switch label={t.effects} checked={effects} onChange={setEffects} />
@@ -88,7 +91,7 @@ export function SettingsPage() {
         </p>
         <div className={styles.leave}>
           <Button variant="quiet" disabled={logout.isPending} onClick={() => logout.mutate()}>
-            {t.logout}
+            <Icon name="logout" size={1.5} /> {t.logout}
           </Button>
         </div>
       </main>

@@ -16,11 +16,6 @@
   border-color: var(--outline);
 }
 
-.speak svg {
-  stroke: currentColor;
-  stroke-width: 1.75;
-}
-
 .switch {
   display: inline-flex;
   align-items: center;

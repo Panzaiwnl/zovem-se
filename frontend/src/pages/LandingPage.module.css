@@ -17,16 +17,6 @@
   color: var(--brand-ink);
 }
 
-.photo {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: var(--city-photo) center / cover;
-  filter: grayscale(1) contrast(1.1);
-  mix-blend-mode: soft-light;
-  opacity: 0.75;
-}
-
 .hero :focus-visible {
   outline-color: var(--brand-ink);
 }
@@ -87,10 +77,6 @@
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
-}
-
-.speaker {
-  height: 25rem;
 }
 
 .choose {
@@ -222,21 +208,6 @@
   object-position: 50%;
 }
 
-.postcard {
-  display: grid;
-  place-items: end center;
-  overflow: hidden;
-  height: 22rem;
-  margin-top: 1.75rem;
-  border: 2px solid var(--outline);
-  border-radius: 24px;
-  background: var(--city-photo) center / cover;
-}
-
-.duo {
-  height: 20rem;
-}
-
 .how {
   display: grid;
   gap: 1.75rem 2.5rem;
@@ -255,12 +226,6 @@
 
 .closing {
   border-top: 2px solid var(--outline);
-}
-
-.goodbye {
-  justify-self: center;
-  height: 18rem;
-  margin-bottom: -2rem;
 }
 
 .footer {
@@ -291,10 +256,6 @@
   .stage {
     height: 34rem;
     padding-top: 2.5rem;
-  }
-
-  .speaker {
-    height: 34rem;
   }
 
   .facts {
@@ -350,11 +311,6 @@
     aspect-ratio: auto;
   }
 
-  .goodbye {
-    align-self: end;
-    height: 22rem;
-    margin-top: 2rem;
-  }
 }
 
 .portrait img {
@@ -463,5 +419,16 @@
     width: 20rem;
     height: auto;
     padding: 0;
+  }
+}
+
+/* The last section: whoever speaks the language, alone. */
+.hero[data-art='one'] .pitch {
+  padding-right: 0;
+}
+
+@media (max-width: 999px) {
+  .hero[data-art='one'] .inside {
+    padding-bottom: 25.5rem;
   }
 }

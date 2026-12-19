@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { StudyStats } from '../../api/study'
+import { Icon } from '../../components/Icon'
 import { useTexts } from '../courses/CourseProvider'
 import styles from './Level.module.css'
 import { levelOf, useDailyGoal, xpOf } from './progress'
@@ -14,9 +15,11 @@ export function LevelSummary({ stats }: { stats: StudyStats | undefined }) {
   return (
     <div className={styles.summary}>
       <p className={styles.level}>
-        <strong>{t.level(level)}</strong> <span>{t.toNext(needed - into)}</span>
+        <Icon name="level" size={2} /> <strong>{t.level(level)}</strong> <span>{t.toNext(needed - into)}</span>
       </p>
-      <h3 className={styles.goal}>{t.goal}</h3>
+      <h3 className={styles.goal}>
+        <Icon name="goal" size={2} /> {t.goal}
+      </h3>
       <progress value={Math.min(stats.answers_today, goal)} max={goal} aria-label={t.goal} />
       <p>{met ? t.goalMet : t.goalAnswers(stats.answers_today, goal)}</p>
       <Link to="/progresso">{t.see}</Link>

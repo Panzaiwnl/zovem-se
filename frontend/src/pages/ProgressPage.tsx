@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { fetchStats } from '../api/study'
 import { AccountHeader } from '../components/AccountHeader'
 import buttonStyles from '../components/Button.module.css'
+import { Icon } from '../components/Icon'
 import { useMe } from '../features/auth/useAuth'
 import { useTexts } from '../features/courses/CourseProvider'
 import { badgesOf, goals, levelOf, useDailyGoal, xpOf } from '../features/progress/progress'
@@ -38,7 +39,7 @@ export function ProgressPage() {
                 return (
                   <>
                     <h2>
-                      {p.level(level)} <span>· {xp} XP</span>
+                      <Icon name="level" size={2.5} /> {p.level(level)} <span>· {xp} XP</span>
                     </h2>
                     <progress value={into} max={needed} aria-label={p.toNext(needed - into)} />
                     <p>{p.toNext(needed - into)}</p>
@@ -49,7 +50,9 @@ export function ProgressPage() {
             </section>
 
             <section className={styles.card}>
-              <h2>{p.goal}</h2>
+              <h2>
+                <Icon name="goal" size={2.5} /> {p.goal}
+              </h2>
               <progress value={Math.min(stats.data.answers_today, goal)} max={goal} aria-hidden="true" />
               <p>{stats.data.answers_today >= goal ? p.goalMet : p.goalAnswers(stats.data.answers_today, goal)}</p>
               <fieldset className={styles.goals}>
@@ -64,7 +67,9 @@ export function ProgressPage() {
             </section>
 
             <section className={styles.card}>
-              <h2>{p.mistakes}</h2>
+              <h2>
+                <Icon name="mistakes" size={2.5} /> {p.mistakes}
+              </h2>
               <p>{p.mistakesHelp}</p>
               <Link to="/treinar/erros" className={`${buttonStyles.button} ${buttonStyles.primary}`}>
                 {t.practice.start}
@@ -72,7 +77,9 @@ export function ProgressPage() {
             </section>
 
             <section className={styles.card}>
-              <h2>{p.street}</h2>
+              <h2>
+                <Icon name="street" size={2.5} /> {p.street}
+              </h2>
               <p>{p.streetHelp}</p>
               <Link to="/treinar/rua" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
                 {p.street}
@@ -86,9 +93,7 @@ export function ProgressPage() {
                   const [name, how] = p.badge[badge.id]
                   return (
                     <li key={badge.id} data-earned={badge.earned}>
-                      <span className={styles.medal} aria-hidden="true">
-                        {badge.earned ? '★' : '☆'}
-                      </span>
+                      <Icon name={badge.id} size={3.5} className={styles.medal} />
                       <span>
                         <strong>{name}</strong>
                         <span>{how}</span>

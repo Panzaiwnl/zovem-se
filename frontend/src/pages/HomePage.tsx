@@ -5,6 +5,7 @@ import { fetchQueue, fetchStats } from '../api/study'
 import { AccountHeader } from '../components/AccountHeader'
 import buttonStyles from '../components/Button.module.css'
 import { CityPattern } from '../components/CityPattern'
+import { Icon } from '../components/Icon'
 import { headers } from '../features/characters/art'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
 import { useLead } from '../features/characters/useLead'
@@ -142,9 +143,7 @@ export function HomePage() {
                       navigate('/estudar')
                     }}
                   >
-                    <svg viewBox="0 0 48 48" aria-hidden="true">
-                      {modeIcons[mode]}
-                    </svg>
+                    <Icon name={mode} size={3} />
                     {t.modes[mode]}
                   </button>
                 ))}
@@ -152,7 +151,9 @@ export function HomePage() {
             </section>
 
             <section>
-              <h2>{t.progress.street}</h2>
+              <h2>
+                <Icon name="street" size={2.25} /> {t.progress.street}
+              </h2>
               <p className={styles.help}>{t.progress.streetHelp}</p>
               <Link to="/treinar/rua" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
                 {t.progress.street}
@@ -161,7 +162,9 @@ export function HomePage() {
 
             {tipsOf(code).length > 0 && course && (
               <section>
-                <h2>{t.culture.title}</h2>
+                <h2>
+                  <Icon name="culture" size={2.25} /> {t.culture.title}
+                </h2>
                 <p className={styles.help}>{t.culture.intro(course.place)}</p>
                 <Link to="/cultura" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
                   {t.culture.see}
@@ -180,7 +183,7 @@ export function HomePage() {
               ))}
               <p className={styles.help}>{t.createCardHelp}</p>
               <Link to="/fichas/nova" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
-                {t.createCard}
+                <Icon name="create" /> {t.createCard}
               </Link>
             </section>
           </aside>
@@ -188,22 +191,4 @@ export function HomePage() {
       </main>
     </div>
   )
-}
-
-const modeIcons = {
-  read: (
-    <path d="M24 13C19 8 12 8 5 9v28c7-1 14-1 19 4 5-5 12-5 19-4V9c-7-1-14-1-19 4zM24 13v28" />
-  ),
-  listen: (
-    <>
-      <path className={styles.line} d="M7 31v-7a17 17 0 0 1 34 0v7" />
-      <path d="M7 28h7v13h-3a4 4 0 0 1-4-4zM41 28h-7v13h3a4 4 0 0 0 4-4z" />
-    </>
-  ),
-  speak: (
-    <>
-      <path d="M24 5a7 7 0 0 1 7 7v11a7 7 0 0 1-14 0V12a7 7 0 0 1 7-7z" />
-      <path className={styles.line} d="M10 23a14 14 0 0 0 28 0M24 37v6" />
-    </>
-  ),
 }
