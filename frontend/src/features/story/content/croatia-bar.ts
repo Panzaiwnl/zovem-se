@@ -5,7 +5,7 @@ import { ask, note, say, tell } from './croatia-steps'
 /** A draft: a native speaker still has to review the Croatian. */
 export const atTheBar: Episode = {
   id: 'croatia-bar',
-  number: 5,
+  number: 6,
   title: { 'pt-BR': 'Um café que vira cerveja' },
   place: 'Preradovićev trg',
   picture: { image: cafe },

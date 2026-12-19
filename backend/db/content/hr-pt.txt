@@ -54,6 +54,26 @@ Mas | majš | Ali |  | neutro padrao
 Porque | púrke | Jer |  | neutro padrao
 Né? | né | Zar ne? |  | rua padrao | Stavlja se na kraj rečenice, kao "ne?".
 
+# verbos | verbos | Glagoli: eu falo, você fala
+Eu moro em Zagreb | éu móru ejn zágrebi | Živim u Zagrebu | | neutro padrao | Uz "eu" glagol obično završava na "-o".
+Você mora aqui? | vosé móra akí | Živiš li ovdje? | | neutro padrao | Uz "você" nema "-š": oblik je isti kao za "ele" i "ela".
+A gente fala croata | a žénći fála kroáta | Govorimo hrvatski | | rua padrao | "A gente" znači "mi", ali glagol je u jednini.
+Eu não como carne | éu nau kómu kárni | Ne jedem meso | | neutro padrao | "Como" je "jedem", od "comer". "Não" ide ispred glagola.
+Você fala inglês? | vosé fála ingléš | Govoriš li engleski? | | neutro padrao | Pitanje se čuje samo po glasu, red riječi ostaje isti.
+Eles moram aqui | éliš móraun akí | Oni žive ovdje | | neutro padrao | "Oni" je "-am" ili "-em" na kraju, kroz nos.
+Eu tenho tempo | éu ténju témpu | Imam vremena | | neutro padrao | "Ter" je nepravilan: "eu tenho", "você tem".
+A gente tem tempo | a žénći tejn témpu | Imamo vremena | | rua padrao | Opet jednina: "a gente tem".
+
+# ser-estar | ser_estar | Dva "biti": ser i estar
+Eu sou croata | éu so kroáta | Ja sam iz Hrvatske | | neutro padrao | Ono što jesi je "ser". "Croata" vrijedi i za muškarca i za ženu.
+Tô cansada | to kansáda | Umorna sam | | rua padrao | Ono kako si sada je "estar". Muškarac kaže "tô cansado".
+O Rio é lindo | u híu e líndu | Rio je prekrasan | | neutro rio | Trajna osobina: "é".
+A praia tá cheia | a prája ta šéja | Plaža je sad puna | | rua padrao | Sada je puna, navečer više nije: "tá".
+Ele é médico | éli e médiku | On je liječnik | | neutro padrao | Zanimanje ide uz "ser", bez člana.
+Ele tá doente | éli ta duénći | On je bolestan | | rua padrao | Bolest prolazi: "tá".
+Onde você tá? | ónđi vosé ta | Gdje si? | | rua padrao | Za mjesto na kojem je netko uvijek "estar".
+Hoje tá quente | óži ta kénći | Danas je vruće | | rua padrao | Vrijeme danas: "tá". Klima općenito: "o Rio é quente".
+
 # girias | girias | Rijski sleng
 Maneiro | manéjru | Super | Vrh | rua rio
 Caô | kaó | Laž, prazna priča | Muljaža | rua rio | | Cahô
@@ -85,6 +105,16 @@ Mate com limão | máći kon limáun | Hladni mate čaj s limunom | | neutro rio
 Biscoito Globo | biškójtu glóbu | Hrskavi kolutići od škroba | | neutro rio | Uz hladni mate, klasik svake plaže u Riju.
 Canga | kánga | Marama za plažu | | neutro padrao | U Riju se sjedi na njoj, a ne na ručniku.
 Água de coco | água đi kóku | Kokosova voda | | neutro padrao
+
+# artigos | artigos | Članovi i rod: o, a, um, uma
+O chope tá gelado | u šópi ta želádu | Točeno pivo je ledeno | | rua padrao | Muški rod ima član "o". Hrvatski član nema, a portugalski ga stalno treba.
+A praia é linda | a prája e línda | Plaža je prekrasna | | neutro padrao | Ženski rod ima član "a", a pridjev ide za njim: "linda".
+Um café e uma água | un kafé i úma água | Jednu kavu i jednu vodu | | neutro padrao | Kava je na portugalskom muškog roda: "um café".
+O problema é esse | u probléma e ési | U tome je problem | | neutro padrao | Završava na "-a", a ipak je muškog roda, kao u hrvatskom.
+Minha mala é preta | mínja mála e préta | Moj kofer je crn | | neutro padrao | "Mala" je ženskog roda, pa je i "minha" i "preta".
+Essa cidade é linda | ésa sidáđi e línda | Ovaj grad je prekrasan | | neutro padrao | Grad je ženskog roda: "a cidade". Riječi na "-dade" uvijek su ženske.
+Duas águas, por favor | dúaš águaš, pur favór | Dvije vode, molim | | neutro padrao | I broj dva ima rod: "dois chopes", "duas águas".
+O dia tá bonito | u đía ta bunítu | Dan je lijep | | rua padrao | "Dia" je muškog roda iako završava na "-a".
 
 # comida | comida | Hrana
 Tô com fome | to kon fómi | Gladan sam / Gladna sam | | neutro padrao
@@ -145,6 +175,16 @@ Crush | kráši | Simpatija | | rua padrao
 Não tô a fim | naun to a fin | Nisam zainteresiran / Nisam zainteresirana | Ne da mi se | neutro padrao
 Te amo | ći ámu | Volim te | | neutro padrao
 
+# gostar-de | gostar | Glagol i "de": gostar de, precisar de
+Eu gosto de praia | éu góštu đi prája | Volim plažu | | neutro padrao | Uz "gostar" uvijek dolazi "de", iako se u hrvatskom ne prevodi.
+Você gosta de samba? | vosé góšta đi sámba | Voliš li sambu? | | neutro padrao | Glagol se slaže s osobom kojoj se nešto sviđa.
+Eu gosto de você | éu góštu đi vosé | Sviđaš mi se | | neutro padrao | Nježno, ali blaže od "te amo".
+Eu gosto do Rio | éu góštu du híu | Volim Rio | | neutro rio | "De" i "o" spajaju se u "do".
+Eu gostei da festa | éu goštéj da féšta | Svidjela mi se zabava | | neutro padrao | "De" i "a" spajaju se u "da".
+Preciso de ajuda | presízu đi ažúda | Trebam pomoć | | neutro padrao | I "precisar" traži "de" ispred stvari.
+Preciso ir | presízu ir | Moram ići | | neutro padrao | Ispred glagola nema "de".
+Preciso do teu número | presízu du téu númeru | Trebam tvoj broj | | rua padrao | "Número" je muškog roda: "de" i "o" daju "do".
+
 # xingamentos | xingamentos | Blage psovke
 Caraca! | karáka | Opa! | Ajme! | rua rio | Pristojna zamjena za "caralho". Može se reći pred svima.
 Otário | otáriu | Naivčina | Papak | rua padrao 1
@@ -167,6 +207,16 @@ Pode chamar um táxi pra mim? | póđi šamár un táksi pra mijn | Možete mi p
 Onde fica a estação de metrô? | ónđi fíka a istasáun đi metró | Gdje je stanica podzemne? |  | neutro padrao
 Tô perdido. | to perđídu | Izgubio sam se. |  | rua padrao | Žena kaže "Tô perdida".
 
+# contracoes | contracoes | Spojene riječi: no, na, pro, pra
+Tô no ônibus | to nu ónibus | U autobusu sam | | rua padrao | "Em" i "o" uvijek postaju "no".
+Tô na praia | to na prája | Na plaži sam | | rua padrao | "Em" i "a" uvijek postaju "na".
+Vou pra praia | vo pra prája | Idem na plažu | | rua padrao | "Para a" u govoru je "pra".
+Vou pro Centro | vo pru séntru | Idem u centar | | rua rio | "Para o" u govoru je "pro".
+Tô vindo do hotel | to víndu du otéu | Dolazim iz hotela | | rua padrao | "De" i "o" postaju "do". Glas "h" se ne čuje.
+Sou da Croácia | so da kroásja | Iz Hrvatske sam | | neutro padrao | Hrvatska je "a Croácia", zato "da".
+A loja fica na esquina | a lóža fíka na iškína | Trgovina je na uglu | | neutro padrao | "Ficar" je ovdje "nalaziti se".
+Vou pra casa | vo pra káza | Idem kući | | rua padrao | Za vlastiti dom nema člana: "pra casa", "em casa".
+
 # compras | compras | Kupovina
 Quanto custa? | kuántu kústa | Koliko košta? |  | neutro padrao
 Aceita cartão? | asejta kartáun | Primate li kartice? |  | neutro padrao
@@ -186,6 +236,16 @@ Sou alérgico a penicilina. | sou aléržiku a penisilína | Alergičan sam na p
 Tem alguma coisa pra gripe? | tejn augúma kójza pra grípi | Imate li nešto protiv gripe? |  | neutro padrao
 Dói aqui. | doj akí | Boli me ovdje. |  | neutro padrao
 Tô com febre. | to kon fébri | Imam temperaturu. |  | rua padrao
+
+# pronomes | pronomes | Mi, me, sa mnom: me, mim, comigo
+Me ajuda? | mi ažúda | Hoćeš li mi pomoći? | | rua padrao | U Brazilu "me" mirno stoji na početku rečenice.
+Te ligo amanhã | ći lígu amanján | Zovem te sutra | | rua padrao | Čuje se i uz "tu" i uz "você".
+Vem comigo | vejn kumígu | Dođi sa mnom | | neutro padrao | "Sa mnom" je jedna riječ: "comigo".
+Vou com você | vo kun vosé | Idem s tobom | | neutro padrao | "Você" se iza "com" ne mijenja.
+É pra mim? | e pra min | Je li to za mene? | | rua padrao | Iza "pra", "de" i "sem" dolazi "mim".
+Ele me ligou | éli mi ligó | Nazvao me je | | neutro padrao | "Me" stoji ispred glagola.
+Fala com ela | fála kun éla | Razgovaraj s njom | | neutro padrao | Kao i "você", ni "ela" se ne mijenja.
+A gente se encontra lá | a žénći si inkóntra la | Nalazimo se tamo | | rua padrao | Uz "a gente" ide "se".
 
 # hospedagem | hospedagem | Smještaj
 Tenho uma reserva. | ténju úma rezérva | Imam rezervaciju. |  | neutro padrao
@@ -207,6 +267,16 @@ Onde fica o hospital? | ónđi fíka u ospitáu | Gdje je bolnica? |  | neutro p
 É uma emergência. | e úma emeržénsija | Hitno je. |  | neutro padrao
 Me deixa em paz! | mi déjša ejn pajs | Ostavi me na miru! |  | rua padrao
 
+# passado | passado | Jučer: fui, comi, perdi
+Ontem eu fui pra praia | óntejn éu fúj pra prája | Jučer sam išla na plažu | | rua padrao | Isto kažu i muškarac i žena. "Fui" je od "ir".
+Eu comi demais | éu kumí đimájš | Previše sam jela | | neutro padrao | Glagoli na "-er" uz "eu" završavaju na "-i".
+Eu já paguei | éu ža pagéj | Već sam platila | | neutro padrao | Glagoli na "-ar" uz "eu" završavaju na "-ei".
+Você gostou? | vosé goštó | Svidjelo ti se? | | neutro padrao | Uz "você" je "-ou", u govoru kao dugo "o".
+A gente perdeu o ônibus | a žénći perdéu u ónibus | Pobjegao nam je autobus | | rua padrao | "Perder" je i izgubiti i zakasniti na prijevoz.
+O que você fez ontem? | u ki vosé fejš óntejn | Što si radio jučer? | | neutro padrao | "Fazer" je nepravilan: "eu fiz", "você fez".
+Eles foram embora | éliš fóraun imbóra | Otišli su | | neutro padrao | "Ir embora" je otići.
+Foi muito bom | foj mújntu bon | Bilo je jako dobro | | neutro padrao | "Foi" je prošlost i od "ser" i od "ir".
+
 # trabalho | trabalho | Posao
 Muito prazer. | múintu prazér | Drago mi je. |  | neutro padrao
 Você trabalha com quê? | vosé trabálja kon ké | Čime se baviš? |  | neutro padrao
@@ -216,6 +286,16 @@ A gente se fala depois? | a žénći si fála đepójs | Čujemo se kasnije? |  
 Te mando um e-mail. | ći mándu un i-méju | Poslat ću ti mail. |  | neutro padrao |  | Te mando um i-mêiu.
 Sou estudante. | sou istudánći | Ja sam student. |  | neutro padrao
 Que horas tu sai do trabalho? | ki óras tu saj du trabálju | Kad završavaš s poslom? |  | rua rio | U Riju "tu" ide s glagolom kao za "você".
+
+# futuro | futuro | Planovi: vou viajar, vai dar
+Vou viajar amanhã | vo viažár amanján | Sutra putujem | | neutro padrao | Budućnost je lagana: "vou" i infinitiv.
+O que você vai fazer? | u ki vosé vaj fazér | Što ćeš raditi? | | neutro padrao | "Vai" je kao "ćeš" i "će".
+Vou te ligar | vo ći ligár | Nazvat ću te | | neutro padrao | "Te" ide ispred infinitiva.
+A gente vai voltar | a žénći vaj voutár | Vratit ćemo se | | rua padrao | I ovdje "a gente" traži jedninu: "vai".
+Vai dar certo | vaj dar sértu | Bit će sve u redu | | rua padrao | Brazilska utjeha za svaku priliku.
+Vai chover hoje | vaj šuvér óži | Danas će padati kiša | | neutro padrao | Za vrijeme nema osobe, samo "vai".
+Eles vão chegar tarde | éliš vaun šegár tárđi | Oni će stići kasno | | neutro padrao | "Oni će" je "eles vão".
+Não vou esquecer | nau vo iškesér | Neću zaboraviti | | neutro padrao | "Não" ide ispred "vou".
 
 # numeros | numeros | Brojevi, sati i novac
 Um, dois, três | un, dojs, trejs | Jedan, dva, tri |  | neutro padrao

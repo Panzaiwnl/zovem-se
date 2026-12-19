@@ -68,6 +68,16 @@ Ali | Áli | Mas | | neutro padrao | O "mas" de sempre, sem segredo.
 Jer | Iér | Porque | | neutro padrao | É o "porque" da resposta. Para perguntar "por quê?", use "zašto".
 Može | Móje | Pode ser | Fechou | rua padrao | Resposta curta para aceitar qualquer proposta.
 
+# verbos | verbos | Verbos: imam, imaš, ima
+Imam vremena | Ímam vrémena | Tenho tempo | | neutro padrao | O "-m" no fim já diz "eu". Por isso o "ja" quase nunca aparece.
+Imaš pet minuta? | Ímach pet minúta | Você tem cinco minutos? | Tem cinco minutinhos? | neutro padrao | O "-š" no fim é "você", entre amigos.
+Kat ima pravo | Kat íma právo | A Kat tem razão | | neutro padrao | Ele e ela ficam sem nada no fim: "ima", "radi", "govori".
+Radim sutra | Rádim sútra | Trabalho amanhã | | neutro padrao | De "raditi", trabalhar. Também é "fazer": "što radim?".
+Radiš sutra? | Rádich sútra | Você trabalha amanhã? | | neutro padrao | Para perguntar, basta subir a voz, como em português.
+Govorimo portugalski | Góvorimo pórtugalski | Nós falamos português | A gente fala português | neutro padrao | O "-mo" é "nós", parecido com o nosso "-mos".
+Govorite li engleski? | Góvorite li éngleski | O senhor fala inglês? | | formal padrao | O "-te" serve para "o senhor", "a senhora" e "vocês". O "li" marca a pergunta.
+Oni ne znaju | Óni ne znáiu | Eles não sabem | | neutro padrao | "Eles" termina em "-ju", "-e" ou "-u", conforme o verbo. O "ne" vem antes.
+
 # girias | girias | Gírias do dia a dia
 Fakat | Fákat | De verdade | Papo reto | rua padrao | Confirma ("papo reto") ou duvida ("fakat?"), conforme a entonação.
 Vrh! | Vrh | Topo! | Maneiro demais! | rua padrao | Elogio empolgado para algo muito bom. Coisa de conversa entre amigos.
@@ -96,6 +106,16 @@ U redu je | U rédu ie | Está certo | Pode ficar com o troco | neutro padrao | 
 Gemišt | Guémisht | Vinho branco com água com gás | | neutro padrao | Vinho branco com água com gás, o queridinho do verão em Zagreb.
 Bevanda | Bévanda | Vinho tinto com água | | neutro dalmacia | Vinho tinto com água, coisa do litoral. Em Zagreb também sabem o que é.
 Rakija | Rákia | Aguardente | A cachaça deles | neutro padrao | Costuma ser oferecida a quem chega de visita.
+
+# acusativo | acusativo | Pedir e querer: kava → kavu
+Volim kavu | Vólim kávu | Gosto de café | Amo um café | neutro padrao | "Kava" vira "kavu" porque é aquilo de que você gosta. Em croata não tem o "de".
+Pijem vodu | Píiem vódu | Estou bebendo água | Tô na água | neutro padrao | A mesma forma serve para "bebo" e "estou bebendo".
+Čekam Anu | Tchékam Ánu | Estou esperando a Ana | | neutro padrao | Nome de gente também muda: Ana vira "Anu".
+Vidim tramvaj | Vídim trámvai | Estou vendo o bonde | | neutro padrao | Coisa masculina não muda neste caso.
+Čekam brata | Tchékam bráta | Estou esperando meu irmão | | neutro padrao | Homem ou bicho masculino ganha "-a": brat, "brata".
+Jedno pivo i jednu vodu | Iédno pívo i iédnu vódu | Uma cerveja e uma água | | neutro padrao | Palavras em "-o", como "pivo", não mudam ao pedir.
+Želim crnu kavu | Jélim tsrrnu kávu | Quero um café preto | | neutro padrao | O adjetivo muda junto. Num pedido, "molim" no fim deixa mais gentil.
+Poznaješ moju sestru? | Póznaiech móiu séstru | Você conhece a minha irmã? | | neutro padrao | "Moja sestra" inteira muda para "moju sestru".
 
 # comida | comida | Comida
 Gladan sam | Gládan sam | Estou com fome (homem) | Tô varado de fome | neutro padrao | Assim fala o homem. Se for mulher, "gladna sam".
@@ -161,6 +181,16 @@ Ljubim te | Lhúbim te | Beijo você | Beijo! | neutro padrao | Fecha ligações
 Volim te | Vólim te | Eu te amo | | neutro padrao | Também se diz para a família e para amigos próximos.
 Nisam zainteresirana | Níssam zainteressírana | Não estou interessada | Não tô a fim | neutro padrao | Um homem diz "nisam zainteresiran".
 
+# dativo | dativo | Para mim: sviđa mi se
+Treba mi pomoć | Tréba mi pómotch | Preciso de ajuda | | neutro padrao | Ao pé da letra, "faz falta para mim ajuda".
+Hladno mi je | Hládno mi ie | Estou com frio | Tô com frio | neutro padrao | É "está frio para mim". "Hladan sam" fala do jeito da pessoa ou da pele.
+Sviđa mi se Zagreb | Svídja mi se Zágreb | Gosto de Zagreb | Curti Zagreb | neutro padrao | É Zagreb que "agrada a mim", por isso o verbo fica em "sviđa".
+Sviđa li ti se film? | Svídja li ti se film | Você está gostando do filme? | Tá curtindo o filme? | neutro padrao | "Ti" aqui é "a você". Com mais velhos, "sviđa li Vam se?".
+Vruće mu je | Vrútche mu ie | Ele está com calor | | neutro padrao | "Mu" é "para ele".
+Dosadno joj je | Dóssadno ioi ie | Ela está entediada | Ela tá no tédio | neutro padrao | "Joj" é "para ela".
+Javi Ani | Iávi Áni | Avisa a Ana | | neutro padrao | Quem recebe o aviso muda: Ana vira "Ani".
+Pomozi bratu | Pómozi brátu | Ajuda o teu irmão | | neutro padrao | Em croata se ajuda "a" alguém: brat vira "bratu".
+
 # xingamentos | xingamentos | Xingamentos leves
 Ma daj | Ma dái | Ah, vai! | Qual é, pô! | rua padrao | Reclama, duvida ou se espanta, sem ofender ninguém.
 Kvragu | Kvrágu | Que diabo! | Droga! | rua padrao 1 | Para quando algo dá errado. É tão leve que passa até perto de criança.
@@ -184,6 +214,16 @@ Možete mi pozvati taksi? | Mójete mi pózvati táksi | Pode chamar um táxi pr
 Gdje je kolodvor? | Gdié ie kólodvor | Onde fica a estação? | | neutro padrao | "Kolodvor" é a estação de trem; a rodoviária é o "autobusni kolodvor".
 Izgubio sam se. | Izgúbio sam se | Me perdi. | Tô perdido. | neutro padrao | Uma mulher diz "Izgubila sam se".
 
+# lugar | lugar | Aonde ou onde: u grad, u gradu
+Idem u grad | Ídem u grad | Vou para o centro | Tô indo pro centro | neutro padrao | Com movimento, "grad" fica igual.
+U gradu sam | U grádu sam | Estou no centro | Tô no centro | neutro padrao | Parado no lugar, "grad" vira "gradu".
+Idemo na more | Ídemo na móre | Vamos para o litoral | Bora pra praia | neutro padrao | "Na more" é a viagem para o mar, as férias de todo croata.
+Na moru smo | Na móru smo | Estamos no litoral | A gente tá na praia | neutro padrao | Já chegamos: "more" vira "moru".
+Idem na plažu | Ídem na pláju | Vou para a praia | Tô indo pra praia | neutro padrao | "Plaža" indo para lá é "plažu".
+Na plaži sam | Na pláji sam | Estou na praia | Tô na praia | neutro padrao | "Plaža" estando lá é "plaži".
+Živim u Zagrebu | Jívim u Zágrebu | Moro em Zagreb | | neutro padrao | Nome de cidade também muda: Zagreb, "u Zagrebu".
+Putujem u Split | Pútuiem u Split | Estou viajando para Split | | neutro padrao | Viajando para lá, Split não muda. Estando lá, "u Splitu".
+
 # compras | compras | Compras
 Koliko košta? | Kolíko kóchta | Quanto custa? | | neutro padrao | Apontando para o produto, só isso já resolve.
 Mogu li platiti karticom? | Mógu li plátiti kártitsom | Posso pagar com cartão? | Aceita cartão? | neutro padrao | Quase todo lugar aceita, mas na feira e no quiosque vale perguntar antes.
@@ -194,6 +234,16 @@ Preskupo je. | Préskupo ie | Está caro demais. | Tá muito caro. | neutro padr
 Vrećicu, molim. | Vrétchitsu, mólim | Uma sacola, por favor. | | neutro padrao | No mercado, a sacola costuma ser cobrada.
 Gdje je najbliži dućan? | Gdié ie náiblije dútchan | Onde fica a loja mais perto? | | neutro padrao | "Dućan" é loja ou mercadinho. Para supermercado, diga "trgovina".
 
+# genitivo | genitivo | Falta, origem e quantidade: nema kave
+Nema kave | Néma káve | Não tem café | Acabou o café | neutro padrao | Depois de "nema", aquilo que falta muda: kava, "kave".
+Nemam vremena | Némam vrémena | Não tenho tempo | Tô sem tempo | neutro padrao | "Vrijeme" é irregular: vira "vremena".
+Čaša vode | Tchácha vóde | Um copo de água | | neutro padrao | O final de "vode" já traz o "de".
+Kava bez šećera | Káva bez chétchera | Café sem açúcar | | neutro padrao | Depois de "bez" (sem), sempre esta forma.
+Ja sam iz Rija | Iá sam iz Ríia | Eu sou do Rio | | neutro padrao | "Iz" é "de", para origem. Rio vira "Rija".
+Pet eura | Pet éura | Cinco euros | | neutro padrao | "Jedan euro", mas "dva eura" e "pet eura".
+Blizu trga | Blízu trrga | Perto da praça | | neutro padrao | "Trg" é praça. Depois de "blizu" vira "trga".
+Dvije kave, molim | Dvíie káve, mólim | Dois cafés, por favor | Me vê dois cafés? | neutro padrao | Com dois, três e quatro se diz "kave".
+
 # saude | saude | Farmácia e médico
 Loše mi je. | Lóche mi ie | Estou passando mal. | Tô passando mal. | neutro padrao | Para quando você não está bem e nem sabe dizer o que é.
 Boli me glava. | Bóli me gláva | Estou com dor de cabeça. | | neutro padrao | Troque a parte do corpo: "boli me grlo" é a garganta, "boli me trbuh", a barriga.
@@ -203,6 +253,16 @@ Alergičan sam na penicilin. | Alérguitchan sam na penitsílin | Sou alérgico 
 Imate li nešto protiv prehlade? | Ímate li néchto prótiv prehláde | Tem alguma coisa pra resfriado? | | neutro padrao | Para pedir na farmácia. Para dor, troque por "protiv bolova".
 Ovdje me boli. | Óvdie me bóli | Dói aqui. | | neutro padrao | Aponte enquanto diz. Funciona mesmo sem saber o nome da parte do corpo.
 Imam temperaturu. | Ímam temperatúru | Estou com febre. | Tô com febre. | neutro padrao | Em croata, "ter temperatura" é ter febre.
+
+# instrumental | instrumental | Com quem e de quê: tramvajem
+Idem tramvajem | Ídem trámvaiem | Vou de bonde | | neutro padrao | O meio de transporte vai sem preposição: o final já diz "de".
+Putujemo autobusom | Pútuiemo áutobussom | Vamos viajar de ônibus | | neutro padrao | Masculino costuma ganhar "-om".
+Kava s mlijekom | Káva s mlíekom | Café com leite | | neutro padrao | Mistura e companhia pedem o "s".
+Idem s Anom | Ídem s Ánom | Vou com a Ana | | neutro padrao | Ana vira "Anom" quando é a companhia.
+S prijateljem sam | S príiatelhem sam | Estou com um amigo | Tô com um parceiro | neutro padrao | Depois de "lj", "nj", "č" ou "j", o final é "-em".
+Plaćam karticom | Plátcham kártitsom | Vou pagar com cartão | É no cartão | neutro padrao | O cartão é a ferramenta: vai sem "s".
+Ideš sa mnom? | Ídech sa mnom | Você vem comigo? | Vem comigo? | neutro padrao | "Sa mnom" é "comigo". Antes de "mn", o "s" vira "sa".
+Sendvič sa sirom | Séndvitch sa sírom | Sanduíche de queijo | | neutro padrao | Antes de "s", "š", "z" ou "ž", diga "sa".
 
 # hospedagem | hospedagem | Hospedagem
 Imam rezervaciju. | Ímam rezervátsiiu | Tenho uma reserva. | | neutro padrao | A primeira frase na recepção. Diga seu nome logo em seguida.
@@ -224,6 +284,16 @@ Gdje je bolnica? | Gdié ie bólnitsa | Onde fica o hospital? | | neutro padrao 
 Hitno je! | Hítno ie | É urgente! | | neutro padrao | Faz todo mundo se mexer. Guarde para quando for urgente de verdade.
 Ostavi me na miru! | Óstavi me na míru | Me deixa em paz! | | rua padrao | Diga firme, olhando para a pessoa. Com alguém mais velho, "ostavite me na miru".
 
+# passado | passado | Ontem: bio sam, bila sam
+Bio sam na moru | Bío sam na móru | Estive no litoral (homem) | | neutro padrao | Assim fala um homem. Uma mulher diz "bila sam".
+Bila sam na moru | Bíla sam na móru | Estive no litoral (mulher) | | neutro padrao | Assim fala uma mulher. Um homem diz "bio sam".
+Što si radio? | Chto si rádio | O que você fez? (a um homem) | | neutro padrao | Para uma mulher, "što si radila?".
+Jučer sam radila | Iútcher sam rádila | Ontem eu trabalhei (mulher) | | neutro padrao | O "sam" vem em segundo lugar, logo depois de "jučer".
+Kupili smo karte | Kúpili smo kárte | Nós compramos as passagens | A gente comprou as passagens | neutro padrao | Para um grupo, o verbo termina em "-li". Só de mulheres, "-le".
+Ana je došla | Ána ie dóchla | A Ana chegou | | neutro padrao | De "doći". Para um homem, "došao".
+Vlak je otišao | Vlak ie ótichao | O trem foi embora | O trem já era | neutro padrao | "Vlak" é masculino, então "otišao".
+Nisam spavao | Níssam spávao | Não dormi (homem) | | neutro padrao | No passado, "não" é "nisam". Uma mulher diz "nisam spavala".
+
 # trabalho | trabalho | Trabalho
 Drago mi je. | Drágo mi ie | Muito prazer. | | neutro padrao | Com aperto de mão, ao conhecer chefe, colega ou cliente.
 Čime se baviš? | Tchíme se bávich | Você trabalha com quê? | | neutro padrao | Literalmente: "com o que você se ocupa?".
@@ -233,6 +303,16 @@ Imam sastanak. | Ímam sástanak | Tenho uma reunião. | | neutro padrao | Expli
 Poslat ću ti mail. | Póslat tchu ti meil | Te mando um e-mail. | | neutro padrao | Com colegas de "ti". Para o chefe ou um cliente, "poslat ću Vam mail". | Poslat ću ti mejl.
 Ja sam student. | Iá sam stúdent | Sou estudante. | | neutro padrao | Uma mulher diz "studentica".
 Kad završavaš s poslom? | Kad zavrchávach s póslom | Que horas você sai do trabalho? | | neutro padrao | Para combinar algo depois do expediente.
+
+# futuro | futuro | Planos: ću, ćeš, ćemo
+Vidjet ćemo | Vídiet tchémo | Vamos ver | | neutro padrao | O "ćemo" é "nós vamos". Também serve para não prometer nada.
+Zvat ću te sutra | Zvat tchu te sútra | Vou te ligar amanhã | Te ligo amanhã | neutro padrao | Antes de "ću", o verbo em "-ti" perde o "i": zvati, "zvat ću".
+Doći ću kasnije | Dótchi tchu kásniie | Vou chegar mais tarde | | neutro padrao | Verbo em "-ći" não perde nada.
+Što ćeš raditi? | Chto tchech ráditi | O que você vai fazer? | | neutro padrao | Com "ćeš" antes, o verbo fica inteiro: "raditi".
+Neću zakasniti | Nétchu zakásniti | Não vou me atrasar | | neutro padrao | "Ne" e "ću" se juntam numa palavra só.
+Hoćeš li doći? | Hótchech li dótchi | Você vai vir? | | neutro padrao | Na pergunta com "li", a forma cheia: "hoćeš".
+Bit će super | Bit tche súper | Vai ser ótimo | Vai ser maneiro | rua padrao | De "biti", ser. Anima qualquer plano.
+Vratit ćemo se | Vrátit tchémo se | Nós vamos voltar | A gente vai voltar | neutro padrao | De "vratiti se", voltar.
 
 # numeros | numeros | Números, horas e dinheiro
 Jedan, dva, tri | Iédan, dva, tri | Um, dois, três | | neutro padrao | O "jedan" muda com a palavra: "jedna kava", "jedno pivo".

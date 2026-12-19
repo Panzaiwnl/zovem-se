@@ -332,3 +332,111 @@
     align-self: start;
   }
 }
+
+/* Julian and Kat have their own drawings: the words go on the dark side. */
+.hero[data-art] {
+  color: #fff;
+}
+
+.hero[data-art='kat'] {
+  background: linear-gradient(#5b0b20, #8b1a30);
+}
+
+.hero[data-art='julian'] {
+  background: linear-gradient(#003f4b, #00505c);
+}
+
+.hero[data-art] :focus-visible {
+  outline-color: #fff;
+}
+
+.hero[data-art] .go {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+.hero[data-art] .go:hover {
+  background: color-mix(in srgb, var(--brand) 85%, #fff);
+}
+
+.art {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: min(100%, 32rem);
+  mask:
+    linear-gradient(90deg, transparent, #000 40%),
+    linear-gradient(#000 75%, transparent);
+  mask-composite: intersect;
+}
+
+/* On a phone, the name stays beside the face and the buttons under it. */
+@media (max-width: 899px) {
+  .hero[data-art] .inside {
+    display: block;
+  }
+
+  .hero[data-art] .stage {
+    display: none;
+  }
+
+  .hero[data-art] .today {
+    grid-template-rows: minmax(calc(min(100vw, 32rem) * 0.5625 - 7rem), auto);
+    padding-top: 1rem;
+  }
+
+  .hero[data-art] .today h1 {
+    align-self: end;
+    max-width: 46vw;
+    font-size: clamp(1.625rem, 7.5vw, 3rem);
+  }
+
+  .hero[data-art] .tasks {
+    max-width: 46vw;
+    margin-top: 0.75rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .art {
+    width: 47.5rem;
+    mask: linear-gradient(90deg, transparent, #000 40%);
+  }
+
+  .hero[data-art] .inside {
+    display: block;
+    padding-right: 24rem;
+  }
+
+  .hero[data-art] .today {
+    min-height: 21rem;
+  }
+
+  .hero[data-art] .stage {
+    position: static;
+    width: 0;
+    height: 0;
+  }
+
+  .hero[data-art] .says {
+    top: 2.5rem;
+    right: 24.5rem;
+    left: auto;
+    width: 16rem;
+    color: var(--ink);
+  }
+}
+
+/* No room for the bubble between the words and the hand. */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .hero[data-art] .says {
+    display: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  .hero[data-art] .inside {
+    padding-right: 42rem;
+  }
+}

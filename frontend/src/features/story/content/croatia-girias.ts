@@ -5,7 +5,7 @@ import { ask, note, say, tell } from './croatia-steps'
 /** A draft: a native speaker still has to review the Croatian. */
 export const slang: Episode = {
   id: 'croatia-girias',
-  number: 4,
+  number: 5,
   title: { 'pt-BR': 'Papo reto na Tkalčićeva' },
   place: 'Tkalčićeva',
   picture: { image: walk },

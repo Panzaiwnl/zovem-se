@@ -5,6 +5,7 @@ import { fetchQueue, fetchStats } from '../api/study'
 import { AccountHeader } from '../components/AccountHeader'
 import buttonStyles from '../components/Button.module.css'
 import { CityPattern } from '../components/CityPattern'
+import { headers } from '../features/characters/art'
 import { Solo } from '../features/characters/Character'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
 import { useLead } from '../features/characters/useLead'
@@ -29,6 +30,7 @@ export function HomePage() {
   const { code, course, isSaving, t } = useCourse()
   // Whoever speaks the language learned waits in the city.
   const lead = useLead(course?.target_language)
+  const art = course && headers[lead]
   const voice = useVoiceSettings()
   const speaker = useSpeaker(course?.target_language ?? '')
   const [, setMode] = useStudyMode()
@@ -65,8 +67,8 @@ export function HomePage() {
     <div className={styles.page}>
       <AccountHeader />
       <main>
-        <section className={styles.hero}>
-          <span className={styles.photo} aria-hidden="true" />
+        <section className={styles.hero} data-art={art && lead}>
+          {art ? <img src={art} alt="" className={styles.art} /> : <span className={styles.photo} aria-hidden="true" />}
           <div className={styles.inside}>
             <div className={styles.today}>
               <h1>{course?.name}</h1>
@@ -98,7 +100,7 @@ export function HomePage() {
                     <SpeakButton phrase={sample.front} onClick={() => void speaker.read(sample, voice.rate)} />
                   </div>
                 )}
-                <Solo key={lead} id={lead} className={styles.character} />
+                {!art && <Solo key={lead} id={lead} className={styles.character} />}
               </div>
             )}
           </div>

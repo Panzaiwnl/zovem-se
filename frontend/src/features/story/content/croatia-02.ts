@@ -4,7 +4,7 @@ import { ask, note, say, tell } from './croatia-steps'
 /** A draft: a native speaker still has to review the Croatian. */
 export const byTram: Episode = {
   id: 'croatia-02',
-  number: 12,
+  number: 15,
   title: {
     'pt-BR': 'De bonde pelo centro',
   },

@@ -3,7 +3,7 @@ import type { Episode } from '../types'
 /** A draft: a native speaker still has to review the Croatian and the Portuguese. */
 export const busToTheBeach: Episode = {
   id: 'rio-02',
-  number: 2,
+  number: 7,
   title: {
     hr: 'Autobusom do plaže',
   },
@@ -23,7 +23,7 @@ export const busToTheBeach: Episode = {
       type: 'narration',
       id: 'second-day',
       text: {
-        hr: 'Drugi dan u Riju. Kat želi vidjeti Ipanemu, a Julian predlaže autobus, kao pravi Karioke.',
+        hr: 'Novi dan u Riju. Kat opet želi na plažu, a Julian predlaže autobus, kao pravi Kariok.',
       },
     },
     {

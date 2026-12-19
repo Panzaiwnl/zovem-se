@@ -70,6 +70,34 @@ describe('every episode', () => {
   }
 })
 
+describe('Rio', () => {
+  const season = seasonOf('hr-pt')!
+
+  test('follows the order of the path, though some decks have no episode yet', () => {
+    const order = situationsOf(hrPt).filter((situation) => season.episodes.some((e) => e.situation === situation))
+    expect(season.episodes.map((e) => e.situation)).toEqual(order)
+    expect(season.episodes.map((e) => e.number)).toEqual(order.map((_, i) => i + 1))
+  })
+
+  test('says every card of the decks about a hard point, before asking about it', () => {
+    for (const episode of season.episodes.filter((e) => !/^rio-\d/.test(e.id))) {
+      const textsOf = (step: (typeof episode.steps)[number]) => [
+        inLanguage(step.text, 'pt-BR'),
+        ...(step.type === 'choice' ? step.options.filter((o) => o.right).map((o) => inLanguage(o.text, 'pt-BR')) : []),
+      ]
+      for (const front of frontsOf(hrPt, episode.situation)) {
+        expect(episode.steps.flatMap(textsOf).some((text) => says(text, front)), `${episode.id}: ${front}`).toBe(true)
+      }
+      episode.steps.forEach((step, i) => {
+        if (step.type !== 'choice') return
+        for (const front of step.cards['hr-pt']) {
+          expect(episode.steps.slice(0, i + 1).flatMap(textsOf).some((text) => says(text, front)), `${step.id}: ${front}`).toBe(true)
+        }
+      })
+    }
+  })
+})
+
 describe('a story for every deck', () => {
   for (const course of complete) {
     const season = seasonOf(course)!

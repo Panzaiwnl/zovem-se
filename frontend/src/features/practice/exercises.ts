@@ -1,6 +1,7 @@
 import type { Card } from '../../api/decks'
 import { type DialoguePair, says } from '../story/story'
 import { soundOf } from '../study/sound'
+import type { Drill } from './drills'
 
 /** One question of a practice round. */
 export type Exercise =
@@ -28,6 +29,10 @@ export type Exercise =
   | { kind: 'slang'; card: Card; options: string[]; answer: string }
   /** Hear the phrase without text and choose what it means. */
   | { kind: 'ear'; card: Card; options: string[]; answer: string }
+  /** Choose the right form among forms of the same word. */
+  | { kind: 'form'; card: Card; before: string; after: string; answer: string; options: string[]; why: string }
+  /** Write the right form, from the one in the dictionary. */
+  | { kind: 'inflect'; card: Card; before: string; after: string; answer: string; base: string; why: string }
 
 /** A gap in the words of a phrase: the word at `at`, between its punctuation. */
 export interface Slot {
@@ -139,6 +144,8 @@ interface Options {
   canSpeak?: boolean
   /** Two-speaker exchanges from open episodes, for scene reply questions. */
   dialogues?: DialoguePair[]
+  /** The hard points of the course, by the front of the card. */
+  drills?: Record<string, Drill>
   random?: () => number
 }
 
@@ -162,6 +169,51 @@ function uniqueTexts(items: string[], forbidden: string[] = []): string[] {
   return out
 }
 
+/** The phrase around the word of its drill, or nothing when the word is not there. */
+function gapOf(card: Card, drill: Drill) {
+  const parts = words(card.front)
+  const slot = slotsOf(parts).find((s) => s.answer === drill.answer)
+  return slot && around(parts, slot)
+}
+
+function choosing(card: Card, drill: Drill, random: () => number): Exercise | undefined {
+  const gap = gapOf(card, drill)
+  return gap && { kind: 'form', card, ...gap, answer: drill.answer, options: shuffle([drill.answer, ...drill.wrong], random), why: drill.why }
+}
+
+function inflecting(card: Card, drill: Drill): Exercise | undefined {
+  const gap = gapOf(card, drill)
+  return gap && { kind: 'inflect', card, ...gap, answer: drill.answer, base: drill.base, why: drill.why }
+}
+
+/** Whole phrases from memory, after their hard point was practised. */
+const recalling: Kind[] = ['order', 'listen', 'write']
+
+/**
+ * A deck about one hard point, such as an ending. Each card first asks to tell
+ * its form from the others. Then they all come back, and the person writes the
+ * form or the whole phrase. A quick round goes through the same three steps.
+ */
+function buildFocus(cards: Card[], drills: Record<string, Drill>, size: number, random: () => number): Exercise[] {
+  const choose = (card: Card) => choosing(card, drills[card.front], random)
+  const inflect = (card: Card) => inflecting(card, drills[card.front])
+  const recall = (card: Card, turn: number) => {
+    const parts = words(card.front)
+    for (let i = 0; i < recalling.length; i++) {
+      const exercise = make(recalling[(turn + i) % recalling.length], card, parts, cards, [], [], random)
+      if (exercise) return exercise
+    }
+  }
+  const made = (list: (Exercise | undefined)[]) => list.flatMap((exercise) => exercise ?? [])
+  if (size < cards.length * 2) {
+    const asked = cards.slice(0, size)
+    const third = Math.ceil(asked.length / 3)
+    return made(asked.map((card, i) => (i < third ? choose(card) : i < third * 2 ? inflect(card) : recall(card, i))))
+  }
+  const again = shuffle(cards, random)
+  return made([...cards.map(choose), ...again.map((card, i) => (i % 2 === 0 ? inflect(card) : recall(card, (i - 1) / 2)))])
+}
+
 /**
  * A round of mixed questions on the cards of one deck. Each card comes at most
  * once outside the matching, and each kind of question only where it makes
@@ -169,9 +221,11 @@ function uniqueTexts(items: string[], forbidden: string[] = []): string[] {
  */
 export function buildPractice(
   all: Card[],
-  { size = 8, canSpeak = false, dialogues = [], random = Math.random }: Options = {},
+  { size = 8, canSpeak = false, dialogues = [], drills = {}, random = Math.random }: Options = {},
 ): Exercise[] {
   const cards = shuffle(practicable(all), random)
+  // Every card has its hard point: the deck is about it.
+  if (cards.length > 0 && cards.every((card) => drills[card.front])) return buildFocus(cards, drills, size, random)
   const out: Exercise[] = []
   const pairs = cards.filter((c) => c.translation.length <= 60).slice(0, 4)
   if (pairs.length === 4 && new Set(pairs.map((c) => c.translation)).size === 4) {
@@ -183,6 +237,7 @@ export function buildPractice(
   const usedContextual = new Set<Kind>()
   let turn = 0
   let contextTurn = 0
+  let drillTurn = 0
   for (const card of cards) {
     if (out.length >= size) break
     const parts = words(card.front)
@@ -199,6 +254,11 @@ export function buildPractice(
         contextTurn = (contextTurn + c + 1) % contextualKinds.length
         break
       }
+    }
+
+    // Points of other lessons come back here, inside another subject.
+    if (!picked && drills[card.front]) {
+      picked = drillTurn++ % 2 === 0 ? choosing(card, drills[card.front], random) : inflecting(card, drills[card.front])
     }
 
     if (!picked) {
@@ -366,18 +426,24 @@ function make(
       return parts.length <= 8 ? { kind, card } : undefined
     case 'speak':
       return parts.length <= 8 ? { kind, card } : undefined
+    // Made from the hard point of the card, not from its words.
+    case 'form':
+    case 'inflect':
     case 'match':
       return undefined
   }
 }
 
+/** Every word of a phrase, apart from its punctuation. */
+const slotsOf = (parts: string[]): Slot[] =>
+  parts.map((word, at) => {
+    const [, lead, answer, trail] = core(word)
+    return { at, lead, answer, trail }
+  })
+
 /** The words worth hiding in a phrase, the longest first: they are the ones worth remembering. */
 function longest(parts: string[]): Slot[] {
-  return parts
-    .map((word, at) => {
-      const [, lead, answer, trail] = core(word)
-      return { at, lead, answer, trail }
-    })
+  return slotsOf(parts)
     .filter((slot) => slot.answer.length >= 2)
     .sort((a, b) => b.answer.length - a.answer.length || a.at - b.at)
 }

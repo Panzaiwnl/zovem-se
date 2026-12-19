@@ -4,6 +4,7 @@ import { CityPattern } from '../components/CityPattern'
 import { Flag } from '../components/Flag'
 import { Header } from '../components/Header'
 import { Logo } from '../components/Logo'
+import { covers, headers } from '../features/characters/art'
 import { Duo, Solo } from '../features/characters/Character'
 import { characters, speakerOf } from '../features/characters/characters'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
@@ -26,6 +27,8 @@ export function LandingPage() {
   // Who learns Portuguese meets the friend from their own country, in their city.
   const home = course?.target_language.startsWith('pt') ? course.base_language : course?.target_language
   const speaker = speakerOf(home)
+  // Julian and Kat have a drawing of the two for the courses they share.
+  const art = speaker === 'kat' ? headers.duo : undefined
   const sample = course?.sample
   const season = seasonOf(code)
   const scenes = season && scenesOf[season.id]
@@ -45,8 +48,8 @@ export function LandingPage() {
       </Header>
 
       <main>
-        <section className={styles.hero}>
-          <span className={styles.photo} aria-hidden="true" />
+        <section className={styles.hero} data-art={art && 'duo'}>
+          {art ? <img src={art} alt="" className={styles.art} /> : <span className={styles.photo} aria-hidden="true" />}
           <div className={styles.inside}>
             <div className={styles.pitch}>
               <h1>{course ? t.landing.learn(course.name) : t.headline}</h1>
@@ -67,7 +70,7 @@ export function LandingPage() {
                   )}
                 </div>
               )}
-              <Solo key={speaker} id={speaker} className={styles.speaker} />
+              {!art && <Solo key={speaker} id={speaker} className={styles.speaker} />}
             </div>
           </div>
         </section>
@@ -98,8 +101,14 @@ export function LandingPage() {
             {people.map(({ id, city, phrase, lang }) => (
               <li key={id} data-city={city}>
                 <div className={styles.portrait}>
-                  <CityPattern className={styles.pattern} />
-                  <Solo id={id} className={styles.person} />
+                  {covers[id] ? (
+                    <img src={covers[id]} alt="" loading="lazy" className={styles.cover} />
+                  ) : (
+                    <>
+                      <CityPattern className={styles.pattern} />
+                      <Solo id={id} className={styles.person} />
+                    </>
+                  )}
                 </div>
                 <h3>
                   {characters[id].name}

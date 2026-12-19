@@ -13,6 +13,7 @@ import { useMe } from '../features/auth/useAuth'
 import { useCourse, useTexts } from '../features/courses/CourseProvider'
 import { lessonOver } from '../features/path/stop'
 import { buildPractice, check, compare, type Exercise, fits, joined, saidRight, separator } from '../features/practice/exercises'
+import { drillsOf } from '../features/practice/drills'
 import { playEffect } from '../features/practice/effects'
 import { canRecognize, useRecognition } from '../features/practice/speech'
 import { StoryFirst } from '../features/story/LessonGate'
@@ -25,7 +26,7 @@ import { errorText } from '../i18n'
 import styles from './PracticePage.module.css'
 
 /** How a question went: right at the first try, or not. Accents alone still count. */
-type Outcome = { right: boolean; accents?: boolean; heard?: string }
+type Outcome = { right: boolean; accents?: boolean; heard?: string; gaveUp?: boolean }
 
 /** Speech recognition wants a region for some languages. */
 const recognitionTag = (lang: string) => ({ hr: 'hr-HR', it: 'it-IT' })[lang] ?? lang
@@ -120,7 +121,7 @@ export function PracticePage() {
   const exercises = useMemo(
     () =>
       deck.data && !waitingDecks
-        ? buildPractice(deck.data.cards, { size: lesson ? Infinity : 8, canSpeak: canRecognize(), dialogues })
+        ? buildPractice(deck.data.cards, { size: lesson ? Infinity : 8, canSpeak: canRecognize(), dialogues, drills: drillsOf(code) })
         : [],
     // A new round only when asked for one, or when mode settles.
     [deck.data, waitingDecks, lesson, round],
@@ -147,8 +148,8 @@ export function PracticePage() {
 
   function settle(result: Outcome) {
     if (outcome) return
-    // Matching already sounds at each pair.
-    if (exercise.kind !== 'match') playEffect(result.right ? 'right' : 'wrong')
+    // Matching already sounds at each pair, unless settled by giving up.
+    if (exercise.kind !== 'match' || result.gaveUp) playEffect(result.right ? 'right' : 'wrong')
     if (lesson && !result.right && comesBack(exercise)) setRetries((r) => [...r, exercise])
     setOutcomes((list) => {
       const next = [...list]
@@ -312,6 +313,13 @@ export function PracticePage() {
                     outcome={outcome}
                     onSettle={settle}
                   />
+                  {!outcome && exercise.kind !== 'speak' && (
+                    <div className={styles.actions}>
+                      <Button variant="quiet" onClick={() => settle({ right: false, gaveUp: true })}>
+                        {t.practice.dontKnow}
+                      </Button>
+                    </div>
+                  )}
                   {outcome && (
                     <div className={styles.feedback} role="status" data-right={outcome.right}>
                       <Feedback
@@ -363,9 +371,10 @@ function Question({ exercise, cards, lang, outcome, onSettle }: QuestionProps) {
     case 'order':
       return <Order card={exercise.card} words={exercise.words} lang={lang} outcome={outcome} onSettle={onSettle} />
     case 'gap':
+    case 'form':
       return <Gap exercise={exercise} lang={lang} outcome={outcome} onSettle={onSettle} />
     case 'match':
-      return <Match cards={exercise.cards} translations={exercise.translations} lang={lang} onSettle={onSettle} />
+      return <Match cards={exercise.cards} translations={exercise.translations} lang={lang} outcome={outcome} onSettle={onSettle} />
     case 'speak':
       return <Speak card={exercise.card} lang={lang} outcome={outcome} onSettle={onSettle} />
     case 'write':
@@ -373,6 +382,7 @@ function Question({ exercise, cards, lang, outcome, onSettle }: QuestionProps) {
     case 'drag':
       return <Drag exercise={exercise} lang={lang} outcome={outcome} onSettle={onSettle} />
     case 'fill':
+    case 'inflect':
       return <Fill exercise={exercise} lang={lang} outcome={outcome} onSettle={onSettle} />
     case 'reply':
       return <Reply exercise={exercise} cards={cards} lang={lang} outcome={outcome} onSettle={onSettle} />
@@ -609,7 +619,7 @@ function Drag({ exercise, lang, outcome, onSettle }: { exercise: Extract<Exercis
 }
 
 /** Writes the word missing from the phrase. */
-function Fill({ exercise, lang, outcome, onSettle }: { exercise: Extract<Exercise, { kind: 'fill' }>; lang: string; outcome?: Outcome; onSettle: QuestionProps['onSettle'] }) {
+function Fill({ exercise, lang, outcome, onSettle }: { exercise: Extract<Exercise, { kind: 'fill' | 'inflect' }>; lang: string; outcome?: Outcome; onSettle: QuestionProps['onSettle'] }) {
   const t = useTexts().practice
   const [text, setText] = useState('')
 
@@ -622,6 +632,11 @@ function Fill({ exercise, lang, outcome, onSettle }: { exercise: Extract<Exercis
   return (
     <form className={styles.fill} onSubmit={submit}>
       <StreetPrompt card={exercise.card} />
+      {exercise.kind === 'inflect' && (
+        <p className={styles.help}>
+          {t.startFrom} <strong lang={lang}>{exercise.base}</strong>
+        </p>
+      )}
       <p className={styles.sentence} lang={lang}>
         {exercise.before}
         {exercise.before && ' '}
@@ -728,7 +743,7 @@ function Order({ card, words, lang, outcome, onSettle }: { card: Card; words: st
   )
 }
 
-function Gap({ exercise, lang, outcome, onSettle }: { exercise: Extract<Exercise, { kind: 'gap' }>; lang: string; outcome?: Outcome; onSettle: QuestionProps['onSettle'] }) {
+function Gap({ exercise, lang, outcome, onSettle }: { exercise: Extract<Exercise, { kind: 'gap' | 'form' }>; lang: string; outcome?: Outcome; onSettle: QuestionProps['onSettle'] }) {
   const [picked, setPicked] = useState<string>()
   return (
     <div className={styles.gap}>
@@ -902,14 +917,27 @@ function Ear({
   )
 }
 
-function Match({ cards, translations, lang, onSettle }: { cards: Card[]; translations: string[]; lang: string; onSettle: QuestionProps['onSettle'] }) {
+function Match({
+  cards,
+  translations,
+  lang,
+  outcome,
+  onSettle,
+}: {
+  cards: Card[]
+  translations: string[]
+  lang: string
+  outcome?: Outcome
+  onSettle: QuestionProps['onSettle']
+}) {
   const [front, setFront] = useState<number>()
   const [matched, setMatched] = useState<number[]>([])
   const [missed, setMissed] = useState<number[]>([])
   const [wrong, setWrong] = useState<string>()
+  const locked = outcome !== undefined
 
   function pick(translation: string) {
-    if (front === undefined) return
+    if (locked || front === undefined) return
     if (cards[front].translation === translation) {
       playEffect('right')
       const next = [...matched, front]
@@ -929,7 +957,14 @@ function Match({ cards, translations, lang, onSettle }: { cards: Card[]; transla
       <ul>
         {cards.map((card, i) => (
           <li key={card.id}>
-            <button type="button" lang={lang} aria-pressed={front === i} disabled={matched.includes(i)} onClick={() => setFront(i)}>
+            <button
+              type="button"
+              lang={lang}
+              aria-pressed={front === i}
+              data-result={matched.includes(i) ? 'right' : undefined}
+              disabled={locked || matched.includes(i)}
+              onClick={() => setFront(i)}
+            >
               {card.front}
             </button>
           </li>
@@ -940,7 +975,12 @@ function Match({ cards, translations, lang, onSettle }: { cards: Card[]; transla
           const done = matched.some((i) => cards[i].translation === translation)
           return (
             <li key={translation}>
-              <button type="button" data-result={done ? 'right' : wrong === translation ? 'wrong' : undefined} disabled={done} onClick={() => pick(translation)}>
+              <button
+                type="button"
+                data-result={done ? 'right' : wrong === translation ? 'wrong' : undefined}
+                disabled={locked || done}
+                onClick={() => pick(translation)}
+              >
                 {translation}
               </button>
             </li>
@@ -1009,7 +1049,22 @@ function Feedback({
     hear(exercise.card)
   }, [exercise])
 
-  if (exercise.kind === 'match') return <p><strong>{outcome.right ? tp.right : tp.wrong}</strong></p>
+  if (exercise.kind === 'match') {
+    return (
+      <>
+        <p><strong>{outcome.right ? tp.right : tp.wrong}</strong></p>
+        {!outcome.right && (
+          <ul className={styles.pairs}>
+            {exercise.cards.map((card) => (
+              <li key={card.id}>
+                <strong lang={lang}>{card.front}</strong> — {card.translation}
+              </li>
+            ))}
+          </ul>
+        )}
+      </>
+    )
+  }
   const card = exercise.card
   const cardDeck = decks?.find((d) => d.id === card.deck_id) ?? about
   const found = cardDeck?.official ? sceneOf(season, code, cardDeck.situation, card.front, lang) : undefined
@@ -1033,6 +1088,7 @@ function Feedback({
       <p className={styles.translation}>
         {card.street_equivalent ? `${tp.literal}: ${card.translation}` : card.translation}
       </p>
+      {(exercise.kind === 'form' || exercise.kind === 'inflect') && <p className={styles.culturalNote}>{exercise.why}</p>}
       {card.cultural_note && <p className={styles.culturalNote}>{card.cultural_note}</p>}
       <div className={styles.feedbackMeta}>
         <CardTags card={card} />

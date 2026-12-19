@@ -4,7 +4,7 @@ import { ask, note, say, tell } from './croatia-steps'
 /** A draft: a native speaker still has to review the Croatian. */
 export const emergency: Episode = {
   id: 'croatia-emergencia',
-  number: 16,
+  number: 22,
   title: { 'pt-BR': 'Um dia difícil' },
   situation: 'emergencia',
   vocabulary: {

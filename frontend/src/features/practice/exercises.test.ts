@@ -1,7 +1,10 @@
-import { expect, test } from 'vitest'
+import { describe, expect, test } from 'vitest'
+import hrPt from '../../../../backend/db/content/hr-pt.txt?raw'
+import ptHr from '../../../../backend/db/content/pt-hr.txt?raw'
 import type { Card } from '../../api/decks'
 import { dialoguesOf } from '../story/story'
 import type { Episode } from '../story/types'
+import { drillsOf } from './drills'
 import { buildPractice, cardsOf, check, compare, fits, joined, likeness, practicable, saidRight, separator, words } from './exercises'
 
 const card = (front: string, translation = `tr ${front}`, extra: Partial<Card> = {}): Card => ({
@@ -235,4 +238,62 @@ test('ear exercise generates 3 distinct meanings and skips decks with fewer than
   }
   const tiny = buildPractice(deck.slice(0, 2), { size: Infinity, random: seeded() })
   expect(tiny.some((e) => e.kind === 'ear' || e.kind === 'slang' || e.kind === 'tone' || e.kind === 'reply')).toBe(false)
+})
+
+describe('hard points', () => {
+  const contents: Record<string, string> = { 'pt-hr': ptHr, 'hr-pt': hrPt }
+  const focusDecks: Record<string, string[]> = {
+    'pt-hr': ['verbos', 'acusativo', 'dativo', 'lugar', 'genitivo', 'instrumental', 'passado', 'futuro'],
+    'hr-pt': ['verbos', 'ser_estar', 'artigos', 'gostar', 'contracoes', 'pronomes', 'passado', 'futuro'],
+  }
+  const frontsIn = (course: string, situation?: string) =>
+    contents[course]
+      .split(/^# /m)
+      .slice(1)
+      .filter((deck) => !situation || deck.split('|')[1].trim() === situation)
+      .flatMap((deck) => deck.split('\n').slice(1).filter((line) => line.trim()).map((line) => line.split('|')[0].trim()))
+
+  for (const course of ['pt-hr', 'hr-pt']) {
+    const drills = drillsOf(course)
+
+    test(`${course}: each one asks for a word of an official card, among forms that differ`, () => {
+      const fronts = frontsIn(course)
+      for (const [front, drill] of Object.entries(drills)) {
+        expect(fronts, front).toContain(front)
+        const plain = words(front).map((w) => w.replace(/[^\p{L}\p{N}]/gu, ''))
+        expect(plain.filter((w) => w === drill.answer), front).toHaveLength(1)
+        expect(new Set([drill.answer, ...drill.wrong]).size, front).toBe(3)
+        expect(drill.base && drill.why, front).toBeTruthy()
+      }
+    })
+
+    for (const situation of focusDecks[course]) {
+      test(`${course}/${situation}: tells the forms apart, then writes them or the whole phrase`, () => {
+        const cards = frontsIn(course, situation).map((front) => card(front))
+        const lesson = buildPractice(cards, { size: Infinity, drills, random: seeded() })
+        expect(lesson).toHaveLength(cards.length * 2)
+        const [first, second] = [lesson.slice(0, cards.length), lesson.slice(cards.length)]
+        expect(first.every((e) => e.kind === 'form')).toBe(true)
+        expect(new Set(second.flatMap(cardsOf).map((c) => c.front))).toEqual(new Set(cards.map((c) => c.front)))
+        expect(second.filter((e) => e.kind === 'inflect')).toHaveLength(Math.ceil(cards.length / 2))
+        expect(second.some((e) => e.kind === 'form')).toBe(false)
+
+        const quick = buildPractice(cards, { drills, random: seeded() })
+        expect(quick).toHaveLength(8)
+        expect(new Set(quick.flatMap(cardsOf).map((c) => c.front)).size).toBe(8)
+        expect(quick.map((e) => e.kind)).toEqual(expect.arrayContaining(['form', 'inflect']))
+      })
+    }
+  }
+
+  test('come back inside a deck about something else', () => {
+    const round = buildPractice(deck, { size: Infinity, drills: drillsOf('pt-hr'), random: seeded() })
+    const drilled = round.filter((e) => e.kind === 'form' || e.kind === 'inflect')
+    expect(drilled.map((e) => cardsOf(e)[0].front).sort()).toEqual(['Ide li ovaj tramvaj u centar?', 'Jednu kartu, molim.'])
+    expect(round.some((e) => e.kind === 'match')).toBe(true)
+  })
+
+  test('other courses have none', () => {
+    expect(drillsOf('pt-it')).toEqual({})
+  })
 })

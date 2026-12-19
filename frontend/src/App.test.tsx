@@ -420,7 +420,7 @@ describe('the story', () => {
     expect(await screen.findByRole('link', { name: 'Começar' })).toHaveAttribute('href', basics)
     expect(await screen.findByRole('link', { name: /episódio 3/i })).toHaveAttribute('href', basics)
     expect(screen.getByRole('link', { name: 'Episódio 1: Continuar' })).toBeInTheDocument()
-    expect(screen.getByText(/Termine o episódio 3 para abrir este/)).toBeInTheDocument()
+    expect(screen.getByText(/Termine o episódio 4 para abrir este/)).toBeInTheDocument()
     await userEvent.click(screen.getByRole('link', { name: 'Começar' }))
     expect(await screen.findByRole('link', { name: 'Sair da história' })).toBeInTheDocument()
     expect(screen.queryByText(/Termine o episódio/)).not.toBeInTheDocument()
@@ -853,6 +853,7 @@ describe('practice', () => {
       'Ouça e escreva': 'Escreva o que ouviu',
       'Escreva a frase': 'Escreva a frase',
       'Complete escrevendo': 'Escreva a palavra que falta',
+      'Mude a palavra': 'Escreva a palavra que falta',
     }
     if (heading && typed[heading]) {
       await userEvent.type(screen.getByRole('textbox', { name: typed[heading] }), 'nešto')
@@ -873,7 +874,7 @@ describe('practice', () => {
     routes['GET /api/decks/d1/cards'] = () =>
       json(200, { id: 'd1', name: 'Minhas fichas', official: false, target_language: 'hr', cards: ['Koliko košta karta?', 'Jednu kartu, molim.'].map((f) => card(f)), hidden_count: 0 })
     open('/treinar/d1')
-    const kinds = ['Escreva a frase', 'Arraste e complete', 'Monte a frase', 'Ouça e escreva', 'Complete escrevendo', 'Complete a frase']
+    const kinds = ['Escreva a frase', 'Arraste e complete', 'Monte a frase', 'Ouça e escreva', 'Complete escrevendo', 'Complete a frase', 'Escolha a forma certa']
     const first = await screen.findByRole('heading', { level: 1 })
     expect(kinds).toContain(first.textContent)
 
@@ -885,6 +886,27 @@ describe('practice', () => {
     }
     expect(await screen.findByRole('heading', { name: 'Treino concluído!' })).toBeInTheDocument()
     expect(sent).toEqual([])
+  })
+
+  test('a deck about an ending asks for the form, then for the word, and says why', async () => {
+    routes['GET /api/decks?course=pt-hr'] = () =>
+      json(200, { decks: [{ id: 'd1', name: 'Pedir', official: true, situation: 'acusativo', card_count: 1, seen_count: 0, due_count: 0, lesson_done: false }] })
+    routes['GET /api/decks/d1/cards'] = deckOf(['Volim kavu'])
+    routes['POST /api/decks/d1/lesson'] = () => new Response(null, { status: 204 })
+    localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-acusativo': { finished: true } }))
+    open('/treinar/d1')
+
+    expect(await screen.findByRole('heading', { name: 'Escolha a forma certa' })).toBeInTheDocument()
+    for (const form of ['kava', 'kavu', 'kavom']) expect(screen.getByRole('button', { name: form })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'kava' }))
+    expect(screen.getByText(/o “-a” feminino vira “-u”/)).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+
+    expect(await screen.findByRole('heading', { name: 'Mude a palavra' })).toBeInTheDocument()
+    expect(screen.getByText('Parta de:')).toHaveTextContent('Parta de: kava')
+    await userEvent.type(screen.getByRole('textbox', { name: 'Escreva a palavra que falta' }), 'kavu')
+    await userEvent.click(screen.getByRole('button', { name: 'Conferir' }))
+    expect(screen.getByText('Isso aí!')).toBeInTheDocument()
   })
 
   test('a lesson asks again what was missed, and then its cards join the daily review', async () => {
@@ -1102,6 +1124,56 @@ describe('practice', () => {
       await userEvent.click(await screen.findByRole('button', { name: 'Continuar' }))
     }
     expect(await screen.findByRole('heading', { name: 'Treino concluído!' })).toBeInTheDocument()
+  })
+
+  test('clicking "Não sei" reveals the answer, schedules a retry in a lesson, and works on matching', async () => {
+    routes['GET /api/decks?course=pt-hr'] = () =>
+      json(200, { decks: [{ id: 'd1', name: 'Transporte', official: true, situation: 'transporte', card_count: 1, seen_count: 0, due_count: 0, lesson_done: false }] })
+    routes['GET /api/decks/d1/cards'] = deckOf(['Hvala'])
+    routes['POST /api/decks/d1/lesson'] = () => new Response(null, { status: 204 })
+    localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-02': { finished: true } }))
+    const effect = vi.spyOn(effects, 'playEffect')
+
+    open('/treinar/d1')
+    expect(await screen.findByRole('heading', { name: 'Escreva a frase' })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Não sei' }))
+    expect(screen.queryByRole('button', { name: 'Não sei' })).not.toBeInTheDocument()
+    expect(screen.getByText('O certo é:')).toBeInTheDocument()
+    expect(screen.getByText('Hvala')).toBeInTheDocument()
+    expect(screen.getByText('Ela volta no fim da aula.')).toBeInTheDocument()
+    expect(effect).toHaveBeenCalledWith('wrong')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    // Comes back at the end of the lesson.
+    await userEvent.type(await screen.findByRole('textbox', { name: 'Escreva a frase' }), 'hvala')
+    await userEvent.click(screen.getByRole('button', { name: 'Conferir' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    expect(await screen.findByRole('heading', { name: 'Aula concluída!' })).toBeInTheDocument()
+    expect(screen.getByText('Você acertou 0 de 1 de primeira.')).toBeInTheDocument()
+
+    // Also works on matching rounds, locking the tiles and showing the pairs.
+    cleanup()
+    routes['GET /api/decks/d2/cards'] = () =>
+      json(200, {
+        id: 'd2',
+        name: 'Minhas fichas',
+        official: false,
+        target_language: 'hr',
+        cards: ['Jedan', 'Dva', 'Tri', 'Četiri'].map((f) => card(f)),
+        hidden_count: 0,
+      })
+    open('/treinar/d2')
+    for (;;) {
+      const heading = (await screen.findByRole('heading', { level: 1 })).textContent
+      await userEvent.click(screen.getByRole('button', { name: 'Não sei' }))
+      if (heading === 'Ligue os pares') {
+        const feedback = within(screen.getByRole('status'))
+        expect(feedback.getByText('O certo é:')).toBeInTheDocument()
+        expect(feedback.getByText('Jedan')).toBeInTheDocument()
+        break
+      }
+      await userEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    }
   })
 })
 

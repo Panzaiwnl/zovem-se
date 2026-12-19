@@ -3,6 +3,7 @@ import { Link, Navigate } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { useEnter, useMe } from '../features/auth/useAuth'
+import { covers } from '../features/characters/art'
 import { Duo, Solo } from '../features/characters/Character'
 import { speakerOf } from '../features/characters/characters'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
@@ -26,6 +27,9 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   // Julian teaches Portuguese to Italians, but Maggie is who they know.
   const withMaggie = course?.base_language === 'it'
 
+  // Croatian is Julian and Kat's story. Julian waits alone in Rio.
+  const scene = speaker === 'kat' ? 'duo' : course && speaker === 'julian' && !withMaggie ? 'julian' : undefined
+
   if (me.data) return <Navigate to="/" replace />
 
   function submit(event: FormEvent) {
@@ -35,8 +39,8 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
 
   return (
     <div className={styles.page}>
-      <aside className={styles.brand}>
-        <span className={styles.photo} aria-hidden="true" />
+      <aside className={styles.brand} data-art={scene}>
+        {scene ? <img src={covers[scene]} alt="" className={styles.art} /> : <span className={styles.photo} aria-hidden="true" />}
         <Link to="/" className={styles.home}>
           <Logo onBrand />
         </Link>
@@ -52,7 +56,11 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
               />
             </div>
           )}
-          {withMaggie ? <Duo cast={julianAndMaggie} className={`${styles.duo} ${styles.pair}`} /> : <Solo id={speaker} className={styles.duo} />}
+          {withMaggie ? (
+            <Duo cast={julianAndMaggie} className={`${styles.duo} ${styles.pair}`} />
+          ) : (
+            !scene && <Solo id={speaker} className={styles.duo} />
+          )}
         </div>
       </aside>
 

@@ -3,7 +3,7 @@ import type { Episode } from '../types'
 /** A draft: a native speaker still has to review the Croatian and the Portuguese. */
 export const atTheBeachBar: Episode = {
   id: 'rio-03',
-  number: 3,
+  number: 4,
   title: {
     hr: 'Na plaži i u baru',
   },

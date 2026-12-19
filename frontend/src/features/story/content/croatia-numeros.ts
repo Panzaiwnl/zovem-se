@@ -6,7 +6,7 @@ import { ask, note, say, tell } from './croatia-steps'
 /** A draft: a native speaker still has to review the Croatian. */
 export const numbers: Episode = {
   id: 'croatia-numeros',
-  number: 18,
+  number: 26,
   title: { 'pt-BR': 'Um bilhete para o mar' },
   place: 'Glavni kolodvor',
   ending: { image: celebration },

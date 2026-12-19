@@ -379,12 +379,17 @@
 }
 
 .options button[data-result='right'],
-.match button[data-result='right'],
-.match button:disabled {
+.match button[data-result='right'] {
   border-color: var(--tag-green-ink);
   background: var(--tag-green);
   box-shadow: 2px 2px 0 var(--tag-green-ink);
   color: var(--tag-green-ink);
+}
+
+.match button:disabled:not([data-result]) {
+  opacity: 0.6;
+  box-shadow: none;
+  cursor: default;
 }
 
 .options button[data-result='right']::before {
@@ -544,6 +549,14 @@
   gap: 0.5rem;
   font-size: 1.3rem;
   font-weight: 700;
+}
+
+.pairs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding-left: 1.25rem;
 }
 
 .feedbackStreet {

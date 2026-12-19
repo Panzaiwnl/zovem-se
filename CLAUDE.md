@@ -40,19 +40,19 @@ O código do curso é `base-alvo`: `pt-hr` ensina croata a quem fala português.
 
 | Curso | Fichas | História | Cidade do visual |
 | --- | --- | --- | --- |
-| `pt-hr` | 210 | Zagreb, 18 episódios (um por baralho) | Zagreb |
+| `pt-hr` | 274 | Zagreb, 26 episódios (um por baralho) | Zagreb |
 | `pt-es` | 211 | Buenos Aires, 18 episódios (um por baralho) | Buenos Aires |
 | `pt-it` | 233 | Turim, 10 episódios | Turim |
 | `pt-en` | 231 | Londres, 18 episódios (um por baralho) | Londres |
 | `pt-ja` | 177 | Tóquio, 7 episódios | Kyoto |
 | `hr-ja` | 177 | Kyoto, 7 episódios | Kyoto |
 | `ja-pt` | 76 | Tóquio, 6 episódios | Kyoto (a história se passa em Tóquio) |
-| `hr-pt` | 193 | Rio, 3 episódios | Rio |
+| `hr-pt` | 257 | Rio, 11 episódios | Rio |
 | `es-pt` | 193 | não tem | Rio |
 | `it-pt` | 255 | Turim, 10 episódios | Rio (a história mostra Turim) |
 | `en-pt` | 193 | não tem | Rio |
 
-Cada curso tem 18 baralhos: os 10 temáticos, "Básicos" logo depois dos cumprimentos e 7 de situações práticas no fim (transporte, compras, farmácia e médico, hospedagem, emergência, trabalho, números). Os de italiano têm também os 10 da temporada de Turim. O japonês começa só com o básico: 7 baralhos, cada um com seu episódio. Os dois primeiros são os alfabetos, hiragana e katakana, uma ficha por sílaba com uma palavra de exemplo (contam como baralhos de letras, igual ao `alfabeto`); depois vêm cumprimentos, básicos, transporte, comida e números. Na ficha de kana ("あ a"), a tela separa a letra japonesa das letras latinas, cada uma com seu rótulo (`kanaOf`). O `ja-pt` tem 6 baralhos (sons do Rio, cumprimentos, básicos, transporte, comida e números), com as mesmas frentes do `hr-pt`, e a interface em japonês (`i18n/ja.ts`). Todas as fichas entram como não revisadas por nativo, e a interface avisa isso.
+Cada curso tem 18 baralhos: os 10 temáticos, "Básicos" logo depois dos cumprimentos e 7 de situações práticas no fim (transporte, compras, farmácia e médico, hospedagem, emergência, trabalho, números). O croata para quem fala português e o português para quem fala croata têm mais 8, um para cada ponto difícil da língua (ver Pontos difíceis). Os de italiano têm também os 10 da temporada de Turim. O japonês começa só com o básico: 7 baralhos, cada um com seu episódio. Os dois primeiros são os alfabetos, hiragana e katakana, uma ficha por sílaba com uma palavra de exemplo (contam como baralhos de letras, igual ao `alfabeto`); depois vêm cumprimentos, básicos, transporte, comida e números. Na ficha de kana ("あ a"), a tela separa a letra japonesa das letras latinas, cada uma com seu rótulo (`kanaOf`). O `ja-pt` tem 6 baralhos (sons do Rio, cumprimentos, básicos, transporte, comida e números), com as mesmas frentes do `hr-pt`, e a interface em japonês (`i18n/ja.ts`). Todas as fichas entram como não revisadas por nativo, e a interface avisa isso.
 
 ## Backend
 
@@ -87,6 +87,7 @@ A voz das gravações (Supertonic) junta vogais separadas por acento: "caô" sai
 - **Revisão do dia** (`/estudar`): três modos (ler, ouvir, falar). Baralho oficial com a aula pela frente mostra o convite para ela (`LessonFirst`). `useAnswers` envia em segundo plano e mantém em memória o que falhou, até a próxima tentativa.
 - **Som no iPhone**: só toca depois do primeiro toque (`unlockSoundOnFirstTouch`).
 - **Exercícios** (`/treinar/:deck`, `features/practice`): misturam escrever a frase, arrastar palavras para as lacunas, completar escrevendo, ouvir e escrever, montar a frase, escolher a palavra, ligar pares e falar (só onde o navegador reconhece voz). Em baralho oficial são a aula: o episódio vem antes (`StoryFirst`), há uma pergunta por ficha, o que a pessoa erra volta no fim, e ao terminar a aula é concluída. Baralho de letras não tem frases: a aula mostra as letras e um botão para concluir. Quatro tipos usam a rua e a história: responder na cena (`reply`, com falas de `dialoguesOf`), escolher o tom (`tone`), sentido de rua (`slang`) e só no ouvido (`ear`). Com a aula já concluída ao entrar, o baralho abre um treino rápido de até 8 perguntas, com botão para refazer a aula completa; baralho de letras mostra sempre as letras. `/treinar/rua` junta as fichas de rua dos baralhos com aula concluída e as da própria pessoa. Nada disso dá nota às fichas. Acertar, errar e terminar têm sons curtos, gerados na hora com Web Audio (`effects.ts`, sem arquivos); liga e desliga nas Configurações, por aparelho. `/treinar/erros` usa as fichas erradas nos últimos 30 dias (`/api/study/mistakes`).
+- **Pontos difíceis** (`features/practice/drills.ts`): em `pt-hr`, verbos, acusativo, dativo, lugar, genitivo, instrumental, passado e futuro; em `hr-pt`, verbos, ser/estar, artigos, `gostar de`, contrações, pronomes, passado e futuro. Cada linha diz a palavra que muda na ficha, a forma de partida, duas formas erradas da mesma palavra e o porquê. Dela saem dois exercícios: escolher a forma (`form`) e escrevê-la (`inflect`). Se todas as fichas do baralho têm linha, a aula passa duas vezes por elas: primeiro reconhecer, depois escrever. Fichas de outros baralhos também podem ter linha, para o ponto voltar mais tarde. Ficha nova num desses 16 baralhos precisa de uma.
 - **Progresso** (`/progresso`, `features/progress`): XP (10 por acerto, 2 por erro), nível e conquistas saem dos totais de `/api/study/stats`; a meta diária fica no aparelho. A posição no caminho é uma só, a da aula atual (`features/path/stop.ts`): o botão do topo e a história seguem ela. Um episódio abre quando o caminho chega ao baralho dele ou quando o anterior termina; os que ficaram para trás continuam abertos e só são sugeridos depois da última aula.
 - **Cultura** (`/cultura`, `features/culture/tips.ts`): 6 dicas por curso, na língua de quem estuda.
 
@@ -104,9 +105,13 @@ As animações são WebPs em `public/characters`, descritas em `assets/character
 
 A Maggie oficial usa jaqueta vinho, jeans e bolsa de couro. Não use desenhos dela com outra roupa junto do Julian. A exceção, a pedido do usuário, é `public/characters/solo/maggie.webp`, a figura que indica o idioma. Como não há animação de conversa sem café com essa roupa, o café serve para conversar, explicar e pensar.
 
+Julian e Kat têm desenhos próprios para o topo das telas, em `assets/headers` (`features/characters/art.ts`): o `header` dos dois abre a página inicial dos cursos português ↔ croata, o de cada um abre a tela de quem entrou, e as capas (`cover`) ficam no login e nos cartões de "Quem vai falar com você". Os outros personagens continuam com a figura solo sobre a foto da cidade.
+
 Cenas com fundo ficam em `assets/scenes`: Piazza Castello, o aperto de mãos e o café abrem os episódios 1, 2 e 3 de Turim (`picture`, em `torino.ts`); em Zagreb, o encontro, o café e a comemoração estão no episódio 1 (`picture` e `ending`); Roma, Veneza, Florença, Milão e Amalfi se alternam por dia ao terminar o estudo de italiano, Dubrovnik e Zagreb ao terminar o de croata, La Boca ao terminar o de espanhol, Shibuya, o lámen, Fushimi Inari e o matcha ao terminar o de japonês e as cenas de Londres (`london-*` e `inglaterra-outono`) ao terminar o de inglês (`features/study/postcards.ts`). Em Buenos Aires, o passeio por La Boca abre o episódio 1 e o estádio o fecha. Em Londres, o passeio com o Big Ben abre o episódio 2 (o encontro) e o outono com o pub o fecha; o chá abre o 3, a chuva o 4, o pub à noite o 5, o Borough Market o 6, o futebol no pub o 8, o metrô o 12, Camden o 13 e o Tâmisa o 18 (`london-*`). Nas da Kat com óculos na cabeça (`zagreb-batida`, `zagreb-celular`, `zagreb-mapa`, `zagreb-selfie` e `dubrovnik`) a roupa varia: use só como cartão. A Kat oficial veste suéter creme com xadrez nas mangas e bolsa preta.
 
 ### História
+
+Os episódios de ponto difícil (`croatia-verbos`, `rio-artigos` etc.) usam os passos curtos de `croatia-steps.ts` e `rio-steps.ts`. Cada um abre com a sua cena (`zagreb-*` e `rio-*`, de mesmo nome); os prompts que as geraram estão em [docs/imagens-historias.md](docs/imagens-historias.md). No Rio, a ordem segue o caminho, e os baralhos sem episódio ficam de fora.
 
 Temporadas em `features/story/content`, com tipos em `types.ts`. Turim vem de `torino-maggie.story.json`, convertido por `torino.ts`. O progresso fica no `localStorage`, por conta e aparelho. As perguntas não dão nota às fichas: o episódio é a primeira parte da aula.
 

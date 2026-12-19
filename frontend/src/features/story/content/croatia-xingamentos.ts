@@ -7,7 +7,7 @@ const strong = { profanity: true }
 /** A draft: a native speaker still has to review the Croatian. */
 export const badDay: Episode = {
   id: 'croatia-xingamentos',
-  number: 11,
+  number: 14,
   title: { 'pt-BR': 'Um dia daqueles' },
   situation: 'xingamentos',
   vocabulary: {

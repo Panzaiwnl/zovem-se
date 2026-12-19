@@ -370,3 +370,113 @@
     margin-top: 2rem;
   }
 }
+
+.cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+/* Julian and Kat together: the words go on the dark side of the drawing. */
+.hero[data-art] {
+  background: linear-gradient(#004e5f, #00616e);
+  color: #fff;
+}
+
+.hero[data-art] :focus-visible {
+  outline-color: #fff;
+}
+
+.hero[data-art] .join {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+.hero[data-art] .join:hover {
+  background: color-mix(in srgb, var(--brand) 85%, #fff);
+}
+
+.art {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 24rem;
+  object-fit: cover;
+  object-position: 100% 0;
+  mask: linear-gradient(transparent, #000 12%);
+}
+
+/* The bubble goes under the faces, pointing up to Kat. */
+.hero[data-art] .stage {
+  align-content: end;
+  height: 24rem;
+  padding: 0 0 1.25rem;
+}
+
+.hero[data-art] .says figure::after {
+  --tail: 70%;
+  top: -12px;
+  bottom: auto;
+  border-width: 2px 0 0 2px;
+  border-radius: 5px 0 0;
+}
+
+@media (min-width: 760px) and (max-width: 999px) {
+  .hero[data-art] .inside {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .hero[data-art] .pitch {
+    padding-bottom: 1.5rem;
+  }
+
+  .hero[data-art] .art {
+    object-position: 50% 0;
+  }
+
+  .hero[data-art] .stage {
+    justify-items: end;
+  }
+}
+
+@media (min-width: 1000px) {
+  .hero[data-art] {
+    --art-height: clamp(30rem, 46vw, 36rem);
+  }
+
+  .hero[data-art] .inside {
+    display: block;
+    height: var(--art-height);
+    padding-right: calc(var(--art-height) * 1.12);
+  }
+
+  .hero[data-art] .pitch {
+    height: 100%;
+    padding: 0;
+  }
+
+  .hero[data-art] .pitch h1 {
+    font-size: clamp(2.5rem, 4.4vw, 3.5rem);
+  }
+
+  .art {
+    width: auto;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    mask: linear-gradient(90deg, transparent, #000 35%);
+  }
+
+  .hero[data-art] .stage {
+    position: absolute;
+    right: 3rem;
+    bottom: 1.5rem;
+    width: 20rem;
+    height: auto;
+    padding: 0;
+  }
+}

@@ -4,7 +4,7 @@ import { ask, note, say, tell } from './croatia-steps'
 /** A draft: a native speaker still has to review the Croatian. */
 export const atTheMarket: Episode = {
   id: 'croatia-03',
-  number: 13,
+  number: 17,
   title: {
     'pt-BR': 'No mercado de Dolac',
   },

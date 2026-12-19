@@ -4,7 +4,7 @@ import { ask, note, say, tell } from './croatia-steps'
 /** A draft: a native speaker still has to review the Croatian. */
 export const atWork: Episode = {
   id: 'croatia-trabalho',
-  number: 17,
+  number: 24,
   title: { 'pt-BR': 'Um dia no trabalho da Kat' },
   situation: 'trabalho',
   vocabulary: {

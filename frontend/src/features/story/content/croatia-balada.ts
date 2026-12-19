@@ -4,7 +4,7 @@ import { ask, note, say, tell } from './croatia-steps'
 /** A draft: a native speaker still has to review the Croatian. */
 export const nightOut: Episode = {
   id: 'croatia-balada',
-  number: 9,
+  number: 11,
   title: { 'pt-BR': 'A noite de Zagreb' },
   situation: 'balada',
   vocabulary: {

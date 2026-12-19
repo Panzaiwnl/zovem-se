@@ -5,7 +5,7 @@ import { ask, note, say, tell } from './croatia-steps'
 /** A draft: a native speaker still has to review the Croatian. */
 export const football: Episode = {
   id: 'croatia-futebol',
-  number: 8,
+  number: 10,
   title: { 'pt-BR': 'Os Vatreni no telão' },
   place: 'Trg bana Jelačića',
   ending: { image: celebration },

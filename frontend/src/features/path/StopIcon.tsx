@@ -249,6 +249,111 @@ const icons: Record<string, ReactNode> = {
       <path className={city} d="M14 14h6v26h-6zM28 14h6v26h-6z" />
     </>
   ),
+  // A word and its ending, which changes with who does it
+  verbos: (
+    <>
+      <rect className={brand} x="4" y="15" width="25" height="18" rx="4" />
+      <rect className={city} x="29" y="15" width="15" height="18" rx="4" />
+      <path className={thin} d="M10 24h12M36.500 8v3M36.500 37v3M33 24h7" />
+    </>
+  ),
+  // Something given to a hand
+  acusativo: (
+    <>
+      <path className={brand} d="M15 8h18v10a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z" />
+      <path className={thin} d="M33 11h3a4 4 0 0 1 0 8h-3" />
+      <path className={city} d="M5 33h9l6 3h9a3 3 0 0 1 0 6H16l-11-2z" />
+      <path className={plain} d="m29 37 10-5a3 3 0 0 1 3 5l-12 6" />
+    </>
+  ),
+  // What one feels comes from outside
+  dativo: (
+    <>
+      <circle className={plain} cx="33" cy="15" r="8" />
+      <path className={brand} d="M20 42c0-9 5-15 13-15s11 6 11 15z" />
+      <path className={city} d="M4 18h10v-5l8 8-8 8v-5H4z" />
+    </>
+  ),
+  // On the way to a house, or already inside it
+  lugar: (
+    <>
+      <path className={brand} d="M20 22 32 10l12 12v19H20z" />
+      <path className={city} d="M28 41V30h8v11z" />
+      <path className={thin} d="M3 34h11M10 29l5 5-5 5" />
+    </>
+  ),
+  // An empty jar
+  genitivo: (
+    <>
+      <rect className={city} x="13" y="6" width="22" height="7" rx="2" />
+      <path className={plain} d="M14 13h20c4 3 5 6 5 10v14a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5V23c0-4 1-7 5-10z" />
+      <path className={brand} d="M9 35h30v2a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5z" />
+    </>
+  ),
+  // Two people, together
+  instrumental: (
+    <>
+      <circle className={brand} cx="16" cy="14" r="7" />
+      <circle className={city} cx="32" cy="14" r="7" />
+      <path className={brand} d="M4 41c0-10 5-16 12-16s11 6 11 16z" />
+      <path className={city} d="M22 41c0-10 4-16 10-16s12 6 12 16z" />
+    </>
+  ),
+  // A clock going back
+  passado: (
+    <>
+      <circle className={brand} cx="26" cy="25" r="15" />
+      <path className={thin} d="M26 16v9l-6 4" />
+      <path className={city} d="M4 8v13h13z" />
+    </>
+  ),
+  // A day marked ahead
+  futuro: (
+    <>
+      <rect className={plain} x="6" y="10" width="36" height="32" rx="4" />
+      <path className={brand} d="M10 10h28a4 4 0 0 1 4 4v6H6v-6a4 4 0 0 1 4-4z" />
+      <path className={thin} d="M15 5v8M33 5v8M13 27h5M13 35h5" />
+      <circle className={city} cx="32" cy="31" r="6" />
+    </>
+  ),
+  // The sun that is always there, and the cloud that passes
+  ser_estar: (
+    <>
+      <circle className={city} cx="19" cy="18" r="10" />
+      <path className={thin} d="M19 2v3M3 18h3M8 7l2 2M30 7l-2 2" />
+      <path className={plain} d="M18 41a7 7 0 0 1 0-14 10 10 0 0 1 19-1 7.500 7.500 0 0 1-1 15z" />
+    </>
+  ),
+  // Two labels, one for each gender
+  artigos: (
+    <>
+      <path className={city} d="M4 10h14l8 8-8 8H4z" />
+      <path className={brand} d="M44 24H30l-8 8 8 8h14z" />
+      <path className={thin} d="M18 18h.01M30 32h.01" />
+    </>
+  ),
+  // A heart on its string
+  gostar: (
+    <>
+      <path className={brand} d="M24 34C12 27 7 21 7 14a8.500 8.500 0 0 1 17-2 8.500 8.500 0 0 1 17 2c0 7-5 13-17 20z" />
+      <path className={thin} d="M24 34c-4 3 4 5 0 9" />
+    </>
+  ),
+  // Two pieces that become one
+  contracoes: (
+    <>
+      <path className={brand} d="M4 14h18v6a5 5 0 1 0 0 9v6H4z" />
+      <path className={city} d="M26 14h18v21H26v-6a5 5 0 0 0 0-9z" />
+    </>
+  ),
+  // From one to the other
+  pronomes: (
+    <>
+      <circle className={brand} cx="11" cy="30" r="8" />
+      <circle className={city} cx="37" cy="30" r="8" />
+      <path className={thin} d="M12 16c6-8 18-8 24 0M36 9v7h-7" />
+    </>
+  ),
 }
 
 export function StopIcon({ situation }: { situation: string }) {
