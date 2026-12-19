@@ -6,7 +6,6 @@ import { AccountHeader } from '../components/AccountHeader'
 import buttonStyles from '../components/Button.module.css'
 import { CityPattern } from '../components/CityPattern'
 import { headers } from '../features/characters/art'
-import { Solo } from '../features/characters/Character'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
 import { useLead } from '../features/characters/useLead'
 import { useCourse } from '../features/courses/CourseProvider'
@@ -67,8 +66,8 @@ export function HomePage() {
     <div className={styles.page}>
       <AccountHeader />
       <main>
-        <section className={styles.hero} data-art={art && lead}>
-          {art ? <img src={art} alt="" className={styles.art} /> : <span className={styles.photo} aria-hidden="true" />}
+        <section className={styles.hero} data-art={art && lead} style={{ background: art?.background }}>
+          {art ? <img src={art.image} alt="" className={styles.art} /> : <span className={styles.photo} aria-hidden="true" />}
           <div className={styles.inside}>
             <div className={styles.today}>
               <h1>{course?.name}</h1>
@@ -100,7 +99,6 @@ export function HomePage() {
                     <SpeakButton phrase={sample.front} onClick={() => void speaker.read(sample, voice.rate)} />
                   </div>
                 )}
-                {!art && <Solo key={lead} id={lead} className={styles.character} />}
               </div>
             )}
           </div>

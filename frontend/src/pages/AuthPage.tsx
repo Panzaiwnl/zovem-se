@@ -3,11 +3,10 @@ import { Link, Navigate } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { useEnter, useMe } from '../features/auth/useAuth'
-import { covers } from '../features/characters/art'
-import { Duo, Solo } from '../features/characters/Character'
+import { coverOf, duoHeaderOf } from '../features/characters/art'
+import { Solo } from '../features/characters/Character'
 import { speakerOf } from '../features/characters/characters'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
-import { julianAndMaggie } from '../features/characters/interactions'
 import { CoursePicker } from '../features/courses/CoursePicker'
 import { useCourse } from '../features/courses/CourseProvider'
 import { errorText } from '../i18n'
@@ -24,11 +23,10 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   const [showPassword, setShowPassword] = useState(false)
 
   const speaker = speakerOf(course?.target_language)
-  // Julian teaches Portuguese to Italians, but Maggie is who they know.
-  const withMaggie = course?.base_language === 'it'
-
-  // Croatian is Julian and Kat's story. Julian waits alone in Rio.
-  const scene = speaker === 'kat' ? 'duo' : course && speaker === 'julian' && !withMaggie ? 'julian' : undefined
+  // A tall drawing fills the panel. Without one, the wide one of the two goes at the bottom.
+  const cover = course && coverOf(course)
+  const header = course && !cover ? duoHeaderOf(course) : undefined
+  const art = cover ?? header?.image
 
   if (me.data) return <Navigate to="/" replace />
 
@@ -39,8 +37,8 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
 
   return (
     <div className={styles.page}>
-      <aside className={styles.brand} data-art={scene}>
-        {scene ? <img src={covers[scene]} alt="" className={styles.art} /> : <span className={styles.photo} aria-hidden="true" />}
+      <aside className={styles.brand} data-art={cover ? speaker : header && 'wide'} style={{ background: header?.background }}>
+        {art ? <img src={art} alt="" className={styles.art} /> : <span className={styles.photo} aria-hidden="true" />}
         <Link to="/" className={styles.home}>
           <Logo onBrand />
         </Link>
@@ -56,11 +54,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
               />
             </div>
           )}
-          {withMaggie ? (
-            <Duo cast={julianAndMaggie} className={`${styles.duo} ${styles.pair}`} />
-          ) : (
-            !scene && <Solo id={speaker} className={styles.duo} />
-          )}
+          {!art && <Solo id={speaker} className={styles.duo} />}
         </div>
       </aside>
 

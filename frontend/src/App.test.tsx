@@ -108,7 +108,7 @@ test('a visitor who learns Portuguese meets the friend from their own country, i
 
   expect(await screen.findByRole('heading', { name: /Portoghese del Brasile/i })).toBeInTheDocument()
   const hero = document.querySelector('main section')!
-  expect(hero.querySelector('img[src*="/characters/solo/"]')).toHaveAttribute('src', expect.stringContaining('maggie'))
+  expect(hero.querySelector('img')).toHaveAttribute('src', expect.stringContaining('julian-maggie'))
   expect(hero.closest('[data-city]')).toHaveAttribute('data-city', 'torino')
   expect(screen.getByText('E aí, beleza?')).toBeInTheDocument()
 })

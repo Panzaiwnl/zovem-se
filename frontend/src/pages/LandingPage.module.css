@@ -146,20 +146,6 @@
   background: var(--city-bg);
 }
 
-.pattern {
-  position: absolute;
-  inset: 0;
-  opacity: 0.3;
-}
-
-.person {
-  position: absolute;
-  top: 1.25rem;
-  left: 50%;
-  height: 27rem;
-  translate: -50%;
-}
-
 .people h3 {
   --flag-height: 1.125rem;
   display: flex;
@@ -371,17 +357,16 @@
   }
 }
 
-.cover {
+.portrait img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 45%;
+  object-position: 100% 0;
 }
 
-/* Julian and Kat together: the words go on the dark side of the drawing. */
+/* The two friends of the course: the words go on the dark side of the drawing. */
 .hero[data-art] {
-  background: linear-gradient(#004e5f, #00616e);
   color: #fff;
 }
 
@@ -410,7 +395,7 @@
   mask: linear-gradient(transparent, #000 12%);
 }
 
-/* The bubble goes under the faces, pointing up to Kat. */
+/* The bubble goes under the faces, pointing up to who is on the right. */
 .hero[data-art] .stage {
   align-content: end;
   height: 24rem;
@@ -452,7 +437,7 @@
   .hero[data-art] .inside {
     display: block;
     height: var(--art-height);
-    padding-right: calc(var(--art-height) * 1.12);
+    padding-right: calc(var(--art-height) * 1.2);
   }
 
   .hero[data-art] .pitch {

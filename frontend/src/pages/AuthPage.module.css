@@ -201,11 +201,6 @@
     margin-left: auto;
   }
 
-  /* Julian, at the left of the two, under the tail of his bubble. */
-  .pair {
-    margin-left: 18%;
-  }
-
   .sample {
     display: block;
     width: 60%;
@@ -225,8 +220,22 @@
   }
 }
 
+/* The wide drawing of the two friends, at the bottom of the panel. */
+.brand[data-art='wide'] {
+  color: #fff;
+  --logo-ink: #fff;
+}
+
+.brand[data-art='wide'] :focus-visible {
+  outline-color: #fff;
+}
+
+.brand[data-art='wide'] .art {
+  object-position: 100% 0;
+}
+
 /* Julian, alone or with Kat, in a drawing that fills the panel. */
-.brand[data-art='duo'] {
+.brand[data-art='kat'] {
   background: #9a99ef;
   color: #202322;
 }
@@ -262,6 +271,12 @@
     mask: linear-gradient(transparent, #000 18%);
   }
 
+  .brand[data-art='wide'] .art {
+    height: 62%;
+    object-position: 85% 0;
+    mask: linear-gradient(transparent, #000 25%);
+  }
+
   /* Under the faces, pointing up. */
   .brand[data-art] .stage {
     align-self: end;
@@ -275,11 +290,12 @@
   }
 
   /* Kat is the one at the right. */
-  .brand[data-art='duo'] .sample {
+  .brand[data-art='kat'] .sample,
+  .brand[data-art='wide'] .sample {
     margin-right: 0;
   }
 
-  .brand[data-art='duo'] .sample figure::after {
+  .brand[data-art='kat'] .sample figure::after {
     --tail: 30%;
   }
 

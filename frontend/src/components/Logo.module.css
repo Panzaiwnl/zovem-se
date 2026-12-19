@@ -33,7 +33,7 @@
 }
 
 .onBrand {
-  color: var(--brand-ink);
+  color: var(--logo-ink, var(--brand-ink));
 }
 
 .onBrand .back {
