@@ -1,5 +1,7 @@
 import { expect, test } from 'vitest'
 import type { Card } from '../../api/decks'
+import { dialoguesOf } from '../story/story'
+import type { Episode } from '../story/types'
 import { buildPractice, cardsOf, check, compare, fits, joined, likeness, practicable, saidRight, separator, words } from './exercises'
 
 const card = (front: string, translation = `tr ${front}`, extra: Partial<Card> = {}): Card => ({
@@ -137,4 +139,100 @@ test('takes Japanese written the way it sounds', () => {
   // Other languages still have to be written as they are.
   expect(check('dobar dan', card('Dobar dan', 'Bom dia', { pronunciation: 'dobar dan' }))).toBe('right')
   expect(check('dóbar dán', card('Dobar dan', 'Bom dia', { pronunciation: 'dóbar dán' }))).toBe('accents')
+})
+
+test('extracts consecutive two-speaker dialogue pairs and filters profanity and base-spoken lines', () => {
+  const episode: Episode = {
+    id: 'ep1',
+    number: 1,
+    title: { 'pt-BR': 'Encontro' },
+    situation: 'cumprimentos',
+    vocabulary: {},
+    steps: [
+      { type: 'line', id: 'l1', speaker: 'julian', text: { hr: 'Bok! Kako si?', 'pt-BR': 'Oi! Como você está?' } },
+      { type: 'line', id: 'l2', speaker: 'kat', text: { hr: 'Bok! Dobro sam, a ti?', 'pt-BR': 'Oi! Estou bem, e você?' } },
+      { type: 'line', id: 'l3', speaker: 'kat', text: { hr: 'Odakle si?', 'pt-BR': 'De onde você é?' } },
+      { type: 'line', id: 'l4', speaker: 'julian', spoken: 'pt-BR', text: { hr: 'Iz Brazila', 'pt-BR': 'Do Brasil' } },
+      { type: 'line', id: 'l5', speaker: 'kat', profanity: true, text: { hr: 'U pičku!', 'pt-BR': 'Caramba!' } },
+      { type: 'line', id: 'l6', speaker: 'julian', profanity: true, text: { hr: 'Smiri se', 'pt-BR': 'Calma' } },
+    ],
+  }
+  const clean = dialoguesOf([episode], 'pt-hr', 'hr', 'pt-BR', false)
+  expect(clean).toEqual([
+    { prompt: 'Bok! Kako si?', promptTranslation: 'Oi! Como você está?', reply: 'Bok! Dobro sam, a ti?' },
+  ])
+  const withProfanity = dialoguesOf([episode], 'pt-hr', 'hr', 'pt-BR', true)
+  expect(withProfanity.length).toBe(2)
+})
+
+test('reply exercise picks a scene response and never offers sibling phrases from the same line as wrong options', () => {
+  const cards = [
+    card('Bok', 'Oi'),
+    card('Dobro sam', 'Estou bem'),
+    card('A ti?', 'E você?'),
+    card('Laku noć', 'Boa noite'),
+    card('Koliko košta?', 'Quanto custa?'),
+  ]
+  const dialogues = [{ prompt: 'Bok! Kako si?', promptTranslation: 'Oi! Como você está?', reply: 'Bok! Dobro sam, a ti?' }]
+  const round = buildPractice(cards, { size: Infinity, dialogues, random: seeded() })
+  const replies = round.filter((e) => e.kind === 'reply')
+  expect(replies.length).toBeGreaterThanOrEqual(1)
+  for (const ex of replies) {
+    expect(ex.line).toBe('Bok! Kako si?')
+    expect(ex.options).toContain(ex.answer)
+    expect(new Set(ex.options).size).toBe(3)
+    // Neither "Bok" (in prompt and reply) nor sibling phrases in the reply can be wrong distractors.
+    const wrong = ex.options.filter((o) => o !== ex.answer)
+    for (const w of wrong) {
+      expect(['Laku noć', 'Koliko košta?']).toContain(w)
+    }
+  }
+})
+
+test('tone exercise contrasts street vs neutral/formal and prioritises same-translation siblings', () => {
+  const cards = [
+    card('Kak si?', 'Como você está?', { register: 'rua', street_equivalent: 'Como é que tu tá?' }),
+    card('Kako si?', 'Como você está?', { register: 'neutro' }),
+    card('Dobar dan', 'Boa tarde', { register: 'neutro' }),
+    card('Kako se zovete?', 'Como se chama?', { register: 'formal' }),
+  ]
+  const round = buildPractice(cards, { size: Infinity, random: seeded() })
+  const tones = round.filter((e) => e.kind === 'tone')
+  expect(tones.length).toBeGreaterThanOrEqual(1)
+  const kak = tones.find((e) => e.card.front === 'Kak si?')
+  if (kak) {
+    expect(kak.register).toBe('rua')
+    expect(kak.options).toContain('Kak si?')
+    expect(kak.options).toContain('Kako si?')
+    expect(new Set(kak.options).size).toBe(3)
+  }
+})
+
+test('slang exercise asks for street_equivalent and never leaks literal translation as a wrong option', () => {
+  const cards = [
+    card('Di si, šta ima?', 'Cadê você, o que há?', { register: 'rua', street_equivalent: 'Coé, sumido!' }),
+    card('Kak si, brate?', 'Como você está, irmão?', { register: 'rua', street_equivalent: 'Coé, mermão, tranquilo?' }),
+    card('Evo, dobro', 'Olha, bem', { register: 'rua', street_equivalent: 'Tô suave' }),
+  ]
+  const round = buildPractice(cards, { size: Infinity, random: seeded() })
+  const slangs = round.filter((e) => e.kind === 'slang')
+  expect(slangs.length).toBeGreaterThanOrEqual(1)
+  for (const ex of slangs) {
+    expect(ex.answer).toBe(ex.card.street_equivalent)
+    expect(ex.options).toContain(ex.answer)
+    expect(ex.options).not.toContain(ex.card.translation)
+    expect(new Set(ex.options).size).toBe(3)
+  }
+})
+
+test('ear exercise generates 3 distinct meanings and skips decks with fewer than 3 cards', () => {
+  const round = buildPractice(deck, { size: Infinity, random: seeded() })
+  const ears = round.filter((e) => e.kind === 'ear')
+  expect(ears.length).toBeGreaterThanOrEqual(1)
+  for (const ex of ears) {
+    expect(ex.options).toContain(ex.answer)
+    expect(new Set(ex.options).size).toBe(3)
+  }
+  const tiny = buildPractice(deck.slice(0, 2), { size: Infinity, random: seeded() })
+  expect(tiny.some((e) => e.kind === 'ear' || e.kind === 'slang' || e.kind === 'tone' || e.kind === 'reply')).toBe(false)
 })

@@ -1,4 +1,5 @@
 import type { Card } from '../../api/decks'
+import { type DialoguePair, says } from '../story/story'
 import { soundOf } from '../study/sound'
 
 /** One question of a practice round. */
@@ -19,6 +20,14 @@ export type Exercise =
   | { kind: 'drag'; card: Card; words: string[]; slots: Slot[]; bank: string[] }
   /** Write the missing word. */
   | { kind: 'fill'; card: Card; before: string; after: string; answer: string }
+  /** Choose the reply that fits right after a line from the story. */
+  | { kind: 'reply'; card: Card; line: string; lineTranslation: string; options: string[]; answer: string }
+  /** Choose the phrase in the right register (street vs formal). */
+  | { kind: 'tone'; card: Card; register: 'rua' | 'formal'; meaning: string; options: string[]; answer: string }
+  /** Choose the street-slang equivalent of the phrase. */
+  | { kind: 'slang'; card: Card; options: string[]; answer: string }
+  /** Hear the phrase without text and choose what it means. */
+  | { kind: 'ear'; card: Card; options: string[]; answer: string }
 
 /** A gap in the words of a phrase: the word at `at`, between its punctuation. */
 export interface Slot {
@@ -128,7 +137,29 @@ interface Options {
   size?: number
   /** Whether the browser can understand speech in this language. */
   canSpeak?: boolean
+  /** Two-speaker exchanges from open episodes, for scene reply questions. */
+  dialogues?: DialoguePair[]
   random?: () => number
+}
+
+const contextualKinds: Kind[] = ['reply', 'tone', 'slang']
+
+/** Natural meaning of a card: its street equivalent when it has one, else its translation. */
+export const meaningOf = (card: Pick<Card, 'street_equivalent' | 'translation'>) =>
+  card.street_equivalent?.trim() || card.translation.trim()
+
+/** Unique non-empty strings, ignoring punctuation, case and accents when comparing duplicates. */
+function uniqueTexts(items: string[], forbidden: string[] = []): string[] {
+  const seen = new Set(forbidden.map((f) => bare(f, false)).filter(Boolean))
+  const out: string[] = []
+  for (const item of items) {
+    const trimmed = item.trim()
+    const key = bare(trimmed, false)
+    if (!trimmed || !key || seen.has(key)) continue
+    seen.add(key)
+    out.push(trimmed)
+  }
+  return out
 }
 
 /**
@@ -136,7 +167,10 @@ interface Options {
  * once outside the matching, and each kind of question only where it makes
  * sense: putting words in order needs three of them, a gap needs two.
  */
-export function buildPractice(all: Card[], { size = 8, canSpeak = false, random = Math.random }: Options = {}): Exercise[] {
+export function buildPractice(
+  all: Card[],
+  { size = 8, canSpeak = false, dialogues = [], random = Math.random }: Options = {},
+): Exercise[] {
   const cards = shuffle(practicable(all), random)
   const out: Exercise[] = []
   const pairs = cards.filter((c) => c.translation.length <= 60).slice(0, 4)
@@ -144,29 +178,59 @@ export function buildPractice(all: Card[], { size = 8, canSpeak = false, random 
     out.push({ kind: 'match', cards: pairs, translations: shuffle(pairs.map((c) => c.translation), random) })
   }
   const allWords = [...new Set(cards.flatMap((c) => words(c.front).map((w) => core(w)[2]).filter((w) => w.length > 1)))]
-  const kinds: Kind[] = ['write', 'drag', 'order', 'listen', 'fill', 'gap']
+  const kinds: Kind[] = ['write', 'drag', 'order', 'ear', 'listen', 'fill', 'gap', 'reply', 'tone', 'slang']
   if (canSpeak) kinds.push('speak')
+  const usedContextual = new Set<Kind>()
   let turn = 0
+  let contextTurn = 0
   for (const card of cards) {
     if (out.length >= size) break
     const parts = words(card.front)
-    // The next kind this card can be, in turn.
-    for (let tries = 0; tries < kinds.length; tries++) {
-      const kind = kinds[(turn + tries) % kinds.length]
-      const exercise = make(kind, card, parts, allWords, random)
+    let picked: Exercise | undefined
+
+    // Give each street/scene kind at least one shot when an eligible card comes up.
+    for (let c = 0; c < contextualKinds.length; c++) {
+      const kind = contextualKinds[(contextTurn + c) % contextualKinds.length]
+      if (usedContextual.has(kind)) continue
+      const exercise = make(kind, card, parts, cards, allWords, dialogues, random)
       if (exercise) {
-        out.push(exercise)
-        turn = (turn + tries + 1) % kinds.length
+        picked = exercise
+        usedContextual.add(kind)
+        contextTurn = (contextTurn + c + 1) % contextualKinds.length
         break
       }
     }
+
+    if (!picked) {
+      // The next kind this card can be, in turn.
+      for (let tries = 0; tries < kinds.length; tries++) {
+        const kind = kinds[(turn + tries) % kinds.length]
+        const exercise = make(kind, card, parts, cards, allWords, dialogues, random)
+        if (exercise) {
+          picked = exercise
+          if (contextualKinds.includes(kind)) usedContextual.add(kind)
+          turn = (turn + tries + 1) % kinds.length
+          break
+        }
+      }
+    }
+
+    if (picked) out.push(picked)
   }
   // The matching game in the middle, not always first.
   if (out[0]?.kind === 'match' && out.length > 2) out.splice(Math.min(3, out.length - 1), 0, out.shift()!)
   return out
 }
 
-function make(kind: Kind, card: Card, parts: string[], allWords: string[], random: () => number): Exercise | undefined {
+function make(
+  kind: Kind,
+  card: Card,
+  parts: string[],
+  cards: Card[],
+  allWords: string[],
+  dialogues: DialoguePair[],
+  random: () => number,
+): Exercise | undefined {
   switch (kind) {
     case 'order':
       return parts.length >= 3 && parts.length <= 9 ? { kind, card, words: mixed(parts, random) } : undefined
@@ -207,6 +271,94 @@ function make(kind: Kind, card: Card, parts: string[], allWords: string[], rando
       ).slice(0, 2)
       if (others.length < 2) return undefined
       return { kind, card, words: parts, slots, bank: shuffle([...slots.map((s) => s.answer), ...others], random) }
+    }
+    case 'reply': {
+      const matches = dialogues.filter((d) => says(d.reply, card.front) && !says(d.prompt, card.front))
+      const pair = shuffle(matches, random)[0]
+      if (!pair) return undefined
+      const others = uniqueTexts(
+        shuffle(
+          cards.filter(
+            (other) =>
+              other.id !== card.id &&
+              !says(pair.reply, other.front) &&
+              !says(pair.prompt, other.front) &&
+              compare(other.translation, card.translation) === 'wrong',
+          ),
+          random,
+        ).map((c) => c.front),
+        [card.front],
+      ).slice(0, 2)
+      if (others.length < 2) return undefined
+      return {
+        kind,
+        card,
+        line: pair.prompt,
+        lineTranslation: pair.promptTranslation,
+        answer: card.front,
+        options: shuffle([card.front, ...others], random),
+      }
+    }
+    case 'tone': {
+      if (card.register !== 'rua' && card.register !== 'formal') return undefined
+      const different = cards.filter((other) => other.id !== card.id && other.register !== card.register)
+      const siblings = shuffle(
+        different.filter((other) => compare(other.translation, card.translation) !== 'wrong'),
+        random,
+      )
+      const rest = shuffle(
+        different.filter((other) => compare(other.translation, card.translation) === 'wrong'),
+        random,
+      )
+      const others = uniqueTexts([...siblings, ...rest].map((c) => c.front), [card.front]).slice(0, 2)
+      if (others.length < 2) return undefined
+      return {
+        kind,
+        card,
+        register: card.register,
+        meaning: meaningOf(card),
+        answer: card.front,
+        options: shuffle([card.front, ...others], random),
+      }
+    }
+    case 'slang': {
+      const slang = card.street_equivalent?.trim()
+      if (!slang || compare(slang, card.translation) !== 'wrong') return undefined
+      const pool = cards.filter((other) => other.id !== card.id)
+      const slangPool = shuffle(
+        pool.map((c) => c.street_equivalent?.trim() ?? '').filter(Boolean),
+        random,
+      )
+      const literalPool = shuffle(
+        pool.map((c) => c.translation.trim()).filter(Boolean),
+        random,
+      )
+      const others = uniqueTexts([...slangPool, ...literalPool], [slang, card.translation]).slice(0, 2)
+      if (others.length < 2) return undefined
+      return {
+        kind,
+        card,
+        answer: slang,
+        options: shuffle([slang, ...others], random),
+      }
+    }
+    case 'ear': {
+      if (parts.length > 10) return undefined
+      const answer = meaningOf(card)
+      const others = uniqueTexts(
+        shuffle(
+          cards.filter((other) => other.id !== card.id && compare(other.translation, card.translation) === 'wrong'),
+          random,
+        ).map(meaningOf),
+        [answer, card.translation],
+      ).slice(0, 2)
+      if (others.length < 2) return undefined
+      return {
+        kind,
+        card,
+        answer,
+        options: shuffle([answer, ...others], random),
+      }
     }
     case 'write':
       return parts.length <= 8 ? { kind, card } : undefined

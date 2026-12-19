@@ -47,6 +47,11 @@
 
   --font-title: 'Space Grotesk Variable', system-ui, sans-serif;
   --font-ui: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+
+  /* Hard comic-book / street-sticker shadows. */
+  --shadow-hq: 4px 4px 0 var(--outline);
+  --shadow-city: 6px 6px 0 var(--city);
+  --shadow-tile: 2px 2px 0 var(--outline);
 }
 
 /*
@@ -175,9 +180,7 @@
     --buenos-aires-bg: #1a313f;
     --torino-bg: #3a2230;
     --london-bg: #1d2436;
-  --kyoto-bg: #3a2426;
-  --london-bg: #1d2436;
-  --kyoto-bg: #3a2426;
+    --kyoto-bg: #3a2426;
   }
 }
 

@@ -36,9 +36,10 @@
 
 .tips li {
   padding: 1.125rem 1.25rem;
-  border: 2px solid var(--border);
+  border: 2px solid var(--outline);
   border-radius: 20px;
   background: var(--surface);
+  box-shadow: var(--shadow-hq);
 }
 
 .tips h2 {

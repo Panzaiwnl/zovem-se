@@ -4,6 +4,7 @@ import { fetchDecks } from '../api/decks'
 import { fetchQueue, fetchStats } from '../api/study'
 import { AccountHeader } from '../components/AccountHeader'
 import buttonStyles from '../components/Button.module.css'
+import { CityPattern } from '../components/CityPattern'
 import { Solo } from '../features/characters/Character'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
 import { useLead } from '../features/characters/useLead'
@@ -101,6 +102,9 @@ export function HomePage() {
               </div>
             )}
           </div>
+          <div className={styles.strip} aria-hidden="true">
+            <CityPattern className={styles.pattern} />
+          </div>
         </section>
 
         <div className={styles.body}>
@@ -145,6 +149,14 @@ export function HomePage() {
                   </button>
                 ))}
               </div>
+            </section>
+
+            <section>
+              <h2>{t.progress.street}</h2>
+              <p className={styles.help}>{t.progress.streetHelp}</p>
+              <Link to="/treinar/rua" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
+                {t.progress.street}
+              </Link>
             </section>
 
             {tipsOf(code).length > 0 && course && (

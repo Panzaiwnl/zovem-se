@@ -129,3 +129,36 @@ export function whoSays(cast: Cast, choice: Choice, front: string, language: str
 /** The cards with these fronts, in this order. Missing ones are left out. */
 export const cardsNamed = (cards: Card[], fronts: string[] = []) =>
   fronts.flatMap((front) => cards.find((card) => card.front === front) ?? [])
+
+/** One line said in an episode and the reply that comes right after it. */
+export interface DialoguePair {
+  prompt: string
+  promptTranslation: string
+  reply: string
+}
+
+/** Consecutive two-speaker lines said in the target language, for reply exercises. */
+export function dialoguesOf(
+  episodes: Episode[],
+  course: string,
+  targetLanguage: string,
+  baseLanguage: string,
+  profanity = false,
+): DialoguePair[] {
+  const out: DialoguePair[] = []
+  for (const episode of episodes) {
+    const forCourse = episode.steps.filter((step) => !step.courses || step.courses.includes(course))
+    for (let i = 1; i < forCourse.length; i++) {
+      const prev = forCourse[i - 1]
+      const curr = forCourse[i]
+      if (!profanity && (prev.profanity || curr.profanity)) continue
+      if (prev.type !== 'line' || curr.type !== 'line' || prev.speaker === curr.speaker) continue
+      if (prev.spoken === baseLanguage || curr.spoken === baseLanguage) continue
+      const prompt = inLanguage(prev.text, targetLanguage).trim()
+      const promptTranslation = inLanguage(prev.text, baseLanguage).trim()
+      const reply = inLanguage(curr.text, targetLanguage).trim()
+      if (prompt && promptTranslation && reply) out.push({ prompt, promptTranslation, reply })
+    }
+  }
+  return out
+}

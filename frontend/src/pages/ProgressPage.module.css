@@ -22,9 +22,10 @@
   align-items: flex-start;
   gap: 0.5rem;
   padding: 1.25rem;
-  border: 2px solid var(--border);
+  border: 2px solid var(--outline);
   border-radius: 20px;
   background: var(--surface);
+  box-shadow: var(--shadow-hq);
   color: var(--ink-soft);
 }
 

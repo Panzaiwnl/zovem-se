@@ -1,17 +1,20 @@
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .tags li {
-  padding: 0.2rem 0.6rem;
-  border-radius: 8px;
-  font-size: 0.875rem;
-  font-weight: 600;
+  padding: 0.2rem 0.625rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .street {
@@ -25,11 +28,13 @@
 }
 
 .plain {
-  box-shadow: inset 0 0 0 1px var(--border);
+  border-color: var(--border-strong);
+  background: var(--bg);
   color: var(--ink-soft);
 }
 
 .profanity {
+  border-color: var(--outline);
   background: var(--red);
   color: #fff;
 }

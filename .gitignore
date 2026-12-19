@@ -17,3 +17,7 @@ __pycache__/
 
 # Vercel
 .vercel/
+
+# Antigravity
+.agents/
+GEMINI.md

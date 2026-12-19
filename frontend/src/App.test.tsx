@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
@@ -920,6 +920,48 @@ describe('practice', () => {
     expect(sent).toEqual([])
   })
 
+  test('a lesson just finished stays finished on the screen, once the server knows it', async () => {
+    let lesson_done = false
+    routes['GET /api/decks?course=pt-hr'] = () =>
+      json(200, { decks: [{ id: 'd1', name: 'Transporte', official: true, situation: 'transporte', card_count: 1, seen_count: 0, due_count: 0, lesson_done }] })
+    routes['GET /api/decks/d1/cards'] = deckOf(['Hvala'])
+    routes['POST /api/decks/d1/lesson'] = () => {
+      lesson_done = true
+      return new Response(null, { status: 204 })
+    }
+    localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-02': { finished: true } }))
+    open('/treinar/d1')
+    await userEvent.type(await screen.findByRole('textbox', { name: 'Escreva a frase' }), 'hvala')
+    await userEvent.click(screen.getByRole('button', { name: 'Conferir' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    expect(await screen.findByText('1 ficha entrou na sua revisão diária.')).toBeInTheDocument()
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    expect(screen.getByRole('heading', { name: 'Aula concluída!' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Ir para a revisão' })).toBeInTheDocument()
+  })
+
+  test('letters can be seen again after their lesson, and finishing it stays on the screen', async () => {
+    let lesson_done = false
+    routes['GET /api/decks?course=pt-hr'] = () =>
+      json(200, { decks: [{ id: 'd1', name: 'Letras', official: true, situation: 'alfabeto', card_count: 1, seen_count: 0, due_count: 0, lesson_done }] })
+    routes['GET /api/decks/d1/cards'] = () =>
+      json(200, { id: 'd1', name: 'Letras', official: true, target_language: 'hr', cards: [card('Č č', { translation: 'Soa tch. Npr. čaj (chá)', speak_text: 'čaj' })], hidden_count: 0 })
+    routes['POST /api/decks/d1/lesson'] = () => {
+      lesson_done = true
+      return new Response(null, { status: 204 })
+    }
+    localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-letras': { finished: true } }))
+    open('/treinar/d1')
+    await userEvent.click(await screen.findByRole('button', { name: 'Concluir a aula' }))
+    expect(await screen.findByRole('heading', { name: 'Aula concluída!' })).toBeInTheDocument()
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    expect(screen.getByRole('heading', { name: 'Aula concluída!' })).toBeInTheDocument()
+
+    cleanup()
+    open('/treinar/d1')
+    expect(await screen.findByText('Č č')).toBeInTheDocument()
+  })
+
   test('a lesson of letters shows them, with nothing to practise', async () => {
     routes['GET /api/decks/d1/cards'] = () =>
       json(200, {
@@ -936,6 +978,130 @@ describe('practice', () => {
     expect(await screen.findByText('Č č')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Concluir a aula' }))
     expect(await screen.findByRole('heading', { name: 'Aula concluída!' })).toBeInTheDocument()
+  })
+
+  test('an official deck whose lesson is already done runs a quick 8-question round, with an option to redo the full lesson', async () => {
+    let finished = 0
+    routes['GET /api/decks?course=pt-hr'] = () =>
+      json(200, { decks: [{ id: 'd1', name: 'Transporte', official: true, situation: 'transporte', card_count: 10, seen_count: 10, due_count: 0, lesson_done: true }] })
+    routes['GET /api/decks/d1/cards'] = deckOf([
+      'Koliko košta karta?',
+      'Jednu kartu, molim.',
+      'Gdje je autobusna stanica?',
+      'Izgubio sam se.',
+      'Stanite ovdje, molim.',
+      'Hvala lijepa',
+      'Ide li ovaj tramvaj u centar?',
+      'Možete mi pozvati taksi?',
+      'Kamo ide ovaj vlak?',
+      'Kada polazi autobus?',
+    ])
+    routes['POST /api/decks/d1/lesson'] = () => {
+      finished++
+      return new Response(null, { status: 204 })
+    }
+    open('/treinar/d1')
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
+    expect(screen.queryByText('Aula: Transporte')).not.toBeInTheDocument()
+    expect(screen.getByRole('progressbar')).toHaveAttribute('max', '8')
+    expect(finished).toBe(0)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Refazer a aula completa' }))
+    expect(await screen.findByText('Aula: Transporte')).toBeInTheDocument()
+    // 10 cards + 1 matching round = 11 questions in the full lesson.
+    expect(screen.getByRole('progressbar')).toHaveAttribute('max', '11')
+  })
+
+  test('street-only practice uses only unlocked street cards and explains when none are unlocked yet', async () => {
+    let lockedFetched = 0
+    routes['GET /api/decks?course=pt-hr'] = () =>
+      json(200, {
+        decks: [{ id: 'locked', name: 'Gírias', official: true, situation: 'girias', card_count: 5, seen_count: 0, due_count: 0, lesson_done: false }],
+      })
+    routes['GET /api/decks/locked/cards'] = () => {
+      lockedFetched++
+      return json(200, { id: 'locked', name: 'Gírias', official: true, target_language: 'hr', cards: [card('Kak si, brate?')], hidden_count: 0 })
+    }
+    open('/treinar/rua')
+    expect(await screen.findByText('Conclua uma aula com expressões de rua para liberar este treino.')).toBeInTheDocument()
+    expect(lockedFetched).toBe(0)
+  })
+
+  test('street-only practice filters out neutral cards from unlocked decks', async () => {
+    routes['GET /api/decks?course=pt-hr'] = () =>
+      json(200, {
+        decks: [
+          { id: 'open1', name: 'Cumprimentos', official: true, situation: 'cumprimentos', card_count: 3, seen_count: 3, due_count: 0, lesson_done: true },
+          { id: 'locked', name: 'Gírias', official: true, situation: 'girias', card_count: 5, seen_count: 0, due_count: 0, lesson_done: false },
+        ],
+      })
+    routes['GET /api/decks/open1/cards'] = () =>
+      json(200, {
+        id: 'open1',
+        name: 'Cumprimentos',
+        official: true,
+        target_language: 'hr',
+        cards: [
+          card('Kak si?', { register: 'rua', street_equivalent: 'Como é que tu tá?' }),
+          card('Ej', { register: 'rua', street_equivalent: 'Coé!' }),
+          card('Dobar dan', { register: 'neutro' }),
+        ],
+        hidden_count: 0,
+      })
+    open('/treinar/rua')
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
+    expect(screen.getByRole('progressbar')).toHaveAttribute('max', '2')
+  })
+
+  test('tone questions hide register tags until answered, feedback shows street details and story link, and number keys do not hijack inputs', async () => {
+    localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-letras': { finished: true } }))
+    routes['GET /api/decks?course=pt-hr'] = () =>
+      json(200, { decks: [{ id: 'd1', name: 'Cumprimentos', official: true, situation: 'cumprimentos', card_count: 3, seen_count: 3, due_count: 0, lesson_done: true }] })
+    routes['GET /api/decks/d1/cards'] = () =>
+      json(200, {
+        id: 'd1',
+        name: 'Cumprimentos',
+        official: true,
+        target_language: 'hr',
+        cards: [
+          card('Drago mi je', {
+            register: 'rua',
+            street_equivalent: 'Prazerzão!',
+            cultural_note: 'Vem junto com o aperto de mão.',
+          }),
+          card('Dobar dan', { register: 'neutro', translation: 'Boa tarde' }),
+          card('Kako se zovete?', { register: 'neutro', translation: 'Como o senhor se chama?' }),
+        ],
+        hidden_count: 0,
+      })
+    open('/treinar/d1')
+    for (let step = 0; step < 3; step++) {
+      const heading = (await screen.findByRole('heading', { level: 1 })).textContent
+      if (heading === 'Escolha o tom certo') {
+        expect(screen.queryByText('Gíria, entre amigos')).not.toBeInTheDocument()
+      }
+      if (heading === 'Escreva a frase' || heading === 'Ouça e escreva' || heading === 'Complete escrevendo') {
+        const input = screen.getByRole('textbox')
+        await userEvent.type(input, '1')
+        // Typing '1' into an input must not settle the question early.
+        expect(screen.queryByRole('button', { name: 'Continuar' })).not.toBeInTheDocument()
+        await userEvent.click(screen.getByRole('button', { name: 'Conferir' }))
+      } else if (screen.queryAllByRole('listitem').length > 0 && heading !== 'Ligue os pares') {
+        await userEvent.keyboard('1')
+      } else {
+        await answerWrong()
+      }
+      // If this question was about Drago mi je, rich feedback and story link appear.
+      if (screen.queryByRole('button', { name: 'Ouvir: Drago mi je' })) {
+        const feedback = within(screen.getByRole('status'))
+        expect(feedback.getByText('Prazerzão!')).toBeInTheDocument()
+        expect(feedback.getByText('Vem junto com o aperto de mão.')).toBeInTheDocument()
+        expect(feedback.getByText('Gíria, entre amigos')).toBeInTheDocument()
+        expect(feedback.getByRole('link', { name: 'Ver na história' })).toHaveAttribute('href', '/historia/croatia-01?passo=kat')
+      }
+      await userEvent.click(await screen.findByRole('button', { name: 'Continuar' }))
+    }
+    expect(await screen.findByRole('heading', { name: 'Treino concluído!' })).toBeInTheDocument()
   })
 })
 

@@ -1,20 +1,24 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { type FormEvent, type PointerEvent, useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import type { Card } from '../api/decks'
+import type { Card, Deck } from '../api/decks'
 import { completeLesson, type DeckCards, fetchDeckCards, fetchDecks } from '../api/decks'
 import { fetchMistakes } from '../api/study'
 import { AccountHeader } from '../components/AccountHeader'
 import { Button } from '../components/Button'
 import buttonStyles from '../components/Button.module.css'
+import { CardTags } from '../components/CardTags'
+import { CityPattern } from '../components/CityPattern'
 import { useMe } from '../features/auth/useAuth'
 import { useCourse, useTexts } from '../features/courses/CourseProvider'
+import { lessonOver } from '../features/path/stop'
 import { buildPractice, check, compare, type Exercise, fits, joined, saidRight, separator } from '../features/practice/exercises'
 import { playEffect } from '../features/practice/effects'
 import { canRecognize, useRecognition } from '../features/practice/speech'
 import { StoryFirst } from '../features/story/LessonGate'
 import { useStoryProgress } from '../features/story/progress'
-import { progressKey, seasonOf, storyFirst } from '../features/story/story'
+import { dialoguesOf, isLocked, progressKey, sceneOf, seasonOf, storyFirst } from '../features/story/story'
+import { letterDecks } from '../features/study/sound'
 import { SpeakButton } from '../features/voice/SpeakButton'
 import { useSpeaker, useVoiceSettings } from '../features/voice/useVoice'
 import { errorText } from '../i18n'
@@ -30,19 +34,32 @@ const recognitionTag = (lang: string) => ({ hr: 'hr-HR', it: 'it-IT' })[lang] ??
 const comesBack = (exercise: Exercise) => exercise.kind !== 'speak' && exercise.kind !== 'match'
 
 /**
- * The exercises of a deck. For an official deck they are its lesson, after the
- * episode: one question for every card, the ones missed again at the end, and
- * when it is over the cards of the deck join the daily review. The answers here
- * never grade the cards: that is what the daily review is for.
+ * The exercises of a deck. For an official deck whose lesson is still ahead,
+ * they are its lesson, after the episode: one question for every card, the ones
+ * missed again at the end, and when it is over the cards join the daily review.
+ * Once the lesson is done, practising runs a quick 8-question round, with an
+ * option to redo the full lesson. Answers here never grade the cards.
  */
 export function PracticePage() {
   const { code, course, t } = useCourse()
   const { deck: id = '' } = useParams()
   const client = useQueryClient()
-  // "erros" is not a deck: it is the cards of the course answered wrong lately.
+  const me = useMe().data
+  const showProfanity = me?.settings.show_profanity ?? false
+  // "erros" and "rua" are special practice pools across the course, not single decks.
   const isMistakes = id === 'erros'
+  const isStreet = id === 'rua'
+  const isSpecial = isMistakes || isStreet
+
+  const decks = useQuery({ queryKey: ['account', 'decks', code], queryFn: () => fetchDecks(code), enabled: !isMistakes })
+  const streetDecks = useMemo(
+    () => (decks.data ?? []).filter((d) => d.official === false || (lessonOver(d) && !letterDecks.includes(d.situation))),
+    [decks.data],
+  )
+  const streetKey = streetDecks.map((d) => d.id).join(',')
+
   const deck = useQuery({
-    queryKey: ['account', isMistakes ? 'mistakes' : 'cards', isMistakes ? code : id],
+    queryKey: isMistakes ? ['account', 'mistakes', code] : isStreet ? ['account', 'street', code, streetKey] : ['account', 'cards', id],
     queryFn: isMistakes
       ? async (): Promise<DeckCards> => ({
           id,
@@ -52,27 +69,61 @@ export function PracticePage() {
           cards: (await fetchMistakes(code)).cards,
           hidden_count: 0,
         })
-      : () => fetchDeckCards(id),
-    enabled: !isMistakes || course !== undefined,
+      : isStreet
+        ? async (): Promise<DeckCards> => {
+            const loaded = await Promise.all(streetDecks.map((d) => fetchDeckCards(d.id)))
+            return {
+              id,
+              name: t.progress.street,
+              official: true,
+              target_language: course?.target_language ?? '',
+              cards: loaded.flatMap((d) => d.cards).filter((c) => c.register === 'rua'),
+              hidden_count: 0,
+            }
+          }
+        : () => fetchDeckCards(id),
+    enabled: isMistakes ? course !== undefined : isStreet ? course !== undefined && decks.data !== undefined : true,
   })
-  const decks = useQuery({ queryKey: ['account', 'decks', code], queryFn: () => fetchDecks(code), enabled: !isMistakes })
-  const about = decks.data?.find((d) => d.id === id)
-  const lesson = !isMistakes && deck.data?.official === true
-  // Kept from before the end, to tell whether the cards are new to the review.
-  const [wasDone, setWasDone] = useState<boolean>()
-  useEffect(() => {
-    if (about && wasDone === undefined) setWasDone(about.lesson_done)
-  }, [about, wasDone])
-  const story = useStoryProgress(useMe().data?.id ?? '')
-  const season = seasonOf(code)
-  const episode = lesson ? storyFirst(season, code, about?.situation, story.progress, decks.data) : undefined
 
-  const back = isMistakes ? '/progresso' : lesson ? '/' : `/baralhos/${id}`
+  const [fullLesson, setFullLesson] = useState(false)
+  useEffect(() => {
+    setFullLesson(false)
+  }, [id])
+
+  const about = !isSpecial ? decks.data?.find((d) => d.id === id) : undefined
+  const waitingDecks = !isSpecial && deck.data?.official === true && decks.isPending
+  // Kept as it was on arrival: finishing the lesson must not turn its last screen into a quick round.
+  const [arrival, setArrival] = useState<Deck>()
+  if (about && arrival?.id !== about.id) setArrival(about)
+  const before = arrival?.id === id ? arrival : about
+  const alreadyDone = before ? lessonOver(before) : false
+  // Letters have no questions for a quick round: they are always shown as the lesson.
+  const isLetters = about !== undefined && letterDecks.includes(about.situation)
+  const lesson = !isSpecial && deck.data?.official === true && (!alreadyDone || fullLesson || isLetters)
+  // Whether the cards were already in the review.
+  const wasDone = before?.lesson_done
+
+  const story = useStoryProgress(me?.id ?? '')
+  const season = seasonOf(code)
+  const episode = lesson && !alreadyDone ? storyFirst(season, code, about?.situation, story.progress, decks.data) : undefined
+
+  const dialogues = useMemo(() => {
+    if (!season || !course) return []
+    const relevant = isSpecial
+      ? season.episodes.filter((e) => !isLocked(season, code, e, story.progress, decks.data))
+      : season.episodes.filter((e) => about && e.situation === about.situation)
+    return dialoguesOf(relevant, code, course.target_language, course.base_language, showProfanity)
+  }, [season, course, isSpecial, code, story.progress, decks.data, about, showProfanity])
+
+  const back = isMistakes ? '/progresso' : isStreet ? '/' : lesson ? '/' : `/baralhos/${id}`
   const [round, setRound] = useState(0)
   const exercises = useMemo(
-    () => (deck.data ? buildPractice(deck.data.cards, { size: lesson ? Infinity : 8, canSpeak: canRecognize() }) : []),
-    // A new round only when asked for one.
-    [deck.data, lesson, round],
+    () =>
+      deck.data && !waitingDecks
+        ? buildPractice(deck.data.cards, { size: lesson ? Infinity : 8, canSpeak: canRecognize(), dialogues })
+        : [],
+    // A new round only when asked for one, or when mode settles.
+    [deck.data, waitingDecks, lesson, round],
   )
   // Questions missed in a lesson, asked again after the others.
   const [retries, setRetries] = useState<Exercise[]>([])
@@ -88,7 +139,7 @@ export function PracticePage() {
   })
   const exercise = all[index]
   const outcome = outcomes[index]
-  const done = deck.data !== undefined && exercises.length > 0 && index >= all.length
+  const done = deck.data !== undefined && !waitingDecks && exercises.length > 0 && index >= all.length
   const { mutate: complete, isIdle } = finish
   useEffect(() => {
     if (done && lesson && isIdle) complete()
@@ -119,6 +170,35 @@ export function PracticePage() {
     finish.reset()
   }
 
+  function startFullLesson() {
+    setFullLesson(true)
+    setRound((r) => r + 1)
+    setRetries([])
+    setIndex(0)
+    setOutcomes([])
+    finish.reset()
+  }
+
+  // Number keys 1-4 pick visible multiple-choice options when not typing in a field.
+  useEffect(() => {
+    if (!exercise || outcome !== undefined) return
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
+      const target = event.target as HTMLElement | null
+      if (target?.closest('input, textarea, select, [contenteditable="true"]')) return
+      if (!['1', '2', '3', '4'].includes(event.key)) return
+      const options = document.querySelectorAll<HTMLButtonElement>('[data-choice-option]:not(:disabled)')
+      const chosen = options[Number(event.key) - 1]
+      if (chosen) {
+        event.preventDefault()
+        chosen.click()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [exercise, outcome])
+
+  const canRedoFullLesson = !isSpecial && deck.data?.official === true && alreadyDone && !fullLesson
   // Only the first time through counts for the score.
   const firstTry = outcomes.slice(0, exercises.length).filter((o) => o?.right).length
   const cardTotal = deck.data?.cards.length ?? 0
@@ -140,6 +220,11 @@ export function PracticePage() {
           <Button onClick={again}>{t.practice.again}</Button>
         )}
         {lesson && <Button variant="quiet" onClick={again}>{t.practice.redo}</Button>}
+        {canRedoFullLesson && (
+          <Button variant="quiet" onClick={startFullLesson}>
+            {t.practice.redoLesson}
+          </Button>
+        )}
         <Link to={back} className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
           {t.backToDecks}
         </Link>
@@ -147,77 +232,116 @@ export function PracticePage() {
     </>
   )
 
+  const loading = deck.isPending || waitingDecks || (isStreet && decks.isPending)
+  const emptyMessage = isMistakes ? t.progress.noMistakes : isStreet ? t.progress.noStreet : t.practice.tooFew
+
   return (
     <>
       <AccountHeader />
       <main className={styles.main}>
         <Link to={back} className={styles.back}>
-          {lesson ? t.backToDecks : (deck.data?.name ?? t.backToDecks)}
+          {lesson || isStreet ? t.backToDecks : (deck.data?.name ?? t.backToDecks)}
         </Link>
-        {deck.isPending && <p role="status">{t.loading}</p>}
+        {loading && <p role="status">{t.loading}</p>}
         {deck.error && <p role="alert">{errorText(t, deck.error)}</p>}
+        {isStreet && decks.error && <p role="alert">{errorText(t, decks.error)}</p>}
 
         {season && episode && course ? (
           <StoryFirst episode={episode} course={course} onSkip={() => story.update(progressKey(season, code, episode), { skipped: true })} />
         ) : (
-          <>
-            {deck.data && exercises.length === 0 && !lesson && <p>{isMistakes ? t.progress.noMistakes : t.practice.tooFew}</p>}
+          !loading && (
+            <>
+              {deck.data && exercises.length === 0 && !lesson && <p>{emptyMessage}</p>}
 
-            {/* Letters have no phrases to practise: the lesson is getting to know them. */}
-            {deck.data && exercises.length === 0 && lesson && (
-              <section className={styles.done}>
-                <h1>{t.practice.lesson(deck.data.name)}</h1>
-                {finish.isIdle ? (
-                  <>
-                    <p>{t.practice.lettersHelp}</p>
-                    <ul className={styles.letters} lang={deck.data.target_language}>
-                      {deck.data.cards.map((card) => (
-                        <li key={card.id}>
-                          <strong>{card.front}</strong> <span lang={course?.base_language}>{card.translation}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className={styles.actions}>
-                      <Button onClick={() => finish.mutate(undefined, { onSuccess: () => playEffect('finished') })}>{t.practice.finishLesson}</Button>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    {finish.isSuccess && <h2>{t.practice.lessonDone}</h2>}
-                    {finished}
-                  </>
-                )}
-              </section>
-            )}
-
-            {exercise && (
-              <section className={styles.exercise} aria-labelledby="kind">
-                <div className={styles.heading}>
-                  {lesson && <p className={styles.kicker}>{t.practice.lesson(deck.data!.name)}</p>}
-                  <h1 id="kind">{t.practice.kinds[exercise.kind]}</h1>
-                  <progress max={all.length} value={index} aria-label={t.practice.title(deck.data?.name ?? '')} />
-                </div>
-                <Question key={`${round}-${index}`} exercise={exercise} lang={deck.data!.target_language} outcome={outcome} onSettle={settle} />
-                {outcome && (
-                  <div className={styles.feedback} role="status" data-right={outcome.right}>
-                    <Feedback exercise={exercise} outcome={outcome} lang={deck.data!.target_language} />
-                    {lesson && !outcome.right && comesBack(exercise) && <p>{t.practice.comesBack}</p>}
-                    <Button onClick={advance} autoFocus>
-                      {t.practice.next}
-                    </Button>
+              {/* Letters have no phrases to practise: the lesson is getting to know them. */}
+              {deck.data && exercises.length === 0 && lesson && (
+                <section className={styles.done}>
+                  <div className={styles.strip} aria-hidden="true">
+                    <CityPattern className={styles.pattern} />
                   </div>
-                )}
-              </section>
-            )}
+                  <h1>{t.practice.lesson(deck.data.name)}</h1>
+                  {finish.isIdle ? (
+                    <>
+                      <p>{t.practice.lettersHelp}</p>
+                      <ul className={styles.letters} lang={deck.data.target_language}>
+                        {deck.data.cards.map((card) => (
+                          <li key={card.id}>
+                            <strong>{card.front}</strong> <span lang={course?.base_language}>{card.translation}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className={styles.actions}>
+                        <Button onClick={() => finish.mutate(undefined, { onSuccess: () => playEffect('finished') })}>{t.practice.finishLesson}</Button>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      {finish.isSuccess && <h2>{t.practice.lessonDone}</h2>}
+                      {finished}
+                    </>
+                  )}
+                </section>
+              )}
 
-            {done && (
-              <section className={styles.done}>
-                <h1>{lesson ? t.practice.lessonDone : t.practice.done}</h1>
-                <p>{t.practice.score(firstTry, exercises.length)}</p>
-                {finished}
-              </section>
-            )}
-          </>
+              {exercise && (
+                <section className={styles.exercise} aria-labelledby="kind">
+                  <div className={styles.strip} aria-hidden="true">
+                    <CityPattern className={styles.pattern} />
+                  </div>
+                  <div className={styles.heading}>
+                    <div className={styles.headingTop}>
+                      {lesson ? (
+                        <p className={styles.kicker}>{t.practice.lesson(deck.data!.name)}</p>
+                      ) : (
+                        <p className={styles.kicker}>{isStreet ? t.progress.street : t.practice.quickPractice}</p>
+                      )}
+                      {canRedoFullLesson && (
+                        <button type="button" className={styles.modeSwitch} onClick={startFullLesson}>
+                          {t.practice.redoLesson}
+                        </button>
+                      )}
+                    </div>
+                    <h1 id="kind">{t.practice.kinds[exercise.kind]}</h1>
+                    <progress max={all.length} value={index} aria-label={t.practice.title(deck.data?.name ?? '')} />
+                  </div>
+                  <Question
+                    key={`${round}-${index}`}
+                    exercise={exercise}
+                    cards={deck.data!.cards}
+                    lang={deck.data!.target_language}
+                    outcome={outcome}
+                    onSettle={settle}
+                  />
+                  {outcome && (
+                    <div className={styles.feedback} role="status" data-right={outcome.right}>
+                      <Feedback
+                        exercise={exercise}
+                        outcome={outcome}
+                        lang={deck.data!.target_language}
+                        decks={decks.data}
+                        about={about}
+                      />
+                      {lesson && !outcome.right && comesBack(exercise) && <p>{t.practice.comesBack}</p>}
+                      <Button onClick={advance} autoFocus>
+                        {t.practice.next}
+                      </Button>
+                    </div>
+                  )}
+                </section>
+              )}
+
+              {done && (
+                <section className={styles.done}>
+                  <div className={styles.strip} aria-hidden="true">
+                    <CityPattern className={styles.pattern} />
+                  </div>
+                  <h1>{lesson ? t.practice.lessonDone : t.practice.done}</h1>
+                  <p>{t.practice.score(firstTry, exercises.length)}</p>
+                  {finished}
+                </section>
+              )}
+            </>
+          )
         )}
       </main>
     </>
@@ -226,12 +350,13 @@ export function PracticePage() {
 
 interface QuestionProps {
   exercise: Exercise
+  cards: Card[]
   lang: string
   outcome?: Outcome
   onSettle: (outcome: Outcome) => void
 }
 
-function Question({ exercise, lang, outcome, onSettle }: QuestionProps) {
+function Question({ exercise, cards, lang, outcome, onSettle }: QuestionProps) {
   switch (exercise.kind) {
     case 'listen':
       return <Listen card={exercise.card} lang={lang} outcome={outcome} onSettle={onSettle} />
@@ -249,7 +374,87 @@ function Question({ exercise, lang, outcome, onSettle }: QuestionProps) {
       return <Drag exercise={exercise} lang={lang} outcome={outcome} onSettle={onSettle} />
     case 'fill':
       return <Fill exercise={exercise} lang={lang} outcome={outcome} onSettle={onSettle} />
+    case 'reply':
+      return <Reply exercise={exercise} cards={cards} lang={lang} outcome={outcome} onSettle={onSettle} />
+    case 'tone':
+      return <Tone exercise={exercise} lang={lang} outcome={outcome} onSettle={onSettle} />
+    case 'slang':
+      return <Slang exercise={exercise} lang={lang} outcome={outcome} onSettle={onSettle} />
+    case 'ear':
+      return <Ear exercise={exercise} lang={lang} outcome={outcome} onSettle={onSettle} />
   }
+}
+
+/** Shows street/region stamps and slang equivalent without using <ul>/<li>, keeping listitems solely for options. */
+function StreetPrompt({ card }: { card: Card }) {
+  const t = useTexts()
+  const hasDistinctSlang = Boolean(card.street_equivalent && compare(card.street_equivalent, card.translation) === 'wrong')
+  const showRegister = card.register !== 'neutro'
+  const showRegion = card.region !== 'padrao'
+  return (
+    <div className={styles.promptBlock}>
+      {(showRegister || showRegion) && (
+        <p className={styles.stamps}>
+          {showRegister && (
+            <span className={card.register === 'rua' ? styles.stampStreet : styles.stampFormal}>
+              {t.registers[card.register]}
+            </span>
+          )}
+          {showRegion && <span className={styles.stampRegion}>{t.regions[card.region] ?? card.region}</span>}
+        </p>
+      )}
+      {hasDistinctSlang ? (
+        <>
+          <p className={styles.streetPrompt}>
+            <span className={styles.streetBadge}>{t.onTheStreet}</span> “{card.street_equivalent}”
+          </p>
+          <p className={styles.literalPrompt}>
+            {t.practice.literal}: {card.translation}
+          </p>
+        </>
+      ) : (
+        <p className={styles.prompt}>{card.translation}</p>
+      )}
+    </div>
+  )
+}
+
+/** Multiple-choice list shared by gap, reply, tone, slang and ear. */
+function ChoiceOptions({
+  options,
+  answer,
+  lang,
+  outcome,
+  onSettle,
+}: {
+  options: string[]
+  answer: string
+  lang?: string
+  outcome?: Outcome
+  onSettle: QuestionProps['onSettle']
+}) {
+  const [picked, setPicked] = useState<string>()
+  return (
+    <ul className={styles.options}>
+      {options.map((option) => (
+        <li key={option}>
+          <button
+            type="button"
+            lang={lang}
+            data-choice-option
+            data-result={outcome && (option === answer ? 'right' : option === picked ? 'wrong' : undefined)}
+            disabled={outcome !== undefined}
+            onClick={() => {
+              setPicked(option)
+              onSettle({ right: option === answer })
+            }}
+          >
+            {option}
+          </button>
+        </li>
+      ))}
+    </ul>
+  )
 }
 
 /** Writes the phrase from its translation. Japanese may be written as it sounds. */
@@ -265,7 +470,7 @@ function Write({ card, lang, outcome, onSettle }: { card: Card; lang: string; ou
 
   return (
     <form className={styles.write} onSubmit={submit}>
-      <p className={styles.prompt}>{card.translation}</p>
+      <StreetPrompt card={card} />
       <div className={styles.listen}>
         <input
           lang={lang}
@@ -338,7 +543,7 @@ function Drag({ exercise, lang, outcome, onSettle }: { exercise: Extract<Exercis
   const space = separator(words)
   return (
     <div className={styles.drag}>
-      <p className={styles.prompt}>{card.translation}</p>
+      <StreetPrompt card={card} />
       <p className={styles.sentence} lang={lang}>
         {words.map((word, i) => {
           const gap = slots.findIndex((s) => s.at === i)
@@ -416,7 +621,7 @@ function Fill({ exercise, lang, outcome, onSettle }: { exercise: Extract<Exercis
 
   return (
     <form className={styles.fill} onSubmit={submit}>
-      <p className={styles.prompt}>{exercise.card.translation}</p>
+      <StreetPrompt card={exercise.card} />
       <p className={styles.sentence} lang={lang}>
         {exercise.before}
         {exercise.before && ' '}
@@ -448,7 +653,7 @@ function Fill({ exercise, lang, outcome, onSettle }: { exercise: Extract<Exercis
 function useHear(lang: string) {
   const speaker = useSpeaker(lang)
   const voice = useVoiceSettings()
-  return (card: Card) => void speaker.read(card, voice.rate)
+  return (card: Card, rate = voice.rate) => void speaker.read(card, rate)
 }
 
 function Listen({ card, lang, outcome, onSettle }: { card: Card; lang: string; outcome?: Outcome; onSettle: QuestionProps['onSettle'] }) {
@@ -493,7 +698,7 @@ function Order({ card, words, lang, outcome, onSettle }: { card: Card; words: st
 
   return (
     <div className={styles.order}>
-      <p className={styles.prompt}>{card.translation}</p>
+      <StreetPrompt card={card} />
       <p className={styles.line} lang={lang} aria-live="polite">
         {chosen.map((i) => (
           <button key={i} type="button" className={styles.tile} disabled={outcome !== undefined} onClick={() => setChosen(chosen.filter((c) => c !== i))}>
@@ -527,7 +732,7 @@ function Gap({ exercise, lang, outcome, onSettle }: { exercise: Extract<Exercise
   const [picked, setPicked] = useState<string>()
   return (
     <div className={styles.gap}>
-      <p className={styles.prompt}>{exercise.card.translation}</p>
+      <StreetPrompt card={exercise.card} />
       <p className={styles.sentence} lang={lang}>
         {exercise.before} <span className={styles.blank}>{picked ?? '____'}</span>
         {/^[^\p{L}\p{N}]/u.test(exercise.after) ? '' : ' '}
@@ -539,6 +744,7 @@ function Gap({ exercise, lang, outcome, onSettle }: { exercise: Extract<Exercise
             <button
               type="button"
               lang={lang}
+              data-choice-option
               data-result={outcome && (option === exercise.answer ? 'right' : option === picked ? 'wrong' : undefined)}
               disabled={outcome !== undefined}
               onClick={() => {
@@ -551,6 +757,147 @@ function Gap({ exercise, lang, outcome, onSettle }: { exercise: Extract<Exercise
           </li>
         ))}
       </ul>
+    </div>
+  )
+}
+
+/** Picks the reply that fits right after a line from the story. */
+function Reply({
+  exercise,
+  cards,
+  lang,
+  outcome,
+  onSettle,
+}: {
+  exercise: Extract<Exercise, { kind: 'reply' }>
+  cards: Card[]
+  lang: string
+  outcome?: Outcome
+  onSettle: QuestionProps['onSettle']
+}) {
+  const tp = useTexts().practice
+  const hear = useHear(lang)
+  const spokenPrompt = cards.find((c) => compare(c.front, exercise.line) === 'right')
+  return (
+    <div className={styles.gap}>
+      <div className={styles.sceneLine}>
+        <p className={styles.sceneLabel}>{tp.saidToYou}</p>
+        <p className={styles.sentence} lang={lang}>
+          {spokenPrompt && <SpeakButton phrase={spokenPrompt.front} onClick={() => hear(spokenPrompt)} />}
+          <span>“{exercise.line}”</span>
+        </p>
+        <p className={styles.literalPrompt}>{exercise.lineTranslation}</p>
+      </div>
+      <p className={styles.prompt}>{tp.howToReply}</p>
+      <ChoiceOptions options={exercise.options} answer={exercise.answer} lang={lang} outcome={outcome} onSettle={onSettle} />
+    </div>
+  )
+}
+
+/** Picks the phrase that matches the requested social tone (street vs formal), hiding CardTags until answered. */
+function Tone({
+  exercise,
+  lang,
+  outcome,
+  onSettle,
+}: {
+  exercise: Extract<Exercise, { kind: 'tone' }>
+  lang: string
+  outcome?: Outcome
+  onSettle: QuestionProps['onSettle']
+}) {
+  const tp = useTexts().practice
+  return (
+    <div className={styles.gap}>
+      <p className={styles.stamps}>
+        <span className={exercise.register === 'rua' ? styles.stampStreet : styles.stampFormal}>
+          {exercise.register === 'rua' ? tp.toneStreet : tp.toneFormal}
+        </span>
+      </p>
+      <p className={styles.streetPrompt}>{tp.tonePrompt(exercise.meaning)}</p>
+      <ChoiceOptions options={exercise.options} answer={exercise.answer} lang={lang} outcome={outcome} onSettle={onSettle} />
+    </div>
+  )
+}
+
+/** Picks the street-slang equivalent of a target phrase. */
+function Slang({
+  exercise,
+  lang,
+  outcome,
+  onSettle,
+}: {
+  exercise: Extract<Exercise, { kind: 'slang' }>
+  lang: string
+  outcome?: Outcome
+  onSettle: QuestionProps['onSettle']
+}) {
+  const t = useTexts()
+  const tp = t.practice
+  const hear = useHear(lang)
+  const voice = useVoiceSettings()
+  useEffect(() => {
+    if (voice.auto) hear(exercise.card)
+  }, [exercise.card.id])
+
+  return (
+    <div className={styles.gap}>
+      {exercise.card.region !== 'padrao' && (
+        <p className={styles.stamps}>
+          <span className={styles.stampRegion}>{t.regions[exercise.card.region] ?? exercise.card.region}</span>
+        </p>
+      )}
+      <div className={styles.sceneLine}>
+        <p className={styles.sentence} lang={lang}>
+          <SpeakButton phrase={exercise.card.front} onClick={() => hear(exercise.card)} />
+          <span>“{exercise.card.front}”</span>
+        </p>
+      </div>
+      <p className={styles.prompt}>{tp.slangPrompt}</p>
+      <ChoiceOptions options={exercise.options} answer={exercise.answer} outcome={outcome} onSettle={onSettle} />
+    </div>
+  )
+}
+
+/** Audio-only comprehension with normal and slow replay buttons. */
+function Ear({
+  exercise,
+  lang,
+  outcome,
+  onSettle,
+}: {
+  exercise: Extract<Exercise, { kind: 'ear' }>
+  lang: string
+  outcome?: Outcome
+  onSettle: QuestionProps['onSettle']
+}) {
+  const tp = useTexts().practice
+  const speaker = useSpeaker(lang)
+  const voice = useVoiceSettings()
+  const slowRate = Math.min(voice.rate, 0.75)
+  const isSilent = speaker.last?.card.id === exercise.card.id && speaker.last?.outcome.by === 'nobody'
+
+  useEffect(() => {
+    void speaker.read(exercise.card, voice.rate)
+  }, [exercise.card.id])
+
+  return (
+    <div className={styles.gap}>
+      <div className={styles.earControls}>
+        <Button variant="quiet" onClick={() => void speaker.read(exercise.card, voice.rate)}>
+          🔊 {tp.hearNormal}
+        </Button>
+        <Button variant="quiet" onClick={() => void speaker.read(exercise.card, slowRate)}>
+          🐢 {tp.hearSlow}
+        </Button>
+      </div>
+      {isSilent && (
+        <p className={styles.sentence} lang={lang}>
+          {exercise.card.pronunciation || exercise.card.front}
+        </p>
+      )}
+      <p className={styles.prompt}>{tp.earPrompt}</p>
+      <ChoiceOptions options={exercise.options} answer={exercise.answer} outcome={outcome} onSettle={onSettle} />
     </div>
   )
 }
@@ -619,7 +966,7 @@ function Speak({ card, lang, outcome, onSettle }: { card: Card; lang: string; ou
 
   return (
     <div className={styles.speak}>
-      <p className={styles.prompt}>{t.say(card.translation)}</p>
+      <p className={styles.prompt}>{t.say(card.street_equivalent || card.translation)}</p>
       <div className={styles.actions}>
         <Button onClick={() => void speak()} disabled={listening || outcome !== undefined} aria-live="polite">
           {listening ? t.listening : t.speakNow}
@@ -635,22 +982,66 @@ function Speak({ card, lang, outcome, onSettle }: { card: Card; lang: string; ou
   )
 }
 
-function Feedback({ exercise, outcome, lang }: { exercise: Exercise; outcome: Outcome; lang: string }) {
-  const t = useTexts().practice
+function Feedback({
+  exercise,
+  outcome,
+  lang,
+  decks,
+  about,
+}: {
+  exercise: Exercise
+  outcome: Outcome
+  lang: string
+  decks?: Deck[]
+  about?: Deck
+}) {
+  const t = useTexts()
+  const tp = t.practice
+  const { code } = useCourse()
   const hear = useHear(lang)
-  if (exercise.kind === 'match') return <p><strong>{outcome.right ? t.right : t.wrong}</strong></p>
+  const voice = useVoiceSettings()
+  const story = useStoryProgress(useMe().data?.id ?? '')
+  const season = seasonOf(code)
+
+  useEffect(() => {
+    if (exercise.kind === 'match' || !voice.auto) return
+    if (exercise.kind === 'listen' || exercise.kind === 'ear' || exercise.kind === 'slang') return
+    hear(exercise.card)
+  }, [exercise])
+
+  if (exercise.kind === 'match') return <p><strong>{outcome.right ? tp.right : tp.wrong}</strong></p>
   const card = exercise.card
+  const cardDeck = decks?.find((d) => d.id === card.deck_id) ?? about
+  const found = cardDeck?.official ? sceneOf(season, code, cardDeck.situation, card.front, lang) : undefined
+  const scene = found && season && !isLocked(season, code, found.episode, story.progress, decks) ? found : undefined
+
   return (
     <>
-      {outcome.heard && <p>{t.heard(outcome.heard)}</p>}
+      {outcome.heard && <p>{tp.heard(outcome.heard)}</p>}
       <p>
-        <strong>{outcome.accents ? t.accents : outcome.right ? t.right : t.wrong}</strong>
+        <strong>{outcome.accents ? tp.accents : outcome.right ? tp.right : tp.wrong}</strong>
       </p>
       <p className={styles.answer}>
         <SpeakButton phrase={card.front} onClick={() => hear(card)} />
         <span lang={lang}>{card.front}</span>
       </p>
-      <p className={styles.translation}>{card.translation}</p>
+      {card.street_equivalent && (
+        <p className={styles.feedbackStreet}>
+          <span className={styles.streetBadge}>{t.onTheStreet}</span> <strong>{card.street_equivalent}</strong>
+        </p>
+      )}
+      <p className={styles.translation}>
+        {card.street_equivalent ? `${tp.literal}: ${card.translation}` : card.translation}
+      </p>
+      {card.cultural_note && <p className={styles.culturalNote}>{card.cultural_note}</p>}
+      <div className={styles.feedbackMeta}>
+        <CardTags card={card} />
+        {scene && (
+          <Link to={`/historia/${scene.episode.id}?passo=${scene.step.id}`} className={styles.storyLink}>
+            {t.story.seeInStory}
+          </Link>
+        )}
+      </div>
     </>
   )
 }

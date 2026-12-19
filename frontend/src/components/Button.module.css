@@ -2,20 +2,30 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.375rem;
   min-height: 44px;
   padding: 0 1.125rem;
-  border: 2px solid transparent;
+  border: 2px solid var(--outline);
   border-radius: 14px;
+  box-shadow: 3px 3px 0 var(--outline);
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
   transition:
-    background-color 200ms,
-    border-color 200ms;
+    background-color 160ms,
+    border-color 160ms,
+    transform 80ms,
+    box-shadow 80ms;
+}
+
+.button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--outline);
 }
 
 .button:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
+  box-shadow: none;
   cursor: progress;
 }
 
@@ -30,11 +40,22 @@
 }
 
 .quiet {
-  border-color: var(--border-strong);
+  border-color: var(--outline);
   background: var(--surface);
   color: var(--ink);
 }
 
 .quiet:hover:not(:disabled) {
-  border-color: var(--outline);
+  background: var(--city-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:active:not(:disabled) {
+    transform: none;
+    box-shadow: 3px 3px 0 var(--outline);
+  }
 }

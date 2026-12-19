@@ -72,6 +72,14 @@ export function ProgressPage() {
             </section>
 
             <section className={styles.card}>
+              <h2>{p.street}</h2>
+              <p>{p.streetHelp}</p>
+              <Link to="/treinar/rua" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
+                {p.street}
+              </Link>
+            </section>
+
+            <section className={styles.card}>
               <h2>{p.badges}</h2>
               <ul className={styles.badges}>
                 {badgesOf(stats.data, episodes, goal).map((badge) => {

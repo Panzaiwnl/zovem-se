@@ -2,14 +2,14 @@
   --side: max(1rem, calc((100% - 66rem) / 2));
 }
 
-/* The same orange of the door, so that entering feels like arriving. */
+/* Dressed in the colors and pattern of the current city. */
 .hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   border-bottom: 2px solid var(--outline);
-  background: var(--brand);
-  color: var(--brand-ink);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--city) 20%, var(--city-bg)), var(--city-bg));
+  color: var(--ink);
 }
 
 .photo {
@@ -19,11 +19,23 @@
   background: var(--city-photo) center / cover;
   filter: grayscale(1) contrast(1.1);
   mix-blend-mode: soft-light;
-  opacity: 0.75;
+  opacity: 0.42;
+}
+
+.strip {
+  height: 12px;
+  border-top: 2px solid var(--outline);
+  background: var(--surface);
+}
+
+.pattern {
+  --city-pattern-size: 24px 12px;
+  width: 100%;
+  height: 100%;
 }
 
 .hero :focus-visible {
-  outline-color: var(--brand-ink);
+  outline-color: var(--link);
 }
 
 .inside {
@@ -120,9 +132,10 @@
 /* A solid ground under the path, so that small text never sits on the photo. */
 .trail:has(ol) {
   padding: 1.25rem 1.25rem 0.75rem;
-  border: 2px solid var(--border);
+  border: 2px solid var(--outline);
   border-radius: 20px;
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  box-shadow: var(--shadow-hq);
 }
 
 @media (max-width: 599px) {
@@ -148,9 +161,10 @@
 
 .side > section {
   padding: 1.25rem;
-  border: 2px solid var(--border);
+  border: 2px solid var(--outline);
   border-radius: 20px;
   background: var(--surface);
+  box-shadow: var(--shadow-hq);
 }
 
 .side h2 {
@@ -208,16 +222,16 @@
   justify-items: center;
   gap: 0.375rem;
   padding: 0.75rem 0.25rem 0.625rem;
-  border: 2px solid var(--border-strong);
+  border: 2px solid var(--outline);
   border-radius: 14px;
   background: var(--surface);
+  box-shadow: var(--shadow-tile);
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .modes button:hover {
-  border-color: var(--outline);
   background: var(--city-bg);
 }
 
@@ -228,7 +242,7 @@
 .modes svg {
   width: 2.25rem;
   height: 2.25rem;
-  fill: var(--brand);
+  fill: color-mix(in srgb, var(--city) 72%, var(--surface));
   stroke: var(--outline);
   stroke-width: 2.5;
   stroke-linecap: round;
