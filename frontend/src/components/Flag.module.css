@@ -2,8 +2,5 @@
   display: block;
   flex: none;
   width: auto;
-  height: var(--flag-height, 1rem);
-  border-radius: 2px;
-  /* Keeps the white stripes apart from the page. */
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+  height: var(--flag-height, 1.25rem);
 }

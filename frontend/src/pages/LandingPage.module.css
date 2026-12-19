@@ -133,7 +133,7 @@
 }
 
 .people h3 {
-  --flag-height: 1.125rem;
+  --flag-height: 1.5rem;
   display: flex;
   align-items: center;
   gap: 0.625rem;

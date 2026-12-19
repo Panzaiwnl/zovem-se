@@ -67,7 +67,7 @@
 
 /* The flags have different widths: each one is centered in the same room. */
 .flag {
-  --flag-height: 1.625rem;
+  --flag-height: 2rem;
   position: absolute;
   inset: 0 auto 0 0;
   display: grid;
