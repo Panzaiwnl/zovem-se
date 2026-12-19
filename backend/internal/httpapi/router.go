@@ -93,6 +93,7 @@ func New(opt Options) http.Handler {
 			r.Use(s.requireUser)
 			r.Get("/me", s.getMe)
 			r.Get("/letter", s.getLetter)
+			r.Get("/letter/photos/{name}", s.getLetterPhoto)
 			r.Patch("/me/settings", s.patchSettings)
 			r.Get("/decks", s.listDecks)
 			r.Get("/decks/{id}/cards", s.listCards)

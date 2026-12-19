@@ -103,7 +103,7 @@ func (s *server) createCard(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	user := currentUser(r)
-	settings, err := s.settingsOf(r.Context(), user)
+	settings, _, err := s.settingsOf(r.Context(), user)
 	if err != nil {
 		internalError(w, r, err)
 		return

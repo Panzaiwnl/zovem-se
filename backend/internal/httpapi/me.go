@@ -40,18 +40,18 @@ func newSettingsResponse(st store.UserSetting) settingsResponse {
 	}
 }
 
-func newMeResponse(u store.User, st store.UserSetting) meResponse {
-	return meResponse{ID: u.ID, Email: u.Email, Settings: newSettingsResponse(st), Letter: hasLetter(u.Email)}
+func newMeResponse(u store.User, st store.UserSetting, letter bool) meResponse {
+	return meResponse{ID: u.ID, Email: u.Email, Settings: newSettingsResponse(st), Letter: letter}
 }
 
 func (s *server) getMe(w http.ResponseWriter, r *http.Request) {
 	user := currentUser(r)
-	settings, err := s.settingsOf(r.Context(), user)
+	settings, letter, err := s.settingsOf(r.Context(), user)
 	if err != nil {
 		internalError(w, r, err)
 		return
 	}
-	writeJSON(w, http.StatusOK, newMeResponse(user, settings))
+	writeJSON(w, http.StatusOK, newMeResponse(user, settings, letter))
 }
 
 // patchSettings changes only the fields present in the body.

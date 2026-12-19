@@ -63,6 +63,7 @@ Fluxo: `cmd/api` → `internal/httpapi` (rotas e validação) → `internal/revi
 - **Respostas** (`internal/review`): o cliente gera o `id` de cada uma, então reenviar não duplica. `review_log.state_before` guarda o estado anterior, o que permite desfazer o dia. As mudanças de cada usuário são serializadas com `LockUser`.
 - **O dia é o do usuário**: vem do cabeçalho `X-Time-Zone`, com `America/Sao_Paulo` de reserva.
 - **Contas** (`internal/auth`): argon2id, cookie HttpOnly de 60 dias, e só o HMAC do token vai para o banco.
+- **Página particular** (`/za-tebe`, `letter.go`): existe só para uma conta. O texto e as fotos ficam no banco (`letters` e `letter_photos`), ligados ao id da conta, e nunca no código, nos testes ou nesta documentação, porque o repositório é público.
 - **Erros**: `{ "error": { "code", "message" } }`. O frontend traduz pelo `code`.
 - **Baralho ou ficha de outra pessoa** responde igual a um que não existe.
 - **Palavrões** de nível 2 e 3 ficam escondidos até a pessoa ligar `show_profanity`.

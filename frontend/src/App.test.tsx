@@ -231,14 +231,20 @@ test('one account gets a letter after logging in', async () => {
     json(200, {
       name: 'Ana',
       title: 'Samo za tebe',
-      text: ['Bok'],
+      subtitle: 'Bok',
+      cover: { name: 'one', alt: 'Plaža' },
+      ticket: { title: 'Karta', from: 'Zagreb', to: 'Rio', details: [{ label: 'Putnica', value: 'Ana' }], note: 'Sretan put' },
       intro: 'Okreni',
+      photos: [{ name: 'two', alt: 'Auto', caption: 'Vozimo se', card: { front: 'Sorriso', pronunciation: 'pron', meaning: 'Osmijeh' } }],
+      text: ['Volim tvoje ime'],
       cards: [{ front: 'Saudade', pronunciation: 'pron', meaning: 'Nedostaješ mi' }],
       continue: 'Idemo',
     })
   open('/entrar')
   await fillAndSubmit('Entrar')
   expect(await screen.findByRole('heading', { name: 'Samo za tebe' })).toBeInTheDocument()
+  expect(screen.getByRole('img', { name: 'Plaža' })).toHaveAttribute('src', '/api/letter/photos/one')
+  expect(screen.getByText('Vozimo se')).toBeInTheDocument()
   expect(screen.queryByText('Nedostaješ mi')).not.toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: /Saudade/ }))
   expect(screen.getByText('Nedostaješ mi')).toBeInTheDocument()

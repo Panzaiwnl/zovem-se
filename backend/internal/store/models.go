@@ -73,6 +73,17 @@ type LessonCompletion struct {
 	CompletedAt time.Time
 }
 
+type Letter struct {
+	UserID uuid.UUID
+	Body   []byte
+}
+
+type LetterPhoto struct {
+	UserID uuid.UUID
+	Name   string
+	Webp   []byte
+}
+
 type ReviewLog struct {
 	ID          int64
 	UserID      uuid.UUID
