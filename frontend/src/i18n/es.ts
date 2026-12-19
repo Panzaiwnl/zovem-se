@@ -57,6 +57,7 @@ export const es: Texts = {
   shortcuts: 'La barra espaciadora da vuelta la tarjeta, del 1 al 4 ponés la nota, O repite la voz y Esc la corta.',
   listen: 'Escuchar',
   autoRead: 'Leer en voz alta',
+  effects: 'Sonidos en los ejercicios',
   slow: 'Despacio',
   syntheticVoice: 'Voz sintética',
   browserVoice: (name) => `Voz del navegador: ${name}`,

@@ -66,6 +66,7 @@ export const hr: Texts = {
   shortcuts: 'Razmaknica okreće karticu, tipke od 1 do 4 daju ocjenu, O ponavlja glas, a Esc ga zaustavlja.',
   listen: 'Poslušaj',
   autoRead: 'Čitaj naglas',
+  effects: 'Zvukovi u vježbama',
   slow: 'Sporo',
   syntheticVoice: 'Sintetički glas',
   browserVoice: (name) => `Glas preglednika: ${name}`,

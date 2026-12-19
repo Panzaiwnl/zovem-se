@@ -56,6 +56,7 @@ export const ja: Texts = {
   shortcuts: 'スペースでカードをめくり、1〜4で評価、Oで音声をもう一度、Escで止めます。',
   listen: '聞く',
   autoRead: '読み上げ',
+  effects: '練習の効果音',
   slow: 'ゆっくり',
   syntheticVoice: '合成音声',
   browserVoice: (name) => `ブラウザの音声：${name}`,

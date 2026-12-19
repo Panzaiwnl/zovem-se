@@ -3,6 +3,7 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
+import * as effects from './features/practice/effects'
 import { App } from './App'
 
 const me = {
@@ -217,6 +218,10 @@ test('settings are saved as soon as they are chosen', async () => {
   expect(sentTo('/api/me/settings')).toEqual({ theme: 'light' })
   expect(screen.getByRole('radio', { name: 'Claro' })).toBeChecked()
   await waitFor(() => expect(document.documentElement.dataset.theme).toBe('light'))
+
+  // The sounds are a matter of this device.
+  await userEvent.click(screen.getByRole('switch', { name: 'Sons nos exercícios' }))
+  expect(localStorage.getItem('zovemse.effects')).toBe('off')
 })
 
 test('one account gets a letter after logging in', async () => {
@@ -893,6 +898,7 @@ describe('practice', () => {
     }
     // The episode of this deck was already seen.
     localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-02': { finished: true } }))
+    const effect = vi.spyOn(effects, 'playEffect')
     open('/treinar/d1')
     expect(await screen.findByRole('heading', { name: 'Escreva a frase' })).toBeInTheDocument()
     expect(screen.getByText('Aula: Transporte')).toBeInTheDocument()
@@ -909,6 +915,7 @@ describe('practice', () => {
     expect(screen.getByText('Você acertou 0 de 1 de primeira.')).toBeInTheDocument()
     expect(await screen.findByText('1 ficha entrou na sua revisão diária.')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Ir para a revisão' })).toHaveAttribute('href', '/estudar')
+    expect(effect.mock.calls.flat()).toEqual(['wrong', 'right', 'finished'])
     expect(finished).toBe(1)
     expect(sent).toEqual([])
   })

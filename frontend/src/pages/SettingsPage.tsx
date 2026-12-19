@@ -5,6 +5,7 @@ import { Choices } from '../components/Choices'
 import { useLogout, useMe, useSaveSettings } from '../features/auth/useAuth'
 import { Button } from '../components/Button'
 import { useMotionSetting } from '../features/characters/motion'
+import { useEffectsSetting } from '../features/practice/effects'
 import { cityPhotos } from '../features/courses/city'
 import { useTexts } from '../features/courses/CourseProvider'
 import { Switch } from '../features/voice/Switch'
@@ -21,6 +22,7 @@ export function SettingsPage() {
   const save = useSaveSettings()
   const voice = useVoiceSettings()
   const [moves, setMoves] = useMotionSetting()
+  const [effects, setEffects] = useEffectsSetting()
   const logout = useLogout()
   if (!me) return null
 
@@ -48,6 +50,7 @@ export function SettingsPage() {
             <h2>{t.voice}</h2>
             <Switch label={t.autoRead} checked={voice.auto} onChange={voice.setAuto} />
             <Switch label={t.slow} checked={voice.slow} onChange={voice.setSlow} />
+            <Switch label={t.effects} checked={effects} onChange={setEffects} />
           </section>
           <section>
             <h2>{t.characters}</h2>

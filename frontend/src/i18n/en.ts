@@ -56,6 +56,7 @@ export const en: Texts = {
   shortcuts: 'Space turns the card over, 1 to 4 give the grade, O repeats the voice and Esc stops it.',
   listen: 'Listen',
   autoRead: 'Read aloud',
+  effects: 'Sounds in the exercises',
   slow: 'Slowly',
   syntheticVoice: 'Synthetic voice',
   browserVoice: (name) => `Browser voice: ${name}`,

@@ -57,6 +57,7 @@ export const it: Texts = {
   shortcuts: 'Lo spazio gira la scheda, da 1 a 4 dai il voto, O ripete la voce ed Esc la ferma.',
   listen: 'Ascolta',
   autoRead: 'Leggi ad alta voce',
+  effects: 'Suoni negli esercizi',
   slow: 'Piano',
   syntheticVoice: 'Voce sintetica',
   browserVoice: (name: string) => `Voce del browser: ${name}`,

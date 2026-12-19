@@ -61,6 +61,7 @@ export const pt = {
   shortcuts: 'Espaço vira a ficha, 1 a 4 dão a nota, O repete a voz e Esc para a voz.',
   listen: 'Ouvir',
   autoRead: 'Ler em voz alta',
+  effects: 'Sons nos exercícios',
   slow: 'Devagar',
   syntheticVoice: 'Voz sintética',
   browserVoice: (name: string) => `Voz do navegador: ${name}`,

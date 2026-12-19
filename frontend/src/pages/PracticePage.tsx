@@ -10,6 +10,7 @@ import buttonStyles from '../components/Button.module.css'
 import { useMe } from '../features/auth/useAuth'
 import { useCourse, useTexts } from '../features/courses/CourseProvider'
 import { buildPractice, check, compare, type Exercise, fits, joined, saidRight, separator } from '../features/practice/exercises'
+import { playEffect } from '../features/practice/effects'
 import { canRecognize, useRecognition } from '../features/practice/speech'
 import { StoryFirst } from '../features/story/LessonGate'
 import { useStoryProgress } from '../features/story/progress'
@@ -95,12 +96,19 @@ export function PracticePage() {
 
   function settle(result: Outcome) {
     if (outcome) return
+    // Matching already sounds at each pair.
+    if (exercise.kind !== 'match') playEffect(result.right ? 'right' : 'wrong')
     if (lesson && !result.right && comesBack(exercise)) setRetries((r) => [...r, exercise])
     setOutcomes((list) => {
       const next = [...list]
       next[index] = result
       return next
     })
+  }
+
+  function advance() {
+    if (index + 1 >= all.length) playEffect('finished')
+    setIndex(index + 1)
   }
 
   function again() {
@@ -170,7 +178,7 @@ export function PracticePage() {
                       ))}
                     </ul>
                     <div className={styles.actions}>
-                      <Button onClick={() => finish.mutate()}>{t.practice.finishLesson}</Button>
+                      <Button onClick={() => finish.mutate(undefined, { onSuccess: () => playEffect('finished') })}>{t.practice.finishLesson}</Button>
                     </div>
                   </>
                 ) : (
@@ -194,7 +202,7 @@ export function PracticePage() {
                   <div className={styles.feedback} role="status" data-right={outcome.right}>
                     <Feedback exercise={exercise} outcome={outcome} lang={deck.data!.target_language} />
                     {lesson && !outcome.right && comesBack(exercise) && <p>{t.practice.comesBack}</p>}
-                    <Button onClick={() => setIndex(index + 1)} autoFocus>
+                    <Button onClick={advance} autoFocus>
                       {t.practice.next}
                     </Button>
                   </div>
@@ -556,12 +564,14 @@ function Match({ cards, translations, lang, onSettle }: { cards: Card[]; transla
   function pick(translation: string) {
     if (front === undefined) return
     if (cards[front].translation === translation) {
+      playEffect('right')
       const next = [...matched, front]
       setMatched(next)
       setFront(undefined)
       setWrong(undefined)
       if (next.length === cards.length) onSettle({ right: missed.length === 0 })
     } else {
+      playEffect('wrong')
       setMissed(missed.includes(front) ? missed : [...missed, front])
       setWrong(translation)
     }
