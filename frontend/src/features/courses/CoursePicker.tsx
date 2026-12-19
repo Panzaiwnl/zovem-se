@@ -65,6 +65,7 @@ export function CoursePicker({ waitForCourse = false }: Props) {
             <span className={styles.detail}>
               {option.place}, {t.cardCount(option.card_count)}
             </span>
+            <span className={styles.check} aria-hidden="true" />
           </label>
         ))}
       </fieldset>
