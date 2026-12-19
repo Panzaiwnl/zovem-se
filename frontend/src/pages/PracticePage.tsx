@@ -88,9 +88,6 @@ export function PracticePage() {
   })
 
   const [fullLesson, setFullLesson] = useState(false)
-  useEffect(() => {
-    setFullLesson(false)
-  }, [id])
 
   const about = !isSpecial ? decks.data?.find((d) => d.id === id) : undefined
   const waitingDecks = !isSpecial && deck.data?.official === true && decks.isPending
@@ -142,7 +139,14 @@ export function PracticePage() {
   const exercise = all[index]
   const outcome = outcomes[index]
   const done = deck.data !== undefined && !waitingDecks && exercises.length > 0 && index >= all.length
-  const { mutate: complete, isIdle } = finish
+  const { mutate: complete, isIdle, reset: resetFinish } = finish
+  useEffect(() => {
+    setFullLesson(false)
+    setRetries([])
+    setIndex(0)
+    setOutcomes([])
+    resetFinish()
+  }, [id, resetFinish])
   useEffect(() => {
     if (done && lesson && isIdle) complete()
   }, [done, lesson, isIdle, complete])
@@ -200,7 +204,7 @@ export function PracticePage() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [exercise, outcome])
 
-  const canRedoFullLesson = !isSpecial && deck.data?.official === true && alreadyDone && !fullLesson
+  const canRedoFullLesson = !isSpecial && !isLetters && deck.data?.official === true && alreadyDone && !fullLesson
   // Only the first time through counts for the score.
   const firstTry = outcomes.slice(0, exercises.length).filter((o) => o?.right).length
   const cardTotal = deck.data?.cards.length ?? 0
@@ -575,6 +579,7 @@ function Drag({ exercise, lang, outcome, onSettle }: { exercise: Extract<Exercis
                 data-gap={gap}
                 data-result={result}
                 className={styles.slot}
+                aria-label={filled === undefined ? t.writeWord : bank[filled]}
                 disabled={locked || filled === undefined}
                 onClick={() => setPlaced(placed.map((p, k) => (k === gap ? undefined : p)))}
               >
@@ -592,6 +597,7 @@ function Drag({ exercise, lang, outcome, onSettle }: { exercise: Extract<Exercis
             key={i}
             type="button"
             className={styles.tile}
+            data-used={placed.includes(i) || undefined}
             data-dragging={dragging?.word === i && dragging.moved ? true : undefined}
             disabled={placed.includes(i) || locked}
             onPointerDown={(e) => down(e, i)}
@@ -677,10 +683,14 @@ function useHear(lang: string) {
 
 function Listen({ card, lang, outcome, onSettle }: { card: Card; lang: string; outcome?: Outcome; onSettle: QuestionProps['onSettle'] }) {
   const t = useTexts().practice
-  const hear = useHear(lang)
+  const speaker = useSpeaker(lang)
+  const voice = useVoiceSettings()
   const [text, setText] = useState('')
+  const isSilent = speaker.last?.card.id === card.id && speaker.last?.outcome.by === 'nobody'
   // Heard once on arrival; the button plays it again.
-  useEffect(() => hear(card), [card.id])
+  useEffect(() => {
+    void speaker.read(card, voice.rate)
+  }, [card.id])
 
   function submit(event: FormEvent) {
     event.preventDefault()
@@ -689,22 +699,29 @@ function Listen({ card, lang, outcome, onSettle }: { card: Card; lang: string; o
   }
 
   return (
-    <form className={styles.listen} onSubmit={submit}>
-      <SpeakButton onClick={() => hear(card)} />
-      <input
-        lang={lang}
-        aria-label={t.write}
-        placeholder={t.write}
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        disabled={outcome !== undefined}
-        autoComplete="off"
-        autoCapitalize="off"
-        spellCheck={false}
-      />
-      <Button type="submit" disabled={outcome !== undefined || text.trim() === ''}>
-        {t.check}
-      </Button>
+    <form className={styles.write} onSubmit={submit}>
+      {isSilent && (
+        <p className={styles.sentence} lang={lang}>
+          {card.pronunciation || card.front}
+        </p>
+      )}
+      <div className={styles.listen}>
+        <SpeakButton onClick={() => void speaker.read(card, voice.rate)} />
+        <input
+          lang={lang}
+          aria-label={t.write}
+          placeholder={t.write}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          disabled={outcome !== undefined}
+          autoComplete="off"
+          autoCapitalize="off"
+          spellCheck={false}
+        />
+        <Button type="submit" disabled={outcome !== undefined || text.trim() === ''}>
+          {t.check}
+        </Button>
+      </div>
     </form>
   )
 }
@@ -727,7 +744,14 @@ function Order({ card, words, lang, outcome, onSettle }: { card: Card; words: st
       </p>
       <p className={styles.tiles} lang={lang}>
         {words.map((word, i) => (
-          <button key={i} type="button" className={styles.tile} disabled={chosen.includes(i) || outcome !== undefined} onClick={() => setChosen([...chosen, i])}>
+          <button
+            key={i}
+            type="button"
+            className={styles.tile}
+            data-used={chosen.includes(i) || undefined}
+            disabled={chosen.includes(i) || outcome !== undefined}
+            onClick={() => setChosen([...chosen, i])}
+          >
             {word}
           </button>
         ))}
@@ -904,10 +928,10 @@ function Ear({
     <div className={styles.gap}>
       <div className={styles.earControls}>
         <Button variant="quiet" onClick={() => void speaker.read(exercise.card, voice.rate)}>
-          🔊 {tp.hearNormal}
+          <span aria-hidden="true">🔊</span> {tp.hearNormal}
         </Button>
         <Button variant="quiet" onClick={() => void speaker.read(exercise.card, slowRate)}>
-          🐢 {tp.hearSlow}
+          <span aria-hidden="true">🐢</span> {tp.hearSlow}
         </Button>
       </div>
       {isSilent && (
@@ -997,7 +1021,7 @@ function Match({
 
 function Speak({ card, lang, outcome, onSettle }: { card: Card; lang: string; outcome?: Outcome; onSettle: QuestionProps['onSettle'] }) {
   const t = useTexts().practice
-  const { listen, listening } = useRecognition(recognitionTag(lang))
+  const { listen, stop, listening } = useRecognition(recognitionTag(lang))
   const [silent, setSilent] = useState(false)
 
   async function speak() {
@@ -1016,12 +1040,19 @@ function Speak({ card, lang, outcome, onSettle }: { card: Card; lang: string; ou
           {listening ? t.listening : t.speakNow}
         </Button>
         {!outcome && (
-          <Button variant="quiet" onClick={() => onSettle({ right: false })}>
+          <Button
+            variant="quiet"
+            onClick={() => {
+              stop()
+              setSilent(false)
+              onSettle({ right: false })
+            }}
+          >
             {t.skip}
           </Button>
         )}
       </div>
-      {silent && <p role="alert">{t.notHeard}</p>}
+      {silent && !outcome && <p role="alert">{t.notHeard}</p>}
     </div>
   )
 }
@@ -1044,7 +1075,8 @@ function Feedback({
   const { code } = useCourse()
   const hear = useHear(lang)
   const voice = useVoiceSettings()
-  const story = useStoryProgress(useMe().data?.id ?? '')
+  const me = useMe().data
+  const story = useStoryProgress(me?.id ?? '')
   const season = seasonOf(code)
 
   useEffect(() => {
@@ -1071,7 +1103,7 @@ function Feedback({
   }
   const card = exercise.card
   const cardDeck = decks?.find((d) => d.id === card.deck_id) ?? about
-  const found = cardDeck?.official ? sceneOf(season, code, cardDeck.situation, card.front, lang) : undefined
+  const found = cardDeck?.official ? sceneOf(season, code, cardDeck.situation, card.front, lang, me?.settings.show_profanity) : undefined
   const scene = found && season && !isLocked(season, code, found.episode, story.progress, decks) ? found : undefined
 
   return (

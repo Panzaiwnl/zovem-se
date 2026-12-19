@@ -58,15 +58,19 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
   const { code, course } = useCourse()
   const cast = castOf(course)
   // Where the card is said in the story, once the answer shows, if that episode is open.
-  const story = useStoryProgress(useMe().data?.id ?? '')
+  const me = useMe().data
+  const story = useStoryProgress(me?.id ?? '')
   const season = seasonOf(code)
-  const found = revealed && card && deck?.official ? sceneOf(season, code, deck.situation, card.front, lang) : undefined
+  const found =
+    revealed && card && deck?.official ? sceneOf(season, code, deck.situation, card.front, lang, me?.settings.show_profanity) : undefined
   const scene = found && season && !isLocked(season, code, found.episode, story.progress, decks) ? found : undefined
 
   const answers = useAnswers((results) => {
     setCards((current) => applyResults(current, results))
-    // The counters on the home page are read again on the next visit.
-    void client.invalidateQueries({ queryKey: ['account', 'decks'], refetchType: 'none' })
+    // The counters and stats are read again on the next visit.
+    for (const key of ['decks', 'stats', 'today', 'mistakes']) {
+      void client.invalidateQueries({ queryKey: ['account', key], refetchType: 'none' })
+    }
   })
 
   // Another way of studying asks the same card again.

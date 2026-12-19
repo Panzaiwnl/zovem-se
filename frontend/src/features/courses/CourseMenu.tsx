@@ -9,10 +9,15 @@ import { useCourse } from './CourseProvider'
 export function CourseMenu() {
   const id = useId()
   const navigate = useNavigate()
-  const { code, course, courses, error, t } = useCourse()
+  const { code, course, courses, clearError, error, t } = useCourse()
   const [open, setOpen] = useState(false)
   const menu = useRef<HTMLDivElement>(null)
   const button = useRef<HTMLButtonElement>(null)
+
+  function close() {
+    setOpen(false)
+    clearError()
+  }
 
   // Decks and episodes belong to one course, so a new one starts at home.
   const shown = useRef(code)
@@ -32,11 +37,11 @@ export function CourseMenu() {
   useEffect(() => {
     if (!open) return
     const onPointer = (event: PointerEvent) => {
-      if (!menu.current?.contains(event.target as Node)) setOpen(false)
+      if (!menu.current?.contains(event.target as Node)) close()
     }
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
-      setOpen(false)
+      close()
       button.current?.focus()
     }
     document.addEventListener('pointerdown', onPointer)
@@ -59,7 +64,7 @@ export function CourseMenu() {
         aria-controls={`${id}-list`}
         aria-label={course ? `${t.home.changeCourse}: ${course.name}` : t.home.changeCourse}
         title={t.home.changeCourse}
-        onClick={() => setOpen(!open)}
+        onClick={() => (open ? close() : setOpen(true))}
       >
         {course && (
           <span className={styles.flags}>

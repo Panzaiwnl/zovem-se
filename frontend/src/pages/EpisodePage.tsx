@@ -41,7 +41,7 @@ export function EpisodePage() {
   const user = useMe().data?.id
   const season = seasonOf(code)
   const episode = season?.episodes.find((e) => e.id === id)
-  if (!season || !episode || error) return <Navigate to="/" replace />
+  if (!season || !episode || (!course && error)) return <Navigate to="/" replace />
   if (!course || !user) return <Notice>{t.loading}</Notice>
   return <Gate key={episode.id} user={user} season={season} episode={episode} course={course} />
 }

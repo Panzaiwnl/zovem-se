@@ -227,16 +227,14 @@ func (s *server) studyMistakes(w http.ResponseWriter, r *http.Request) {
 		}
 		course = wanted
 	}
-	cards, err := s.review.Mistakes(r.Context(), user.ID, course, time.Now())
+	cards, err := s.review.Mistakes(r.Context(), user.ID, course, settings.ShowProfanity, time.Now())
 	if err != nil {
 		internalError(w, r, err)
 		return
 	}
 	visible := make([]cardResponse, 0, len(cards))
 	for _, c := range cards {
-		if settings.ShowProfanity || c.ProfanityLevel < hiddenProfanity {
-			visible = append(visible, newCardResponse(c))
-		}
+		visible = append(visible, newCardResponse(c))
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"cards": visible})
 }

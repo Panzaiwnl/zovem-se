@@ -25,6 +25,7 @@ interface CourseContext {
   course: Course | undefined
   courses: Course[]
   choose: (code: string) => void
+  clearError: () => void
   isSaving: boolean
   error: unknown
   /** Interface texts in the language the person speaks. */
@@ -77,7 +78,9 @@ export function CourseProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <Context.Provider value={{ code, course, courses, choose, isSaving: save.isPending, error: list.error ?? save.error, t }}>
+    <Context.Provider
+      value={{ code, course, courses, choose, clearError: save.reset, isSaving: save.isPending, error: list.error ?? save.error, t }}
+    >
       {children}
     </Context.Provider>
   )

@@ -55,10 +55,22 @@ export function useRecognition(lang: string) {
         }
         current.current = recognition
         setState('listening')
-        recognition.start()
+        try {
+          recognition.start()
+        } catch {
+          current.current = undefined
+          setState('idle')
+          resolve([])
+        }
       }),
     [lang],
   )
 
-  return { listen, listening: state === 'listening' }
+  const stop = useCallback(() => {
+    current.current?.abort()
+    current.current = undefined
+    setState('idle')
+  }, [])
+
+  return { listen, stop, listening: state === 'listening' }
 }

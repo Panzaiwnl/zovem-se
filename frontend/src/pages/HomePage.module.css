@@ -298,9 +298,14 @@
     display: grid;
     align-content: start;
     gap: 1.75rem;
+    align-self: start;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 54rem) {
+  .side {
     position: sticky;
     top: 1.5rem;
-    align-self: start;
   }
 }
 
@@ -409,6 +414,11 @@
   }
 
   /* Their hands reach further to the left. */
+  .hero[data-art='archie'] .inside,
+  .hero[data-art='kimiko'] .inside {
+    padding-right: 44rem;
+  }
+
   .hero[data-art='archie'] .says,
   .hero[data-art='kimiko'] .says {
     right: 27rem;

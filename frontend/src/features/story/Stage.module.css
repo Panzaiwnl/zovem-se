@@ -26,15 +26,11 @@
 }
 
 /* The tail of the bubble reaches the head of whoever talks. */
-.words[data-speaker='julian'] {
+.words[data-side='left'] {
   --tail: 28%;
 }
 
-.words[data-speaker='kat'],
-.words[data-speaker='maggie'],
-.words[data-speaker='facundo'],
-.words[data-speaker='archie'],
-.words[data-speaker='kimiko'] {
+.words[data-side='right'] {
   --tail: 68%;
 }
 

@@ -55,7 +55,8 @@
   gap: 0.75rem;
 }
 
-.spoken > p {
+.spoken > p,
+.spoken > div {
   min-width: 0;
 }
 

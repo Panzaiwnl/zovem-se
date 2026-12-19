@@ -42,6 +42,12 @@
   }
 }
 
+.figure[data-still],
+.figure[data-still] .body,
+.figure[data-still] .body[data-state] {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .figure,
   .body,

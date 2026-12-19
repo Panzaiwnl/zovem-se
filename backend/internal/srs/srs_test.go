@@ -85,3 +85,25 @@ func TestDelays(t *testing.T) {
 		t.Errorf("known card: got %v, want %v", got, want)
 	}
 }
+
+func TestNextCapsInterval(t *testing.T) {
+	s := New(now)
+	for i := 0; i < 12; i++ {
+		var err error
+		s, err = Next(s, Easy, now)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !s.DueAt.After(now) {
+			t.Fatalf("step %d: DueAt %v is not after %v", i, s.DueAt, now)
+		}
+	}
+	if s.Interval != MaxInterval {
+		t.Errorf("interval = %v, want %v", s.Interval, MaxInterval)
+	}
+	for i, d := range Delays(s, now) {
+		if d <= 0 {
+			t.Errorf("delay[%d] = %v, want > 0", i, d)
+		}
+	}
+}

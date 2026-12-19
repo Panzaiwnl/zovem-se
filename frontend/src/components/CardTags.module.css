@@ -27,13 +27,13 @@
   color: var(--tag-green-ink);
 }
 
-.plain {
+.tags .plain {
   border-color: var(--border-strong);
   background: var(--bg);
   color: var(--ink-soft);
 }
 
-.profanity {
+.tags .profanity {
   border-color: var(--outline);
   background: var(--red);
   color: #fff;

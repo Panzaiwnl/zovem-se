@@ -86,9 +86,16 @@ export function says(text: string, phrase: string) {
 }
 
 /** The first step where a card is said, to see it in the story. */
-export function sceneOf(season: Season | undefined, course: string, situation: string | undefined, front: string, language: string) {
+export function sceneOf(
+  season: Season | undefined,
+  course: string,
+  situation: string | undefined,
+  front: string,
+  language: string,
+  profanity = false,
+) {
   const episode = season?.episodes.find((e) => e.situation === situation)
-  const step = episode && stepsFor(episode, course).find((s) => (s.type === 'line' || s.type === 'choice') && says(inLanguage(s.text, language), front))
+  const step = episode && stepsFor(episode, course, profanity).find((s) => (s.type === 'line' || s.type === 'choice') && says(inLanguage(s.text, language), front))
   return episode && step ? { episode, step } : undefined
 }
 

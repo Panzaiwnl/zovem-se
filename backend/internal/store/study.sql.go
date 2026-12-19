@@ -373,20 +373,28 @@ JOIN (
     WHERE user_id = $1 AND grade = 1 AND reviewed_at >= $2
     GROUP BY card_id
 ) m ON m.card_id = k.id
-WHERE d.course_code = $3 AND (d.owner_id IS NULL OR d.owner_id = $1)
+WHERE d.course_code = $3
+  AND (d.owner_id IS NULL OR d.owner_id = $1)
+  AND (k.profanity_level < 2 OR $4::bool)
 ORDER BY m.misses DESC, m.last_miss DESC, k.id
 LIMIT 20
 `
 
 type ListMistakesParams struct {
-	UserID     uuid.UUID
-	Since      time.Time
-	CourseCode string
+	UserID        uuid.UUID
+	Since         time.Time
+	CourseCode    string
+	ShowProfanity bool
 }
 
 // Cards of a course answered wrong since a moment, the most missed first.
 func (q *Queries) ListMistakes(ctx context.Context, arg ListMistakesParams) ([]Card, error) {
-	rows, err := q.db.Query(ctx, listMistakes, arg.UserID, arg.Since, arg.CourseCode)
+	rows, err := q.db.Query(ctx, listMistakes,
+		arg.UserID,
+		arg.Since,
+		arg.CourseCode,
+		arg.ShowProfanity,
+	)
 	if err != nil {
 		return nil, err
 	}
@@ -600,7 +608,7 @@ func (q *Queries) RestoreCardsAnsweredBetween(ctx context.Context, arg RestoreCa
 const studyTotals = `-- name: StudyTotals :one
 SELECT
     (SELECT count(*) FROM review_log l WHERE l.user_id = $1) AS answers,
-    (SELECT count(*) FROM review_log l WHERE l.user_id = $1 AND l.grade >= 3) AS right_answers,
+    (SELECT count(*) FROM review_log l WHERE l.user_id = $1 AND l.grade > 1) AS right_answers,
     (SELECT count(*) FROM reviews_state s WHERE s.user_id = $1 AND s."interval" >= 21) AS known_cards
 `
 

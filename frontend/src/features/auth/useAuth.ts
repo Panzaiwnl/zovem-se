@@ -15,6 +15,8 @@ export function useEnter(mode: 'login' | 'signup', course: string) {
     mutationFn: (c: Credentials) => (mode === 'login' ? login(c) : signup({ ...c, course })),
     onSuccess: (me) => {
       forgetLetter()
+      // Drop any cached data from a previous account (e.g. after an expired session).
+      client.removeQueries({ queryKey: ['account'] })
       client.setQueryData(meKey, me)
     },
   })

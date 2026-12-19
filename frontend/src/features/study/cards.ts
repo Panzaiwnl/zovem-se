@@ -11,9 +11,10 @@ export function answerFirst([first, ...rest]: SessionCard[], grade: Grade): Sess
 }
 
 export function applyResults(queue: SessionCard[], results: ReviewResult[]): SessionCard[] {
+  const latest = new Map(results.map((r) => [r.card_id, r.delays]))
   return queue.map((card) => {
-    const result = results.find((r) => r.card_id === card.id)
-    return result ? { ...card, delays: result.delays } : card
+    const delays = latest.get(card.id)
+    return delays ? { ...card, delays } : card
   })
 }
 

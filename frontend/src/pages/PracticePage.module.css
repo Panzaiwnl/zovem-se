@@ -186,7 +186,7 @@
 }
 
 .sceneLabel {
-  color: var(--city);
+  color: var(--city-ink);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -275,12 +275,18 @@
   box-shadow: 1px 1px 0 var(--outline);
 }
 
-.tiles .tile:disabled {
+.tiles .tile[data-used] {
   border-color: var(--border-strong);
   border-style: dashed;
   background: transparent;
   box-shadow: none;
   color: transparent;
+  cursor: default;
+}
+
+.tiles .tile:disabled:not([data-used]) {
+  opacity: 0.6;
+  box-shadow: none;
   cursor: default;
 }
 
@@ -492,7 +498,7 @@
 }
 
 .kicker {
-  color: var(--city);
+  color: var(--city-ink);
   font-size: 0.8rem;
   font-weight: 800;
   text-transform: uppercase;

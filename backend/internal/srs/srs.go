@@ -11,6 +11,7 @@ import (
 const (
 	InitialEase = 2.5
 	MinEase     = 1.3
+	MaxInterval = 3650 // 10 years; keeps time.Duration well away from int64 overflow
 
 	againDelay = time.Minute
 	day        = 24 * time.Hour
@@ -78,7 +79,7 @@ func Next(s State, g Grade, now time.Time) (State, error) {
 		return State{}, fmt.Errorf("srs: invalid grade %d", g)
 	}
 
-	interval = round(interval, 1)
+	interval = math.Min(MaxInterval, round(interval, 1))
 	return State{
 		Interval: interval,
 		Ease:     clampEase(ease),

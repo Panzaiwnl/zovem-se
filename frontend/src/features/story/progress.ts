@@ -25,6 +25,11 @@ function load(user: string): Progress {
 /** Progress in the story, kept on this device for each account. */
 export function useStoryProgress(user: string) {
   const [progress, setProgress] = useState(() => load(user))
+  const [loadedFor, setLoadedFor] = useState(user)
+  if (loadedFor !== user) {
+    setLoadedFor(user)
+    setProgress(load(user))
+  }
   return {
     progress,
     update: (episode: string, changes: EpisodeProgress) => {

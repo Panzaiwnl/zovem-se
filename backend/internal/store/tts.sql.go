@@ -29,7 +29,7 @@ func (q *Queries) GetCachedAudio(ctx context.Context, arg GetCachedAudioParams) 
 }
 
 const getSpokenCard = `-- name: GetSpokenCard :one
-SELECT coalesce(k.speak_text, k.front) AS text, c.target_language
+SELECT coalesce(k.speak_text, k.front) AS text, c.target_language, (d.owner_id IS NULL)::bool AS official
 FROM cards k
 JOIN decks d ON d.id = k.deck_id
 JOIN courses c ON c.code = d.course_code
@@ -44,12 +44,13 @@ type GetSpokenCardParams struct {
 type GetSpokenCardRow struct {
 	Text           string
 	TargetLanguage string
+	Official       bool
 }
 
 func (q *Queries) GetSpokenCard(ctx context.Context, arg GetSpokenCardParams) (GetSpokenCardRow, error) {
 	row := q.db.QueryRow(ctx, getSpokenCard, arg.CardID, arg.UserID)
 	var i GetSpokenCardRow
-	err := row.Scan(&i.Text, &i.TargetLanguage)
+	err := row.Scan(&i.Text, &i.TargetLanguage, &i.Official)
 	return i, err
 }
 

@@ -34,7 +34,7 @@ export function onSpeaking(listener: () => void) {
   return () => void listeners.delete(listener)
 }
 
-/** Languages the server said it cannot read. Asked again on the next visit. */
+/** Cards the server said it cannot read (e.g. own cards without Azure). Asked again on the next visit. */
 const withoutServerVoice = new Set<string>()
 
 /** A hundredth of a second of silence. */
@@ -81,14 +81,14 @@ export async function speak(card: Card, lang: string, rate: number, who: Charact
   // Nothing may play before the first touch or key press.
   if (navigator.userActivation?.hasBeenActive === false) return { by: 'blocked' }
 
-  if (!withoutServerVoice.has(lang)) {
+  if (!withoutServerVoice.has(card.id)) {
     try {
       const speech = await fetchSpeech(card.id, rate, who, signal)
       if (signal.aborted) return undefined
       return await play(speech, signal)
     } catch (error) {
       if (signal.aborted) return undefined
-      if (error instanceof ApiError && error.code === 'tts_unavailable') withoutServerVoice.add(lang)
+      if (error instanceof ApiError && error.code === 'tts_unavailable') withoutServerVoice.add(card.id)
     }
   }
 
@@ -112,8 +112,8 @@ function readWith(voice: SpeechSynthesisVoice, card: Card, rate: number, signal:
 }
 
 /** Gets the audio of a card ready in the browser cache. */
-export function prepare(card: Card, lang: string, rate: number, who: CharacterId) {
-  if (!withoutServerVoice.has(lang)) fetchSpeech(card.id, rate, who).catch(() => {})
+export function prepare(card: Card, _lang: string, rate: number, who: CharacterId) {
+  if (!withoutServerVoice.has(card.id)) fetchSpeech(card.id, rate, who).catch(() => {})
 }
 
 async function play({ sound, playbackRate }: Speech, signal: AbortSignal): Promise<Outcome | undefined> {

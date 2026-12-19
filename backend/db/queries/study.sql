@@ -125,7 +125,7 @@ WHERE user_id = sqlc.arg(user_id) AND reviewed_at >= sqlc.arg(since) AND reviewe
 -- Every answer ever, the right ones, and the cards known for three weeks or more.
 SELECT
     (SELECT count(*) FROM review_log l WHERE l.user_id = $1) AS answers,
-    (SELECT count(*) FROM review_log l WHERE l.user_id = $1 AND l.grade >= 3) AS right_answers,
+    (SELECT count(*) FROM review_log l WHERE l.user_id = $1 AND l.grade > 1) AS right_answers,
     (SELECT count(*) FROM reviews_state s WHERE s.user_id = $1 AND s."interval" >= 21) AS known_cards;
 
 -- name: ListMistakes :many
@@ -137,6 +137,8 @@ JOIN (
     WHERE user_id = sqlc.arg(user_id) AND grade = 1 AND reviewed_at >= sqlc.arg(since)
     GROUP BY card_id
 ) m ON m.card_id = k.id
-WHERE d.course_code = sqlc.arg(course_code) AND (d.owner_id IS NULL OR d.owner_id = sqlc.arg(user_id))
+WHERE d.course_code = sqlc.arg(course_code)
+  AND (d.owner_id IS NULL OR d.owner_id = sqlc.arg(user_id))
+  AND (k.profanity_level < 2 OR sqlc.arg(show_profanity)::bool)
 ORDER BY m.misses DESC, m.last_miss DESC, k.id
 LIMIT 20;

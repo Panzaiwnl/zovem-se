@@ -12,8 +12,14 @@ test('a right answer leaves the session, a wrong one goes to the end', () => {
   expect(answerFirst([], 1)).toEqual([])
 })
 
-test('results from the server update the delays', () => {
-  const [a, b] = applyResults([card('a'), card('b')], [{ card_id: 'b', delays: [60, 9, 9, 9] }])
+test('results from the server update the delays, keeping the latest per card', () => {
+  const [a, b] = applyResults(
+    [card('a'), card('b')],
+    [
+      { card_id: 'b', delays: [60, 1, 1, 1] },
+      { card_id: 'b', delays: [60, 9, 9, 9] },
+    ],
+  )
   expect(a.delays).toEqual([60, 1, 2, 3])
   expect(b.delays).toEqual([60, 9, 9, 9])
 })

@@ -1,6 +1,7 @@
 import styles from './Character.module.css'
 import type { CharacterId } from './characters'
 import { type Cast, clipOf, julianAndKat } from './interactions'
+import { useMotion } from './motion'
 
 interface Props {
   /** Who is drawn: Julian with Kat, Maggie, Facundo, Archie or Kimiko, or Kat with Kimiko. */
@@ -12,10 +13,11 @@ interface Props {
 
 /** The two together, standing still. Whatever they say must also be in text. */
 export function Duo({ cast = julianAndKat, state = 'idle', className = '' }: Props) {
+  const motion = useMotion()
   const clip = clipOf(cast, state)
   const image = clip.poster ?? clip.image
   return (
-    <span className={`${styles.figure} ${className}`}>
+    <span className={`${styles.figure} ${className}`} data-still={!motion || undefined}>
       <img src={image} width={clip.width} height={clip.height} alt="" data-state={state} className={styles.body} />
     </span>
   )
@@ -33,9 +35,10 @@ const alone: Record<CharacterId, { image: string; width: number; height: number 
 
 /** Whoever speaks the language learned, alone. */
 export function Solo({ id, className = '' }: { id: CharacterId; className?: string }) {
+  const motion = useMotion()
   const { image, width, height } = alone[id]
   return (
-    <span className={`${styles.figure} ${className}`} style={{ aspectRatio: `${width} / ${height}` }}>
+    <span className={`${styles.figure} ${className}`} data-still={!motion || undefined} style={{ aspectRatio: `${width} / ${height}` }}>
       <img src={image} width={width} height={height} alt="" className={styles.body} />
     </span>
   )

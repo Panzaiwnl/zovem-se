@@ -75,8 +75,13 @@ func bestStreak(days []time.Time) int {
 
 // Mistakes are the cards of a course answered wrong in the last 30 days,
 // the most missed first, to practise them again.
-func (s *Service) Mistakes(ctx context.Context, user uuid.UUID, course string, now time.Time) ([]store.Card, error) {
-	return s.q.ListMistakes(ctx, store.ListMistakesParams{UserID: user, Since: now.AddDate(0, 0, -30), CourseCode: course})
+func (s *Service) Mistakes(ctx context.Context, user uuid.UUID, course string, showProfanity bool, now time.Time) ([]store.Card, error) {
+	return s.q.ListMistakes(ctx, store.ListMistakesParams{
+		UserID:        user,
+		Since:         now.AddDate(0, 0, -30),
+		CourseCode:    course,
+		ShowProfanity: showProfanity,
+	})
 }
 
 // streak counts the days in a row that end today or yesterday. Days come

@@ -1,5 +1,5 @@
 -- name: GetSpokenCard :one
-SELECT coalesce(k.speak_text, k.front) AS text, c.target_language
+SELECT coalesce(k.speak_text, k.front) AS text, c.target_language, (d.owner_id IS NULL)::bool AS official
 FROM cards k
 JOIN decks d ON d.id = k.deck_id
 JOIN courses c ON c.code = d.course_code

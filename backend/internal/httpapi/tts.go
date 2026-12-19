@@ -65,6 +65,11 @@ func (s *server) speakCard(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "audio/mpeg")
 	w.Header().Set("Content-Length", strconv.Itoa(len(speech.MP3)))
 	w.Header().Set("X-Speech-Rate", strconv.FormatFloat(float64(speech.RatePercent)/100, 'f', -1, 64))
-	w.Header().Set("Cache-Control", "private, max-age=86400")
+	if spoken.Official {
+		w.Header().Set("Cache-Control", "private, max-age=86400")
+	} else {
+		// Own cards can be edited in place under the same id.
+		w.Header().Set("Cache-Control", "private, no-store")
+	}
 	_, _ = w.Write(speech.MP3)
 }

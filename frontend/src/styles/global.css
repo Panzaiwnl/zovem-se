@@ -61,6 +61,7 @@
 :root,
 [data-city='zagreb'] {
   --city: #d63240;
+  --city-ink: #c42735;
   --city-second: #244a88;
   --city-bg: var(--zagreb-bg);
   --city-photo: url('../assets/cities/zagreb.webp');
@@ -71,6 +72,7 @@
 
 [data-city='rio'] {
   --city: #008f83;
+  --city-ink: #006e65;
   --city-second: #f4c842;
   --city-bg: var(--rio-bg);
   --city-photo: url('../assets/cities/rio.webp');
@@ -81,6 +83,7 @@
 
 [data-city='buenos-aires'] {
   --city: #429bd4;
+  --city-ink: #1b6ca0;
   --city-second: #234b72;
   --city-bg: var(--buenos-aires-bg);
   --city-photo: url('../assets/cities/buenos-aires.webp');
@@ -91,6 +94,7 @@
 
 [data-city='torino'] {
   --city: #8c2a45;
+  --city-ink: #8c2a45;
   --city-second: #c99a2e;
   --city-bg: var(--torino-bg);
   --city-photo: url('../assets/cities/torino.webp');
@@ -101,6 +105,7 @@
 
 [data-city='london'] {
   --city: #c8102e;
+  --city-ink: #b80e2a;
   --city-second: #012169;
   --city-bg: var(--london-bg);
   --city-photo: url('../assets/cities/london.webp');
@@ -112,6 +117,7 @@
 /* Kyoto: the vermilion of the torii, the indigo of the noren and the waves of the bowls. */
 [data-city='kyoto'] {
   --city: #c8361f;
+  --city-ink: #b52f19;
   --city-second: #233a6e;
   --city-bg: var(--kyoto-bg);
   --city-photo: url('../assets/cities/kyoto.webp');
@@ -151,6 +157,37 @@
   --kyoto-bg: #3a2426;
 }
 
+:root[data-theme='dark'],
+:root[data-theme='dark'][data-city='zagreb'],
+:root[data-theme='dark'] [data-city='zagreb'] {
+  --city-ink: #ff8a93;
+}
+
+:root[data-theme='dark'][data-city='rio'],
+:root[data-theme='dark'] [data-city='rio'] {
+  --city-ink: #5ee0d2;
+}
+
+:root[data-theme='dark'][data-city='buenos-aires'],
+:root[data-theme='dark'] [data-city='buenos-aires'] {
+  --city-ink: #7cc6f7;
+}
+
+:root[data-theme='dark'][data-city='torino'],
+:root[data-theme='dark'] [data-city='torino'] {
+  --city-ink: #f29cb5;
+}
+
+:root[data-theme='dark'][data-city='london'],
+:root[data-theme='dark'] [data-city='london'] {
+  --city-ink: #ff8a9b;
+}
+
+:root[data-theme='dark'][data-city='kyoto'],
+:root[data-theme='dark'] [data-city='kyoto'] {
+  --city-ink: #ff9680;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
@@ -181,6 +218,37 @@
     --torino-bg: #3a2230;
     --london-bg: #1d2436;
     --kyoto-bg: #3a2426;
+  }
+
+  :root:not([data-theme='light']),
+  :root:not([data-theme='light'])[data-city='zagreb'],
+  :root:not([data-theme='light']) [data-city='zagreb'] {
+    --city-ink: #ff8a93;
+  }
+
+  :root:not([data-theme='light'])[data-city='rio'],
+  :root:not([data-theme='light']) [data-city='rio'] {
+    --city-ink: #5ee0d2;
+  }
+
+  :root:not([data-theme='light'])[data-city='buenos-aires'],
+  :root:not([data-theme='light']) [data-city='buenos-aires'] {
+    --city-ink: #7cc6f7;
+  }
+
+  :root:not([data-theme='light'])[data-city='torino'],
+  :root:not([data-theme='light']) [data-city='torino'] {
+    --city-ink: #f29cb5;
+  }
+
+  :root:not([data-theme='light'])[data-city='london'],
+  :root:not([data-theme='light']) [data-city='london'] {
+    --city-ink: #ff8a9b;
+  }
+
+  :root:not([data-theme='light'])[data-city='kyoto'],
+  :root:not([data-theme='light']) [data-city='kyoto'] {
+    --city-ink: #ff9680;
   }
 }
 

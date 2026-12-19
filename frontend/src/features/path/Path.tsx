@@ -58,6 +58,7 @@ export function Path({ decks, lead }: { decks: Deck[]; lead: CharacterId }) {
                 <span className={styles.name}>{deck.name}</span>
                 <span className={styles.count}>
                   {!over && t.cardCount(deck.card_count)}
+                  {!over && deck.due_count > 0 && ' · '}
                   {deck.due_count > 0 && <strong>{t.toReview(deck.due_count)}</strong>}
                   {deck.due_count > 0 && fresh > 0 && ', '}
                   {fresh > 0 && t.newCards(fresh)}

@@ -107,12 +107,13 @@ function Done({ queue, onDue }: { queue: StudyQueue; onDue: () => void }) {
   const next = queue.next_due_at ? new Date(queue.next_due_at) : null
 
   // Cards coming back within the hour show up by themselves.
-  const wait = next ? next.getTime() - Date.now() : Infinity
   useEffect(() => {
+    if (!queue.next_due_at) return
+    const wait = new Date(queue.next_due_at).getTime() - Date.now()
     if (wait > 3_600_000) return
     const timer = setTimeout(onDue, Math.max(wait, 0) + 1000)
     return () => clearTimeout(timer)
-  }, [wait, onDue])
+  }, [queue.next_due_at, onDue])
 
   return (
     <section className={styles.done}>

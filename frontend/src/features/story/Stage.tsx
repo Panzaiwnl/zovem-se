@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { CharacterId } from '../characters/characters'
 import { CharacterInteraction } from '../characters/CharacterInteraction'
-import { type Cast, clipOf, type Cue, type InteractionState } from '../characters/interactions'
+import { type Cast, clipOf, type Cue, type InteractionState, katAndKimiko } from '../characters/interactions'
 import styles from './Stage.module.css'
 import type { Picture } from './types'
 
@@ -22,9 +22,10 @@ interface Props {
 export function Stage({ cast, cue, next, speaker, short = false, picture, children }: Props) {
   const { scenery } = clipOf(cast, cue.state)
   const layout = picture && picture.from === undefined ? styles.whole : scenery || picture ? styles.scenery : ''
+  const side = speaker ? (speaker === 'julian' || (cast === katAndKimiko && speaker === 'kat') ? 'left' : 'right') : undefined
   return (
     <div className={`${styles.stage} ${short ? styles.short : ''} ${layout}`}>
-      <div className={styles.words} data-speaker={speaker}>
+      <div className={styles.words} data-speaker={speaker} data-side={side}>
         {children}
       </div>
       {picture ? (
