@@ -97,6 +97,23 @@ export async function speak(card: Card, lang: string, rate: number, who: Charact
   return voice ? readWith(voice, card, rate, signal) : { by: 'nobody' }
 }
 
+/** Plays a recording that comes with the site, such as a line of the story. Resolves to undefined if stopped before that. */
+export async function playRecording(url: string, rate: number): Promise<Outcome | undefined> {
+  stopSpeaking()
+  const { signal } = (current = new AbortController())
+  if (navigator.userActivation?.hasBeenActive === false) return { by: 'blocked' }
+  try {
+    const res = await fetch(url, { signal })
+    if (!res.ok) return { by: 'nobody' }
+    const sound = await res.blob()
+    if (signal.aborted) return undefined
+    return await play({ sound, playbackRate: rate }, signal)
+  } catch {
+    // The line is on the screen, so the story goes on without its sound.
+    return signal.aborted ? undefined : { by: 'nobody' }
+  }
+}
+
 function readWith(voice: SpeechSynthesisVoice, card: Card, rate: number, signal: AbortSignal): Outcome {
   const utterance = new SpeechSynthesisUtterance(card.speak_text ?? card.front)
   utterance.voice = voice

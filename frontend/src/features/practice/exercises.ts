@@ -5,6 +5,10 @@ import type { Drill } from './drills'
 
 /** One question of a practice round. */
 export type Exercise =
+  /** See and hear a new phrase, with nothing to answer. */
+  | { kind: 'meet'; card: Card }
+  /** Choose the phrase with this meaning. */
+  | { kind: 'pick'; card: Card; options: string[]; answer: string }
   /** Hear the phrase and write it. */
   | { kind: 'listen'; card: Card }
   /** Put the words of the phrase in order. */
@@ -116,7 +120,7 @@ export const saidRight = (heard: string, expected: string) => likeness(heard, ex
 /** Strips the punctuation around a word, so the gap shows "Koliko ___?" and not "Koliko ___". */
 const core = (word: string) => /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u.exec(word) ?? ['', '', word, '']
 
-function shuffle<T>(items: T[], random: () => number) {
+export function shuffle<T>(items: T[], random: () => number) {
   const out = [...items]
   for (let i = out.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1))
@@ -156,7 +160,7 @@ export const meaningOf = (card: Pick<Card, 'street_equivalent' | 'translation'>)
   card.street_equivalent?.trim() || card.translation.trim()
 
 /** Unique non-empty strings, ignoring punctuation, case and accents when comparing duplicates. */
-function uniqueTexts(items: string[], forbidden: string[] = []): string[] {
+export function uniqueTexts(items: string[], forbidden: string[] = []): string[] {
   const seen = new Set(forbidden.map((f) => bare(f, false)).filter(Boolean))
   const out: string[] = []
   for (const item of items) {
@@ -176,12 +180,12 @@ function gapOf(card: Card, drill: Drill) {
   return slot && around(parts, slot)
 }
 
-function choosing(card: Card, drill: Drill, random: () => number): Exercise | undefined {
+export function choosing(card: Card, drill: Drill, random: () => number): Exercise | undefined {
   const gap = gapOf(card, drill)
   return gap && { kind: 'form', card, ...gap, answer: drill.answer, options: shuffle([drill.answer, ...drill.wrong], random), why: drill.why }
 }
 
-function inflecting(card: Card, drill: Drill): Exercise | undefined {
+export function inflecting(card: Card, drill: Drill): Exercise | undefined {
   const gap = gapOf(card, drill)
   return gap && { kind: 'inflect', card, ...gap, answer: drill.answer, base: drill.base, why: drill.why }
 }
@@ -282,7 +286,8 @@ export function buildPractice(
   return out
 }
 
-function make(
+/** One question of this kind about a card, or nothing when the card does not fit it. */
+export function make(
   kind: Kind,
   card: Card,
   parts: string[],
@@ -426,6 +431,9 @@ function make(
       return parts.length <= 8 ? { kind, card } : undefined
     case 'speak':
       return parts.length <= 8 ? { kind, card } : undefined
+    // Only in the lessons: see lesson.ts.
+    case 'meet':
+    case 'pick':
     // Made from the hard point of the card, not from its words.
     case 'form':
     case 'inflect':

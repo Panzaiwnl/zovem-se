@@ -30,6 +30,19 @@ Para gravar só uma parte, diga qual: `generate.py --models models julian/it`.
 
 O número no começo de cada linha do resultado é a parte das letras que o reconhecedor não entendeu: 0 é perfeito. Ele erra bastante em palavras curtas e gírias, então um número alto ali não quer dizer que a gravação está ruim.
 
+## Falas da história
+
+Os episódios com voz estão em `recorded`, no `frontend/src/features/story/voices.test.ts`. Para gravar mais um, ou depois de mudar uma fala:
+
+```sh
+cd frontend && npx vitest run voices -u                        # refaz a lista das falas
+cd ../tools/voice && .venv/bin/python story.py --models models  # grava o que falta
+```
+
+Os arquivos vão para `frontend/src/assets/voices/story`. Quando a voz erra a leitura, a grafia que ela deve ler fica em `SAY`, no `story.py`, e a tela continua igual. Depois de mexer em `SAY`, apague o arquivo da fala para gravar de novo.
+
+Atenção às palavras soltas com letra maiúscula: "Đak" sai "dak"; "đak" sai certo.
+
 ## Licenças
 
 - Voz: [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), da Supertone, sob OpenRAIL-M. O app avisa que a voz é sintética.

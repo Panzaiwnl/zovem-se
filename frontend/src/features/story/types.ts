@@ -69,6 +69,21 @@ export interface Choice extends Base {
 
 export type Step = Narration | Note | Line | Choice
 
+/** A line to put together from its words. It comes from the hints of the course (hints.ts), not from the episode. */
+export interface Build extends Base {
+  type: 'build'
+  speaker: CharacterId
+  /** The whole line, shown once it is solved. */
+  text: Localized
+  /** It is put together before it is said, and solving it says it. */
+  reply: boolean
+  words: string[]
+  /** A word that does not belong. */
+  extra?: string
+  /** What the words mean together, in the language of whoever studies. */
+  meaning: string
+}
+
 /** A drawing of the place with the characters in it. */
 export interface Picture {
   image: string

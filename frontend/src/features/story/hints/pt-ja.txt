@@ -1,0 +1,172 @@
+アイス = sorvete | aisu
+あしたの電車 = o trem de amanhã | axita no denxa
+あめ = chuva | ame
+ありがとう = obrigado | arigatô
+ある = tem, tenho | aru
+いいよ = tá bom | ii yo
+いくら = quanto custa? | ikura
+いただきます = se diz antes de comer, para agradecer | itadakimass
+いちばん = o melhor, o número um | itchiban
+いつ = quando? | itsu
+いぬ = cachorro | inu
+ううん = não (entre amigos) | uun
+うまい = bom demais! (informal) | umai
+うん = sim (entre amigos) | un
+えき = estação | eki
+おいしい = que delícia! | oixii
+おおきに = valeu (de Kyoto) | ookini
+おすすめは = o que você recomenda? | osusume wa
+おはよう = bom dia (entre amigos) | ohayô
+おはようございます = bom dia (educado) | ohayô gozaimass
+お会計お願いします = a conta, por favor | okaikei onegaiximass
+お水 = água | omizu
+お水ください = água, por favor | omizu kudasai
+お水は = e a água? | omizu wa
+お箸 = hashi, os palitinhos | ohaxi
+お腹いっぱい = tô cheio | onaka ippai
+お腹すいた = tô com fome | onaka suita
+お通しだよ = é a entradinha da casa | otooxi da yo
+カタカナ = katakana, o alfabeto das palavras de fora | katakana
+カメラ = câmera | kamera
+キミコ = Kimiko | Kimiko
+くるま = carro | kuruma
+ケーキ = bolo | keeki
+コーヒー = café | koohii
+ここ = aqui | koko
+ごちそうさま = se diz depois de comer, para agradecer | gotchisôsama
+こちらは = este é, esta é | kotchira wa
+これ = isto | kore
+これください = quero este, por favor | kore kudasai
+これは = isto é | kore wa
+これも = isto também | kore mo
+コンビニの = da konbini, a lojinha 24 horas | konbini no
+さいごは = a última é | saigo wa
+さくら = cerejeira | sakura
+サッカー = futebol | sakkaa
+し、は = a letra "shi" é | xi wa
+じゃあね = tchau! | djaa ne
+ジュリアン = Julian | Julian
+じょうず = mandou bem! | djôzu
+すごい = incrível! | sugoi
+すし = sushi | suxi
+すみません = com licença, desculpe | sumimasen
+そう = isso! | sô
+それ = isso | sore
+それから = e também | sorekara
+それも = essa também | soremo
+だいじょうぶ = tudo bem | daidjôbu
+タクシー = táxi | takuxii
+タクシーで = de táxi | takuxii de
+タクシーより = melhor que táxi | takuxii yori
+だして = pega, tira pra fora | daxite
+チーズ = queijo | tchiizu
+ちょっと待って = espera um pouco | tchotto matte
+つき = lua | tsuki
+でいいよ = já está bom assim | de ii yo
+ていねいだね = que formal, hein | teinei da ne
+デザートは = a sobremesa é | dezaato wa
+です = sou, é (educado) | dess
+ですね = certo? | dess ne
+テレビで = na televisão | terebi de
+どこ = onde? | doko
+どこですか = onde fica? (educado) | doko dess ka
+どの駅か = qual estação | dono eki ka
+トマト = tomate | tomato
+なんで = por quê? | nande
+ねこ = gato | neko
+の = de (liga duas palavras) | no
+はい = sim | hai
+はじめまして = muito prazer | hadjimemaxite
+バスより = melhor que ônibus | basu yori
+パン = pão | pan
+ビール = cerveja | biiru
+ひらがな = hiragana, o alfabeto das palavras japonesas | hiragana
+ふじさんは = o monte Fuji é | fudjisan wa
+ブラジル = Brasil | buradjiru
+ホテル = hotel | hoteru
+ポルトガルから = de Portugal | porutogaru kara
+ほん = livro | hon
+ほんま = sério? (de Kyoto) | honma
+まだある = ainda tem? | mada aru
+またね = até mais! | mata ne
+まっすぐ = em frente, reto | massugu
+みず = água | mizu
+みんなに出るの = todo mundo ganha | minna ni deru no
+もう一回 = mais uma vez | mô ikkai
+もう見えるよ = já dá pra ver | mô mieru yo
+もう電車の時間 = já é hora do trem | mô denxa no djikan
+もしもし = alô? | moximoxi
+もっと = mais | motto
+やあ = e aí | yaa
+やま = montanha | yama
+ゆっくり話して = fala devagar | yukkuri hanaxite
+よろしくお願いします = é um prazer (educado) | yoroxiku onegaiximass
+よろしくね = prazer! (entre amigos) | yoroxiku ne
+ラーメン = lámen | raamen
+わかった = entendi, entendeu? | wakatta
+わからない = não entendo, não sei | wakaranai
+わたしは = eu (falando de mim) | wataxi wa
+ん = a letra "n" | n
+一 = um | itchi
+一つ = um, uma (coisa) | hitotsu
+七 = sete | nana
+三 = três | san
+三時半 = três e meia | sandji han
+三百円が = trezentos ienes | sanbyaku en ga
+上手だね = você é bom nisso, hein | djôzu da ne
+乗り換え = baldeação, trocar de trem | norikae
+九 = nove | kyuu
+乾杯 = saúde! (brinde) | kanpai
+二 = dois | ni
+二つ = dois, duas (coisas) | futatsu
+二つで = dois juntos | futatsu de
+五 = cinco | go
+京都の言葉だよ = é palavra de Kyoto | kyôto no kotoba da yo
+今 = agora | ima
+何 = o quê? | nani
+何時 = que horas? | nandji
+元気 = tudo bem? | genki
+元気だよ = tô bem! | genki da yo
+八 = oito | hatchi
+六 = seis | roku
+六百円 = seiscentos ienes | roppyaku en
+切符 = passagem, bilhete | kippu
+十 = dez | djuu
+千円で = com mil ienes | sen en de
+右 = direita | migi
+四 = quatro | yon
+地下鉄の駅 = estação de metrô | tchikatetsu no eki
+大丈夫 = tudo bem | daidjôbu
+左じゃない = não é à esquerda? | hidari dja nai
+抹茶アイス = sorvete de matcha | mattcha aisu
+来たことば = palavra que veio | kita kotoba
+次の駅で = na próxima estação | tsugi no eki de
+歩くのが = andar a pé é | aruku no ga
+渋谷まで = até Shibuya | xibuya made
+行こう = vamos! | ikô
+誰 = quem? | dare
+辛いのは = apimentado | karai no wa
+近い = perto | tchikai
+迷った = me perdi | mayotta
+遠い = longe | tooi
+電車で = de trem | denxa de
+駅は = a estação | eki wa
+> japao-hiragana | first | repeat | あめ/いぬ/ねこ | だいじょうぶ | Chuva, cachorro, gato.
+> japao-hiragana | sakura | repeat | さくら/つき/みず | すし | Cerejeira, lua, água.
+> japao-hiragana | yes | repeat | ふじさんは/やま | し、は | O monte Fuji é uma montanha.
+> japao-katakana | coffee | repeat | コーヒー/ケーキ/アイス | ううん | Café, bolo, sorvete.
+> japao-katakana | read | repeat | ラーメン/ビール/チーズ/トマト | パン | Lámen, cerveja, queijo, tomate!
+> japao-katakana | tv | repeat | テレビで/サッカー | ううん | Futebol na televisão!
+> japao-cumprimentos | genki | repeat | やあ/元気 | ていねいだね | E aí, tudo bem?
+> japao-cumprimentos | this-is | repeat | こちらは/ジュリアン | 元気だよ | Este é o Julian.
+> japao-basicos | no | repeat | ううん/わからない | わかった | Não, não entendi.
+> japao-basicos | yes | repeat | はい/それも | もう一回 | Isso, essa também.
+> japao-basicos | kyoto | repeat | それ/京都の言葉だよ | いいよ | Ei, isso é do jeito de Kyoto.
+> japao-transporte | lost | repeat | もしもし/キミコ | 迷った | Alô, Kimiko?
+> japao-transporte | ask-way | repeat | すみません/駅は/どこですか | 今 | Com licença, onde fica a estação?
+> japao-transporte | walk | repeat | タクシーより/バスより/歩くのが/いちばん | 乗り換え | Melhor que táxi, melhor que ônibus: andar a pé!
+> japao-comida | lets-go | repeat | ラーメン/行こう | お腹すいた | Bora de lámen!
+> japao-comida | dessert | repeat | デザートは/コンビニの/抹茶アイス | うまい | A sobremesa é sorvete de matcha da konbini!
+> japao-numeros | price | repeat | 三百円が/二つで/六百円 | いくら | Dois de trezentos ienes: seiscentos ienes.
+> japao-numeros | one-five | repeat | 一/二/三/四/五 |  | Um, dois, três, quatro, cinco...
+> japao-numeros | tickets | repeat | 切符/一つ | 八 | Uma passagem?

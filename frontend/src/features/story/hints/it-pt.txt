@@ -1,0 +1,129 @@
+@ julian maggie
+a = la
+à esquerda = a sinistra
+a gente diz = noi diciamo
+a gente se fala = ci sentiamo
+a gente se vê = ci vediamo
+ainda não sei = Non lo so ancora | Aínda nãu sêi
+ao rio = a Rio
+às sete = alle sette
+até breve = a presto
+até mais tarde = a dopo
+atriz = attrice
+beleza = tutto bene
+bem demais = grande, bravissima
+boa sorte = In bocca al lupo | Bôa sórci
+boa viagem = buon viaggio
+bora = andiamo!, volentieri!
+brasileiro = brasiliano
+ciao = ciao
+claro = certo
+com o italiano = con l'italiano
+com o português = con il portoghese
+como se diz = come si dice
+conhecer = conoscere
+custam = costano
+de onde = di dove
+demorou = Va bene | Gemorôu
+depois = poi, dopo
+depois de mim = dopo di me
+desculpa = scusa
+do rio de janeiro = di Rio de Janeiro
+duas = due
+é = è, sei
+e aí = ehi
+é aqui perto = È qui vicino? | É akí pértu
+é longe = È lontano? | É lónji
+e tu = e tu
+e você = e tu
+egípcios = egiziani
+em breve = presto
+em português = in portoghese
+ensaio = le prove
+espero que = spero che
+essas maçãs = queste mele
+estou = sono
+eu me chamo = mi chiamo
+falar = parlare
+fechado = Affare fatto | Fesciàdu
+hoje = oggi
+hoje à noite = stasera
+italiana = italiana
+mais devagar = più piano
+meus pais são = i miei genitori sono
+muito bem = bravissima
+não = no
+não entendi = Non ho capito | Nãu entengí
+não se preocupa = non ti preoccupare
+nervosa = agitata
+o preço = il prezzo
+o que = che cosa
+o rio = Rio
+o teatro = il teatro
+obrigada = grazie (detto da una donna)
+oi = Ciao | ói
+onde fica = dov'è
+perfeito = perfetto
+pergunta = chiedi
+pode = puoi
+pode repetir = Puoi ripetere? | Pógi hepecír
+pode ser = va bene
+por favor = per favore
+por quilo = al chilo
+por ter vindo = di essere venuto
+pra itália = in Italia
+prazer = Piacere | prazér
+precisa de = hai bisogno di
+quando = quando
+quanto = Quanto? | cuántu
+quanto custa = Quanto costa? | cuántu cústa
+que horas = a che ora
+quer um café = Vuoi un caffè? | Kér un caffé
+queria = vorrei
+queria um quilo = Vorrei un chilo | Kería un kílu
+quero = voglio
+repete = ripeti
+reto = dritto
+sair = uscire
+segue reto = Vai sempre dritto | Ségui hétu
+sim = sì
+sou = sono
+tá a fim de = ti va di
+tá bom = va bene
+também = anche
+tamo junto = Ci sono per te | Tâmu júntu
+tenho = ho
+tenta de novo = Prova ancora | Tênta gi nôvu
+tomar = prendere, bere
+tranquilo = tranquillo
+tu consegue = ce la fai
+tu mandou = sei stata
+tudo = tutto
+um café = un caffè
+um pouco = un po'
+uma ajuda = un aiuto
+vai = vai
+vai com calma = fai con calma
+valeu = Grazie | Valéu
+valeu por tudo = Grazie di tutto | Valéu pur túdu
+vira = gira
+você é = sei
+você mandou = sei stata
+você me ajuda = mi aiuti
+você vai fazer = fai, farai
+você vem = vieni
+você volta = torni
+> torino-02 | torino-02-line-04 | repeat | sou/do/Rio/de/Janeiro |  | Sono di Rio de Janeiro.
+> torino-02 | torino-02-line-06 | repeat | você/me/ajuda/com/o/português |  | Mi aiuti con il portoghese?
+> torino-03 | torino-03-line-04 | repeat | quer/um/café | favor | Vuoi un caffè?
+> torino-04 | torino-04-line-06 | reply | é/aqui/perto | depois | È qui vicino?
+> torino-05 | torino-05-line-04 | repeat | tenta/de/novo | preocupa | Prova ancora.
+> torino-05 | torino-05-line-06 | repeat | vai/com/calma/tu/consegue |  | Con calma, ce la fai!
+> torino-06 | torino-06-line-01 | repeat | e/aí/beleza |  | Ehi, tutto bene?
+> torino-06 | torino-06-line-06 | repeat | pode/repetir | aí | Puoi ripetere?
+> torino-07 | torino-07-line-04 | repeat | quanto/custa | queria | Quanto costa?
+> torino-07 | torino-07-line-06 | repeat | tá/bom/valeu | também | Va bene, grazie!
+> torino-08 | torino-08-line-05 | repeat | a/gente/se/vê/às/sete |  | Ci vediamo alle sette.
+> torino-09 | torino-09-line-04 | repeat | tu/mandou/bem/demais | estou | Sei stata grande!
+> torino-09 | torino-09-line-06 | repeat | tamo/junto | sorte | Ci sono per te!
+> torino-10 | torino-10-line-03 | repeat | quero/conhecer/o/Rio | volta | Voglio conoscere Rio!

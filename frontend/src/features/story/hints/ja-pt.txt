@@ -1,0 +1,145 @@
+@ ana julian kimiko
+a conta = お会計
+a estação de metrô = 地下鉄の駅
+a gente = 私たち | ア ジェンチ
+a gente se vê = またね
+a janela = 窓
+a passagem = 運賃、切符
+à praia = ビーチに
+abre = 開けて
+açaí = アサイー | アサイー
+agora = 今、次は
+amanhã = 明日
+andar = 歩き回る
+aprende rápido = 覚えるのが早い
+arroz = ご飯
+às oito = 8時に
+boa viagem = いい旅を
+bora comer = 食べに行こうか？ | ボラ コメー
+brasil = ブラジル
+carne = 肉
+cem = 100 | セン
+chamar = 呼ぶ
+chega no rio = リオに着く
+chegamos = 着いた
+churrasco = シュラスコ、バーベキュー | シュハスク
+coé = どう？ | コエ
+como = 食べる
+de madrugada = 夜中に
+de quê = 何が
+dez = 10 | デイス
+dois = 2
+e = それで、と
+é = 〜です
+e aí = で、どう？ | イ アイ
+é assim = こうだよ
+e meia = 半
+é muita carne = 肉がたくさん
+ela vai = 彼女は行く
+ela vai dizer = 彼女はこう言う
+esse ônibus = このバス
+eu = 私 | エウ
+eu me chamo = 私の名前は
+fala = 話す、言う
+fala assim = こう話す
+falou = わかった、じゃあね
+feijão = 豆
+foi mal = ごめん
+hoje = 今日
+imagina = 想像して
+ir = 行く | イール
+isso = そう
+já sabe = もうできる
+junto = 一緒に
+mas = でも | マイス
+mermão = ねえ、君（リオの俗語）
+mês que vem = 来月
+meu filho = 僕の息子
+meu professor = 私の先生
+minha tia = 僕のおば
+mora = 住んでいる
+muito = とても
+muito bem = いいね、よくできた
+né = 〜でしょ？ | ネ
+no bar = バーで
+no rio = リオで
+o = （冠詞）
+o carnaval = カーニバル
+o ponto de ônibus = バス停
+o que = 何を
+o quê = 何？ | ウ ケ
+o r do começo = 最初の R
+o seu nome = 君の名前
+o voo = 飛行機
+oi = やあ、こんにちは | オイ
+onde = どこ？ | オンジ
+onde fica = 〜はどこ？
+ontem = 昨日
+pan = 「pão」の言いまちがい
+pão = パン
+pão de queijo = チーズパン | パォン ジ ケイジュ
+pede = 頼む
+perfeito = 完璧
+pergunta = 聞いて
+pf = 定食 | ペー エフィ
+pode = できる
+podrão = 屋台のジャンクフード | ポドラォン
+por favor = お願いします
+por quê = なぜ？ | プル ケ
+porque = なぜなら | プルキ
+pra mim = 私に
+prazer = はじめまして | プラゼー
+precisa = 必要
+preciso = 〜しなければ、必要
+preciso de = 〜が必要
+pro centro = セントロ（中心街）へ
+pro motorista = 運転手に
+qual é = 〜は何？
+quando = いつ？ | クァンドゥ
+quanto = いくら？ どのくらい？ | クァントゥ
+quanto é = いくら？
+quase = おしい、もう少し
+que horas são = 何時ですか？ | キ オラス サォン
+quem = 誰？ | ケン
+quer mais = もっとやる？
+quero ver = 見たい
+reais = レアル（ブラジルのお金）
+rio = リオ
+sai = 出発する
+salada = サラダ
+são três horas = 3時です | サォン トレイス オラス
+sem carne = 肉なしで
+só tenho = 〜しか持っていない
+tá bom demais = すごくおいしい | タ ボン ジマイス
+tem = ある
+tia = おば
+tô bem = 元気だよ | ト ベン
+tô com fome = おなかすいた | ト コン フォミ
+tô morto de fome = おなかがすいて死にそう | ト モフトゥ ジ フォミ
+tô perdido = 道に迷った | ト ペルジードゥ
+todo dia = 毎日
+tranquilo = 落ち着いてる、大丈夫 | トランクィーロ
+três = 3
+tudo bem = 元気？ | トゥードゥ ベン
+um = 1
+um táxi = タクシー
+vai = 行く
+vai tomar banho = お風呂に入る
+valeu = ありがとう
+vinte = 20 | ヴィンチ
+você = あなた | ヴォセ
+vou = 行く（私が）
+> kimiko-pt-sons | tia | repeat | minha/tia/mora/no/Rio |  | 僕のおばはリオに住んでる。
+> kimiko-pt-sons | family | repeat | meu/filho/vai/tomar/banho |  | 僕の息子はお風呂に入る。
+> kimiko-pt-cumprimentos | hello | repeat | oi/Kimiko | tudo | やあ、キミコ！
+> kimiko-pt-cumprimentos | name | repeat | qual/é/o/seu/nome |  | お名前は？
+> kimiko-pt-cumprimentos | bye | repeat | a/gente/se/vê/amanhã |  | また明日ね。
+> kimiko-pt-basicos | month | repeat | eu/vou/mês/que/vem |  | 来月行くよ。
+> kimiko-pt-basicos | because | repeat | porque/eu/quero/ver/o/Carnaval |  | カーニバルが見たいから！
+> kimiko-pt-basicos | you | reply | eu/preciso/de/você | pode | ジュリアンが必要！
+> kimiko-pt-transporte | metro | repeat | onde/fica/a/estação/de/metrô |  | 地下鉄の駅はどこですか？
+> kimiko-pt-transporte | price | repeat | quanto/é/a/passagem | onde | 運賃はいくらですか？
+> kimiko-pt-comida | morto | repeat | eu/tô/morto/de/fome |  | 僕はもう腹ぺこで死にそう！
+> kimiko-pt-comida | podrao | repeat | de/madrugada/tem/o/podrão |  | 夜中には、屋台のジャンクフードがある。
+> kimiko-pt-numeros | three | reply | são/três/horas | dez | 3時です。
+> kimiko-pt-numeros | bye | repeat | a/gente/se/vê/no/Rio |  | リオで会おうね！

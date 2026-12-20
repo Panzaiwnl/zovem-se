@@ -1,0 +1,523 @@
+@ ah aires boca bombonera brasil buenos caminito eh facu facundo gooool jajaja julian lucía martina nico palermo rosa sofi uh uy
+a = a, para
+a cinco cuadras = a cinco quadras
+a dos cuadras = a duas quadras
+a esta hora = a esta hora
+a jugar = a jogar
+a la = à
+a la cancha = ao estádio
+a la noche = à noite
+a la penicilina = à penicilina
+a las = às
+a las doce = à meia-noite
+a qué hora = a que horas
+a qué te dedicás = com o que você trabalha
+a ver = ver
+acá = aqui
+acá andamos = vamos levando
+adónde = para onde
+aguante = Força | Aguánte
+ahí en la esquina = ali na esquina
+ahí está = ali está
+ahora = agora
+ahora no = agora, né?
+al = ao
+al bar = ao bar
+al chofer = ao motorista
+al toque = Imediatamente | Al tóke
+alérgico = alérgico
+alfajores = alfajores
+amargo = amargo
+andá a cagar = vai à merda
+aprendí = aprendi
+árbitro = juiz
+asado = Churrasco | Assádo
+avisame = Me avise | Abissáme
+ayer = ontem
+ayuda = Socorro | Achúda
+bien = bem, direito
+bienvenido = bem-vindo
+bolsillo de adentro = bolso de dentro
+boludo = Bobo | Bolúdo
+bondi = Ônibus | Bóndi
+botines = chuteiras
+buen día = Bom dia | Buén día
+buena está = está boa
+bueno = bom, tudo bem
+buscás = você procura
+busco = eu procuro
+cada uno = cada um
+caminar = andar
+campeones del mundo = campeões do mundo
+carajo = caramba (palavrão)
+cargar crédito = colocar crédito
+centro = centro
+chabón = Cara, sujeito | Tchabón
+chamuyero = Galanteador cheio de conversa | Tchamushéro
+chaparon = vocês se beijaram?
+chau = Tchau | Tcháu
+che = Ei | Tché
+choripán = Pão com linguiça | Tchoripán
+cien = Cem | Sién
+colgué = Eu me distraí | Kolgué
+como = como
+cómo andás = Como você anda? | Kómo andás
+cómo salió = como terminou
+cómo se hace = como se faz
+compro = eu compro
+con = com
+con los pibes = com os caras
+con pasaporte = com passaporte
+con tarjeta = com cartão
+contalos = conta eles
+corré = corre
+cuál = qual
+cuándo = Quando? | Kuándo
+cuando estés listo = quando estiver pronto
+cuánta gente = quanta gente
+cuánto es = Quanto é? | Kuánto és
+cuánto sale = Quanto custa? | Kuánto sále
+dale = Combinado | Dále
+de = de
+de acá = daqui
+de arquitectura = de arquitetura
+de bar = de bar
+de dónde sos = De onde você é? | De dónde sós
+de ellos = deles
+de la = da
+de muzza = de pizza de muçarela
+de qué cuadro = de que time
+decile = fala pra ele
+dejame en paz = Me deixa em paz | Dechá-me en pás
+dejar la valija = deixar a mala
+del barrio = do bairro
+del wifi = do Wi-Fi
+desde el café = do café
+día = dia
+dice que = ele diz que
+diez = Dez | Diés
+disculpá = Desculpa | Diskulpá
+disculpe = com licença
+diseño de apps = design de aplicativos
+doña = dona
+dónde = Onde? | Dónde
+dos = dois
+dos a cero = dois a zero
+dos entradas = dois ingressos
+el = o
+el año que viene = ano que vem
+el árbitro = o juiz
+el avión = o avião
+el boleto = a passagem
+el boliche = A casa noturna | El bolítche
+el celular = o celular
+el chino = o chinês (o mercadinho)
+el desayuno = o café da manhã
+el domingo = no domingo
+él es = ele é
+el fútbol = o futebol
+el nueve = o camisa 9
+el partido = o jogo
+el perro = o cachorro
+el potrero = O campinho de terra | El potréro
+el sábado = no sábado
+el subte = o metrô
+ella = ela
+en = em
+en casa = em casa
+en el hostel = no hostel
+en el kiosco = no quiosque
+en lo de = na casa de, na loja de
+en qué andás = Em que você anda? | En ké andás
+en un bar = num bar
+energía = energia
+ensalada = salada
+entonces = então
+entrada = ingresso
+era = era
+es = é
+es así = é assim
+es un = é um
+es una emergencia = É uma emergência | Es úna emerrénsia
+esa sale = essa custa
+ese = esse
+eso = isso
+está = está
+está a full = Está cheio, a toda | Está a ful
+esta calle = esta rua
+está cerrado = está fechado
+esta es = esta é
+esta tarde = hoje à tarde
+estás en pareja = Você está em um relacionamento? | Estás en parérra
+este = este
+este billete = esta nota
+este buzo = este moletom
+esto es = isto é
+estoy = estou
+estoy de resaca = Estou de ressaca | Estói de ressáka
+estoy en pedo = Estou bêbado | Estói en pédo
+estoy llegando = Estou chegando | Estói shegándo
+estoy perdido = Estou perdido | Estói perdído
+estudiás = você estuda
+facturas = Doces de padaria | Faktúras
+fernet con coca = Fernet com Coca-Cola | Férnet kon kóka
+festejar = comemorar
+fiebre = febre
+finde = Fim de semana | fínde
+forro = babaca (palavrão)
+frutilla = Morango | Frutísha
+ganamos = a gente ganha
+gracias = Obrigado | Grássias
+guita = Dinheiro | Guíta
+hablale = fala com ele
+hablale de = fala com ela de
+hablamos = conversamos
+hablamos más tarde = A gente se fala mais tarde? | Ablámos más tárde
+hablás = você fala
+hago = eu faço
+hambre = fome
+hasta = até
+hay = tem
+hay que = tem que
+hermano = irmão
+hijo de puta = Filho da puta | Írro de púta
+hincha = torcedor
+hola = Oi | Óla
+hoy = hoje
+igual = de qualquer jeito
+invito yo = Eu convido | Imbíto shó
+ir = Ir | Ir
+joda = farra
+joven = jovem
+juega = joga
+juntos = juntos
+la = a
+la ayudo = eu ajudo ela
+la cabeza = a cabeça
+la cancha = o estádio
+la clave = a senha
+la concha de la lora = puta que pariu
+la conozco = conheci ela
+la cuenta = a conta
+la ducha = o chuveiro
+la etiqueta = a etiqueta
+la farmacia = a farmácia
+la guardia = o pronto-socorro
+la hinchada = A torcida | La intcháda
+la joda = A farra | La rróda
+la juntada = A reunião de amigos | La rruntáda
+la llevan = levam ela
+la previa = A festa antes da festa | La prébia
+la puerta = a porta
+la scaloneta = A seleção do técnico Scaloni | La Skalonéta
+la seguís = você acompanha?
+la sube = o cartão de transporte
+la ubicación = a localização
+la viste = você viu?
+laburabas = você trabalhava
+laburo = Trabalho | Labúro
+las canciones = as músicas
+las dos cosas = as duas coisas
+las nueve y media = nove e meia
+le decimos = a gente chama de
+le decís = você diz pra ela
+le digo = eu digo pra ela
+le doy = eu dou
+le hizo = fez nele
+llamá = chama
+llamen a = chamem
+llegamos = chegamos
+llegaste = você chegou
+lo pintó = quem pintou foi
+los domingos = aos domingos
+lucas = mil pesos cada
+lugar increíble = lugar incrível
+mañana = amanhã
+me chupa un huevo = Não me importo nem um pouco | Me tchúpa un uébo
+me clavó el visto = Visualizou e não respondeu | Me klabó el bísto
+me da fiaca = Me dá preguiça | Me da fiáka
+me das = você me dá
+me duele = me dói
+me duele acá = Dói aqui | Me duéle aká
+me estás cargando = Você está zombando de mim? | Me estás kargándo
+me gustás = Eu gosto de você | Me gustás
+me llamo = eu me chamo
+me lo puedo = eu posso (me)?
+me mandaste = você me mandou
+me muero de hambre = Estou morrendo de fome | Me muéro de ámbre
+me pasás = você me passa
+me pasó = ela me passou
+me pone así = me deixa assim
+me robaron = roubaram meu
+me siento mal = Estou passando mal | Me siénto mal
+me traés = você me traz
+me voy al sobre = vou pra cama
+medialunas = Croissants pequenos | Medialúnas
+mi primo = meu primo
+mi viejo = meu pai
+mientras tanto = enquanto isso
+mirá = olha
+morfar = Comer | Morfár
+mozo = Garçom | Mósso
+mural = mural
+muy bien = muito bem
+nada = nada
+nadie tiene = ninguém tem
+necesitás = você precisa de
+nervioso = nervoso
+no = não
+no anda = não funciona
+no corre nada = não corre nada
+no hay drama = Não tem problema | No ái dráma
+no me rompas las bolas = Não me encha | No me rómpas las bólas
+no podés más = não aguenta mais?
+no puede = não pode
+no puedo más = não aguento mais
+no quiero = não quero
+no sé = não sei
+no soy de acá = não sou daqui
+no te encuentro = não te encontro
+no tengo un mango = Não tenho um tostão | No têngo un mángo
+nosotros = Nós | Nossótros
+o = ou
+obvio = óbvio
+offside = impedimento
+otra cerveza = outra cerveja
+otra ronda = Outra rodada | Ótra rónda
+otra toalla = outra toalha
+otro día = outro dia
+otro mate = outro mate
+pagar = pagar
+palta = Abacate | Pálta
+para = para
+pará = calma, para
+para abrir el apetito = para abrir o apetite
+para el colectivo = para o ônibus
+para el otro lado = para o outro lado
+para mí = para mim
+para que no te olvides = para você não esquecer
+parecés = você parece
+pasa uno = passa um
+pasó el mes = passou o mês
+pecho frío = amarelão, sem garra
+pelotudo = Idiota | Pelotúdo
+pensé que = pensei que
+perder el vuelo = perder o voo
+perdí el pasaporte = Perdi o passaporte | Perdí el passapórte
+perdón = desculpa
+perfecto = perfeito
+pero = Mas | Péro
+perro = cachorro
+pibe = Garoto | Píbe
+por = por
+por ahí = por ali
+por ciento = por cento
+por el desayuno = pelo café da manhã
+por eso = por isso
+por favor = por favor
+por la = pela
+por qué = Por quê? | Por ké
+porque = Porque | Pórke
+posta = De verdade | Pósta
+practicamos = vamos ensaiar
+preguntá = pergunta
+preguntale = pergunta pra ele
+primero = primeiro
+probar = provar
+pronto = logo
+puedo = eu posso
+q onda = e aí, tudo bem?
+que = que
+qué = O quê? | Ké
+qué copado = Que legal | Ké kopádo
+qué hacés = O que você faz? | Ké assés
+qué hora es = Que horas são? | Ké óra es
+qué onda = e aí, tudo bem?
+qué quilombo = Que confusão | Ké kilómbo
+qué rico = Que gostoso | Ké ríko
+que tengo que estudiar = que eu tenho que estudar
+queda por acá = fica por aqui
+quedarme = ficar
+querés = você quer
+querés que te ayude = quer que eu te ajude?
+quiero = eu quero
+quince = quinze
+rajá de acá = Saia daqui | Rarrá de aká
+rápido = rápido
+re lindo = Muito bonito | Ré líndo
+re porteño = bem portenho
+recién = agora há pouco
+rico = gostoso
+saber = Saber | Sabér
+sale = sai
+salimos hoy = Vamos sair hoje? | Salímos ói
+salís del = você sai do
+salud = Saúde | Salúd
+se dice = se diz
+se espera = se espera
+se fue = foi embora
+se vive = se vive
+sí = sim
+si podés = se você pode
+siempre pregunta = sempre pergunta
+sin celular = sem celular
+solo = só
+solo estoy mirando = Só estou olhando | Sólo estói mirándo
+solo tengo = só tenho
+son = são
+son las tres = São três horas | Son las tres
+sos = você é
+sos re linda = Você é muito bonita | Sós ré línda
+sos un capo = você é demais
+sos un hermano = você é um irmão
+soy = eu sou
+soy de brasil = Eu sou do Brasil | Sói de Brassíl
+soy estudiante = Sou estudante | Sói estudiánte
+su número = o número dela
+también = também
+tanto = tanto
+te espero = eu te espero
+te habías perdido = você tinha se perdido
+te invito = eu te pago
+te la llevás = vai levar?
+te mando = eu te mando
+te muestro = eu te mostro
+te pasé = eu te mandei
+te paso a buscar = passo pra te buscar
+te quiero = Gosto muito de você | Te kiéro
+te va a adoptar = vai te adotar
+temprano = cedo
+tenés = você tem
+tenés novio = Você tem namorado? | Tenés nóbio
+tenés que = você tem que
+tengo = eu tenho
+tengo hambre = Estou com fome | Têngo ámbre
+tengo una reserva = Tenho uma reserva | Téngo úna resérva
+tengo una reunión = Tenho uma reunião | Téngo úna reunión
+terminó = acabou
+tiene = tem
+tmb = Também | tambiên
+todo = tudo
+todo piola = Tudo tranquilo | Tôdo pióla
+todo sale bien = tudo der certo
+todo tranqui = Tudo tranquilo | Tôdo tránki
+todos dicen = todos dizem
+tomá = toma
+tomamos = pegamos, tomamos
+tomamos una birra = Tomamos uma cerveja? | Tomámos úna bírra
+tomamos unos mates = Tomamos uns mates? | Tomámos únos mátes
+tomando sol = tomando sol
+torta = torta, bolo
+trabajo desde casa = Trabalho de casa | Trabárro désde kássa
+traje = eu trouxe
+transar = Beijar, ficar com alguém | Transár
+tres = três
+trucho = Falsificado | Trútcho
+tu número = o seu número
+un = um
+un caño = uma caneta (bola entre as pernas)
+un chip = um chip
+un corazón = um coração
+un cortado = um café com um pouco de leite
+un fantasma = um fantasma
+un gusto = Prazer em conhecer | Un gústo
+un mail = um e-mail
+un médico = um médico
+un picado = Um jogo informal | Un pikádo
+un porteño = um portenho
+un pulgar = um joinha
+un súper = um supermercado
+un vino = um vinho
+una ambulancia = uma ambulância
+una birra = uma cerveja
+una bocha = um montão
+una bolsa = uma sacola
+una farmacia = uma farmácia
+una luca = Mil pesos | Úna lúka
+una mesa = uma mesa
+una porción = uma fatia
+uno = um
+uno de los nuestros = um dos nossos
+usted = O senhor / A senhora | Ustéd
+va al = vai para o
+vamos = vamos
+vamos a = vamos
+veinte = Vinte | Béinte
+vení = vem
+vení antes = vem antes
+venís = você vem?
+viejo = cara (para um amigo)
+viene = vem
+vienen = vêm
+vivo = vivo
+vos = Você | Bos
+voy para allá = vou pra lá
+vuelvo = eu volto
+xq = Por que, porque | porké
+y = e
+y ahora = e agora?
+y al final = e no final
+y después = e depois
+y esto = e isto?
+y si = e se
+y vos = E você? | I bós
+ya = já
+ya está = já foi
+ya está cantando = já está cantando
+ya son = já são
+ya sos = você já é
+yo = Eu | Chô
+zapatos = sapatos
+zapatos de fútbol = chuteiras (jeito errado de dizer)
+zarpado = Exagerado | Sarpádo
+> buenos-aires-sons | help | repeat | esta/calle/es/Caminito | qué | Essa rua é o Caminito.
+> buenos-aires-sons | boca | repeat | hoy/juega/Boca/a/la/noche |  | O Boca joga hoje à noite.
+> buenos-aires-sons | vino | repeat | un/vino/para/festejar | voy | Um vinho para comemorar.
+> buenos-aires-cumprimentos | aca | repeat | acá/andamos/tomando/sol | todo | Vamos levando, tomando sol.
+> buenos-aires-cumprimentos | disculpa | repeat | disculpá/no/soy/de/acá |  | Desculpa, não sou daqui.
+> buenos-aires-cumprimentos | tranqui | repeat | dice/que/todo/tranqui | bien | Ele diz que tá tudo tranquilo.
+> buenos-aires-basicos | where | repeat | dónde/compro/un/chip |  | Onde eu compro um chip?
+> buenos-aires-basicos | because | repeat | porque/acá/es/así | ayude | Porque aqui é assim.
+> buenos-aires-basicos | what | repeat | qué/me/mandaste | por | O que você me mandou?
+> buenos-aires-girias | boludo | repeat | pensé/que/te/habías/perdido |  | Achei que tinha se perdido.
+> buenos-aires-girias | money | repeat | igual/no/tengo/un/mango |  | De qualquer jeito, não tenho um tostão.
+> buenos-aires-girias | toque | repeat | dale/pasa/uno/al/toque |  | Beleza, passa um na hora.
+> buenos-aires-bar | mozo | repeat | mozo/un/cortado/por/favor |  | Garçom, um café com um pouco de leite, por favor.
+> buenos-aires-bar | birra | repeat | bueno/tomamos/una/birra | mí | Bom, vamos de cerveja?
+> buenos-aires-bar | cuenta | repeat | me/traés/la/cuenta | invito | Me traz a conta?
+> buenos-aires-comida | facturas | repeat | traje/facturas/y/medialunas |  | Trouxe doces e croissants.
+> buenos-aires-comida | palta | repeat | hay/ensalada/con/palta/también |  | Tem salada com abacate também.
+> buenos-aires-whatsapp | nada | repeat | nada/acá/en/el/hostel |  | nada, aqui no hostel.
+> buenos-aires-whatsapp | why | repeat | mi/primo/no/puede/ir |  | meu primo não pode ir.
+> buenos-aires-whatsapp | visto | repeat | me/clavó/el/visto | paso | Ele visualizou e não respondeu…
+> buenos-aires-01 | come | repeat | de/qué/cuadro/sos | vamos | tu torce pra quem?
+> buenos-aires-01 | home | repeat | esta/es/la/Bombonera/hermano |  | Essa é a Bombonera, irmão.
+> buenos-aires-01 | campeones | repeat | campeones/del/mundo/hermano | a | Campeões do mundo, irmão.
+> buenos-aires-balada | juntada | repeat | qué/buena/está/la/juntada |  | Que reunião boa!
+> buenos-aires-balada | full | repeat | uh/está/a/full | hay | Nossa, tá lotado!
+> buenos-aires-balada | joda | repeat | me/voy/al/sobre | que | Vou pra cama.
+> buenos-aires-paquera | nervous | repeat | estoy/nervioso/boludo | qué | Tô nervoso, mano.
+> buenos-aires-paquera | novio | repeat | estás/en/pareja | boludo | Tá namorando?
+> buenos-aires-paquera | no-chapar | repeat | pero/me/pasó/su/número |  | Mas ela me passou o número.
+> buenos-aires-xingamentos | cargando | repeat | me/estás/cargando | era | Tá de brincadeira comigo?
+> buenos-aires-xingamentos | raja | repeat | rajá/de/acá/perro | hoy | Sai daqui, cachorro!
+> buenos-aires-xingamentos | huevo | repeat | igual/me/chupa/un/huevo |  | Tô nem aí.
+> buenos-aires-02 | lost | repeat | dónde/para/el/colectivo | estoy | Onde para o ônibus?
+> buenos-aires-02 | centro | repeat | este/bondi/va/al/centro |  | Esse ônibus vai pro centro?
+> buenos-aires-02 | porteno | repeat | ya/sos/re/porteño | por | Você já é bem portenho.
+> buenos-aires-03 | mirando | repeat | solo/estoy/mirando/gracias |  | Só tô olhando, obrigado.
+> buenos-aires-03 | probar | repeat | me/lo/puedo/probar | gracias | Posso provar?
+> buenos-aires-03 | bolsa | repeat | me/das/una/bolsa | esa | Me dá uma sacola?
+> buenos-aires-saude | mal | repeat | me/duele/la/cabeza | siento | Tô com dor de cabeça.
+> buenos-aires-saude | where | repeat | disculpe/dónde/hay/una/farmacia |  | Com licença, onde tem uma farmácia?
+> buenos-aires-saude | here | repeat | me/duele/acá | y | Dói aqui.
+> buenos-aires-hospedagem | early | repeat | preguntale/si/podés/dejar/la/valija |  | Pergunta se pode deixar a mala.
+> buenos-aires-hospedagem | ducha | repeat | disculpe/la/ducha/no/anda |  | Com licença, o chuveiro não funciona.
+> buenos-aires-emergencia | ayuda | repeat | me/robaron/el/celular | ayuda | Roubaram meu celular!
+> buenos-aires-emergencia | found | repeat | y/esto/qué/es | adentro | e isso aqui?
+> buenos-aires-trabalho | remote | repeat | o/desde/el/café | trabajo | ou do café.
+> buenos-aires-trabalho | studies | repeat | pensé/que/laburabas/en/un/bar |  | Achei que você trabalhava num bar.
+> buenos-aires-trabalho | answer | reply | trabajo/desde/casa | laburabas | Trabalho de casa.
+> buenos-aires-numeros | days | repeat | qué/rápido/pasó/el/mes |  | Que rápido passou o mês!
+> buenos-aires-numeros | lucas | repeat | dice/que/son/veinte/lucas |  | Ela diz que são vinte mil.
+> buenos-aires-numeros | bye | repeat | el/año/que/viene/vuelvo |  | Ano que vem eu volto.

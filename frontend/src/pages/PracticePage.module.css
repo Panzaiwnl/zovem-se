@@ -12,8 +12,93 @@
   padding: 10px 0;
 }
 
+/* Plain paper, instead of the photo of the city. */
+.paper {
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+.stage {
+  display: flex;
+  justify-content: center;
+  min-height: 100dvh;
+  background: var(--city-bg);
+}
+
+/* The whole phone, or a card in the middle of a larger screen. */
+.frame {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 42rem;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+@media (min-width: 44rem) and (min-height: 40rem) {
+  .stage {
+    align-items: center;
+    padding: 2rem 1rem;
+  }
+
+  .frame {
+    min-height: min(46rem, calc(100dvh - 4rem));
+    border: 3px solid var(--outline);
+    border-radius: 24px;
+    box-shadow: var(--shadow-city);
+    /* Keeps the corners round without stopping the answer from sticking. */
+    overflow: clip;
+  }
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 1rem calc(1rem + env(safe-area-inset-bottom));
+}
+
+.foot > button:not(.quietLink) {
+  width: 100%;
+  min-height: 52px;
+}
+
+.after {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem 1rem 2rem;
+}
+
+.quietLink {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.quietLink:hover {
+  color: var(--ink);
+}
+
+.phrase {
+  font-family: var(--font-title);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.phrase[data-long] {
+  font-size: 1.25rem;
+}
+
 /* Postal / street-comic card: ink outline, city pattern strip and hard city shadow. */
-.exercise,
 .done {
   display: flex;
   flex-direction: column;
@@ -39,59 +124,8 @@
   height: 100%;
 }
 
-.headingTop {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.25rem;
-}
-
-.heading h1,
 .done h1 {
   font-size: 1.5rem;
-}
-
-.heading progress {
-  display: block;
-  width: 100%;
-  height: 11px;
-  margin-top: 0.65rem;
-  overflow: hidden;
-  border: 2px solid var(--outline);
-  border-radius: 999px;
-  appearance: none;
-  background: var(--track);
-}
-
-.heading progress::-webkit-progress-bar {
-  background: var(--track);
-}
-
-.heading progress::-webkit-progress-value {
-  background: var(--city);
-}
-
-.heading progress::-moz-progress-bar {
-  background: var(--city);
-}
-
-.modeSwitch {
-  padding: 0.2rem 0.6rem;
-  border: 1.5px solid var(--border-strong);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--ink-soft);
-  font-size: 0.78rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.modeSwitch:hover {
-  border-color: var(--outline);
-  background: var(--city-bg);
-  color: var(--ink);
 }
 
 /* Street & region stamps on the prompt */
@@ -166,41 +200,49 @@
   gap: 0.625rem;
 }
 
-/* Scene reply & slang quote block */
-.sceneLine {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.875rem 1rem;
-  border: 2px solid var(--outline);
-  border-radius: 16px;
-  background: var(--city-bg);
-  box-shadow: var(--shadow-tile);
-}
-
-.sceneLine .sentence {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.sceneLabel {
-  color: var(--city-ink);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
 .earControls {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.625rem;
-  padding: 0.875rem 1rem;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.bigRound,
+.mic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   border: 2px solid var(--outline);
-  border-radius: 16px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 3px 3px 0 var(--outline);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bigRound {
+  width: 6.25rem;
+  height: 6.25rem;
+}
+
+.mic {
+  width: 9.5rem;
+  height: 9.5rem;
+  background: var(--surface);
+  font-size: 1rem;
+}
+
+.mic[data-listening] {
+  border-color: var(--city);
   background: var(--city-bg);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--city) 30%, transparent);
+}
+
+.mic:disabled {
+  cursor: default;
 }
 
 /* Hear and write */
@@ -224,13 +266,21 @@
   font-size: 1.125rem;
 }
 
+/* The answer is checked with the thumb. */
+.listen > button[type='submit'],
+.fill .actions > button,
+.drag .actions > button:last-child,
+.order .actions > button:last-child {
+  flex: 1 1 12rem;
+  min-height: 52px;
+}
+
 /* Words in order */
-.order,
-.gap,
 .speak {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .line,
@@ -421,14 +471,16 @@
 /* Write the phrase, or the word missing */
 .write,
 .fill,
-.drag {
+.drag,
+.order {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 1rem;
 }
 
 .fill input {
   max-width: 100%;
+  margin-inline: 0.25rem;
   min-height: 44px;
   padding: 0.25rem 0.5rem;
   border: 0;
@@ -491,18 +543,9 @@
   box-shadow: 4px 4px 0 var(--city);
 }
 
-.help,
-.kicker {
+.help {
   color: var(--ink-soft);
   font-size: 0.875rem;
-}
-
-.kicker {
-  color: var(--city-ink);
-  font-size: 0.8rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 /* The letters of a lesson with no phrases */
@@ -527,26 +570,74 @@
   font-size: 1.25rem;
 }
 
-/* What it should have been */
+.example {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.example small {
+  display: block;
+  color: var(--ink-soft);
+}
+
+/* What a new phrase means */
+.meaning {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* What it should have been, rising from the bottom of the screen. */
 .feedback {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.6rem;
-  padding: 1rem 1.125rem;
-  border: 2px solid var(--outline);
-  border-radius: 16px;
-  background: var(--bg);
-}
-
-.feedback[data-right='true'] {
-  border-color: var(--tag-green-ink);
-  background: color-mix(in srgb, var(--tag-green) 42%, var(--surface));
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  border-top: 3px solid var(--tag-green-ink);
+  border-radius: 24px 24px 0 0;
+  background: var(--tag-green);
+  animation: rise 240ms cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
 .feedback[data-right='false'] {
   border-color: var(--tag-red-ink);
-  background: color-mix(in srgb, var(--tag-red) 38%, var(--surface));
+  background: var(--tag-red);
+}
+
+.feedback > button {
+  width: 100%;
+  min-height: 52px;
+}
+
+/* The first lines leave room for whoever reacts. */
+.feedback > p:nth-of-type(-n + 3) {
+  max-width: calc(100% - 7.5rem);
+}
+
+/* Looks over the edge of the answer. */
+.reaction {
+  position: absolute;
+  top: -2.25rem;
+  right: 0.5rem;
+  width: 7.5rem;
+  height: 8.5rem;
+  object-fit: contain;
+  object-position: 100% 100%;
+  pointer-events: none;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(40%);
+    opacity: 0;
+  }
 }
 
 .answer {
@@ -599,6 +690,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .feedback {
+    animation: none;
+  }
+
   .tile,
   .options button,
   .match button {

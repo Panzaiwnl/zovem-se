@@ -121,3 +121,17 @@
   padding: 4rem 1rem;
   text-align: center;
 }
+
+/* As big as a finger, without pushing the lines apart. */
+.toggle {
+  margin: -0.75rem -0.5rem;
+  padding: 0.75rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}

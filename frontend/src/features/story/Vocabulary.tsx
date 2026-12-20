@@ -5,15 +5,15 @@ import { useSpeaker, useVoiceSettings } from '../voice/useVoice'
 import { VoiceNote } from '../voice/VoiceNote'
 import styles from './Vocabulary.module.css'
 
-/** The cards of the episode, the same ones the decks have. */
-export function Vocabulary({ cards, lang }: { cards: Card[]; lang: string }) {
+/** A list of cards to read and hear: the ones of the episode, unless the title says otherwise. */
+export function Vocabulary({ cards, lang, title }: { cards: Card[]; lang: string; title?: string }) {
   const t = useTexts()
   const voice = useVoiceSettings()
   const speaker = useSpeaker(lang)
   if (cards.length === 0) return null
   return (
     <section className={styles.vocabulary}>
-      <h2>{t.story.vocabulary}</h2>
+      <h2>{title ?? t.story.vocabulary}</h2>
       <ul>
         {cards.map((card) => (
           <li key={card.id}>

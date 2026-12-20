@@ -1,0 +1,119 @@
+@ janeiro julian maggie
+a che ora = a que horas
+a dopo = até mais tarde
+a presto = até breve
+a rio = ao Rio
+a sinistra = à esquerda
+affare fatto = Fechado | Affáre fátto
+agitata = nervosa
+al chilo = por quilo
+alle sette = às sete
+anche = também
+ancora = ainda
+andiamo a = vamos
+brasiliano = brasileiro
+buon viaggio = boa viagem
+ce la fai = você consegue
+certo = claro
+che fai oggi = O que você vai fazer hoje? | Ke fái ódji
+chiedi = pergunta
+ci sentiamo = A gente se fala | Tchi sentiámo
+ci sono = estou aqui
+ci vediamo = a gente se vê
+ciao = Oi / Tchau | Tchau
+come = como
+con calma = com calma
+con il portoghese = com o português
+con l'italiano = com o italiano
+costano = custam
+de = de
+di dove sei = De onde você é? | Di dôve sêi
+di essere venuto = por ter vindo
+di rio = do Rio
+di uscire = de sair
+dopo di me = depois de mim
+dov'è = onde fica
+dritto = reto
+due = duas
+è lontano = É longe? | É lontáno
+è qui vicino = É aqui perto? | É kui vitchíno
+e tu = e você
+ehi = ei
+faccio l'attrice = sou atriz
+gira = vire
+grazie = Valeu | Grátsie
+grazie di tutto = Valeu por tudo | Grátsie di tútto
+ho = eu tenho
+i miei genitori = meus pais
+il prezzo = o preço
+il teatro = o teatro
+in bocca al lupo = Boa sorte | In bókka al lúpo
+in italia = para a Itália
+in portoghese = em português
+le prove = ensaio
+mi aiuti = você me ajuda
+mi chiamo = eu me chamo
+ne vorrei = eu queria
+no = não
+non ho capito = Não entendi | Non ó kapíto
+non lo so = não sei
+non ti preoccupare = não se preocupe
+oi = oi (em português)
+parlare = falar
+per favore = por favor
+per te = para você
+perfetto = perfeito
+piacere = prazer
+piacere mio = o prazer é meu
+più piano = mais devagar
+poi = depois
+prendere = tomar, pegar
+presto = logo
+prova ancora = Tenta de novo | Próva ankôra
+puoi = você pode
+puoi ripetere = Pode repetir? | Puói ripétere
+quando = Quando? | Kuándo
+quanto = Quanto? | Kuánto
+quanto costa = Quanto custa? | Kuánto kósta
+queste mele = estas maçãs
+ripeti = repete
+scusa = desculpa
+sei stata bravissima = Você mandou muito bem | Séi státa bravíssima
+sei stata grande = Tu mandou bem demais | Séi státa gránde
+sì = sim
+si dice = se diz
+si dice oi = A gente diz “oi” | Si dítche ói
+sono = eu sou, eu estou
+sono egiziani = são egípcios
+sono italiana = sou italiana
+spero = espero
+stasera = hoje à noite
+ti serve = você precisa de
+ti va = você está a fim de
+torni = você volta
+tutto a posto = tudo certo
+tutto bene = tudo bem
+un caffè = Um café | Un kaffé
+un po' = um pouco
+una mano = uma mão, uma ajuda
+va bene = tá bom
+vai = vá
+vai sempre dritto = Segue reto | Vái sémpre dritto
+vieni = você vem
+voglio conoscere rio = Quero conhecer o Rio | Vólho konóchere Río
+volentieri = com prazer
+vorrei un chilo = Queria um quilo | Vorréi un kílo
+vuoi un caffè = Quer um café? | Vuói un kaffé
+> torino-01 | torino-01-line-01 | repeat | ti/serve/una/mano | ciao | Precisa de uma ajuda?
+> torino-02 | torino-02-line-03 | repeat | e/tu/di/dove/sei |  | E você, de onde é?
+> torino-02 | torino-02-line-05 | repeat | mi/aiuti/con/l'italiano | faccio | Você me ajuda com o italiano?
+> torino-03 | torino-03-line-01 | repeat | ti/va/un/caffè |  | Bora tomar um café?
+> torino-04 | torino-04-line-01 | repeat | scusa/dov'è/il/teatro |  | Desculpa, onde fica o teatro?
+> torino-05 | torino-05-line-01 | repeat | ripeti/dopo/di/me |  | Repete depois de mim.
+> torino-06 | torino-06-line-04 | reply | e/tu | ho | E você?
+> torino-07 | torino-07-line-01 | repeat | quanto/costano/queste/mele |  | Quanto custam essas maçãs?
+> torino-08 | torino-08-line-01 | repeat | ti/va/di/uscire/stasera |  | Tá a fim de sair hoje à noite?
+> torino-08 | torino-08-line-06 | repeat | perfetto/a/dopo | volentieri | Perfeito, até mais tarde!
+> torino-09 | torino-09-line-01 | repeat | in/bocca/al/lupo |  | Boa sorte!
+> torino-10 | torino-10-line-01 | repeat | quando/torni/in/Italia |  | Quando você volta pra Itália?
+> torino-10 | torino-10-line-05 | reply | a/presto | in | Até breve!

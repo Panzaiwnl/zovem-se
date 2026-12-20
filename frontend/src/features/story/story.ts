@@ -11,7 +11,7 @@ import { london } from './content/london'
 import { rio } from './content/rio'
 import { torino } from './content/torino'
 import type { EpisodeProgress } from './progress'
-import type { Choice, Episode, Localized, Season, Step } from './types'
+import type { Build, Choice, Episode, Localized, Season, Step } from './types'
 
 export const seasons: Season[] = [croatia, rio, torino, buenosAires, london, japan, kyoto, kimikoPt]
 
@@ -24,7 +24,7 @@ export const stepsFor = (episode: Episode, course: string, profanity = false) =>
   episode.steps.filter((step) => (!step.courses || step.courses.includes(course)) && (profanity || !step.profanity))
 
 /** A step that was renamed or removed sends the person back to the beginning. */
-export const positionOf = (steps: Step[], step: string | undefined) =>
+export const positionOf = (steps: { id: string }[], step: string | undefined) =>
   Math.max(0, steps.findIndex((s) => s.id === step))
 
 /** Where progress is kept. Seasons with one course keep the key they always had. */
@@ -103,10 +103,12 @@ export function sceneOf(
 export const nextEpisode = (season: Season, episode: Episode) =>
   season.episodes[season.episodes.findIndex((e) => e.id === episode.id) + 1]
 
-export const isSolved = (choice: Choice, picked: number[]) => picked.some((i) => choice.options[i]?.right)
+/** In a line to put together, each try is a 1, when it is right, or a 0. */
+export const isSolved = (step: Choice | Build, picked: number[]) =>
+  step.type === 'build' ? picked.includes(1) : picked.some((i) => step.options[i]?.right)
 
 /** What the characters do at each moment. Without a step, the episode is over. */
-export function cueOf(cast: Cast, step: Step | undefined, picked: number[], isFirst: boolean, text = ''): Cue {
+export function cueOf(cast: Cast, step: Step | Build | undefined, picked: number[], isFirst: boolean, text = ''): Cue {
   const id = `${step?.id} ${picked.length}`
   if (!step) return { id, state: 'high_five', rest: 'idle' }
   if (step.interaction) return { id, state: step.interaction }
@@ -121,6 +123,7 @@ export function cueOf(cast: Cast, step: Step | undefined, picked: number[], isFi
       return { id, state, ms, rest: step.speaker === 'julian' ? 'kat_listening' : 'idle' }
     }
     case 'choice':
+    case 'build':
       if (isSolved(step, picked)) return { id, state: 'high_five', rest: 'idle' }
       if (picked.length > 0) return { id, state: 'encouragement', rest: 'thinking' }
       return { id, state: 'thinking' }

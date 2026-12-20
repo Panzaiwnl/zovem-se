@@ -12,6 +12,8 @@ import { castOf, type InteractionState, speakingOf } from '../features/character
 import { DialogueBubble } from '../features/characters/DialogueBubble'
 import { useLead } from '../features/characters/useLead'
 import { useCourse, useTexts } from '../features/courses/CourseProvider'
+import { BuildLine } from '../features/story/BuildLine'
+import { useHints, withBuilds } from '../features/story/hints'
 import { useStoryProgress } from '../features/story/progress'
 import { Question } from '../features/story/Question'
 import { Stage } from '../features/story/Stage'
@@ -31,18 +33,25 @@ import {
 } from '../features/story/story'
 import type { Episode, Localized, Season } from '../features/story/types'
 import { Vocabulary } from '../features/story/Vocabulary'
+import { recordingOf } from '../features/story/voices'
 import { SpeakButton } from '../features/voice/SpeakButton'
-import { useSpeaker, useSpeaking, useVoiceSettings } from '../features/voice/useVoice'
+import { useRecording, useSpeaker, useSpeaking, useVoiceSettings } from '../features/voice/useVoice'
 import styles from './EpisodePage.module.css'
+
+const translationKey = 'zovemse.story.translation'
+const touchedKey = 'zovemse.story.hints'
 
 export function EpisodePage() {
   const { episode: id } = useParams()
   const { code, course, error, t } = useCourse()
   const user = useMe().data?.id
   const season = seasonOf(code)
+  const hints = useHints(code)
   const episode = season?.episodes.find((e) => e.id === id)
   if (!season || !episode || (!course && error)) return <Navigate to="/" replace />
   if (!course || !user) return <Notice>{t.loading}</Notice>
+  // A line to put together may be where the person stopped, so they come first.
+  if (hints.isPending) return <Notice>{t.loading}</Notice>
   return <Gate key={episode.id} user={user} season={season} episode={episode} course={course} />
 }
 
@@ -101,14 +110,17 @@ function Player({ user, season, episode, course }: PlayerProps) {
   const { progress, update } = useStoryProgress(user)
   const { deck, cards } = useEpisodeCards(course.code, episode.situation)
   const profanity = useMe().data?.settings.show_profanity
-  const steps = stepsFor(episode, course.code, profanity)
+  const { hints } = useHints(course.code)
+  const steps = withBuilds(stepsFor(episode, course.code, profanity), episode.id, hints)
   // Each course goes through the same episode at its own pace.
   const key = progressKey(season, course.code, episode)
   // A card can open the story where it is said.
   const [query] = useSearchParams()
   const [index, setIndex] = useState(() => positionOf(steps, query.get('passo') ?? progress[key]?.step))
   const [picked, setPicked] = useState<number[]>([])
-  const [translated, setTranslated] = useState(false)
+  // Open until the person hides it, and then hidden in every episode.
+  const [translated, setTranslated] = useState(() => localStorage.getItem(translationKey) !== 'off')
+  const [touched, setTouched] = useState(() => localStorage.getItem(touchedKey) === 'yes')
   const voice = useVoiceSettings()
   const speaker = useSpeaker(course.target_language)
   const speaking = useSpeaking()
@@ -121,13 +133,19 @@ function Player({ user, season, episode, course }: PlayerProps) {
   const total = steps.length
   // Undefined at the end.
   const step = steps[index]
-  const waiting = step?.type === 'choice' && !isSolved(step, picked)
+  const waiting = (step?.type === 'choice' || step?.type === 'build') && !isSolved(step, picked)
+  // Asked about what was said, its meaning would be the answer.
+  const secret = step?.type === 'choice' && waiting && step.answerIn === 'base'
   // A line said in the language of whoever studies, or a question that shows it in it.
   const inBase =
     (step?.type === 'line' && step.spoken === course.base_language) || (step?.type === 'choice' && step.textIn === 'base')
   const narrator = step?.type === 'narration' ? step.narrator?.[course.code] : undefined
-  // The words of the line, to hear them. Never in a question, where they are the answer.
-  const heardCard = step?.type === 'line' ? cardsNamed(cards, [target(step.text)])[0] : undefined
+  // What is said, recorded by whoever says it. A question that hides it stays silent.
+  const said = step?.type === 'line' || step?.type === 'choice' || (step?.type === 'build' && !waiting)
+  const recording = said && !inBase ? recordingOf(step.speaker, target(step.text)) : undefined
+  const playLine = useRecording(recording, step?.id)
+  // Without a recording, a line with the words of a card is heard as the card. Never in a question, where it may be the answer.
+  const heardCard = step?.type === 'line' || (step?.type === 'build' && !waiting) ? cardsNamed(cards, [target(step.text)])[0] : undefined
 
   const cue = cueOf(cast, step, picked, index === 0, step && target(step.text))
   // At the end the words can be heard, and somebody says them.
@@ -149,6 +167,17 @@ function Player({ user, season, episode, course }: PlayerProps) {
     setIndex(next)
     setPicked([])
     update(key, next < total ? { step: steps[next].id } : { step: undefined, finished: true })
+  }
+
+  function showTranslation(show: boolean) {
+    setTranslated(show)
+    if (show) localStorage.removeItem(translationKey)
+    else localStorage.setItem(translationKey, 'off')
+  }
+
+  function touch() {
+    setTouched(true)
+    localStorage.setItem(touchedKey, 'yes')
   }
 
   function pick(option: number) {
@@ -181,11 +210,14 @@ function Player({ user, season, episode, course }: PlayerProps) {
             cast={cast}
             cue={heard}
             next={next}
-            speaker={step?.type === 'line' || step?.type === 'choice' ? step.speaker : undefined}
-            short={step?.type === 'choice'}
+            speaker={step && 'speaker' in step ? step.speaker : undefined}
+            short={step?.type === 'choice' || step?.type === 'build'}
             picture={step ? (step.type === 'narration' ? (step.picture ?? episode.picture) : undefined) : episode.ending}
           >
-            {step?.type === 'line' || step?.type === 'choice' ? (
+            {step?.type === 'build' && waiting ? (
+              // What to say, until it is said.
+              <DialogueBubble speaker={step.speaker} text={step.meaning} lang={course.base_language} />
+            ) : step?.type === 'line' || step?.type === 'choice' || step?.type === 'build' ? (
               inBase ? (
                 // Said in the language of whoever studies: the other text is only its equivalent.
                 <DialogueBubble
@@ -196,14 +228,30 @@ function Player({ user, season, episode, course }: PlayerProps) {
                   translation={step.type === 'line' || !waiting ? target(step.text) : undefined}
                   translationLabel={t.story.inTarget(course.name)}
                   translationLang={course.target_language}
+                  hints={hints}
+                  hinted="translation"
+                  onHint={touch}
                 />
               ) : (
                 <DialogueBubble
                   speaker={step.speaker}
                   text={target(step.text)}
                   lang={course.target_language}
-                  // In a question it would give the answer away.
-                  translation={(step.type === 'line' ? translated : !waiting) ? base(step.text) : undefined}
+                  translation={translated && !secret ? base(step.text) : undefined}
+                  hints={secret ? undefined : hints}
+                  toggle={
+                    step.type === 'line' && (
+                      <button
+                        type="button"
+                        className={styles.toggle}
+                        aria-label={translated ? t.story.hideTranslation : t.story.showTranslation}
+                        onClick={() => showTranslation(!translated)}
+                      >
+                        {translated ? t.story.hide : t.story.showTranslation}
+                      </button>
+                    )
+                  }
+                  onHint={touch}
                 />
               )
             ) : (
@@ -217,6 +265,19 @@ function Player({ user, season, episode, course }: PlayerProps) {
           </Stage>
         </div>
 
+        {step?.type === 'build' && (
+          <BuildLine
+            key={step.id}
+            build={step}
+            lang={course.target_language}
+            language={course.name}
+            solved={!waiting}
+            missed={picked.length > 0}
+            onTry={(right) => setPicked([...picked, right ? 1 : 0])}
+          />
+        )}
+        {step?.type === 'line' && hints && !touched && <p className={styles.review}>{t.story.hintHelp}</p>}
+
         {step?.type === 'choice' && (
           <Question choice={step} base={course.base_language} target={course.target_language} picked={picked} onPick={pick} />
         )}
@@ -228,17 +289,14 @@ function Player({ user, season, episode, course }: PlayerProps) {
                 {t.story.back}
               </Button>
             )}
-            {heardCard && (
-              <SpeakButton phrase={heardCard.front} onClick={() => void speaker.read(heardCard, voice.rate, step.type === 'line' ? step.speaker : undefined)} />
-            )}
-            {step.type === 'line' && !inBase && (
-              <Button variant="quiet" aria-pressed={translated} onClick={() => setTranslated(!translated)}>
-                {t.translation}
-              </Button>
+            {recording && step.type !== 'narration' && <SpeakButton phrase={target(step.text)} onClick={() => void playLine()} />}
+            {!recording && heardCard && (
+              <SpeakButton phrase={heardCard.front} onClick={() => void speaker.read(heardCard, voice.rate, 'speaker' in step ? step.speaker : undefined)} />
             )}
             {!waiting && (
               <div className={styles.next}>
-                <Button onClick={() => goTo(index + 1)}>{t.story.next}</Button>
+                {/* Who put a reply together already said it. */}
+                <Button onClick={() => goTo(index + (step.type === 'build' && step.reply ? 2 : 1))}>{t.story.next}</Button>
               </div>
             )}
           </div>
