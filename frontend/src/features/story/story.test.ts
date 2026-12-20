@@ -10,7 +10,7 @@ import ptJa from '../../../../backend/db/content/pt-ja.txt?raw'
 import ptIt from '../../../../backend/db/content/pt-it.txt?raw'
 import { julianAndKat, julianAndMaggie } from '../characters/interactions'
 import { letterDecks } from '../study/sound'
-import { cueOf, episodeToWatch, inLanguage, isLocked, isSolved, nextEpisode, positionOf, progressKey, says, sceneOf, seasonOf, seasons, stepsFor, storyFirst, whoSays } from './story'
+import { episodeToWatch, inLanguage, isLocked, isSolved, nextEpisode, posesOf, positionOf, progressKey, says, sceneOf, seasonOf, seasons, stepsFor, storyFirst, whoSays } from './story'
 import type { Choice, Localized } from './types'
 
 /** The decks of each course with a story, as the server imports them. */
@@ -225,19 +225,15 @@ test('a question is solved once the right option is picked', () => {
   expect(isSolved(choice, [0, 1])).toBe(true)
 })
 
-test('the characters follow each moment of the story', () => {
-  const says = (speaker: 'julian' | 'kat') =>
-    cueOf(julianAndKat, { type: 'line', id: 'l', speaker, text: {} }, [], false, 'Bok! Kako si?')
-  expect(says('julian')).toMatchObject({ state: 'julian_talking', rest: 'kat_listening' })
-  expect(says('kat')).toMatchObject({ state: 'conversation', rest: 'idle' })
-  expect(cueOf(julianAndKat, { type: 'narration', id: 'n', text: {} }, [], true)).toMatchObject({ state: 'greeting', rest: 'idle' })
-  expect(cueOf(julianAndKat, { type: 'narration', id: 'n', text: {} }, [], false).state).toBe('idle')
-  expect(cueOf(julianAndKat, { type: 'narration', id: 'n', text: {}, interaction: 'zagreb_conversation' }, [], false).state).toBe('zagreb_conversation')
-  expect(cueOf(julianAndKat, { type: 'note', id: 'n', text: {} }, [], false).state).toBe('explaining')
-  expect(cueOf(julianAndKat, choice, [], false).state).toBe('thinking')
-  expect(cueOf(julianAndKat, choice, [0], false)).toMatchObject({ state: 'encouragement', rest: 'thinking' })
-  expect(cueOf(julianAndKat, choice, [0, 1], false)).toMatchObject({ state: 'high_five', rest: 'idle' })
-  expect(cueOf(julianAndKat, undefined, [], false).state).toBe('high_five')
+test('one talks and the other listens, and both react to the answer', () => {
+  const choice = { type: 'choice', id: 'c', speaker: 'kat', text: {}, prompt: {}, answerIn: 'base', options: [{ text: {} }, { text: {}, right: true }], cards: {} } as Choice
+  const now = (...args: [Parameters<typeof posesOf>[1], number[]?]) => Object.fromEntries(posesOf(julianAndKat, args[0], args[1] ?? [], 'cumprimentos'))
+  expect(now({ type: 'line', id: 'l', speaker: 'kat', text: {} })).toEqual({ julian: 'ouvindo', kat: 'falar' })
+  expect(now({ type: 'line', id: 'l', speaker: 'julian', text: {}, interaction: 'coffee' })).toEqual({ julian: 'beber', kat: 'ouvindo' })
+  expect(now(choice)).toEqual({ julian: 'duvida', kat: 'falar' })
+  expect(now(choice, [0])).toEqual({ julian: 'duvida', kat: 'incentivo' })
+  expect(now(choice, [0, 1])).toEqual({ julian: 'acerto', kat: 'acerto' })
+  expect(now(undefined)).toEqual({ julian: 'comemoracao', kat: 'comemoracao' })
 })
 
 test('each phrase of a question has the voice of who says it', () => {

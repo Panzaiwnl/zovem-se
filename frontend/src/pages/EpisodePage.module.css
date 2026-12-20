@@ -1,101 +1,45 @@
-.main {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 1rem 1rem 2rem;
+.page {
+  composes: stage from './PracticePage.module.css';
 }
 
-.leave {
-  padding: 10px 4px;
-}
-
-.heading p {
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-}
-
-.heading h1 {
-  font-size: 1.375rem;
-}
-
-.heading progress {
-  display: block;
-  width: 100%;
-  height: 8px;
-  margin-top: 0.625rem;
-  overflow: hidden;
-  border: 0;
-  border-radius: 4px;
-  appearance: none;
-  background: var(--track);
-}
-
-.heading progress::-webkit-progress-bar {
-  background: var(--track);
-}
-
-.heading progress::-webkit-progress-value {
-  background: var(--selected);
-}
-
-.heading progress::-moz-progress-bar {
-  background: var(--selected);
+.frame {
+  composes: frame from './PracticePage.module.css';
 }
 
 .scene {
+  display: flex;
+  flex-direction: column;
   outline: none;
 }
 
-.narration {
-  padding: 1rem 1.25rem;
-  border: 2px solid var(--outline);
-  border-radius: 16px;
-  background: var(--surface);
+/* A line has nothing to answer, so the scene takes the room. */
+.scene[data-fills] {
+  flex: 1;
+}
+
+.paper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 0.75rem;
+}
+
+.scene:not([data-fills]) + .paper {
+  flex: 1;
+}
+
+.scene[data-fills] + .paper:empty {
+  display: none;
 }
 
 .narration h2 {
   margin-bottom: 0.25rem;
-  font-size: 1.125rem;
+  font-size: 1.375rem;
 }
 
 .narration p {
-  font-size: 1.0625rem;
-}
-
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.controls button[aria-pressed='true'] {
-  border-color: var(--outline);
-  background: var(--city-bg);
-}
-
-.next {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-left: auto;
-}
-
-.review {
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-}
-
-.unsaved {
-  display: grid;
-  justify-items: start;
-  gap: 0.75rem;
-  padding: 0.875rem 1rem;
-  border-radius: 14px;
-  background: var(--danger-bg);
-  color: var(--danger);
-  font-weight: 600;
+  font-size: 1.1875rem;
+  line-height: 1.5;
 }
 
 /* Whoever tells the episode, in the first person. */
@@ -106,20 +50,50 @@
   font-weight: 700;
 }
 
-.heading .place {
-  margin-top: 0.125rem;
+/* Always at hand, however long the question is. */
+.foot {
+  position: sticky;
+  z-index: 2;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
+  background: var(--bg);
 }
 
-/* An episode opened before its turn: what to watch first. */
-.locked {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  max-width: 30rem;
-  margin: 0 auto;
-  padding: 4rem 1rem;
+.next {
+  flex: 1;
+}
+
+.next > * {
+  width: 100%;
+  min-height: 52px;
   text-align: center;
+}
+
+/* What to do after the episode: the exercises first. */
+.ending {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+}
+
+.ending .next {
+  display: flex;
+  flex: none;
+  flex-direction: column-reverse;
+  gap: 0.75rem;
+}
+
+.ending > * {
+  text-align: center;
+}
+
+.review {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
 }
 
 /* As big as a finger, without pushing the lines apart. */
@@ -134,4 +108,20 @@
   font-weight: 600;
   text-decoration: underline;
   cursor: pointer;
+}
+
+.leave {
+  padding: 10px 4px;
+}
+
+/* An episode opened before its turn: what to watch first. */
+.locked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 4rem 1rem;
+  text-align: center;
 }

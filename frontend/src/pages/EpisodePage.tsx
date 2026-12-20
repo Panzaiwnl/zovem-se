@@ -8,23 +8,23 @@ import { Header } from '../components/Header'
 import { Notice } from '../components/Notice'
 import { useMe } from '../features/auth/useAuth'
 import { characters } from '../features/characters/characters'
-import { castOf, type InteractionState, speakingOf } from '../features/characters/interactions'
+import { castOf } from '../features/characters/interactions'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
-import { useLead } from '../features/characters/useLead'
 import { useCourse, useTexts } from '../features/courses/CourseProvider'
 import { BuildLine } from '../features/story/BuildLine'
 import { useHints, withBuilds } from '../features/story/hints'
 import { useStoryProgress } from '../features/story/progress'
 import { Question } from '../features/story/Question'
-import { Stage } from '../features/story/Stage'
+import { StoryScene } from '../features/story/StoryScene'
+import { RoundTop } from '../features/practice/Scene'
 import {
   cardsNamed,
-  cueOf,
   episodeToWatch,
   inLanguage,
   isLocked,
   isSolved,
   nextEpisode,
+  posesOf,
   positionOf,
   progressKey,
   seasonOf,
@@ -35,7 +35,7 @@ import type { Episode, Localized, Season } from '../features/story/types'
 import { Vocabulary } from '../features/story/Vocabulary'
 import { recordingOf } from '../features/story/voices'
 import { SpeakButton } from '../features/voice/SpeakButton'
-import { useRecording, useSpeaker, useSpeaking, useVoiceSettings } from '../features/voice/useVoice'
+import { useRecording, useSpeaker, useVoiceSettings } from '../features/voice/useVoice'
 import styles from './EpisodePage.module.css'
 
 const translationKey = 'zovemse.story.translation'
@@ -123,8 +123,6 @@ function Player({ user, season, episode, course }: PlayerProps) {
   const [touched, setTouched] = useState(() => localStorage.getItem(touchedKey) === 'yes')
   const voice = useVoiceSettings()
   const speaker = useSpeaker(course.target_language)
-  const speaking = useSpeaking()
-  const lead = useLead(course.target_language)
   const cast = castOf(course)
   const following = nextEpisode(season, episode)
 
@@ -146,12 +144,6 @@ function Player({ user, season, episode, course }: PlayerProps) {
   const playLine = useRecording(recording, step?.id)
   // Without a recording, a line with the words of a card is heard as the card. Never in a question, where it may be the answer.
   const heardCard = step?.type === 'line' || (step?.type === 'build' && !waiting) ? cardsNamed(cards, [target(step.text)])[0] : undefined
-
-  const cue = cueOf(cast, step, picked, index === 0, step && target(step.text))
-  // At the end the words can be heard, and somebody says them.
-  const heard = !step && speaking ? { id: 'heard', state: speakingOf(cast, lead) } : cue
-  const after = cueOf(cast, steps[index + 1], [], false).state
-  const next: InteractionState[] = waiting ? ['high_five', 'encouragement'] : step ? [after] : []
 
   // Focus moves to each new step, so screen readers read it. Not on arrival.
   const scene = useRef<HTMLDivElement>(null)
@@ -188,31 +180,38 @@ function Player({ user, season, episode, course }: PlayerProps) {
     setPicked([...picked, option])
   }
 
+  const spoken = step && 'speaker' in step
+  const picture = step ? (step.type === 'narration' ? (step.picture ?? episode.picture) : undefined) : episode.ending
   return (
-    <>
-      <Header>
-        <Link to="/" className={styles.leave}>
-          {t.story.leave}
-        </Link>
-      </Header>
-      <main className={styles.main}>
-        <div className={styles.heading}>
-          <p>{base(season.title)}</p>
-          <h1>
-            {t.story.episode(episode.number)}: {base(episode.title)}
-          </h1>
-          {episode.place && <p className={styles.place}>{episode.place}</p>}
-          <progress value={index} max={total} aria-label={t.story.progress} />
-        </div>
-
-        <div ref={scene} tabIndex={-1} className={styles.scene} data-city={season.city}>
-          <Stage
-            cast={cast}
-            cue={heard}
-            next={next}
-            speaker={step && 'speaker' in step ? step.speaker : undefined}
-            short={step?.type === 'choice' || step?.type === 'build'}
-            picture={step ? (step.type === 'narration' ? (step.picture ?? episode.picture) : undefined) : episode.ending}
+    <main className={styles.page} data-city={season.city}>
+      <section className={styles.frame}>
+        <div ref={scene} tabIndex={-1} className={styles.scene} data-fills={step?.type === 'line' || undefined}>
+          <StoryScene
+            top={
+              <RoundTop back="/" backLabel={t.story.leave}>
+                <progress value={index} max={total} aria-label={t.story.progress} />
+              </RoundTop>
+            }
+            heading={
+              <>
+                <h1>
+                  {t.story.episode(episode.number)}: {base(episode.title)}
+                </h1>
+                <p>
+                  <span>{base(season.title)}</span>
+                  {episode.place && (
+                    <>
+                      {' · '}
+                      <span>{episode.place}</span>
+                    </>
+                  )}
+                </p>
+              </>
+            }
+            cast={posesOf(cast, step, picked, episode.situation)}
+            speaker={spoken ? step.speaker : undefined}
+            low={step?.type !== 'line'}
+            picture={picture}
           >
             {step?.type === 'build' && waiting ? (
               // What to say, until it is said.
@@ -254,36 +253,47 @@ function Player({ user, season, episode, course }: PlayerProps) {
                   onHint={touch}
                 />
               )
-            ) : (
-              <div className={styles.narration}>
-                {narrator && <p className={styles.narrator}>{characters[narrator].name}</p>}
-                {step?.type === 'note' && <h2>{t.story.note}</h2>}
-                {!step && <h2>{t.story.done}</h2>}
-                <p>{step ? base(step.text) : following ? t.story.nextReady : t.story.nextSoon}</p>
-              </div>
-            )}
-          </Stage>
+            ) : undefined}
+          </StoryScene>
         </div>
 
-        {step?.type === 'build' && (
-          <BuildLine
-            key={step.id}
-            build={step}
-            lang={course.target_language}
-            language={course.name}
-            solved={!waiting}
-            missed={picked.length > 0}
-            onTry={(right) => setPicked([...picked, right ? 1 : 0])}
-          />
-        )}
-        {step?.type === 'line' && hints && !touched && <p className={styles.review}>{t.story.hintHelp}</p>}
+        <div className={styles.paper}>
+          {!spoken && (
+            <div className={styles.narration}>
+              {narrator && <p className={styles.narrator}>{characters[narrator].name}</p>}
+              {step?.type === 'note' && <h2>{t.story.note}</h2>}
+              {!step && <h2>{t.story.done}</h2>}
+              <p>{step ? base(step.text) : following ? t.story.nextReady : t.story.nextSoon}</p>
+            </div>
+          )}
+          {step?.type === 'build' && (
+            <BuildLine
+              key={step.id}
+              build={step}
+              lang={course.target_language}
+              language={course.name}
+              solved={!waiting}
+              missed={picked.length > 0}
+              onTry={(right) => setPicked([...picked, right ? 1 : 0])}
+            />
+          )}
+          {step?.type === 'line' && hints && !touched && <p className={styles.review}>{t.story.hintHelp}</p>}
 
-        {step?.type === 'choice' && (
-          <Question choice={step} base={course.base_language} target={course.target_language} picked={picked} onPick={pick} />
-        )}
+          {step?.type === 'choice' && (
+            <Question choice={step} base={course.base_language} target={course.target_language} picked={picked} onPick={pick} />
+          )}
+
+
+          {!step && (
+            <>
+              <Vocabulary cards={cardsNamed(cards, episode.vocabulary[course.code])} lang={course.target_language} />
+              <p className={styles.review}>{t.story.notReviewed}</p>
+            </>
+          )}
+        </div>
 
         {step ? (
-          <div className={styles.controls}>
+          <div className={styles.foot}>
             {index > 0 && (
               <Button variant="quiet" onClick={() => goTo(index - 1)}>
                 {t.story.back}
@@ -301,33 +311,29 @@ function Player({ user, season, episode, course }: PlayerProps) {
             )}
           </div>
         ) : (
-          <>
-            <Vocabulary cards={cardsNamed(cards, episode.vocabulary[course.code])} lang={course.target_language} />
-            <p className={styles.review}>{t.story.notReviewed}</p>
-            <div className={styles.controls}>
-              <Button variant="quiet" onClick={() => goTo(0)}>
-                {t.story.replay}
-              </Button>
-              {following && (
-                <Link to={`/historia/${following.id}`} className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
-                  {t.story.nextEpisode}
+          <div className={styles.ending}>
+            <Button variant="quiet" onClick={() => goTo(0)}>
+              {t.story.replay}
+            </Button>
+            {following && (
+              <Link to={`/historia/${following.id}`} className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
+                {t.story.nextEpisode}
+              </Link>
+            )}
+            <div className={styles.next}>
+              <Link to="/" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
+                {t.backToDecks}
+              </Link>
+              {/* The story shows the words, the exercises fix them, and then the cards keep them. */}
+              {deck && (
+                <Link to={`/treinar/${deck.id}`} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
+                  {t.story.practise}
                 </Link>
               )}
-              <div className={styles.next}>
-                <Link to="/" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
-                  {t.backToDecks}
-                </Link>
-                {/* The story shows the words, the exercises fix them, and then the cards keep them. */}
-                {deck && (
-                  <Link to={`/treinar/${deck.id}`} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
-                    {t.story.practise}
-                  </Link>
-                )}
-              </div>
             </div>
-          </>
+          </div>
         )}
-      </main>
-    </>
+      </section>
+    </main>
   )
 }

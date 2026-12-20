@@ -1,6 +1,7 @@
 import type { Card, Deck } from '../../api/decks'
 import type { CharacterId } from '../characters/characters'
-import { type Cast, clipOf, type Cue, sayingMs } from '../characters/interactions'
+import type { Cast, InteractionState } from '../characters/interactions'
+import { type Pose, poseFor } from '../characters/poses'
 import { currentStop } from '../path/stop'
 import { buenosAires } from './content/buenos-aires'
 import { croatia } from './content/croatia'
@@ -107,27 +108,22 @@ export const nextEpisode = (season: Season, episode: Episode) =>
 export const isSolved = (step: Choice | Build, picked: number[]) =>
   step.type === 'build' ? picked.includes(1) : picked.some((i) => step.options[i]?.right)
 
-/** What the characters do at each moment. Without a step, the episode is over. */
-export function cueOf(cast: Cast, step: Step | Build | undefined, picked: number[], isFirst: boolean, text = ''): Cue {
-  const id = `${step?.id} ${picked.length}`
-  if (!step) return { id, state: 'high_five', rest: 'idle' }
-  if (step.interaction) return { id, state: step.interaction }
-  switch (step.type) {
-    case 'narration':
-      return isFirst ? { id, state: 'greeting', rest: 'idle' } : { id, state: 'idle' }
-    case 'note':
-      return { id, state: 'explaining' }
-    case 'line': {
-      const state = step.speaker === 'julian' ? 'julian_talking' : 'conversation'
-      const ms = sayingMs(clipOf(cast, state), text)
-      return { id, state, ms, rest: step.speaker === 'julian' ? 'kat_listening' : 'idle' }
-    }
-    case 'choice':
-    case 'build':
-      if (isSolved(step, picked)) return { id, state: 'high_five', rest: 'idle' }
-      if (picked.length > 0) return { id, state: 'encouragement', rest: 'thinking' }
-      return { id, state: 'thinking' }
-  }
+const doing: Partial<Record<InteractionState, Pose>> = { coffee: 'beber', learning: 'estudar', thinking: 'duvida' }
+
+/** Who is in the story, from left to right, and what each one does now. Without a step, the episode is over. */
+export function posesOf(cast: Cast, step: Step | Build | undefined, picked: number[], situation: string): [CharacterId, Pose][] {
+  const [left, right] = Object.keys(cast.speaking) as CharacterId[]
+  const both = (pose: Pose): [CharacterId, Pose][] => [[left, pose], [right, pose]]
+  if (!step) return both('comemoracao')
+  if (step.type === 'narration') return both(step.interaction === 'greeting' ? 'falar' : poseFor(situation))
+  // Who lives there explains it.
+  if (step.type === 'note') return [[left, 'ouvindo'], [right, 'falar']]
+  const each = (speaker: Pose, other: Pose): [CharacterId, Pose][] => [left, right].map((who) => [who, who === step.speaker ? speaker : other])
+  if (step.type === 'line') return each(doing[step.interaction ?? 'idle'] ?? 'falar', 'ouvindo')
+  if (isSolved(step, picked)) return both('acerto')
+  if (picked.length > 0) return each('incentivo', 'duvida')
+  // Who has to say something thinks of it.
+  return step.type === 'build' ? each('duvida', 'ouvindo') : each('falar', 'duvida')
 }
 
 /** Who says the card of a question: whoever just talked or, when it is the answer, the other one. */

@@ -1,0 +1,105 @@
+/* The same postcard of the exercises, with the two characters talking. */
+.scene {
+  composes: scene from '../practice/Scene.module.css';
+}
+
+/* Twice, to win over the one of the exercises whatever comes first. */
+.scene.scene {
+  flex: 1 0 auto;
+  padding-bottom: 0;
+}
+
+.scene.scene[data-low] {
+  flex: none;
+}
+
+.heading {
+  margin-bottom: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.heading h1 {
+  font-size: 1.125rem;
+}
+
+.words {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 32rem);
+  /* Close to who talks, however tall the screen is. */
+  margin: auto auto 1.25rem;
+}
+
+/* The tail of the bubble reaches the head of whoever talks. */
+.words[data-side='left'] {
+  --tail: 24%;
+}
+
+.words[data-side='right'] {
+  --tail: 70%;
+}
+
+.cast {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  /* Over the sides of the screen, to be as large as they can. */
+  width: min(100% + 2rem, 36rem);
+  margin: 0 max(-1rem, (100% - 36rem) / 2) 0;
+}
+
+.cast img {
+  justify-self: center;
+  width: 106%;
+  height: auto;
+  max-height: clamp(11rem, 38dvh, 20rem);
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.scene[data-low] .cast img {
+  width: 100%;
+  height: clamp(7.5rem, 20dvh, 11rem);
+}
+
+/* Who listens stays a little behind. */
+.cast img[data-quiet] {
+  z-index: -1;
+  scale: 0.9;
+  transform-origin: 50% 100%;
+  filter: brightness(0.82);
+}
+
+.cast img[data-moves] {
+  animation: arrive 260ms ease-out;
+}
+
+@keyframes arrive {
+  from {
+    translate: 0 10px;
+    opacity: 0.4;
+  }
+}
+
+.picture {
+  display: block;
+  width: calc(100% + 2rem);
+  max-height: 60dvh;
+  margin: auto -1rem 0;
+  border-top: 3px solid var(--outline);
+  object-fit: cover;
+}
+
+@media (min-width: 44rem) {
+  .picture {
+    width: calc(100% + 3.5rem);
+    margin-inline: -1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cast img[data-moves] {
+    animation: none;
+  }
+}
