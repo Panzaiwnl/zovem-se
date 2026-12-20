@@ -117,6 +117,81 @@ def mp3(samples, rate):
     return bytes(encoder.encode(pcm.tobytes()) + encoder.flush())
 
 
+# Questions with a question word ("Where...?") may end going down. The others,
+# answered with yes or no, have to end going up.
+QUESTION_WORDS = {
+    "pt": r"o que|que|quem|como|onde|aonde|quando|quanto|quantos|quantas|qual|quais|por que|pra que|cadê|de onde|de que|com quem|com que|coé|e aí",
+    "es": r"qué|quién|cómo|dónde|adónde|cuándo|cuánto|cuántos|cuál|por qué|de dónde|de qué|a qué|con qué|en qué|para qué",
+    "fr": r"qu|que|quoi|qui|comment|où|quand|combien|pourquoi|quel|quelle|d'où|à quelle",
+    "it": r"che|cosa|chi|come|dove|quando|quanto|quanti|quale|perché|di dove|a che",
+    "en": r"what|where|how|who|when|why|which|whose|what's|where's|how's",
+    "hr": r"što|šta|kako|gdje|kad|kada|koliko|tko|zašto|koji|koja|koje|čime|odakle|kamo",
+}
+RISES = 1.1
+
+
+def asks_yes_or_no(text, language):
+    words = QUESTION_WORDS.get(language)
+    start = text.strip().lstrip("¿¡«\u00a0 ").lower()
+    return bool(words) and text.rstrip().endswith("?") and not re.match(rf"({words})\b", start)
+
+
+def pitch(samples, rate):
+    """Pitch in Hz of each voiced 40 ms frame, every 10 ms (0 when unvoiced)."""
+    x = samples.astype(np.float64)
+    size, hop = int(0.04 * rate), int(0.01 * rate)
+    lo, hi = int(rate / 400), int(rate / 70)
+    loud = np.sqrt(np.mean(x**2)) * 0.5
+    out = []
+    for start in range(0, len(x) - size, hop):
+        f = x[start:start + size]
+        if np.sqrt(np.mean(f**2)) < loud:
+            out.append(0.0)
+            continue
+        f = f - f.mean()
+        ac = np.correlate(f, f, "full")[size - 1:]
+        if ac[0] <= 0:
+            out.append(0.0)
+            continue
+        lag = lo + int(np.argmax(ac[lo:hi]))
+        out.append(rate / lag if ac[lag] / ac[0] > 0.45 else 0.0)
+    return np.array(out)
+
+
+def ending(samples, rate):
+    """The pitch at the end over the pitch before it: above 1 ends going up."""
+    p = pitch(samples, rate)
+    voiced = np.flatnonzero(p > 0)
+    if len(voiced) < 10:
+        return 1.0
+    tail = p[voiced[-max(4, len(voiced) // 6):]]
+    body = p[voiced[: int(len(voiced) * 0.7)]]
+    return float(np.median(tail) / np.median(body))
+
+
+def best_take(text, said, voice, language, speak, listen, takes):
+    """Records takes until one is understood and, in a yes/no question, ends
+    going up. Asked twice ("??"), the voice raises the end far more often; the
+    screen keeps one mark."""
+    asking = asks_yes_or_no(text, language)
+    if asking:
+        said = said.rstrip("?") + "??"
+    best = None
+    for take in range(takes * 2 if asking else takes):
+        # Each take is a little slower; questions go through the speeds twice.
+        samples, rate = speak(said, voice, language, take % takes)
+        heard = listen(samples, rate)
+        score = mistakes(text, heard)
+        rise = ending(samples, rate) if asking else None
+        key = (score > GOOD_ENOUGH, asking and rise < RISES, score, -(rise or 0))
+        if best is None or key < best[0]:
+            best = key, samples, rate, heard, take, score, rise
+        if not key[0] and not key[1]:
+            break
+    _, samples, rate, heard, take, score, rise = best
+    return samples, rate, heard, take, score, rise
+
+
 def mistakes(wanted, heard):
     """Share of the letters that were not understood."""
     a, b = (re.sub(r"[\W_]", "", s.lower()) for s in (wanted, heard))
@@ -166,18 +241,10 @@ def record(part, speak, models):
     for name, text in wanted.items():
         if (folder / name).exists():
             continue
-        best = None
-        for take in range(TAKES):
-            samples, rate = speak(text, voice, language, take)
-            heard = listen(samples, rate)
-            score = mistakes(text, heard)
-            if best is None or score < best[0]:
-                best = score, samples, rate, heard, take
-            if score <= GOOD_ENOUGH:
-                break
-        score, samples, rate, heard, take = best
+        samples, rate, heard, take, score, rise = best_take(text, text, voice, language, speak, listen, TAKES)
         (folder / name).write_bytes(mp3(samples, rate))
-        print(f"{part} | {score:.2f} | take {take + 1} | {len(samples) / rate:.1f}s | {text} | {heard}", flush=True)
+        ends = "" if rise is None else f" | ends {rise:.2f}"
+        print(f"{part} | {score:.2f} | take {take + 1}{ends} | {len(samples) / rate:.1f}s | {text} | {heard}", flush=True)
 
 
 if __name__ == "__main__":

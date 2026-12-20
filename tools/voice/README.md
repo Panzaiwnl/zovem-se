@@ -16,6 +16,8 @@ Quem grava o quê está em `PLAN`, no `generate.py`. As fichas que cada pessoa c
 
 Cada frase é gravada, ouvida de volta por um reconhecedor de fala e, se não for bem entendida, gravada de novo. Isso pega erros grosseiros, mas não substitui um nativo.
 
+Perguntas de sim ou não ("Você fala inglês?", "Ça va ?") precisam terminar com a voz subindo, e esta voz costuma terminá-las caindo. Por isso a voz lê essas perguntas com "??", que faz o fim subir quase sempre, e entre as tentativas fica a que sobe mais (`best_take`, no `generate.py`). A tela continua com um "?" só. Perguntas que começam com palavra de pergunta ("Onde fica?") podem terminar caindo e ficam como estão. Para regravar uma pergunta antiga, apague o arquivo dela e rode de novo.
+
 Depois de mudar o texto de uma ficha, rode de novo. Só o que falta é gravado:
 
 ```sh

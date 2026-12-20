@@ -10,7 +10,7 @@ import argparse
 import json
 from pathlib import Path
 
-from generate import GOOD_ENOUGH, load_listener, load_voice, mistakes, mp3
+from generate import best_take, load_listener, load_voice, mp3
 
 SITE = Path(__file__).resolve().parents[2] / "frontend/src"
 LINES = SITE / "features/story/content/voices.json"
@@ -55,18 +55,10 @@ def main():
         language = line["file"].split("-")[1]
         if language not in listeners:
             listeners[language] = load_listener(args.models, language)
-        best = None
-        for take in range(TAKES):
-            samples, rate = speak(SAY.get(text, text), who, language, take)
-            heard = listeners[language](samples, rate)
-            score = mistakes(text, heard)
-            if best is None or score < best[0]:
-                best = score, samples, rate, heard, take
-            if score <= GOOD_ENOUGH:
-                break
-        score, samples, rate, heard, take = best
+        samples, rate, heard, take, score, rise = best_take(text, SAY.get(text, text), who, language, speak, listeners[language], TAKES)
         path.write_bytes(mp3(samples, rate))
-        print(f"{who} | {score:.2f} | take {take + 1} | {len(samples) / rate:.1f}s | {text} | {heard}", flush=True)
+        ends = "" if rise is None else f" | ends {rise:.2f}"
+        print(f"{who} | {score:.2f} | take {take + 1}{ends} | {len(samples) / rate:.1f}s | {text} | {heard}", flush=True)
 
 
 if __name__ == "__main__":
