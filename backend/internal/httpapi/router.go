@@ -17,7 +17,10 @@ import (
 )
 
 // speechRateLimit is how many times a user may ask for speech per minute.
-const speechRateLimit = 120
+const (
+	speechRateLimit = 120
+	roundsRateLimit = 60
+)
 
 type Options struct {
 	Pool          *pgxpool.Pool
@@ -95,6 +98,14 @@ func New(opt Options) http.Handler {
 			r.Get("/letter", s.getLetter)
 			r.Get("/letter/photos/{name}", s.getLetterPhoto)
 			r.Patch("/me/settings", s.patchSettings)
+			r.Get("/me/photo", s.getPhoto)
+			r.Delete("/me/photo", s.deletePhoto)
+			r.With(httprate.Limit(photoRateLimit, time.Minute,
+				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
+					return currentUser(r).ID.String(), nil
+				}),
+				httprate.WithLimitHandler(writeRateLimited),
+			)).Put("/me/photo", s.savePhoto)
 			r.Get("/decks", s.listDecks)
 			r.Get("/decks/{id}/cards", s.listCards)
 			r.Post("/decks/{id}/reset", s.resetDeck)
@@ -107,6 +118,12 @@ func New(opt Options) http.Handler {
 			r.Get("/study/mistakes", s.studyMistakes)
 			r.Get("/study/preview/{cardID}", s.studyPreview)
 			r.Post("/study/review", s.submitReviews)
+			r.With(httprate.Limit(roundsRateLimit, time.Minute,
+				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
+					return currentUser(r).ID.String(), nil
+				}),
+				httprate.WithLimitHandler(writeRateLimited),
+			)).Post("/study/rounds", s.saveRound)
 			r.Post("/study/reset-today", s.resetToday)
 			r.With(httprate.Limit(speechRateLimit, time.Minute,
 				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {

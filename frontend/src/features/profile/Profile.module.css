@@ -1,0 +1,190 @@
+.avatar {
+  flex: none;
+  display: block;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* The outline keeps the figure clear on the light colors. */
+svg.avatar {
+  fill: #fff;
+  stroke: #26231e;
+  stroke-width: 2;
+}
+
+.who,
+.name {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.who > div,
+.name > div {
+  display: grid;
+  flex: 1;
+  justify-items: start;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.who h2 {
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+  color: var(--ink);
+}
+
+.name label {
+  font-weight: 600;
+}
+
+.name label span,
+.private {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.name input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.625rem 0.875rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.picks legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+/* The native radio stays for keyboard and screen readers, just not visible. */
+.picks input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.picks label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.picks label:hover {
+  border-color: var(--border-strong);
+}
+
+.picks label:has(:checked) {
+  border-color: var(--selected);
+}
+
+.picks label:has(:focus-visible) {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+.color {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+}
+
+.private {
+  font-size: 0.875rem;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.error:empty {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.photo,
+.framing {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.framing {
+  width: 100%;
+}
+
+.framing > p {
+  color: var(--ink-soft);
+}
+
+/* Only what is in the circle is kept. The finger moves the picture, not the page. */
+.frame {
+  position: relative;
+  overflow: hidden;
+  justify-self: center;
+  width: min(15rem, 100%);
+  aspect-ratio: 1;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+  background: var(--track);
+  cursor: grab;
+  touch-action: none;
+}
+
+.frame:active {
+  cursor: grabbing;
+}
+
+.frame img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.zoom {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  font-weight: 600;
+}
+
+.zoom input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  accent-color: var(--selected);
+}

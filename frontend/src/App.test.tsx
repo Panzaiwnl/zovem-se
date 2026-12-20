@@ -1,9 +1,10 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
 import * as effects from './features/practice/effects'
+import * as photo from './features/profile/photo'
 import { recordingOf } from './features/story/voices'
 import { App } from './App'
 
@@ -17,6 +18,12 @@ const me = {
     auto_speak: true,
     speech_rate: 1,
     theme: 'dark',
+    display_name: '',
+    avatar: '',
+    avatar_color: '',
+    reason: '',
+    daily_goal: null,
+    avatar_photo: null,
   },
 }
 
@@ -53,6 +60,16 @@ const courses = [
   course('pt-it', 'pt-BR', 'Português', 'it', 'Italiano', 'Ciao! Ti serve una mano?'),
   course('it-pt', 'it', 'Italiano', 'pt-BR', 'Portoghese del Brasile', 'E aí, beleza?'),
 ]
+
+/** The totals of who never finished a round of exercises. */
+const noRounds = {
+  rounds_today: 0,
+  round_questions_today: 0,
+  best_run_today: 0,
+  total_rounds: 0,
+  total_round_questions: 0,
+  total_round_right: 0,
+}
 
 const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status })
 const fail = (status: number, code: string, message: string) => json(status, { error: { code, message } })
@@ -134,8 +151,9 @@ test('visitors choose what to learn and sign up for that course', async () => {
   expect(sentTo('/api/auth/signup')).toEqual({ email: 'ana@exemplo.com', password: 'senha-segura', course: 'pt-es' })
   expect(document.documentElement.dataset.theme).toBe('dark')
 
+  await userEvent.click(await screen.findByRole('link', { name: 'Mais' }))
   await userEvent.click(screen.getByRole('button', { name: 'Sair' }))
-  expect(await screen.findByRole('link', { name: 'Entrar' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'Entrar' })).toBeInTheDocument()
   expect(document.documentElement.dataset.theme).toBeUndefined()
 })
 
@@ -211,6 +229,7 @@ test('settings are saved as soon as they are chosen', async () => {
     return json(200, saved.settings)
   }
   open('/')
+  await userEvent.click(await screen.findByRole('link', { name: 'Mais' }))
   await userEvent.click(await screen.findByRole('link', { name: 'Configurações' }))
   expect(screen.queryByText('Fichas novas por dia')).not.toBeInTheDocument()
 
@@ -253,11 +272,12 @@ test('one account gets a letter after logging in', async () => {
   await userEvent.click(screen.getByRole('link', { name: 'Idemo' }))
   // The app is in Croatian, even for an account made in Portuguese.
   expect(await screen.findByText('Pozdravi')).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'Odjava' })).toBeInTheDocument()
   expect(screen.queryByRole('radio', { name: 'Português' })).not.toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Za tebe' })).toBeInTheDocument()
   // Kat is her main character, even though Portuguese is Julian's.
   expect(document.querySelector('main img[src*="/characters/"]')).toHaveAttribute('src', expect.stringContaining('kat'))
+  await userEvent.click(screen.getByRole('link', { name: 'Više' }))
+  expect(screen.getByRole('button', { name: 'Odjava' })).toBeInTheDocument()
 })
 
 test('swear words stay hidden until the user asks for them', async () => {
@@ -290,6 +310,7 @@ test('users write their own cards, one after the other', async () => {
   routes['POST /api/cards'] = (init) =>
     body(init).front === 'Ajme' ? fail(409, 'card_exists', 'x') : json(201, card(body(init).front))
   open('/')
+  await userEvent.click(await screen.findByRole('link', { name: 'Mais' }))
   await userEvent.click(await screen.findByRole('link', { name: 'Criar ficha' }))
   const front = () => screen.getByLabelText('Palavra ou frase (Croata)')
   await userEvent.type(front(), 'Ajme')
@@ -356,7 +377,7 @@ test('explains when the server is unreachable and lets the user retry', async ()
 
   routes = { ...working, 'GET /api/me': () => json(200, me) }
   await userEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
-  expect(await screen.findByRole('link', { name: 'Configurações' })).toBeInTheDocument()
+  expect(await screen.findByRole('link', { name: 'Mais' })).toBeInTheDocument()
 })
 
 describe('the story', () => {
@@ -719,7 +740,7 @@ describe('studying', () => {
   })
 
   test('the streak shows at home and the day is summed up at the end', async () => {
-    const stats = { streak: 4, studied_today: false, answers_today: 0, right_today: 0 }
+    const stats = { streak: 4, studied_today: false, answers_today: 0, right_today: 0, total_answers: 0, total_right: 0, ...noRounds }
     routes['GET /api/study/stats'] = () => json(200, stats)
     open('/')
     expect(await screen.findByText('4 dias seguidos')).toBeInTheDocument()
@@ -731,6 +752,52 @@ describe('studying', () => {
     expect(await screen.findByText('5 dias seguidos')).toBeInTheDocument()
     expect(screen.queryByText(/Estude hoje para não perder/)).not.toBeInTheDocument()
     expect(screen.getByText('Hoje você deu 3 respostas e acertou 67%.')).toBeInTheDocument()
+  })
+
+  test('home shows the quests of the day, and the header the streak and the level', async () => {
+    routes['GET /api/study/stats'] = () =>
+      json(200, { streak: 4, studied_today: true, answers_today: 2, right_today: 2, total_answers: 2, total_right: 2, ...noRounds, rounds_today: 1, best_run_today: 3, total_rounds: 1, total_round_questions: 9, total_round_right: 8 })
+    open('/')
+    expect(await screen.findByRole('heading', { name: 'Missões de hoje' })).toBeInTheDocument()
+    expect(screen.getByText('Termine uma parte de aula ou um treino').closest('li')).toHaveTextContent('Feita!')
+    expect(screen.getByText('Acerte 5 seguidas nos exercícios').closest('li')).toHaveTextContent('3/5')
+    // Two answered, one to review and one new.
+    expect(screen.getByText('Revise 4 fichas').closest('li')).toHaveTextContent('2/4')
+    expect(screen.getByRole('link', { name: 'Perfil: 4 dias seguidos · Nível 2' })).toHaveAttribute('href', '/perfil')
+  })
+
+  test('the menu puts lessons and exercises first, and leaves the review alone', async () => {
+    routes['GET /api/decks?course=pt-hr'] = () =>
+      json(200, {
+        decks: [
+          { id: 'd1', name: 'Cumprimentos', official: true, situation: 'cumprimentos', card_count: 5, seen_count: 0, due_count: 1, lesson_done: true },
+          { id: 'd2', name: 'Básicos', official: true, situation: 'basicos', card_count: 5, seen_count: 0, due_count: 0, lesson_done: false },
+        ],
+      })
+    open('/')
+    const menu = await screen.findByRole('navigation', { name: 'Menu' })
+    expect(await within(menu).findByRole('link', { name: 'Treinar: 1 para revisar' })).toBeInTheDocument()
+    expect(within(menu).getAllByRole('link').slice(0, 5).map((a) => a.getAttribute('href'))).toEqual(['/', '/treinar', '/missoes', '/perfil', '/mais'])
+    expect(within(menu).getByRole('link', { name: 'Aprender' })).toHaveAttribute('aria-current', 'page')
+
+    // The lesson is the button, and the review goes beside it.
+    expect(await screen.findByRole('link', { name: 'Ver o episódio 3' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Revisar 1 ficha' })).toHaveAttribute('href', '/estudar')
+
+    // Below it, where the language is spoken and one curiosity after the other.
+    expect(await screen.findByRole('img', { name: 'Mapa: Croácia, com Zagreb marcada' })).toBeInTheDocument()
+    expect(screen.getByText('Capital: Zagreb')).toBeInTheDocument()
+    const curiosity = screen.getByRole('complementary', { name: 'Você sabia?' })
+    const first = curiosity.textContent
+    await userEvent.click(within(curiosity).getByRole('button', { name: 'Ver outra' }))
+    expect(curiosity.textContent).not.toBe(first)
+
+    await userEvent.click(within(menu).getByRole('link', { name: /^Treinar/ }))
+    expect(await screen.findByRole('heading', { name: 'Aula: Básicos' })).toBeInTheDocument()
+    const titles = within(screen.getByRole('main')).getAllByRole('heading', { level: 2 }).map((h) => h.textContent?.trim())
+    expect(titles).toEqual(['Aula: Básicos', 'Refazer exercícios', 'Revisão do dia', 'Só na rua', 'Meus erros'])
+    await userEvent.click(screen.getByRole('button', { name: 'Ler' }))
+    await waitFor(() => expect(screen.queryByRole('navigation', { name: 'Menu' })).not.toBeInTheDocument())
   })
 
   test('home says when there is nothing left today', async () => {
@@ -906,6 +973,7 @@ describe('practice', () => {
       sent.push(...JSON.parse(String(init?.body)).reviews)
       return json(200, { results: [] })
     }
+    routes['POST /api/study/rounds'] = () => new Response(null, { status: 204 })
   })
 
   const deckOf = (fronts: string[]) => () =>
@@ -1013,6 +1081,35 @@ describe('practice', () => {
     expect(effect.mock.calls.flat()).toEqual(['wrong', 'right', 'finished'])
     expect(finished).toBe(1)
     expect(sent).toEqual([])
+  })
+
+  test('a finished round is counted once, and sent again if it failed', async () => {
+    const rounds: Record<string, unknown>[] = []
+    let down = true
+    routes['GET /api/decks?course=pt-hr'] = () =>
+      json(200, { decks: [{ id: 'd1', name: 'Transporte', official: true, situation: 'transporte', card_count: 1, seen_count: 0, due_count: 0, lesson_done: false }] })
+    routes['GET /api/decks/d1/cards'] = deckOf(['Hvala'])
+    routes['POST /api/decks/d1/lesson'] = () => new Response(null, { status: 204 })
+    routes['POST /api/study/rounds'] = (init) => {
+      rounds.push(JSON.parse(String(init?.body)))
+      return down ? fail(500, 'internal', 'Erro') : new Response(null, { status: 204 })
+    }
+    localStorage.setItem('zovemse.story.1', JSON.stringify({ 'croatia-02': { finished: true } }))
+    open('/treinar/d1')
+    await meet()
+    await userEvent.type(await screen.findByRole('textbox', { name: 'Escreva a frase' }), 'hvala')
+    await userEvent.click(screen.getByRole('button', { name: 'Conferir' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+
+    const retry = await screen.findByRole('button', { name: 'Tentar de novo' })
+    expect(screen.queryByText(/^\+\d+ XP$/)).not.toBeInTheDocument()
+    down = false
+    await userEvent.click(retry)
+    // The phrase that was only shown is not a question.
+    expect(await screen.findByText('+20 XP')).toBeInTheDocument()
+    expect(rounds).toHaveLength(2)
+    expect(rounds[0]).toMatchObject({ questions: 1, right: 1, best_run: 1 })
+    expect(rounds[1]).toEqual(rounds[0])
   })
 
   test('a lesson just finished stays finished on the screen, once the server knows it', async () => {
@@ -1339,20 +1436,128 @@ describe('progress', () => {
         known_cards: 3,
         days_studied: 5,
         best_streak: 4,
+        ...noRounds,
       })
   })
 
   test('shows the level, the goal of the day and the badges, all from the answers', async () => {
+    let saved = me
+    routes['GET /api/me'] = () => json(200, saved)
+    routes['PATCH /api/me/settings'] = (init) => {
+      saved = { ...me, settings: { ...saved.settings, ...JSON.parse(String(init?.body)) } }
+      return json(200, saved.settings)
+    }
+    // The old address still works.
     open('/progresso')
     // 30 right and 10 wrong answers: 320 points, level 3 with 20 of 300.
     expect(await screen.findByRole('heading', { name: /Nível 3/ })).toBeInTheDocument()
     expect(screen.getAllByText('Faltam 280 XP para o próximo nível').length).toBeGreaterThan(0)
     expect(screen.getByText('12 de 20 respostas hoje')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('radio', { name: '10' }))
-    expect(screen.getByText('Meta de hoje cumprida!')).toBeInTheDocument()
-    expect(localStorage.getItem('zovemse.goal')).toBe('10')
+    expect(await screen.findByText('Meta de hoje cumprida!')).toBeInTheDocument()
+    await waitFor(() => expect(sentTo('/api/me/settings')).toEqual({ daily_goal: 10 }))
+    await userEvent.click(screen.getByRole('link', { name: 'Missões' }))
+    expect(await screen.findByRole('heading', { name: 'Conquistas' })).toBeInTheDocument()
     const earned = screen.getAllByRole('listitem').filter((li) => li.dataset.earned === 'true')
     expect(earned.map((li) => li.querySelector('strong')?.textContent)).toEqual(['Primeiro passo', 'Três dias seguidos', 'Meta cumprida'])
+  })
+
+  test('the goal kept on the device counts until one is chosen in the account', async () => {
+    localStorage.setItem('zovemse.goal', '50')
+    open('/perfil')
+    expect(await screen.findByText('12 de 50 respostas hoje')).toBeInTheDocument()
+    cleanup()
+    routes['GET /api/me'] = () => json(200, { ...me, settings: { ...me.settings, daily_goal: 30 } })
+    open('/perfil')
+    expect(await screen.findByText('12 de 30 respostas hoje')).toBeInTheDocument()
+  })
+
+  test('the profile gets a name, a face and a reason, and the home page says hello', async () => {
+    let saved = me
+    routes['GET /api/me'] = () => json(200, saved)
+    routes['PATCH /api/me/settings'] = (init) => {
+      saved = { ...me, settings: { ...saved.settings, ...JSON.parse(String(init?.body)) } }
+      return json(200, saved.settings)
+    }
+    open('/perfil')
+    expect(await screen.findByRole('heading', { name: 'Personalize seu perfil' })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Editar perfil' }))
+    // Until one is chosen, it is a figure without a face.
+    expect(screen.getByRole('radio', { name: 'Sem personagem' })).toBeChecked()
+    expect(document.querySelector('nav [data-avatar="plain"]')).toBeInTheDocument()
+    await userEvent.type(screen.getByLabelText(/Nome ou apelido/), ' Ana ')
+    await userEvent.click(screen.getByRole('radio', { name: 'Archie' }))
+    await userEvent.click(screen.getByRole('radio', { name: 'Azul' }))
+    await userEvent.click(screen.getByRole('radio', { name: 'Para viajar' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar' }))
+
+    expect(await screen.findByRole('heading', { name: 'Ana' })).toBeInTheDocument()
+    expect(sentTo('/api/me/settings')).toEqual({ display_name: 'Ana', avatar: 'archie', avatar_color: 'blue', reason: 'travel' })
+    expect(screen.getByText('Croata · Para viajar')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('link', { name: 'Aprender' }))
+    expect(await screen.findByText('Oi, Ana!')).toBeInTheDocument()
+    expect(document.querySelector('nav [data-avatar="plain"]')).not.toBeInTheDocument()
+
+    // The plain figure can come back.
+    await userEvent.click(screen.getByRole('link', { name: 'Perfil' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Editar perfil' }))
+    await userEvent.click(screen.getByRole('radio', { name: 'Sem personagem' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar' }))
+    await waitFor(() => expect(sentTo('/api/me/settings')).toMatchObject({ avatar: '' }))
+    await waitFor(() => expect(document.querySelector('nav [data-avatar="plain"]')).toBeInTheDocument())
+  })
+
+  test('a photo takes the place of the character, small, until it is removed', async () => {
+    const small = new Blob(['small'], { type: 'image/jpeg' })
+    vi.spyOn(photo, 'shrink').mockResolvedValue(small)
+    URL.createObjectURL = () => 'blob:photo'
+    URL.revokeObjectURL = () => {}
+    routes['GET /api/me'] = () => json(200, me)
+    routes['PUT /api/me/photo'] = () => json(200, { ...me.settings, avatar_photo: 'v1' })
+    routes['DELETE /api/me/photo'] = () => json(200, me.settings)
+    open('/perfil')
+    await userEvent.click(await screen.findByRole('button', { name: 'Editar perfil' }))
+    const input = screen.getByLabelText('Enviar foto', { selector: 'input' })
+    const chosen = () => document.querySelector('img[src="blob:photo"]')!
+
+    // Too heavy: it never leaves the device.
+    const heavy = new File(['x'], 'heavy.jpg', { type: 'image/jpeg' })
+    Object.defineProperty(heavy, 'size', { value: 10 * 1024 * 1024 + 1 })
+    await userEvent.upload(input, heavy)
+    expect(screen.getByText('A foto pode ter até 10 MB. Escolha uma menor.')).toBeInTheDocument()
+
+    // A format this browser does not know.
+    await userEvent.upload(input, new File(['x'], 'odd.jpg', { type: 'image/jpeg' }))
+    fireEvent.error(chosen())
+    expect(screen.getByText(/Tente uma em JPG ou PNG/)).toBeInTheDocument()
+
+    await userEvent.upload(input, new File(['x'], 'me.jpg', { type: 'image/jpeg' }))
+    expect(screen.queryByText(/Tente uma em JPG ou PNG/)).not.toBeInTheDocument()
+    const img = chosen()
+    Object.defineProperty(img, 'naturalWidth', { value: 400 })
+    Object.defineProperty(img, 'naturalHeight', { value: 300 })
+    fireEvent.load(img)
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar foto' }))
+    await waitFor(() => expect(document.querySelectorAll('img[src="/api/me/photo?v=v1"]').length).toBeGreaterThan(1))
+    const sent = fetchMock.mock.calls.find(([url]) => url === '/api/me/photo')![1]!
+    expect(sent.body).toBe(small)
+    expect(sent.headers).toMatchObject({ 'Content-Type': 'image/jpeg' })
+    expect(sent.keepalive).toBe(false)
+    expect(screen.queryByRole('radio', { name: 'Kat' })).not.toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Remover foto' }))
+    expect(await screen.findByRole('radio', { name: 'Sem personagem' })).toBeChecked()
+    expect(document.querySelector('img[src^="/api/me/photo"]')).toBeNull()
+  })
+
+  test('a profile that was not saved stays open, with what was written', async () => {
+    routes['PATCH /api/me/settings'] = () => json(422, { error: { code: 'invalid_name', message: 'x' } })
+    open('/perfil')
+    await userEvent.click(await screen.findByRole('button', { name: 'Editar perfil' }))
+    await userEvent.type(screen.getByLabelText(/Nome ou apelido/), 'Ana')
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar' }))
+    expect(await screen.findByText('Use um nome de até 40 letras.')).toBeInTheDocument()
+    expect(screen.getByLabelText(/Nome ou apelido/)).toHaveValue('Ana')
   })
 
   test('with no mistakes lately, there is nothing to practise again', async () => {

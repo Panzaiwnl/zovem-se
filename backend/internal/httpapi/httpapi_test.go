@@ -1,9 +1,12 @@
 package httpapi_test
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"fmt"
+	"image"
+	"image/jpeg"
 	"io"
 	"net/http"
 	"net/http/cookiejar"
@@ -180,6 +183,114 @@ func TestSettings(t *testing.T) {
 	c.wantError("PATCH", "/api/me/settings", `{"course_code": "xx"}`, 422, "unknown_course")
 	c.wantError("PATCH", "/api/me/settings", `{"nope": 1}`, 400, "invalid_json")
 	c.wantError("GET", "/api/nope", "", 404, "not_found")
+}
+
+func TestProfile(t *testing.T) {
+	pool := testPool(t)
+	c := newClient(t, newServer(t, pool, 1000))
+	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+
+	got := c.do("GET", "/api/me", "", 200)["settings"].(map[string]any)
+	if got["display_name"] != "" || got["avatar"] != "" || got["reason"] != "" || got["daily_goal"] != nil {
+		t.Errorf("unexpected defaults: %v", got)
+	}
+	got = c.do("PATCH", "/api/me/settings", `{"display_name": "  Ana   Maria ", "avatar": "kat", "avatar_color": "blue", "reason": "travel", "daily_goal": 30}`, 200)
+	if got["display_name"] != "Ana Maria" || got["avatar"] != "kat" || got["avatar_color"] != "blue" ||
+		got["reason"] != "travel" || got["daily_goal"] != 30.0 {
+		t.Errorf("unexpected profile: %v", got)
+	}
+	// Taking the name back leaves the rest as it was.
+	got = c.do("PATCH", "/api/me/settings", `{"display_name": ""}`, 200)
+	if got["display_name"] != "" || got["avatar"] != "kat" {
+		t.Errorf("unexpected profile: %v", got)
+	}
+
+	c.wantError("PATCH", "/api/me/settings", `{"display_name": "`+strings.Repeat("a", 41)+`"}`, 422, "invalid_name")
+	c.wantError("PATCH", "/api/me/settings", `{"avatar": "ninguem"}`, 422, "invalid_profile")
+	c.wantError("PATCH", "/api/me/settings", `{"avatar_color": "#fff"}`, 422, "invalid_profile")
+	c.wantError("PATCH", "/api/me/settings", `{"reason": "outro"}`, 422, "invalid_profile")
+	c.wantError("PATCH", "/api/me/settings", `{"daily_goal": 0}`, 422, "invalid_daily_goal")
+}
+
+func TestProfilePhoto(t *testing.T) {
+	pool := testPool(t)
+	base := newServer(t, pool, 1000)
+	c := newClient(t, base)
+	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	other := newClient(t, base)
+	other.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+
+	send := func(method, kind string, body []byte, etag string) (*http.Response, []byte) {
+		t.Helper()
+		req, err := http.NewRequest(method, base+"/api/me/photo", bytes.NewReader(body))
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Content-Type", kind)
+		req.Header.Set("If-None-Match", etag)
+		res, err := c.http.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer res.Body.Close()
+		raw, _ := io.ReadAll(res.Body)
+		return res, raw
+	}
+	version := func() any {
+		t.Helper()
+		return c.do("GET", "/api/me", "", 200)["settings"].(map[string]any)["avatar_photo"]
+	}
+
+	var photo bytes.Buffer
+	if err := jpeg.Encode(&photo, image.NewGray(image.Rect(0, 0, 256, 256)), nil); err != nil {
+		t.Fatal(err)
+	}
+	c.wantError("GET", "/api/me/photo", "", 404, "not_found")
+	if res, raw := send("PUT", "image/jpeg", photo.Bytes(), ""); res.StatusCode != 200 {
+		t.Fatalf("status %d: %s", res.StatusCode, raw)
+	}
+	first := version()
+	if first == nil {
+		t.Error("the account does not say that it has a photo")
+	}
+	res, raw := send("GET", "", nil, "")
+	if _, err := jpeg.Decode(bytes.NewReader(raw)); err != nil || res.Header.Get("Content-Type") != "image/jpeg" {
+		t.Errorf("not a photo: %v, %v", err, res.Header)
+	}
+	if res, _ := send("GET", "", nil, res.Header.Get("ETag")); res.StatusCode != 304 {
+		t.Errorf("status %d for a photo the browser has", res.StatusCode)
+	}
+	// Nobody else gets it.
+	other.wantError("GET", "/api/me/photo", "", 404, "not_found")
+	newClient(t, base).wantError("GET", "/api/me/photo", "", 401, "unauthenticated")
+
+	// Another one takes its place, and a bad one does not.
+	send("PUT", "image/jpeg", photo.Bytes(), "")
+	second := version()
+	if second == first {
+		t.Error("the new photo looks like the old one")
+	}
+	for _, bad := range []struct {
+		kind   string
+		body   []byte
+		status int
+	}{
+		{"image/png", photo.Bytes(), 415},
+		{"image/jpeg", []byte("nada"), 422},
+		{"image/jpeg", make([]byte, 101<<10), 413},
+	} {
+		if res, raw := send("PUT", bad.kind, bad.body, ""); res.StatusCode != bad.status {
+			t.Errorf("status %d, want %d: %s", res.StatusCode, bad.status, raw)
+		}
+	}
+	if version() != second {
+		t.Error("a bad photo changed the one that was there")
+	}
+
+	if got := c.do("DELETE", "/api/me/photo", "", 200); got["avatar_photo"] != nil {
+		t.Errorf("the photo is still there: %v", got)
+	}
+	c.wantError("GET", "/api/me/photo", "", 404, "not_found")
 }
 
 func TestAuthRateLimit(t *testing.T) {

@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Notice } from './components/Notice'
+import { WithMenu } from './components/WithMenu'
 import { RequireUser, useAccountTheme } from './features/auth/RequireUser'
 import { useMe } from './features/auth/useAuth'
 import { CourseProvider, useTexts } from './features/courses/CourseProvider'
@@ -14,10 +15,13 @@ import { EpisodePage } from './pages/EpisodePage'
 import { HomePage } from './pages/HomePage'
 import { LandingPage } from './pages/LandingPage'
 import { LetterPage } from './pages/LetterPage'
+import { MorePage } from './pages/MorePage'
 import { PracticePage } from './pages/PracticePage'
-import { ProgressPage } from './pages/ProgressPage'
+import { ProfilePage } from './pages/ProfilePage'
+import { QuestsPage } from './pages/QuestsPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { StudyPage } from './pages/StudyPage'
+import { TrainPage } from './pages/TrainPage'
 
 // To look at the characters while developing. Left out of the published site.
 const Gallery = import.meta.env.DEV
@@ -33,17 +37,23 @@ export function App() {
         <Route path="/entrar" element={<AuthPage key="login" mode="login" />} />
         <Route path="/cadastrar" element={<AuthPage key="signup" mode="signup" />} />
         <Route element={<RequireUser />}>
-          <Route path="/baralhos/:id" element={<DeckPage />} />
-          <Route path="/baralhos/:deck/fichas/:card" element={<EditCardPage />} />
-          <Route path="/fichas/nova" element={<NewCardPage />} />
+          <Route element={<WithMenu />}>
+            <Route path="/baralhos/:id" element={<DeckPage />} />
+            <Route path="/baralhos/:deck/fichas/:card" element={<EditCardPage />} />
+            <Route path="/fichas/nova" element={<NewCardPage />} />
+            <Route path="/treinar" element={<TrainPage />} />
+            <Route path="/missoes" element={<QuestsPage />} />
+            <Route path="/perfil" element={<ProfilePage />} />
+            <Route path="/progresso" element={<Navigate to="/perfil" replace />} />
+            <Route path="/mais" element={<MorePage />} />
+            <Route path="/cultura" element={<CulturePage />} />
+            <Route path="/configuracoes" element={<SettingsPage />} />
+          </Route>
           <Route path="/za-tebe" element={<LetterPage />} />
           <Route path="/historia/:episode" element={<EpisodePage />} />
-          <Route path="/configuracoes" element={<SettingsPage />} />
           <Route path="/estudar" element={<StudyPage />} />
           <Route path="/estudar/:deck" element={<StudyPage />} />
           <Route path="/treinar/:deck" element={<PracticePage />} />
-          <Route path="/progresso" element={<ProgressPage />} />
-          <Route path="/cultura" element={<CulturePage />} />
         </Route>
         {Gallery && <Route path="/personagens" element={<Suspense><Gallery /></Suspense>} />}
         <Route path="*" element={<Navigate to="/" replace />} />
@@ -61,5 +71,10 @@ function Start() {
     return <Notice action={{ label: t.retry, onClick: () => me.refetch() }}>{errorText(t, me.error)}</Notice>
   }
   if (me.data?.letter && !letterWasOpened()) return <Navigate to="/za-tebe" replace />
-  return me.data ? <HomePage /> : <LandingPage />
+  if (!me.data) return <LandingPage />
+  return (
+    <WithMenu>
+      <HomePage />
+    </WithMenu>
+  )
 }

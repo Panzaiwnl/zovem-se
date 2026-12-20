@@ -3,7 +3,7 @@ import { type FormEvent, useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import type { Card, Deck } from '../api/decks'
 import { completeLesson, type DeckCards, fetchDeckCards, fetchDecks } from '../api/decks'
-import { fetchMistakes } from '../api/study'
+import { fetchMistakes, saveRound } from '../api/study'
 import { AccountHeader } from '../components/AccountHeader'
 import { Button } from '../components/Button'
 import buttonStyles from '../components/Button.module.css'
@@ -23,6 +23,7 @@ import { playEffect } from '../features/practice/effects'
 import { Answer, RoundContext, RoundTop, Scene } from '../features/practice/Scene'
 import { useDragWords } from '../features/practice/useDragWords'
 import { canRecognize, useRecognition } from '../features/practice/speech'
+import { longestRun, roundXp } from '../features/progress/progress'
 import { StoryFirst } from '../features/story/LessonGate'
 import { useStoryProgress } from '../features/story/progress'
 import { dialoguesOf, inLanguage, isLocked, progressKey, sceneOf, seasonOf, stepsFor, storyFirst } from '../features/story/story'
@@ -51,7 +52,8 @@ const reaction = (outcome: Outcome): Pose => (outcome.right ? 'acerto' : outcome
  * lesson.ts). What was missed comes again at the end of the part, and after the
  * last part the cards join the daily review.
  * Once the lesson is done, practising runs a quick 8-question round, with an
- * option to redo the full lesson. Answers here never grade the cards.
+ * option to redo the full lesson. Answers here never grade the cards, but each
+ * finished round counts for the streak, the points and the quests of the day.
  */
 export function PracticePage() {
   const { code, course, t } = useCourse()
@@ -130,7 +132,7 @@ export function PracticePage() {
     return dialoguesOf(relevant, code, course.target_language, course.base_language, showProfanity)
   }, [season, course, isSpecial, code, story.progress, decks.data, about, showProfanity])
 
-  const back = isMistakes ? '/progresso' : isStreet ? '/' : lesson ? '/' : `/baralhos/${id}`
+  const back = isSpecial ? '/treinar' : lesson ? '/' : `/baralhos/${id}`
   const [round, setRound] = useState(0)
   // The person said they know the phrases of this part.
   const [known, setKnown] = useState(false)
@@ -166,6 +168,12 @@ export function PracticePage() {
       for (const key of ['decks', 'today', 'queue']) void client.invalidateQueries({ queryKey: ['account', key] })
     },
   })
+  // Apart from the lesson, so that neither waits for the other.
+  const record = useMutation({
+    mutationFn: saveRound,
+    onSuccess: () => client.invalidateQueries({ queryKey: ['account', 'stats'] }),
+  })
+  const { mutate: recordRound, isIdle: notRecorded, reset: resetRecord } = record
   const exercise = all[index]
   // Each question starts from its top, even after a long answer.
   useEffect(() => {
@@ -181,7 +189,8 @@ export function PracticePage() {
     setIndex(0)
     setOutcomes([])
     resetFinish()
-  }, [id, resetFinish])
+    resetRecord()
+  }, [id, resetFinish, resetRecord])
   useEffect(() => {
     if (!done || !lesson || !isIdle) return
     learn(user, id, part.map((card) => card.id))
@@ -223,6 +232,7 @@ export function PracticePage() {
     setIndex(0)
     setOutcomes([])
     finish.reset()
+    record.reset()
   }
 
   function startFullLesson() {
@@ -254,15 +264,27 @@ export function PracticePage() {
   // Only the first time through counts for the score.
   const questions = exercises.filter((e) => e.kind !== 'meet').length
   const firstTry = exercises.filter((e, i) => e.kind !== 'meet' && outcomes[i]?.right).length
+  const bestRun = longestRun(exercises.flatMap((e, i) => (e.kind === 'meet' ? [] : [outcomes[i]?.right === true])))
+  useEffect(() => {
+    if (done && notRecorded) recordRound({ id: crypto.randomUUID(), questions, right: firstTry, best_run: bestRun })
+  }, [done, notRecorded, recordRound, questions, firstTry, bestRun])
   const cardTotal = deck.data?.cards.length ?? 0
+  const unsaved = (finish.isError || record.isError) && (
+    <div role="alert">
+      <p>{errorText(t, finish.error ?? record.error)}</p>
+      <Button
+        onClick={() => {
+          if (finish.isError) finish.mutate()
+          if (record.isError) record.mutate(record.variables)
+        }}
+      >
+        {t.retry}
+      </Button>
+    </div>
+  )
   const finished = (
     <>
-      {finish.isError && (
-        <div role="alert">
-          <p>{errorText(t, finish.error)}</p>
-          <Button onClick={() => finish.mutate()}>{t.retry}</Button>
-        </div>
-      )}
+      {unsaved}
       {lesson && finish.isSuccess && !wasDone && <p>{t.practice.lessonAdded(cardTotal)}</p>}
       <div className={styles.actions}>
         {lesson ? (
@@ -288,7 +310,7 @@ export function PracticePage() {
   const loading = deck.isPending || waitingDecks || (isStreet && decks.isPending)
   const emptyMessage = isMistakes ? t.progress.noMistakes : isStreet ? t.progress.noStreet : t.practice.tooFew
 
-  const backLabel = lesson || isStreet ? t.backToDecks : (deck.data?.name ?? t.backToDecks)
+  const backLabel = isSpecial ? t.menu.practice : lesson ? t.backToDecks : (deck.data?.name ?? t.backToDecks)
   // The story comes before, with its own door.
   const playing = !loading && !(season && episode && course) && (exercise !== undefined || done)
 
@@ -311,11 +333,14 @@ export function PracticePage() {
                 <h1 className={styles.phrase}>
                   {!lesson ? t.practice.done : lastPart ? t.practice.lessonDone : t.practice.partDone(at + 1, total)}
                 </h1>
+                {me?.settings.display_name && <p>{t.profile.wellDone(me.settings.display_name)}</p>}
                 <p>{t.practice.score(firstTry, questions)}</p>
+                {record.isSuccess && <p>{t.progress.earned(roundXp(questions, firstTry))}</p>}
               </Scene>
               <div className={styles.after}>
                 {lesson && !lastPart ? (
                   <>
+                    {unsaved}
                     <div className={styles.actions}>
                       <Button onClick={() => again()} autoFocus>
                         {t.practice.nextPart}
@@ -430,12 +455,22 @@ export function PracticePage() {
                         ))}
                       </ul>
                       <div className={styles.actions}>
-                        <Button onClick={() => finish.mutate(undefined, { onSuccess: () => playEffect('finished') })}>{t.practice.finishLesson}</Button>
+                        <Button
+                          disabled={!finish.isIdle}
+                          onClick={() => {
+                            if (!finish.isIdle) return
+                            finish.mutate(undefined, { onSuccess: () => playEffect('finished') })
+                            recordRound({ id: crypto.randomUUID(), questions: 0, right: 0, best_run: 0 })
+                          }}
+                        >
+                          {t.practice.finishLesson}
+                        </Button>
                       </div>
                     </>
                   ) : (
                     <>
                       {finish.isSuccess && <h2>{t.practice.lessonDone}</h2>}
+                      {record.isSuccess && <p>{t.progress.earned(roundXp(0, 0))}</p>}
                       {finished}
                     </>
                   )}

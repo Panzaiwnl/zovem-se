@@ -1,21 +1,19 @@
 import { useQuery } from '@tanstack/react-query'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { fetchDecks } from '../api/decks'
 import { fetchQueue, fetchStats } from '../api/study'
 import { AccountHeader } from '../components/AccountHeader'
 import buttonStyles from '../components/Button.module.css'
 import { CityPattern } from '../components/CityPattern'
-import { Icon } from '../components/Icon'
 import { headers } from '../features/characters/art'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
 import { useLead } from '../features/characters/useLead'
 import { useCourse } from '../features/courses/CourseProvider'
-import { tipsOf } from '../features/culture/tips'
 import { useMe } from '../features/auth/useAuth'
 import { nextStep } from '../features/path/next'
 import { Path } from '../features/path/Path'
-import { studyModes, useStudyMode } from '../features/study/mode'
 import { LevelSummary } from '../features/progress/Level'
+import { Quests } from '../features/progress/Quests'
 import { useDailyGoal } from '../features/progress/progress'
 import { useStoryProgress } from '../features/story/progress'
 import { inLanguage, seasonOf } from '../features/story/story'
@@ -26,27 +24,26 @@ import { errorText } from '../i18n'
 import styles from './HomePage.module.css'
 
 export function HomePage() {
-  const navigate = useNavigate()
   const { code, course, isSaving, t } = useCourse()
   // Whoever speaks the language learned waits in the city.
   const lead = useLead(course?.target_language)
   const art = course && headers[lead]
   const voice = useVoiceSettings()
   const speaker = useSpeaker(course?.target_language ?? '')
-  const [, setMode] = useStudyMode()
   const decks = useQuery({ queryKey: ['account', 'decks', code], queryFn: () => fetchDecks(code) })
   // The server only knows the new course after saving it.
   const today = useQuery({ queryKey: ['account', 'today', code], queryFn: () => fetchQueue('all'), enabled: !isSaving })
   const stats = useQuery({ queryKey: ['account', 'stats'], queryFn: fetchStats })
 
-  const [goal] = useDailyGoal()
+  const { goal } = useDailyGoal()
   const fresh = today.data?.cards.filter((c) => c.new).length ?? 0
   const due = (today.data?.cards.length ?? 0) - fresh
   // Reviews come first. New cards come from finished lessons; only as many as the daily goal are counted.
   const tasks = due > 0 ? t.toReview(due) : fresh > 0 ? t.newCards(Math.min(fresh, goal)) : ''
   const done = today.data !== undefined && !tasks
-  // One button for the one thing to do now.
-  const story = useStoryProgress(useMe().data?.id ?? '')
+  // One button for the one thing to do now, the lesson, and the review beside it.
+  const { data: me } = useMe()
+  const story = useStoryProgress(me?.id ?? '')
   const next = decks.data && today.data ? nextStep(decks.data.filter((d) => d.official !== false), seasonOf(code), code, story.progress, due) : undefined
   const go =
     next?.kind === 'review'
@@ -60,7 +57,6 @@ export function HomePage() {
   const seen = decks.data?.reduce((sum, deck) => sum + deck.seen_count, 0) ?? 0
   const total = decks.data?.reduce((sum, deck) => sum + deck.card_count, 0) ?? 0
   const official = decks.data?.filter((deck) => deck.official !== false) ?? []
-  const own = decks.data?.filter((deck) => deck.official === false) ?? []
   const sample = course?.sample
 
   return (
@@ -71,6 +67,7 @@ export function HomePage() {
           {art ? <img src={art.image} alt="" className={styles.art} /> : <span className={styles.photo} aria-hidden="true" />}
           <div className={styles.inside}>
             <div className={styles.today}>
+              {me?.settings.display_name && <p className={styles.hello}>{t.profile.hello(me.settings.display_name)}</p>}
               <h1>{course?.name}</h1>
               <p className={styles.tasks}>{today.data && (done ? t.todayDone : `${t.today}: ${tasks}`)}</p>
               <div className={styles.actions}>
@@ -81,7 +78,7 @@ export function HomePage() {
                 )}
                 {next?.kind !== 'review' && (
                   <Link to="/estudar" className={go ? styles.all : `${buttonStyles.button} ${buttonStyles.quiet} ${styles.go}`}>
-                    {t.studyAll}
+                    {go && due > 0 ? t.home.reviewNow(due) : t.studyAll}
                   </Link>
                 )}
               </div>
@@ -118,7 +115,7 @@ export function HomePage() {
 
           <aside className={styles.side}>
             {(total > 0 || Boolean(stats.data?.streak)) && (
-              <section className={styles.soFar}>
+              <section>
                 <Streak stats={stats.data} />
                 <LevelSummary stats={stats.data} />
                 {total > 0 && (
@@ -131,61 +128,12 @@ export function HomePage() {
               </section>
             )}
 
-            <section>
-              <h2>{t.studyMode}</h2>
-              <div className={styles.modes}>
-                {studyModes.map((mode) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    onClick={() => {
-                      setMode(mode)
-                      navigate('/estudar')
-                    }}
-                  >
-                    <Icon name={mode} size={3} />
-                    {t.modes[mode]}
-                  </button>
-                ))}
-              </div>
-            </section>
-
-            <section>
-              <h2>
-                <Icon name="street" size={2.25} /> {t.progress.street}
-              </h2>
-              <p className={styles.help}>{t.progress.streetHelp}</p>
-              <Link to="/treinar/rua" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
-                {t.progress.street}
-              </Link>
-            </section>
-
-            {tipsOf(code).length > 0 && course && (
+            {stats.data && today.data && (
               <section>
-                <h2>
-                  <Icon name="culture" size={2.25} /> {t.culture.title}
-                </h2>
-                <p className={styles.help}>{t.culture.intro(course.place)}</p>
-                <Link to="/cultura" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
-                  {t.culture.see}
-                </Link>
+                <h2>{t.progress.quests}</h2>
+                <Quests stats={stats.data} waiting={today.data.cards.length} />
               </section>
             )}
-
-            <section>
-              {own.map((deck) => (
-                <p key={deck.id} className={styles.own}>
-                  <Link to={`/estudar/${deck.id}`}>{deck.name}</Link>
-                  <Link to={`/baralhos/${deck.id}`} aria-label={`${t.seeCards}: ${deck.name}`}>
-                    {t.seeCards}
-                  </Link>
-                </p>
-              ))}
-              <p className={styles.help}>{t.createCardHelp}</p>
-              <Link to="/fichas/nova" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
-                <Icon name="create" /> {t.createCard}
-              </Link>
-            </section>
           </aside>
         </div>
       </main>

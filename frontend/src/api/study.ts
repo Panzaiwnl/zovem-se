@@ -30,7 +30,7 @@ export interface ReviewResult {
 }
 
 export interface StudyStats {
-  /** Days in a row with at least one answer. */
+  /** Days in a row with at least one answer or finished round of exercises. */
   streak: number
   studied_today: boolean
   answers_today: number
@@ -42,7 +42,26 @@ export interface StudyStats {
   known_cards: number
   days_studied: number
   best_streak: number
+  /** Rounds of exercises finished: parts of lessons and practice. They grade no cards. */
+  rounds_today: number
+  round_questions_today: number
+  /** The most questions answered right one after the other in a round. */
+  best_run_today: number
+  total_rounds: number
+  total_round_questions: number
+  total_round_right: number
 }
+
+/** A round of exercises just finished. */
+export interface Round {
+  /** Makes it safe to send the same round again. */
+  id: string
+  questions: number
+  right: number
+  best_run: number
+}
+
+export const saveRound = (round: Round) => request<void>('POST', '/study/rounds', round)
 
 export const fetchStats = () => request<StudyStats>('GET', '/study/stats')
 

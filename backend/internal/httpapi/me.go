@@ -2,6 +2,10 @@ package httpapi
 
 import (
 	"net/http"
+	"slices"
+	"strings"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/google/uuid"
 
@@ -23,6 +27,36 @@ type settingsResponse struct {
 	AutoSpeak     bool    `json:"auto_speak"`
 	SpeechRate    float64 `json:"speech_rate"`
 	Theme         string  `json:"theme"`
+	// The profile. Empty means not chosen yet.
+	DisplayName string `json:"display_name"`
+	Avatar      string `json:"avatar"`
+	AvatarColor string `json:"avatar_color"`
+	Reason      string `json:"reason"`
+	DailyGoal   *int32 `json:"daily_goal"`
+	// AvatarPhoto changes with each photo. Without one, the avatar shows.
+	AvatarPhoto *uuid.UUID `json:"avatar_photo"`
+}
+
+const maxNameLength = 40
+
+// What can be chosen in the profile. The empty one takes the choice back.
+var (
+	avatars      = []string{"", "julian", "kat", "maggie", "facundo", "archie", "kimiko"}
+	avatarColors = []string{"", "green", "blue", "purple", "red", "orange", "yellow"}
+	reasons      = []string{"", "travel", "family", "love", "work", "curiosity"}
+)
+
+// cleanName puts the name in one line with single spaces. Characters that do
+// not show are refused, as they could hide or turn around what is beside them.
+func cleanName(name string) (string, bool) {
+	name = strings.Join(strings.Fields(name), " ")
+	if utf8.RuneCountInString(name) > maxNameLength || strings.ContainsFunc(name, func(r rune) bool {
+		// The joiner is part of many emoji.
+		return unicode.Is(unicode.C, r) && r != '\u200d'
+	}) {
+		return "", false
+	}
+	return name, true
 }
 
 func writeInvalidSpeechRate(w http.ResponseWriter) {
@@ -37,6 +71,12 @@ func newSettingsResponse(st store.UserSetting) settingsResponse {
 		AutoSpeak:     st.AutoSpeak,
 		SpeechRate:    st.SpeechRate,
 		Theme:         st.Theme,
+		DisplayName:   st.DisplayName,
+		Avatar:        st.Avatar,
+		AvatarColor:   st.AvatarColor,
+		Reason:        st.Reason,
+		DailyGoal:     st.DailyGoal,
+		AvatarPhoto:   st.AvatarPhoto,
 	}
 }
 
@@ -63,6 +103,11 @@ func (s *server) patchSettings(w http.ResponseWriter, r *http.Request) {
 		AutoSpeak     *bool    `json:"auto_speak"`
 		SpeechRate    *float64 `json:"speech_rate"`
 		Theme         *string  `json:"theme"`
+		DisplayName   *string  `json:"display_name"`
+		Avatar        *string  `json:"avatar"`
+		AvatarColor   *string  `json:"avatar_color"`
+		Reason        *string  `json:"reason"`
+		DailyGoal     *int32   `json:"daily_goal"`
 	}
 	if !readJSON(w, r, &in) {
 		return
@@ -77,6 +122,23 @@ func (s *server) patchSettings(w http.ResponseWriter, r *http.Request) {
 	}
 	if v := in.Theme; v != nil && *v != "system" && *v != "light" && *v != "dark" {
 		writeError(w, http.StatusUnprocessableEntity, "invalid_theme", "Escolha o tema claro, escuro ou o do sistema.")
+		return
+	}
+	if in.DisplayName != nil {
+		name, ok := cleanName(*in.DisplayName)
+		if !ok {
+			writeError(w, http.StatusUnprocessableEntity, "invalid_name", "Use um nome de até 40 letras.")
+			return
+		}
+		in.DisplayName = &name
+	}
+	among := func(v *string, options []string) bool { return v == nil || slices.Contains(options, *v) }
+	if !among(in.Avatar, avatars) || !among(in.AvatarColor, avatarColors) || !among(in.Reason, reasons) {
+		writeError(w, http.StatusUnprocessableEntity, "invalid_profile", "Escolha uma das opções do perfil.")
+		return
+	}
+	if v := in.DailyGoal; v != nil && (*v < 1 || *v > 500) {
+		writeError(w, http.StatusUnprocessableEntity, "invalid_daily_goal", "Escolha uma meta de 1 a 500 respostas por dia.")
 		return
 	}
 	if in.CourseCode != nil {
@@ -99,6 +161,11 @@ func (s *server) patchSettings(w http.ResponseWriter, r *http.Request) {
 		AutoSpeak:     in.AutoSpeak,
 		SpeechRate:    in.SpeechRate,
 		Theme:         in.Theme,
+		DisplayName:   in.DisplayName,
+		Avatar:        in.Avatar,
+		AvatarColor:   in.AvatarColor,
+		Reason:        in.Reason,
+		DailyGoal:     in.DailyGoal,
 	})
 	if err != nil {
 		internalError(w, r, err)

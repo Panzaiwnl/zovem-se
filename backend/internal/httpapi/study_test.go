@@ -273,3 +273,34 @@ func TestSpeakCard(t *testing.T) {
 	c.wantError("GET", path+"&rate=9", "", 422, "invalid_speech_rate")
 	c.wantError("GET", "/api/tts?card="+uuid.NewString(), "", 404, "card_not_found")
 }
+
+func TestRoundsCountForTheDay(t *testing.T) {
+	c := newStudent(t)
+	round := `{"id":"` + uuid.NewString() + `","questions":12,"right":9,"best_run":6}`
+	c.do("POST", "/api/study/rounds", round, 204)
+	// Sending it again changes nothing.
+	c.do("POST", "/api/study/rounds", round, 204)
+	c.do("POST", "/api/study/rounds", `{"id":"`+uuid.NewString()+`","questions":0,"right":0,"best_run":0}`, 204)
+
+	stats := c.do("GET", "/api/study/stats", "", 200)
+	for key, want := range map[string]any{
+		"streak": 1.0, "best_streak": 1.0, "days_studied": 1.0, "studied_today": true,
+		"rounds_today": 2.0, "round_questions_today": 12.0, "best_run_today": 6.0,
+		"total_rounds": 2.0, "total_round_questions": 12.0, "total_round_right": 9.0,
+		// The cards were not graded.
+		"answers_today": 0.0, "total_answers": 0.0,
+	} {
+		if stats[key] != want {
+			t.Errorf("%s = %v, want %v", key, stats[key], want)
+		}
+	}
+
+	for _, bad := range []string{
+		`{"questions":1,"right":1,"best_run":1}`,
+		`{"id":"` + uuid.NewString() + `","questions":2,"right":3,"best_run":1}`,
+		`{"id":"` + uuid.NewString() + `","questions":2,"right":1,"best_run":2}`,
+		`{"id":"` + uuid.NewString() + `","questions":9999,"right":1,"best_run":1}`,
+	} {
+		c.wantError("POST", "/api/study/rounds", bad, 422, "invalid_round")
+	}
+}

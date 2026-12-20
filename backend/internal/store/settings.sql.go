@@ -12,7 +12,7 @@ import (
 )
 
 const getSettings = `-- name: GetSettings :one
-SELECT user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code FROM user_settings WHERE user_id = $1
+SELECT user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo FROM user_settings WHERE user_id = $1
 `
 
 func (q *Queries) GetSettings(ctx context.Context, userID uuid.UUID) (UserSetting, error) {
@@ -26,6 +26,12 @@ func (q *Queries) GetSettings(ctx context.Context, userID uuid.UUID) (UserSettin
 		&i.SpeechRate,
 		&i.Theme,
 		&i.CourseCode,
+		&i.DisplayName,
+		&i.Avatar,
+		&i.AvatarColor,
+		&i.Reason,
+		&i.DailyGoal,
+		&i.AvatarPhoto,
 	)
 	return i, err
 }
@@ -37,9 +43,14 @@ UPDATE user_settings SET
     show_profanity = coalesce($3, show_profanity),
     auto_speak     = coalesce($4, auto_speak),
     speech_rate    = coalesce($5, speech_rate),
-    theme          = coalesce($6, theme)
-WHERE user_id = $7
-RETURNING user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code
+    theme          = coalesce($6, theme),
+    display_name   = coalesce($7, display_name),
+    avatar         = coalesce($8, avatar),
+    avatar_color   = coalesce($9, avatar_color),
+    reason         = coalesce($10, reason),
+    daily_goal     = coalesce($11, daily_goal)
+WHERE user_id = $12
+RETURNING user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo
 `
 
 type UpdateSettingsParams struct {
@@ -49,6 +60,11 @@ type UpdateSettingsParams struct {
 	AutoSpeak     *bool
 	SpeechRate    *float64
 	Theme         *string
+	DisplayName   *string
+	Avatar        *string
+	AvatarColor   *string
+	Reason        *string
+	DailyGoal     *int32
 	UserID        uuid.UUID
 }
 
@@ -60,6 +76,11 @@ func (q *Queries) UpdateSettings(ctx context.Context, arg UpdateSettingsParams) 
 		arg.AutoSpeak,
 		arg.SpeechRate,
 		arg.Theme,
+		arg.DisplayName,
+		arg.Avatar,
+		arg.AvatarColor,
+		arg.Reason,
+		arg.DailyGoal,
 		arg.UserID,
 	)
 	var i UserSetting
@@ -71,6 +92,12 @@ func (q *Queries) UpdateSettings(ctx context.Context, arg UpdateSettingsParams) 
 		&i.SpeechRate,
 		&i.Theme,
 		&i.CourseCode,
+		&i.DisplayName,
+		&i.Avatar,
+		&i.AvatarColor,
+		&i.Reason,
+		&i.DailyGoal,
+		&i.AvatarPhoto,
 	)
 	return i, err
 }

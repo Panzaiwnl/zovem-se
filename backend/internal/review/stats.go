@@ -11,8 +11,8 @@ import (
 
 // Stats sums up how the user has been studying, in every course.
 type Stats struct {
-	// Streak counts the days in a row with at least one answer. It lasts
-	// until the end of the day after the last one.
+	// Streak counts the days in a row with at least one answer or finished
+	// round of exercises. It lasts until the end of the day after the last one.
 	Streak       int
 	StudiedToday bool
 	// AnswersToday includes the cards answered more than once.
@@ -25,6 +25,34 @@ type Stats struct {
 	KnownCards  int64
 	DaysStudied int
 	BestStreak  int
+	// Today and Ever sum up the rounds of exercises, which grade no cards.
+	Today, Ever Rounds
+}
+
+// Rounds sums up finished rounds of exercises: parts of lessons and practice.
+type Rounds struct {
+	Count, Questions, Right int64
+	// BestRun is the most questions answered right one after the other.
+	BestRun int32
+}
+
+// Round is a round of exercises just finished. The client makes the ID, so
+// that sending it again does not count twice.
+type Round struct {
+	ID                        uuid.UUID
+	Questions, Right, BestRun int32
+}
+
+// SaveRound counts a finished round for the streak, the points and the quests.
+func (s *Service) SaveRound(ctx context.Context, user uuid.UUID, round Round, now time.Time) error {
+	return s.q.SaveRound(ctx, store.SaveRoundParams{
+		UserID: user, ClientID: round.ID, Questions: round.Questions, RightAnswers: round.Right, BestRun: round.BestRun, FinishedAt: now,
+	})
+}
+
+func (s *Service) roundsSince(ctx context.Context, user uuid.UUID, since time.Time) (Rounds, error) {
+	row, err := s.q.SumRoundsSince(ctx, store.SumRoundsSinceParams{UserID: user, Since: since})
+	return Rounds{Count: row.Rounds, Questions: row.Questions, Right: row.RightAnswers, BestRun: row.BestRun}, err
 }
 
 func (s *Service) Stats(ctx context.Context, user uuid.UUID, now time.Time) (Stats, error) {
@@ -45,9 +73,17 @@ func (s *Service) Stats(ctx context.Context, user uuid.UUID, now time.Time) (Sta
 	if err != nil {
 		return Stats{}, err
 	}
+	roundsToday, err := s.roundsSince(ctx, user, since)
+	if err != nil {
+		return Stats{}, err
+	}
+	roundsEver, err := s.roundsSince(ctx, user, time.Time{})
+	if err != nil {
+		return Stats{}, err
+	}
 	return Stats{
 		Streak:       streak(days, dayOf(now).Time),
-		StudiedToday: today.Answers > 0,
+		StudiedToday: today.Answers > 0 || roundsToday.Count > 0,
 		AnswersToday: today.Answers,
 		RightToday:   today.RightAnswers,
 		TotalAnswers: totals.Answers,
@@ -55,6 +91,8 @@ func (s *Service) Stats(ctx context.Context, user uuid.UUID, now time.Time) (Sta
 		KnownCards:   totals.KnownCards,
 		DaysStudied:  len(days),
 		BestStreak:   bestStreak(days),
+		Today:        roundsToday,
+		Ever:         roundsEver,
 	}, nil
 }
 

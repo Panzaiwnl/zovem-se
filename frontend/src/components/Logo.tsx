@@ -19,7 +19,7 @@ export function Logo({ onBrand = false }: { onBrand?: boolean }) {
           <circle cx="60" cy="34" r="5" />
         </g>
       </svg>
-      zovem se.
+      <span data-name>zovem se.</span>
     </span>
   )
 }

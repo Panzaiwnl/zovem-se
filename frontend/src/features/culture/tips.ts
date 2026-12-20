@@ -109,3 +109,10 @@ const tips: Record<string, Tip[]> = {
 
 /** The notes of a course, or none. */
 export const tipsOf = (course: string): Tip[] => tips[course] ?? []
+
+/** One of them, a different one each day. */
+export function tipOf(course: string, day: Date): Tip | undefined {
+  const all = tipsOf(course)
+  const days = Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / 86_400_000
+  return all[days % all.length]
+}

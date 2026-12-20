@@ -1,18 +1,21 @@
+import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
-import { useTexts } from '../features/courses/CourseProvider'
+import { fetchStats } from '../api/study'
+import { useCourse } from '../features/courses/CourseProvider'
 import { CourseMenu } from '../features/courses/CourseMenu'
-import { useLogout, useMe } from '../features/auth/useAuth'
+import { useMe } from '../features/auth/useAuth'
+import { Avatar } from '../features/profile/Avatar'
+import { profileOf } from '../features/profile/profile'
+import { levelOf, xpOf } from '../features/progress/progress'
 import styles from './AccountHeader.module.css'
-import { Button } from './Button'
 import { Header } from './Header'
 import { Icon } from './Icon'
 
 export function AccountHeader() {
-  const t = useTexts()
   const { data: me } = useMe()
-  const logout = useLogout()
   return (
     <Header>
+      <Standing />
       <CourseMenu />
       {me?.letter && (
         <Link to="/za-tebe" className={styles.letter} aria-label="Za tebe" lang="hr">
@@ -21,15 +24,30 @@ export function AccountHeader() {
           </svg>
         </Link>
       )}
-      <Link to="/configuracoes" className={styles.settings} aria-label={t.settings} title={t.settings}>
-        <Icon name="settings" />
-      </Link>
-      {/* On phones there is no room: leaving is in the settings. */}
-      <span className={styles.logout}>
-        <Button variant="quiet" disabled={logout.isPending} onClick={() => logout.mutate()}>
-          <Icon name="logout" size={1.5} /> {t.logout}
-        </Button>
-      </span>
     </Header>
+  )
+}
+
+/** Days in a row, level and the face of whoever learns, on every screen. The flame is out until something is done today. */
+function Standing() {
+  const { t } = useCourse()
+  const { data: me } = useMe()
+  const { data: stats } = useQuery({ queryKey: ['account', 'stats'], queryFn: fetchStats })
+  if (!stats || !me) return null
+  const { avatar, color, photo } = profileOf(me)
+  const { level } = levelOf(xpOf(stats))
+  const label = [stats.streak > 0 && t.streak(stats.streak), t.progress.level(level)].filter(Boolean).join(' · ')
+  return (
+    <Link to="/perfil" className={styles.standing} aria-label={`${t.menu.profile}: ${label}`} title={label}>
+      <span data-out={!stats.studied_today || undefined}>
+        <Icon name="streak" size={1.75} /> {stats.streak}
+      </span>
+      <span className={styles.level}>
+        <Icon name="level" size={1.75} /> {level}
+      </span>
+      <span className={styles.face}>
+        <Avatar who={avatar} color={color} photo={photo} size={2.25} />
+      </span>
+    </Link>
   )
 }

@@ -11,6 +11,11 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+type AvatarPhoto struct {
+	UserID uuid.UUID
+	Jpeg   []byte
+}
+
 type Card struct {
 	ID               uuid.UUID
 	DeckID           uuid.UUID
@@ -84,6 +89,15 @@ type LetterPhoto struct {
 	Webp   []byte
 }
 
+type PracticeRound struct {
+	UserID       uuid.UUID
+	ClientID     uuid.UUID
+	Questions    int32
+	RightAnswers int32
+	BestRun      int32
+	FinishedAt   time.Time
+}
+
 type ReviewLog struct {
 	ID          int64
 	UserID      uuid.UUID
@@ -135,4 +149,10 @@ type UserSetting struct {
 	SpeechRate    float64
 	Theme         string
 	CourseCode    string
+	DisplayName   string
+	Avatar        string
+	AvatarColor   string
+	Reason        string
+	DailyGoal     *int32
+	AvatarPhoto   *uuid.UUID
 }

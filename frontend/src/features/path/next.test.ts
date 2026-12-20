@@ -19,11 +19,13 @@ const decks = season.episodes.map((e, i) => deck(e.situation, i < 3 ? 10 : 0))
 const finished = (...episodes: typeof season.episodes) =>
   Object.fromEntries(episodes.map((e) => [progressKey(season, 'pt-hr', e), { finished: true }]))
 
-test('reviews come before anything else', () => {
-  expect(nextStep(decks, season, 'pt-hr', {}, 3)).toEqual({ kind: 'review', count: 3 })
+test('lessons come before reviews, which come before the episodes left behind', () => {
+  expect(nextStep(decks, season, 'pt-hr', {}, 3)).toEqual({ kind: 'episode', episode: season.episodes[3] })
+  const over = decks.map((d) => ({ ...d, lesson_done: true }))
+  expect(nextStep(over, season, 'pt-hr', {}, 3)).toEqual({ kind: 'review', count: 3 })
 })
 
-test('then the episode of the deck where the person is, even if older ones were never seen', () => {
+test('first the episode of the deck where the person is, even if older ones were never seen', () => {
   // Episodes 1 to 3 were added after their decks were studied: the path does not go back to them.
   expect(nextStep(decks, season, 'pt-hr', {}, 0)).toEqual({ kind: 'episode', episode: season.episodes[3] })
   expect(nextStep(decks, season, 'pt-hr', finished(second), 0)).toEqual({ kind: 'episode', episode: season.episodes[3] })

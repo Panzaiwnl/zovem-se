@@ -1,3 +1,5 @@
+import type { CharacterId } from '../features/characters/characters'
+import type { AvatarColor, Reason } from '../features/profile/profile'
 import { ApiError, request } from './client'
 
 export type Theme = 'system' | 'light' | 'dark'
@@ -9,6 +11,15 @@ export interface Settings {
   auto_speak: boolean
   speech_rate: number
   theme: Theme
+  /** The profile. Empty means not chosen yet. */
+  display_name: string
+  avatar: CharacterId | ''
+  avatar_color: AvatarColor | ''
+  reason: Reason | ''
+  /** Answers a day. Null until chosen. */
+  daily_goal: number | null
+  /** Changes with each photo. Null without one. */
+  avatar_photo: string | null
 }
 
 export interface Me {
@@ -38,3 +49,6 @@ export const login = (c: Credentials) => request<Me>('POST', '/auth/login', c)
 export const signup = (c: Credentials & { course: string }) => request<Me>('POST', '/auth/signup', c)
 export const logout = () => request<void>('POST', '/auth/logout')
 export const patchSettings = (changes: Partial<Settings>) => request<Settings>('PATCH', '/me/settings', changes)
+/** Both answer with the settings, where the new photo shows. */
+export const savePhoto = (photo: Blob) => request<Settings>('PUT', '/me/photo', photo)
+export const removePhoto = () => request<Settings>('DELETE', '/me/photo')

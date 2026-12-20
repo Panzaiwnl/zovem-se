@@ -17,6 +17,7 @@ const (
 	timeZoneHeader  = "X-Time-Zone"
 	defaultTimeZone = "America/Sao_Paulo"
 	maxAnswers      = 500
+	maxQuestions    = 200
 )
 
 // userNow is the current time in the user's time zone, sent by the frontend.
@@ -185,7 +186,31 @@ func (s *server) completeLesson(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// studyStats has the streak and the answers of the day.
+// saveRound is called at the end of a round of exercises. Sending one again is harmless.
+func (s *server) saveRound(w http.ResponseWriter, r *http.Request) {
+	var in struct {
+		ID        uuid.UUID `json:"id"`
+		Questions int32     `json:"questions"`
+		Right     int32     `json:"right"`
+		BestRun   int32     `json:"best_run"`
+	}
+	if !readJSON(w, r, &in) {
+		return
+	}
+	if in.ID == uuid.Nil || in.Questions < 0 || in.Questions > maxQuestions ||
+		in.Right < 0 || in.Right > in.Questions || in.BestRun < 0 || in.BestRun > in.Right {
+		writeError(w, http.StatusUnprocessableEntity, "invalid_round", "Os números destes exercícios não batem.")
+		return
+	}
+	round := review.Round{ID: in.ID, Questions: in.Questions, Right: in.Right, BestRun: in.BestRun}
+	if err := s.review.SaveRound(r.Context(), currentUser(r).ID, round, userNow(r)); err != nil {
+		s.studyError(w, r, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// studyStats has the streak, the answers and the exercises of the day.
 func (s *server) studyStats(w http.ResponseWriter, r *http.Request) {
 	stats, err := s.review.Stats(r.Context(), currentUser(r).ID, userNow(r))
 	if err != nil {
@@ -202,6 +227,13 @@ func (s *server) studyStats(w http.ResponseWriter, r *http.Request) {
 		"known_cards":   stats.KnownCards,
 		"days_studied":  stats.DaysStudied,
 		"best_streak":   stats.BestStreak,
+
+		"rounds_today":          stats.Today.Count,
+		"round_questions_today": stats.Today.Questions,
+		"best_run_today":        stats.Today.BestRun,
+		"total_rounds":          stats.Ever.Count,
+		"total_round_questions": stats.Ever.Questions,
+		"total_round_right":     stats.Ever.Right,
 	})
 }
 

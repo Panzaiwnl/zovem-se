@@ -111,10 +111,26 @@ INSERT INTO lesson_completions (user_id, deck_id) VALUES ($1, $2) ON CONFLICT DO
 INSERT INTO deck_unlocks (user_id, deck_id, day) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING;
 
 -- name: ListStudyDays :many
--- Calendar days with at least one answer, latest first.
-SELECT DISTINCT (reviewed_at AT TIME ZONE sqlc.arg(time_zone)::text)::date AS day
-FROM review_log WHERE user_id = sqlc.arg(user_id)
+-- Calendar days with at least one answer or finished round, latest first.
+SELECT (reviewed_at AT TIME ZONE sqlc.arg(time_zone)::text)::date AS day
+FROM review_log WHERE review_log.user_id = sqlc.arg(user_id)
+UNION
+SELECT (finished_at AT TIME ZONE sqlc.arg(time_zone)::text)::date
+FROM practice_rounds WHERE practice_rounds.user_id = sqlc.arg(user_id)
 ORDER BY day DESC;
+
+-- name: SaveRound :exec
+INSERT INTO practice_rounds (user_id, client_id, questions, right_answers, best_run, finished_at)
+VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING;
+
+-- name: SumRoundsSince :one
+-- The rounds finished since a moment, their questions and the longest run of right answers.
+SELECT count(*) AS rounds,
+    coalesce(sum(questions), 0)::bigint AS questions,
+    coalesce(sum(right_answers), 0)::bigint AS right_answers,
+    coalesce(max(best_run), 0)::int AS best_run
+FROM practice_rounds
+WHERE user_id = sqlc.arg(user_id) AND finished_at >= sqlc.arg(since);
 
 -- name: CountAnswersBetween :one
 SELECT count(*) AS answers, count(*) FILTER (WHERE grade > 1) AS right_answers

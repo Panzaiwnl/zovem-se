@@ -15,14 +15,15 @@ type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
 export async function request<T>(method: Method, path: string, body?: unknown): Promise<T> {
   let res: Response
   const headers: Record<string, string> = { 'X-Time-Zone': Intl.DateTimeFormat().resolvedOptions().timeZone }
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  const file = body instanceof Blob ? body : undefined
+  if (body !== undefined) headers['Content-Type'] = file?.type ?? 'application/json'
   try {
     res = await fetch(`/api${path}`, {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
-      // Lets a change finish even if the tab is closed right after it.
-      keepalive: method !== 'GET',
+      body: file ?? (body === undefined ? undefined : JSON.stringify(body)),
+      // Lets a change finish even if the tab is closed right after it. Browsers refuse it for larger files.
+      keepalive: method !== 'GET' && !file,
     })
   } catch {
     throw new ApiError(0, 'offline')

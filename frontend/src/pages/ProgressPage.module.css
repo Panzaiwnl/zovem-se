@@ -7,11 +7,6 @@
   padding: 1rem 1rem 3rem;
 }
 
-.back {
-  align-self: flex-start;
-  padding: 10px 0;
-}
-
 .main h1 {
   font-size: 2rem;
 }
@@ -95,49 +90,18 @@
   background: var(--city-bg);
 }
 
-.badges {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: 0.625rem;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+/* With room, the cards go side by side, in the order they are read. */
+@media (min-width: 1100px) {
+  .main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    align-items: start;
+    gap: 1.5rem;
+    max-width: none;
+  }
 
-.badges li {
-  display: flex;
-  gap: 0.75rem;
-  padding: 0.75rem;
-  border: 2px solid var(--border);
-  border-radius: 14px;
-}
-
-.badges li[data-earned='true'] {
-  border-color: var(--outline);
-  background: var(--city-bg);
-}
-
-.badges li > span:last-child {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.25rem;
-  font-size: 0.875rem;
-}
-
-.badges strong {
-  color: var(--ink);
-  font-size: 0.9375rem;
-}
-
-.badges progress {
-  height: 8px;
-  border-width: 1px;
-}
-
-/* Still to earn. */
-.badges li[data-earned='false'] .medal {
-  filter: grayscale(1);
-  opacity: 0.5;
+  .main h1 {
+    grid-column: 1 / -1;
+  }
 }

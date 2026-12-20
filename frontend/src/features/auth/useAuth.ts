@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { type Credentials, fetchMe, login, logout, type Me, patchSettings, signup } from '../../api/me'
+import { type Credentials, fetchMe, login, logout, type Me, patchSettings, removePhoto, savePhoto, type Settings, signup } from '../../api/me'
 import { forgetLetter } from '../letter/opened'
 
 const meKey = ['me']
@@ -47,3 +47,16 @@ export function useSaveSettings() {
     },
   })
 }
+
+/** The photo is saved apart, but in the same line as the settings, which it changes. */
+function useChangePhoto<T>(change: (input: T) => Promise<Settings>) {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: change,
+    scope: { id: 'settings' },
+    onSuccess: (settings) => client.setQueryData<Me | null>(meKey, (me) => me && { ...me, settings }),
+  })
+}
+
+export const useSavePhoto = () => useChangePhoto((photo: Blob) => savePhoto(photo))
+export const useRemovePhoto = () => useChangePhoto<void>(() => removePhoto())

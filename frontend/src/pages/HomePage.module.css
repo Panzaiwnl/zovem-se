@@ -51,6 +51,13 @@
   padding: 1.5rem 0;
 }
 
+.hello {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
 .today h1 {
   font-size: clamp(2rem, 6vw, 3.5rem);
   line-height: 1;
@@ -142,13 +149,9 @@
   letter-spacing: -0.03em;
 }
 
-/* On a phone the days in a row come first and the rest after the path. */
+/* On a phone the path is alone: the rest has its place in the menu and the header. */
 .side {
-  display: contents;
-}
-
-.soFar {
-  order: -1;
+  display: none;
 }
 
 .side > section {
@@ -203,43 +206,6 @@
   font-size: 0.9375rem;
 }
 
-.modes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-
-.modes button {
-  display: grid;
-  justify-items: center;
-  gap: 0.375rem;
-  padding: 0.75rem 0.25rem 0.625rem;
-  border: 2px solid var(--outline);
-  border-radius: 14px;
-  background: var(--surface);
-  box-shadow: var(--shadow-tile);
-  color: var(--ink);
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.modes button:hover {
-  background: var(--city-bg);
-}
-
-.own {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.75rem;
-}
-
-.help {
-  margin-bottom: 0.875rem;
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-}
-
 @media (min-width: 900px) {
   .inside {
     grid-template-columns: minmax(0, 1fr) 35rem;
@@ -284,14 +250,9 @@
     right: 0.5rem;
   }
 
-  .soFar {
-    order: 0;
-  }
-
   .body {
     grid-template-columns: minmax(0, 1fr) 20rem;
-    gap: 3.5rem;
-    padding-top: 2.5rem;
+    gap: 2rem;
   }
 
   .side {
@@ -354,6 +315,17 @@
     padding-top: 1rem;
   }
 
+  /* The greeting takes the place over the name of the language. */
+  .hero[data-art] .today:has(.hello) {
+    grid-template-rows: minmax(calc(min(100vw, 32rem) * 0.5625 - 9.25rem), auto);
+  }
+
+  .hero[data-art] .hello {
+    align-self: end;
+    max-width: 46vw;
+    font-size: 1.0625rem;
+  }
+
   .hero[data-art] .today h1 {
     align-self: end;
     max-width: 46vw;
@@ -402,13 +374,13 @@
 }
 
 /* No room for the bubble between the words and the hand. */
-@media (min-width: 900px) and (max-width: 1099px) {
+@media (min-width: 900px) and (max-width: 1239px) {
   .hero[data-art] .says {
     display: none;
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1240px) {
   .hero[data-art] .inside {
     padding-right: 42rem;
   }
@@ -422,5 +394,26 @@
   .hero[data-art='archie'] .says,
   .hero[data-art='kimiko'] .says {
     right: 27rem;
+  }
+}
+
+/* Beside the menu, the cover is one more card, with the margins of the others. */
+@media (min-width: 700px) {
+  .page {
+    display: contents;
+  }
+
+  .hero {
+    border: 2px solid var(--outline);
+    border-radius: 20px;
+    box-shadow: var(--shadow-hq);
+  }
+
+  .hero .inside {
+    padding-left: 2rem;
+  }
+
+  .body {
+    padding: 1.75rem 0 0;
   }
 }

@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import type { StudyStats } from '../../api/study'
 import { hasIcon } from '../../components/Icon'
-import { badgesOf, levelOf, xpOf } from './progress'
+import { answersToday, badgesOf, levelOf, longestRun, questsOf, roundXp, xpOf } from './progress'
 
 const stats = (extra: Partial<StudyStats> = {}): StudyStats => ({
   streak: 0,
@@ -13,12 +13,42 @@ const stats = (extra: Partial<StudyStats> = {}): StudyStats => ({
   known_cards: 0,
   days_studied: 0,
   best_streak: 0,
+  rounds_today: 0,
+  round_questions_today: 0,
+  best_run_today: 0,
+  total_rounds: 0,
+  total_round_questions: 0,
+  total_round_right: 0,
   ...extra,
 })
 
 test('right answers are worth more than wrong ones, and both count', () => {
-  expect(xpOf({ total_answers: 0, total_right: 0 })).toBe(0)
-  expect(xpOf({ total_answers: 10, total_right: 7 })).toBe(76)
+  expect(xpOf(stats())).toBe(0)
+  expect(xpOf(stats({ total_answers: 10, total_right: 7 }))).toBe(76)
+})
+
+test('a finished round gives the points it promises, and counts for the goal', () => {
+  const after = stats({ total_rounds: 1, total_round_questions: 12, total_round_right: 9, round_questions_today: 12, answers_today: 3 })
+  expect(xpOf(after)).toBe(106)
+  expect(roundXp(12, 9)).toBe(106)
+  expect(answersToday(after)).toBe(15)
+})
+
+test('the longest run stops at a wrong answer', () => {
+  expect(longestRun([])).toBe(0)
+  expect(longestRun([true, true, false, true, true, true, false])).toBe(3)
+})
+
+test('quests never ask for more cards than there are', () => {
+  const review = (s: StudyStats, waiting: number) => questsOf(s, waiting).find((q) => q.id === 'review')
+  expect(review(stats(), 0)).toBeUndefined()
+  expect(review(stats(), 4)).toEqual({ id: 'review', done: 0, target: 4 })
+  expect(review(stats({ answers_today: 4 }), 0)).toEqual({ id: 'review', done: 4, target: 4 })
+  expect(review(stats({ answers_today: 25 }), 30)).toEqual({ id: 'review', done: 10, target: 10 })
+  expect(questsOf(stats({ rounds_today: 3, best_run_today: 2 }), 0)).toEqual([
+    { id: 'round', done: 1, target: 1 },
+    { id: 'run', done: 2, target: 5 },
+  ])
 })
 
 test('each level asks a hundred points more than the last', () => {

@@ -175,7 +175,7 @@ func (q *Queries) GetNextDue(ctx context.Context, arg GetNextDueParams) (time.Ti
 }
 
 const getStudyContext = `-- name: GetStudyContext :one
-SELECT st.user_id, st.new_per_day, st.show_profanity, st.auto_speak, st.speech_rate, st.theme, st.course_code, c.target_language,
+SELECT st.user_id, st.new_per_day, st.show_profanity, st.auto_speak, st.speech_rate, st.theme, st.course_code, st.display_name, st.avatar, st.avatar_color, st.reason, st.daily_goal, st.avatar_photo, c.target_language,
     coalesce((SELECT new_seen FROM daily_counters dc WHERE dc.user_id = st.user_id AND dc.day = $1), 0)::int AS new_seen
 FROM user_settings st
 JOIN courses c ON c.code = st.course_code
@@ -204,6 +204,12 @@ func (q *Queries) GetStudyContext(ctx context.Context, arg GetStudyContextParams
 		&i.UserSetting.SpeechRate,
 		&i.UserSetting.Theme,
 		&i.UserSetting.CourseCode,
+		&i.UserSetting.DisplayName,
+		&i.UserSetting.Avatar,
+		&i.UserSetting.AvatarColor,
+		&i.UserSetting.Reason,
+		&i.UserSetting.DailyGoal,
+		&i.UserSetting.AvatarPhoto,
 		&i.TargetLanguage,
 		&i.NewSeen,
 	)
@@ -502,8 +508,11 @@ func (q *Queries) ListNewCards(ctx context.Context, arg ListNewCardsParams) ([]L
 }
 
 const listStudyDays = `-- name: ListStudyDays :many
-SELECT DISTINCT (reviewed_at AT TIME ZONE $1::text)::date AS day
-FROM review_log WHERE user_id = $2
+SELECT (reviewed_at AT TIME ZONE $1::text)::date AS day
+FROM review_log WHERE review_log.user_id = $2
+UNION
+SELECT (finished_at AT TIME ZONE $1::text)::date
+FROM practice_rounds WHERE practice_rounds.user_id = $2
 ORDER BY day DESC
 `
 
@@ -512,7 +521,7 @@ type ListStudyDaysParams struct {
 	UserID   uuid.UUID
 }
 
-// Calendar days with at least one answer, latest first.
+// Calendar days with at least one answer or finished round, latest first.
 func (q *Queries) ListStudyDays(ctx context.Context, arg ListStudyDaysParams) ([]pgtype.Date, error) {
 	rows, err := q.db.Query(ctx, listStudyDays, arg.TimeZone, arg.UserID)
 	if err != nil {
@@ -605,6 +614,32 @@ func (q *Queries) RestoreCardsAnsweredBetween(ctx context.Context, arg RestoreCa
 	return err
 }
 
+const saveRound = `-- name: SaveRound :exec
+INSERT INTO practice_rounds (user_id, client_id, questions, right_answers, best_run, finished_at)
+VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING
+`
+
+type SaveRoundParams struct {
+	UserID       uuid.UUID
+	ClientID     uuid.UUID
+	Questions    int32
+	RightAnswers int32
+	BestRun      int32
+	FinishedAt   time.Time
+}
+
+func (q *Queries) SaveRound(ctx context.Context, arg SaveRoundParams) error {
+	_, err := q.db.Exec(ctx, saveRound,
+		arg.UserID,
+		arg.ClientID,
+		arg.Questions,
+		arg.RightAnswers,
+		arg.BestRun,
+		arg.FinishedAt,
+	)
+	return err
+}
+
 const studyTotals = `-- name: StudyTotals :one
 SELECT
     (SELECT count(*) FROM review_log l WHERE l.user_id = $1) AS answers,
@@ -623,6 +658,40 @@ func (q *Queries) StudyTotals(ctx context.Context, userID uuid.UUID) (StudyTotal
 	row := q.db.QueryRow(ctx, studyTotals, userID)
 	var i StudyTotalsRow
 	err := row.Scan(&i.Answers, &i.RightAnswers, &i.KnownCards)
+	return i, err
+}
+
+const sumRoundsSince = `-- name: SumRoundsSince :one
+SELECT count(*) AS rounds,
+    coalesce(sum(questions), 0)::bigint AS questions,
+    coalesce(sum(right_answers), 0)::bigint AS right_answers,
+    coalesce(max(best_run), 0)::int AS best_run
+FROM practice_rounds
+WHERE user_id = $1 AND finished_at >= $2
+`
+
+type SumRoundsSinceParams struct {
+	UserID uuid.UUID
+	Since  time.Time
+}
+
+type SumRoundsSinceRow struct {
+	Rounds       int64
+	Questions    int64
+	RightAnswers int64
+	BestRun      int32
+}
+
+// The rounds finished since a moment, their questions and the longest run of right answers.
+func (q *Queries) SumRoundsSince(ctx context.Context, arg SumRoundsSinceParams) (SumRoundsSinceRow, error) {
+	row := q.db.QueryRow(ctx, sumRoundsSince, arg.UserID, arg.Since)
+	var i SumRoundsSinceRow
+	err := row.Scan(
+		&i.Rounds,
+		&i.Questions,
+		&i.RightAnswers,
+		&i.BestRun,
+	)
 	return i, err
 }
 

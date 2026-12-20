@@ -8,6 +8,11 @@ UPDATE user_settings SET
     show_profanity = coalesce(sqlc.narg(show_profanity), show_profanity),
     auto_speak     = coalesce(sqlc.narg(auto_speak), auto_speak),
     speech_rate    = coalesce(sqlc.narg(speech_rate), speech_rate),
-    theme          = coalesce(sqlc.narg(theme), theme)
+    theme          = coalesce(sqlc.narg(theme), theme),
+    display_name   = coalesce(sqlc.narg(display_name), display_name),
+    avatar         = coalesce(sqlc.narg(avatar), avatar),
+    avatar_color   = coalesce(sqlc.narg(avatar_color), avatar_color),
+    reason         = coalesce(sqlc.narg(reason), reason),
+    daily_goal     = coalesce(sqlc.narg(daily_goal), daily_goal)
 WHERE user_id = sqlc.arg(user_id)
 RETURNING *;

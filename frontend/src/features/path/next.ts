@@ -11,10 +11,10 @@ export type NextStep =
   | { kind: 'done' }
 
 /**
- * The one thing to do now: reviews first, then the lesson of the deck where
- * the person is, its episode before its exercises. An episode skipped on
- * purpose goes straight to the exercises. Episodes left behind only come up
- * once every lesson is over.
+ * The one thing to do now: the lesson of the deck where the person is, its
+ * episode before its exercises. An episode skipped on purpose goes straight to
+ * the exercises. Once every lesson is over come the reviews, and then the
+ * episodes left behind.
  */
 export function nextStep(
   decks: Deck[],
@@ -23,8 +23,8 @@ export function nextStep(
   progress: Record<string, EpisodeProgress>,
   due: number,
 ): NextStep {
-  if (due > 0) return { kind: 'review', count: due }
   const here = decks[currentStop(decks)]
+  if (!here && due > 0) return { kind: 'review', count: due }
   const episode = here
     ? storyFirst(season, course, here.situation, progress, decks)
     : season && episodeToWatch(season, course, progress, decks)
