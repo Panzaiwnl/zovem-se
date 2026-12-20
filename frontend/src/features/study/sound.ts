@@ -18,7 +18,7 @@ export interface Sound {
 }
 
 // "Ex.:" in Portuguese, "Ej.:" in Spanish, "Npr." in Croatian, "e.g." in English, "Es.:" in Italian, "例：" in Japanese.
-const exampleMark = /\s*(?:\b(?:Ex\.:?|Ej\.:?|Es\.:?|Npr\.:?|e\.g\.)\s+|例[：:]\s*)/
+const exampleMark = /\s*(?:\b(?:Ex\.(?:\s?:)?|Ej\.:?|Es\.:?|Npr\.:?|e\.g\.)\s+|例[：:]\s*)/
 
 /** Decks of letters: the alphabet, and the two alphabets of Japanese. */
 export const letterDecks = ['alfabeto', 'hiragana', 'katakana']
@@ -41,11 +41,11 @@ export function soundOf(card: Pick<Card, 'front' | 'translation' | 'speak_text'>
 }
 
 /** Words of a front that say where the letter is, or how long it is: "T no meio", "Ing no fim", "A longo". */
-const notLetters = new Set(['inicial', 'final', 'no', 'meio', 'fim', 'longo'])
+const notLetters = new Set(['inicial', 'initial', 'final', 'no', 'meio', 'fim', 'longo'])
 
 /** Finds the letter of `front` ("R inicial", "Ge, gi", "Nj nj") inside the example word. */
 export function findLetter(front: string, word: string): [string, string, string] | undefined {
-  const where = /\binicial\b/i.test(front) ? 'start' : /\b(?:final|fim)\b/i.test(front) ? 'end' : 'anywhere'
+  const where = /\binicial\b|\binitial\b/i.test(front) ? 'start' : /\b(?:final|fim)\b/i.test(front) ? 'end' : 'anywhere'
   const lowerWord = word.toLocaleLowerCase()
   const letters = front
     .toLocaleLowerCase()

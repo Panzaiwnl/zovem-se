@@ -140,6 +140,7 @@ export const es: Texts = {
     londres: 'Londres',
     torino: 'Turín',
     kyoto: 'Kioto',
+    marselha: 'Marsella',
   },
   profanity: ['', 'Informal', 'Mala palabra', 'Ofensivo'],
 
@@ -374,6 +375,7 @@ export const es: Texts = {
       facundo: 'Argentino, de Buenos Aires, loco por el fútbol e hincha de Boca. Enseña español argentino.',
       archie: 'Inglés, de Londres. Muy educado y elegante. Enseña inglés británico.',
       kimiko: 'Japonesa, de Kioto, siempre con su zorrita en el hombro. Enseña japonés.',
+      remy: 'Francés, de Marsella. Cocina en su propio bistró y es fanático del fútbol. Enseña francés.',
     },
     how: 'Cómo aprendés',
     street: 'La frase que se usa de verdad',

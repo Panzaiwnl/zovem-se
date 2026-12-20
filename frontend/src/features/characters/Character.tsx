@@ -4,7 +4,7 @@ import { type Cast, clipOf, julianAndKat } from './interactions'
 import { useMotion } from './motion'
 
 interface Props {
-  /** Who is drawn: Julian with Kat, Maggie, Facundo, Archie or Kimiko, or Kat with Kimiko. */
+  /** Who is drawn: Julian with Kat, Maggie, Facundo, Archie, Kimiko or Rémy, or Kat with Kimiko. */
   cast?: Cast
   state?: 'idle' | 'greeting' | 'high_five'
   /** Gives the height. The width follows the drawing. */
@@ -31,6 +31,7 @@ const alone: Record<CharacterId, { image: string; width: number; height: number 
   facundo: { image: '/characters/solo/facundo.webp', width: 402, height: 900 },
   archie: { image: '/characters/solo/archie.webp', width: 377, height: 900 },
   kimiko: { image: '/characters/solo/kimiko.webp', width: 335, height: 900 },
+  remy: { image: '/characters/solo/remy.webp', width: 447, height: 900 },
 }
 
 /** Whoever speaks the language learned, alone. */

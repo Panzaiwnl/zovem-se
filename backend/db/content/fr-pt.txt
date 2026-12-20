@@ -1,0 +1,250 @@
+@ fr-pt | fr-FR | pt-BR | Portugais du Brésil | Rio de Janeiro | Fala, mermão!
+
+# sons | alfabeto | Les sons de Rio
+S final | ch | À Rio, le « s » de la fin se dit « ch ». Ex. : mais (plus) | | neutro rio | | mais
+R initial | h soufflé | Au début du mot, le « r » se souffle, plus doux qu'en français. Ex. : rua (rue) | | neutro rio | | rua
+Ti ti | tchi | Comme « tchi » dans « atchoum ». Ex. : tia (tante) | | neutro rio | | tia
+Di di | dji | Comme « dji » dans « Djibouti ». Ex. : dia (jour) | | neutro rio | | dia
+Ão ão | an-ou | Dis « an » et glisse vers « ou », par le nez. Ex. : pão (pain) | | neutro padrao | | pão
+Õe õe | on-i | Dis « on » et glisse vers « i », par le nez. Ex. : limões (citrons) | | neutro padrao | | limões
+Lh lh | ly | Comme « lli » dans « million ». Ex. : filho (fils) | | neutro padrao | | filho
+Nh nh | gn | Comme « gn » dans « montagne ». Ex. : banho (bain) | | neutro padrao | | banho
+U u | ou | Toujours « ou », jamais le « u » français. Ex. : uva (raisin) | | neutro padrao | | uva
+E final | i | À la fin du mot, le « e » se dit presque « i ». Ex. : leite (lait) | | neutro rio | | leite
+O final | ou | À la fin du mot, le « o » se dit « ou ». Ex. : gato (chat) | | neutro padrao | | gato
+L final | ou | À la fin du mot, le « l » se dit « ou ». Ex. : Brasil | | neutro padrao | | Brasil
+
+# cumprimentos | cumprimentos | Les salutations
+Oi! | OÏ | Salut ! / Bonjour ! | | neutro padrao | Convient avec presque tout le monde.
+Bom dia! | bon DJI-a | Bonjour ! | | neutro padrao | Seulement le matin, jusqu'à midi.
+Eu tô perdido. | é-ou TO per-DJI-dou | Je suis perdu. | | neutro padrao | « Tô » est la forme parlée de « estou ». Une femme dit « perdida ».
+E você? | i vo-SSÉ | Et toi ? / Et vous ? | | neutro padrao | « Você » sert pour tu et pour vous dans la plupart des cas.
+Como você se chama? | CO-mou vo-SSÉ si CHA-ma | Comment tu t'appelles ? | | neutro padrao
+Eu me chamo Rémy. | é-ou mi CHA-mou Rémy | Je m'appelle Rémy. | | neutro padrao
+Prazer! | pra-ZÈRR | Enchanté ! | | neutro padrao
+Tudo bem? | TOU-dou BEIN | Ça va ? | Beleza? | neutro padrao | On répond avec les mêmes mots : « Tudo bem ».
+Muito obrigado! | MOUIN-tou o-bri-GA-dou | Merci beaucoup ! | Valeu! | neutro padrao | Une femme dit « obrigada ».
+Até logo! | a-TÈ LO-gou | À bientôt ! | | neutro padrao
+
+# ser-estar | ser_estar | D'où tu viens
+Você é de onde? | vo-SSÉ È dji ON-dji | Tu viens d'où ? | | neutro padrao
+Eu sou francês. | é-ou SO fran-SSÉCH | Je suis français. | | neutro padrao | Une femme dit « francesa ».
+Eu sou do Rio. | é-ou SO dou RHI-ou | Je suis de Rio. | | neutro rio | Le « r » du début se souffle, comme un h.
+Que legal! | ki lé-GAOU | Génial ! | Maneiro! | rua padrao
+Eu nasci aqui. | é-ou na-SSI a-KI | Je suis né ici. | | neutro padrao
+Tenho vinte e oito anos. | TÉ-gnou VIN-tchi i OÏ-tou A-nouch | J'ai vingt-huit ans. | | neutro padrao
+Eu tô em Marselha. | é-ou TO ein mar-SSÈ-lya | Je suis à Marseille. | | neutro padrao | « Estar » pour l'endroit où l'on est en ce moment.
+Você trabalha com quê? | vo-SSÉ tra-BA-lya con KÉ | Qu'est-ce que tu fais dans la vie ? | | neutro padrao
+Eu sou cozinheiro. | é-ou SO co-zi-GNÉÏ-rou | Je suis cuisinier. | | neutro padrao
+A gente faz uma troca? | a JEIN-tchi FAÏCH OU-ma TRO-ca | On fait un échange ? | Bora trocar? | neutro padrao | « A gente » remplace « nous » à l'oral, comme « on » en français.
+Combinado! | con-bi-NA-dou | D'accord ! / C'est entendu ! | Fechou! | neutro padrao
+
+# il-mercato | il_mercato | Au marché
+Olha! | O-lya | Regarde ! | | neutro padrao
+O que é isso? | ou ki È I-ssou | Qu'est-ce que c'est ? | | neutro padrao
+Que cheiro bom! | ki CHÉÏ-rou BON | Ça sent bon ! | | neutro padrao
+Eu adoro queijo! | é-ou a-DO-rou KÉÏ-jou | J'adore le fromage ! | | neutro padrao | Pas d'article après « adorar » quand on parle en général.
+A gente leva peixe. | a JEIN-tchi LÈ-va PÉÏ-chi | On prend du poisson. | | neutro padrao | Le portugais n'a pas de « du » ni de « de la » : on dit le mot tout seul.
+o tomate | ou to-MA-tchi | la tomate | | neutro padrao | Masculin en portugais.
+a maçã | a ma-SSAN | la pomme | | neutro padrao
+o pão | ou PAON | le pain | | neutro padrao | Le « ão » sort à moitié par le nez.
+Agora eu tô com fome! | a-GO-ra é-ou TO con FO-mi | J'ai faim, maintenant ! | | neutro padrao | On dit « être avec faim », pas « avoir faim ».
+Eu também. | é-ou tan-BEIN | Moi aussi. | | neutro padrao
+A gente tem que pagar. | a JEIN-tchi TEIN ki pa-GAR | Il faut payer. | | neutro padrao | « Ter que » veut dire « devoir ».
+
+# numeros | numeros | Les nombres et les prix
+Eu queria uns tomates, por favor. | é-ou ké-RI-a OUNCH to-MA-tchich, por fa-VOR | Je voudrais des tomates, s'il vous plaît. | | neutro padrao
+Quanto custa? | COUAN-tou COUCH-ta | Ça coûte combien ? | Quanto é? | neutro padrao
+Três euros o quilo. | TRÉÏCH É-ou-rouch ou KI-lou | Trois euros le kilo. | | neutro padrao
+Dois quilos, por favor. | DOÏCH KI-louch, por fa-VOR | Deux kilos, s'il vous plaît. | | neutro padrao
+um pouco de salsinha | OUN PO-cou dji saou-SSI-gna | un peu de persil | | neutro padrao
+dez, vinte, trinta | DÈÏCH, VIN-tchi, TRIN-ta | dix, vingt, trente | | neutro padrao
+quarenta, cinquenta | coua-REIN-ta, sin-COUEIN-ta | quarante, cinquante | | neutro padrao
+Tá muito caro! | TA MOUIN-tou CA-rou | C'est trop cher ! | Tá salgado! | neutro padrao | « Muito » veut dire « très » et aussi « trop ».
+Faz um desconto? | FAÏCH OUN dich-CON-tou | Vous faites un prix ? | | neutro padrao
+Em dinheiro. | ein dji-GNÉÏ-rou | En espèces. | | neutro padrao
+no cartão | nou car-TAON | par carte | | neutro padrao | « No » = « em » + « o ».
+Aqui está! | a-KI ich-TA | Voilà ! | Tá aqui! | neutro padrao
+
+# un-caffe | un_caffe | Commander au café
+O que vai querer? | ou ki VAÏ ké-RÈR | Vous désirez ? | | neutro padrao | C'est le serveur qui le dit.
+Um café, por favor. | OUN ca-FÈ, por fa-VOR | Un café, s'il vous plaît. | Um cafezinho, por favor | neutro padrao
+mais alguma coisa | MAÏZ aou-GOU-ma COÏ-za | autre chose | | neutro padrao
+Vou querer um pão de queijo. | VO ké-RÈR OUN PAON dji KÉÏ-jou | Je vais prendre un pain au fromage. | | neutro padrao | Une petite boule chaude au fromage, qu'on trouve partout au Brésil.
+Pra comer aqui ou pra viagem? | pra co-MÈR a-KI O pra vi-A-jein | Sur place ou à emporter ? | | neutro padrao | « Pra » est la forme parlée de « para ».
+um copo d'água | OUN CO-pou DA-goua | un verre d'eau | | neutro padrao
+Tá gostoso! | TA goch-TO-zou | C'est bon ! | | neutro padrao | Pour la nourriture.
+Tá uma delícia! | TA OU-ma dé-LI-ssia | C'est délicieux ! | | neutro padrao
+Onde fica o banheiro? | ON-dji FI-ca ou ba-GNÉÏ-rou | Où sont les toilettes ? | | neutro padrao | « Ficar » sert à dire où se trouve un endroit.
+No fundo, à direita. | nou FOUN-dou, a dji-RÉÏ-ta | Au fond, à droite. | | neutro padrao
+Mais devagar, por favor. | MAÏCH dji-va-GAR, por fa-VOR | Plus lentement, s'il te plaît. | | neutro padrao
+
+# comida | comida | La nourriture et les goûts
+O que você me recomenda? | ou ki vo-SSÉ mi rhé-co-MEIN-da | Qu'est-ce que tu me conseilles ? | | neutro padrao
+uma sopa de peixe | OU-ma SO-pa dji PÉÏ-chi | une soupe de poisson | | neutro padrao
+Você come carne? | vo-SSÉ CO-mi CAR-ni | Tu manges de la viande ? | | neutro padrao
+Eu prefiro peixe. | é-ou pré-FI-rou PÉÏ-chi | Je préfère le poisson. | | neutro padrao
+Eu não gosto de pimenta. | é-ou NAON GOCH-tou dji pi-MEIN-ta | Je n'aime pas le piment. | | neutro padrao | « Gostar » est toujours suivi de « de ».
+Bom apetite! | BON a-pé-TCHI-tchi | Bon appétit ! | | neutro padrao
+mais um pouco | MAÏZ OUN PO-cou | encore un peu | Mais um pouquinho | neutro padrao
+Não tô mais com fome. | NAON TO MAÏCH con FO-mi | Je n'ai plus faim. | | neutro padrao
+Tava muito bom! | TA-va MOUIN-tou BON | C'était très bon ! | | neutro padrao | « Tava » est la forme parlée de « estava ».
+A conta, por favor! | a CON-ta, por fa-VOR | L'addition, s'il vous plaît ! | | neutro padrao
+Tô brincando! | TO brin-CAN-dou | Je rigole ! | Tô zoando! | rua padrao
+É por minha conta. | È por MI-gna CON-ta | C'est pour moi. / C'est moi qui paie. | | neutro padrao
+
+# verbos | verbos | Les verbes en cuisine
+O que a gente vai preparar? | ou ki a JEIN-tchi VAÏ pré-pa-RAR | Qu'est-ce qu'on prépare ? | | neutro padrao
+Eu corto os legumes. | é-ou COR-tou ouch lé-GOU-mich | Je coupe les légumes. | | neutro padrao
+Você lava. | vo-SSÉ LA-va | Tu laves. | | neutro padrao | Même forme pour « ele », « ela » et « a gente ».
+A gente mistura e prova. | a JEIN-tchi mich-TOU-ra i PRO-va | On mélange et on goûte. | | neutro padrao
+E depois? | i dé-POÏCH | Et après ? | | neutro padrao
+Não entendi. | NAON ein-tein-DJI | Je n'ai pas compris. | | neutro padrao | On le dit au passé, là où le français dit « je ne comprends pas ».
+Pode repetir? | PO-dji rhé-pé-TCHIR | Tu peux répéter ? | | neutro padrao
+Tô procurando o sal. | TO pro-cou-RAN-dou ou SAOU | Je cherche le sel. | | neutro padrao | « Tô » + « -ando » : ce qu'on est en train de faire.
+atrás de você | a-TRAÏCH dji vo-SSÉ | derrière toi | | neutro padrao
+Você trabalha bem! | vo-SSÉ tra-BA-lya BEIN | Tu travailles bien ! | Mandou bem! | neutro padrao
+Tô com calor. | TO con ca-LOR | J'ai chaud. | | neutro padrao | On dit « être avec chaleur ».
+
+# receita | receita | La recette et les consignes
+Tá pronto? | TA PRON-tou | Tu es prêt ? | | neutro padrao | À une femme : « Tá pronta? »
+Corta os tomates. | COR-ta ouch to-MA-tchich | Coupe les tomates. | | neutro padrao | Dans les livres : « Corte ».
+em pedaços pequenos | ein pé-DA-ssouch pi-KÉ-nouch | en petits morceaux | Em pedacinhos | neutro padrao
+uma pitada de sal | OU-ma pi-TA-da dji SAOU | une pincée de sel | | neutro padrao
+duas colheres de azeite | DOU-ach co-LYÈ-rich dji a-ZÉÏ-tchi | deux cuillères d'huile d'olive | | neutro padrao | « Azeite » est toujours de l'huile d'olive. Les autres huiles : « óleo ».
+Mistura devagar. | mich-TOU-ra dji-va-GAR | Mélange doucement. | | neutro padrao
+Abaixa o fogo! | a-BAÏ-cha ou FO-gou | Baisse le feu ! | | neutro padrao
+Cuidado, tá quente! | couï-DA-dou, TA KEIN-tchi | Attention, c'est chaud ! | | neutro padrao
+Deixa cozinhar por vinte minutos. | DÉÏ-cha co-zi-GNAR por VIN-tchi mi-NOU-touch | Laisse cuire vingt minutes. | | neutro padrao
+Ainda não! | a-IN-da NAON | Pas encore ! | | neutro padrao
+manteiga, cebola | man-TÉÏ-ga, sé-BO-la | beurre, oignon | | neutro padrao
+
+# prato | prato | Les émotions, demander de l'aide
+O que tá acontecendo? | ou ki TA a-con-té-SSEIN-dou | Qu'est-ce qui se passe ? | Qual foi? | neutro padrao
+Socorro! | so-CO-rhou | Au secours ! | | neutro padrao
+Tá queimando! | TA kéï-MAN-dou | Ça brûle ! | | neutro padrao
+Calma! | CAOU-ma | Du calme ! | | neutro padrao
+Desculpa! | dich-COU-pa | Je suis désolé ! / Pardon ! | Foi mal! | neutro padrao
+Eu não tô bravo. | é-ou NAON TO BRA-vou | Je ne suis pas fâché. | | neutro padrao | Faux ami : « bravo » veut dire « fâché ».
+Você pode me ajudar? | vo-SSÉ PO-dji mi a-jou-DAR | Tu peux m'aider ? | Me dá uma força? | neutro padrao
+Não tem problema. | NAON TEIN pro-BLÈ-ma | Ce n'est pas grave. | Tranquilo | neutro padrao
+Vamos começar de novo? | VA-mouch co-mé-SSAR dji NO-vou | On recommence ? | Bora de novo? | neutro padrao
+Tô orgulhoso de você! | TO or-gou-LYO-zou dji vo-SSÉ | Je suis fier de toi ! | | neutro padrao | Une femme dit « orgulhosa ».
+Tô feliz demais! | TO fé-LICH dji-MAÏCH | Je suis trop content ! | | rua padrao | « Demais » après le mot le rend plus fort.
+
+# lugar | lugar | Les lieux, où se trouve
+Onde você mora? | ON-dji vo-SSÉ MO-ra | Tu habites où ? | | neutro padrao
+Eu moro aqui perto. | é-ou MO-rou a-KI PÈR-tou | J'habite près d'ici. | | neutro padrao
+Cadê o gato? | ca-DÉ ou GA-tou | Où est le chat ? | | neutro padrao | « Cadê » remplace « onde está » à l'oral.
+em cima do muro | ein SSI-ma dou MOU-rou | sur le mur | | neutro padrao | « Ficar em cima do muro » veut aussi dire ne pas prendre parti.
+lá embaixo | LA ein-BAÏ-chou | en bas | | neutro padrao
+atrás da igreja | a-TRAÏCH da i-GRÉ-ja | derrière l'église | | neutro padrao
+Tem uma padaria? | TEIN OU-ma pa-da-RI-a | Il y a une boulangerie ? | | neutro padrao | À l'oral, « tem » veut dire « il y a ».
+em frente à praça | ein FREIN-tchi a PRA-ssa | en face de la place | | neutro padrao
+do lado do café | dou LA-dou dou ca-FÈ | à côté du café | | neutro padrao
+É lindo! | È LIN-dou | C'est magnifique ! | | neutro padrao
+o bairro antigo | ou BAÏ-rhou an-TCHI-gou | le vieux quartier | | neutro padrao
+
+# transporte | transporte | Le chemin et les transports
+Com licença, onde fica o porto? | con li-SSEIN-ssa, ON-dji FI-ca ou POR-tou | Excusez-moi, où est le port ? | | neutro padrao
+Segue em frente. | SSÈ-ghi ein FREIN-tchi | Va tout droit. | | neutro padrao
+Vira à esquerda. | VI-ra a ich-KÈR-da | Tourne à gauche. | | neutro padrao
+Eu viro à direita. | é-ou VI-rou a dji-RÉÏ-ta | Je tourne à droite. | | neutro padrao
+É longe? | È LON-ji | C'est loin ? | | neutro padrao
+a pé | a PÈ | à pied | | neutro padrao
+Que ônibus vai pra praia? | ki O-ni-bouch VAÏ pra PRAÏ-a | Quel bus va à la plage ? | | neutro padrao
+uma passagem | OU-ma pa-SSA-jein | un ticket | | neutro padrao | Pour le bus, le métro, le train et l'avion.
+no próximo ponto | nou PRO-ssi-mou PON-tou | au prochain arrêt | | neutro padrao | « Ponto » pour le bus, « estação » pour le métro.
+Que horas sai o metrô? | ki O-rach SSAÏ ou mé-TRO | À quelle heure part le métro ? | | neutro padrao
+Vamos nessa! | VA-mouch NÈ-ssa | On y va ! | Bora! | rua padrao
+
+# futebol | futebol | Le foot et les loisirs
+Você gosta de futebol? | vo-SSÉ GOCH-ta dji fou-tchi-BOOU | Tu aimes le foot ? | | neutro padrao
+Eu jogo todo domingo. | é-ou JO-gou TO-dou do-MIN-gou | Je joue tous les dimanches. | | neutro padrao
+Você torce pra que time? | vo-SSÉ TOR-ssi pra ki TCHI-mi | Tu es pour quelle équipe ? | | neutro padrao | À Rio, c'est une question sérieuse : on naît avec son équipe.
+Eu torço pra Marselha! | é-ou TOR-ssou pra mar-SSÈ-lya | Je suis pour Marseille ! | | neutro padrao
+Eu vejo o jogo com meus amigos. | é-ou VÉ-jou ou JO-gou con MÉ-ouz a-MI-gouch | Je regarde le match avec mes amis. | | neutro padrao
+às nove horas | aïch NO-vi O-rach | à neuf heures | | neutro padrao
+Vamos beber alguma coisa? | VA-mouch bé-BÈR aou-GOU-ma COÏ-za | On boit quelque chose ? | Bora tomar uma? | neutro padrao
+pra todo mundo | pra TO-dou MOUN-dou | pour tout le monde | Pra geral | neutro padrao
+Eu sou goleiro. | é-ou SO go-LÉÏ-rou | Je suis gardien. | | neutro padrao
+Vai começar! | VAÏ co-mé-SSAR | Ça commence ! | | neutro padrao
+Tô nervoso demais! | TO nèr-VO-zou dji-MAÏCH | Je suis trop nerveux ! | | neutro padrao | Selon le moment, « nervoso » veut aussi dire énervé.
+
+# girias | girias | Argot et réactions
+Corre! | CO-rhi | Cours ! | | neutro padrao
+Nossa! | NO-ssa | Oh là là ! | Caraca! | neutro padrao | Abrégé de « Nossa Senhora », Notre-Dame.
+Foi por pouco! | FOÏ por PO-cou | C'était tout près ! | | neutro padrao
+Coitado! | coï-TA-dou | Le pauvre ! | | neutro padrao
+Que golaço! | ki go-LA-ssou | Quel but ! | | neutro padrao | « -aço » rend les choses plus grandes : « gol », « golaço ».
+Você viu isso? | vo-SSÉ VI-ou I-ssou | T'as vu ça ? | | neutro padrao
+Maneiro demais! | ma-NÉÏ-rou dji-MAÏCH | C'est trop cool ! | | rua rio
+A gente ganhou! | a JEIN-tchi ga-GNO | On a gagné ! | | neutro padrao
+Relaxa! | rhé-LA-cha | T'inquiète ! / Détends-toi ! | Fica tranquilo! | rua padrao
+Fala, mermão! | FA-la, mèr-MAON | Salut, mon frère ! | | rua rio | « Mermão » vient de « meu irmão ». Entre amis seulement.
+Beleza? | bé-LÉ-za | Ça va ? / C'est bon ? | | rua padrao | Le mot veut dire « beauté ». On répond aussi « Beleza ».
+
+# calanques | calanques | La nature et la météo
+O tempo tá bonito. | ou TEIN-pou TA bo-NI-tou | Il fait beau. | | neutro padrao
+Tá muito calor. | TA MOUIN-tou ca-LOR | Il fait très chaud. | Tá um forno! | neutro padrao
+um vento muito forte | OUN VEIN-tou MOUIN-tou FOR-tchi | un vent très fort | | neutro padrao
+A água tá fria? | a A-goua TA FRI-a | L'eau est froide ? | | neutro padrao
+Vamos dar um mergulho? | VA-mouch DAR OUN mèr-GOU-lyou | On va se baigner ? | Bora cair na água? | neutro padrao
+Bora! | BO-ra | Allez, on y va ! | | rua padrao | Abrégé de « vamos embora ».
+A vista é incrível! | a VICH-ta È in-CRI-vèou | La vue est incroyable ! | | neutro padrao
+O sol tá forte! | ou SSOOU TA FOR-tchi | Le soleil tape ! | | neutro padrao
+Você tem protetor solar? | vo-SSÉ TEIN pro-té-TOR sso-LAR | Tu as de la crème solaire ? | | neutro padrao
+embaixo da toalha | ein-BAÏ-chou da tou-A-lya | sous la serviette | | neutro padrao
+Se chover, a gente fica no bistrô. | ssi cho-VÈR, a JEIN-tchi FI-ca nou bich-TRO | S'il pleut, on reste au bistrot. | | neutro padrao
+
+# passado | passado | Ce qui s'est passé
+ontem à noite | ON-tein a NOÏ-tchi | hier soir | | neutro padrao
+Ontem eu peguei o ônibus. | ON-tein é-ou pé-GHÉÏ ou O-ni-bouch | Hier, j'ai pris le bus. | | neutro padrao
+Eu esqueci minha mochila. | é-ou ich-ké-SSI MI-gna mo-CHI-la | J'ai oublié mon sac. | | neutro padrao | « Mochila » est un sac à dos, « bolsa » un sac à main.
+Mentira! | mein-TCHI-ra | C'est pas vrai ! | | rua padrao | Le mot veut dire « mensonge », mais ici c'est de la surprise.
+Eu corri. | é-ou co-RHI | J'ai couru. | | neutro padrao
+Eu achei minha mochila. | é-ou a-CHÉÏ MI-gna mo-CHI-la | J'ai retrouvé mon sac. | | neutro padrao | « Achar » veut dire trouver, et aussi penser : « eu acho que sim ».
+A gente riu muito. | a JEIN-tchi RHI-ou MOUIN-tou | On a beaucoup rigolé. | | neutro padrao
+A gente comeu demais! | a JEIN-tchi co-MÉ-ou dji-MAÏCH | On a trop mangé ! | | neutro padrao
+Eu caí. | é-ou ca-I | Je suis tombé. | | neutro padrao
+Eu dormi bem. | é-ou dor-MI BEIN | J'ai bien dormi. | | neutro padrao
+Foi um dia muito legal! | FOÏ OUN DJI-a MOUIN-tou lé-GAOU | C'était une super journée ! | | neutro padrao
+
+# infancia | infancia | Comment c'était avant
+quando era pequeno | COUAN-dou È-ra pi-KÉ-nou | quand tu étais petit | | neutro padrao
+Eu era tímido. | é-ou È-ra TCHI-mi-dou | J'étais timide. | | neutro padrao
+Eu jogava bola na rua. | é-ou jo-GA-va BO-la na RHOU-a | Je jouais au foot dans la rue. | | neutro padrao | « Jogar bola », c'est jouer au foot entre amis.
+todo dia | TO-dou DJI-a | tous les jours | | neutro padrao
+minha avó | MI-gna a-VO | ma grand-mère | | neutro padrao | Attention : « avó » avec o ouvert est la grand-mère, « avô » avec o fermé le grand-père.
+Eu morava com minha avó. | é-ou mo-RA-va con MI-gna a-VO | J'habitais avec ma grand-mère. | | neutro padrao
+um dia | OUN DJI-a | un jour | | neutro padrao
+Ela ficou brava? | È-la fi-CO BRA-va | Elle était fâchée ? | | neutro padrao | « Ficar » : devenir, pour une humeur.
+o tempo todo | ou TEIN-pou TO-dou | tout le temps | | neutro padrao
+Você sente saudade dela? | vo-SSÉ SSEIN-tchi ssaou-DA-dji DÈ-la | Elle te manque ? | | neutro padrao | « Saudade » : le manque, avec de la tendresse. C'est toi qui la « sens ».
+como ela | CO-mou È-la | comme elle | | neutro padrao
+
+# futuro | futuro | Projets et invitations
+Quando você vai embora? | COUAN-dou vo-SSÉ VAÏ ein-BO-ra | Tu pars quand ? | | neutro padrao
+amanhã à noite | a-ma-GNAN a NOÏ-tchi | demain soir | | neutro padrao
+O tempo passa rápido! | ou TEIN-pou PA-ssa RHA-pi-dou | Le temps passe vite ! | | neutro padrao
+Você vai voltar? | vo-SSÉ VAÏ vo-ou-TAR | Tu vas revenir ? | | neutro padrao
+Eu vou continuar aprendendo português. | é-ou VO con-tchi-nou-AR a-prein-DEIN-dou por-tou-GHÉCH | Je vais continuer à apprendre le portugais. | | neutro padrao | Après « continuar », le verbe finit en « -ndo ».
+Vem pra minha casa! | VEIN pra MI-gna CA-za | Viens chez moi ! | Cola lá em casa! | neutro padrao
+Sério? | SSÈ-riou | C'est vrai ? / Sérieux ? | | neutro padrao
+Claro! | CLA-rou | Bien sûr ! | | neutro padrao
+ano que vem | A-nou ki VEIN | l'année prochaine | | neutro padrao
+A gente se fala hoje à noite? | a JEIN-tchi ssi FA-la O-ji a NOÏ-tchi | On s'appelle ce soir ? | | neutro padrao
+Eu vou preparar uma surpresa. | é-ou VO pré-pa-RAR OU-ma ssour-PRÉ-za | Je vais préparer une surprise. | | neutro padrao
+
+# a-presto | a_presto | L'amitié et les adieux
+Quer provar? | KÈR pro-VAR | Tu veux goûter ? | | neutro padrao
+Tô emocionado. | TO é-mo-ssio-NA-dou | Je suis ému. | | neutro padrao | Une femme dit « emocionada ».
+À nossa amizade! | a NO-ssa a-mi-ZA-dji | À notre amitié ! | | neutro padrao
+Saúde! | ssa-OU-dji | Santé ! | Tim-tim! | neutro padrao | Se dit aussi à quelqu'un qui éternue.
+Obrigado por tudo, meu amigo. | o-bri-GA-dou por TOU-dou, MÉ-ou a-MI-gou | Merci pour tout, mon ami. | Valeu por tudo, irmão | neutro padrao
+Eu aprendi muito com você. | é-ou a-prein-DJI MOUIN-tou con vo-SSÉ | J'ai beaucoup appris avec toi. | | neutro padrao
+Vou sentir saudade de você. | VO ssein-TCHIR ssaou-DA-dji dji vo-SSÉ | Tu vas me manquer. | | neutro padrao | « Saudade » : le manque, avec de la tendresse.
+É pra você. | È pra vo-SSÉ | C'est pour toi. | | neutro padrao
+Boa viagem! | BO-a vi-A-jein | Bon voyage ! | | neutro padrao
+Me dá notícias. | mi DA no-TCHI-ssiach | Donne-moi des nouvelles. | Dá um alô! | neutro padrao
+A gente se vê no Rio! | a JEIN-tchi ssi VÉ nou RHI-ou | On se voit à Rio ! | | neutro padrao

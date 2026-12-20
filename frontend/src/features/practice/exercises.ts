@@ -55,8 +55,9 @@ export const cardsOf = (exercise: Exercise) => (exercise.kind === 'match' ? exer
 const segmenter = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmenter('ja', { granularity: 'word' }) : undefined
 const japanese = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
 
+/** A mark after a space that never breaks, as in French, stays with its word. */
 export function words(text: string) {
-  if (!japanese.test(text) || !segmenter) return text.split(/\s+/).filter(Boolean)
+  if (!japanese.test(text) || !segmenter) return text.split(/[^\S\u00a0]+/).filter(Boolean)
   // Punctuation stays with the word before it, as it does between spaces.
   const out: string[] = []
   for (const { segment, isWordLike } of segmenter.segment(text.replace(/\s+/g, ''))) {
@@ -75,7 +76,7 @@ export const joined = (parts: string[]) => parts.join(separator(parts))
 /** Letters and digits only, in lower case: punctuation and spaces do not count. */
 const bare = (text: string, keepAccents: boolean) => {
   const lower = text.toLocaleLowerCase()
-  const plain = keepAccents ? lower : lower.normalize('NFD').replace(/\p{M}/gu, '')
+  const plain = keepAccents ? lower : lower.normalize('NFD').replace(/\p{M}/gu, '').replace(/œ/g, 'oe')
   return plain.replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 }
 

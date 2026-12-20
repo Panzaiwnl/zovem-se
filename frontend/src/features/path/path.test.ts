@@ -16,7 +16,7 @@ const situations = Object.entries(contents)
 const startingOut = /-ja$|^ja-/
 
 test('every official deck has its own drawing on the path', () => {
-  expect(situations).toHaveLength(11)
+  expect(situations).toHaveLength(13)
   for (const { course, situations: all } of situations) {
     // The ten of every course, the practical ones and, in Italian, the story.
     expect(all.length).toBeGreaterThanOrEqual(startingOut.test(course) ? 6 : 18)

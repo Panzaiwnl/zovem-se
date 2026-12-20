@@ -10,6 +10,14 @@ export interface Tip {
 
 /** Rio, told to each of the people who learn its Portuguese. */
 const rio: Record<string, Tip[]> = {
+  fr: [
+    { title: 'La bise à Rio', text: 'Entre femmes et entre femmes et hommes, on se fait deux bises, en commençant souvent par la joue droite. Entre hommes, c’est la main ou l’accolade.' },
+    { title: '« Tô chegando »', text: 'Ça veut dire « j’arrive », mais la personne est peut-être encore chez elle. Un peu de retard entre amis n’étonne personne.' },
+    { title: 'Le service', text: 'Au restaurant, 10 % de service figurent souvent sur l’addition. Ce n’est pas obligatoire, mais presque tout le monde les paie.' },
+    { title: 'À la plage', text: 'On s’assoit sur une « canga », un tissu léger, plutôt que sur une serviette. Les vendeurs passent avec tout ce qu’il faut.' },
+    { title: 'Le geste à éviter', text: 'Le rond fait avec le pouce et l’index est grossier au Brésil. Pour dire que tout va bien, lève le pouce.' },
+    { title: 'Le téléphone dans la rue', text: 'Le soir, évite de marcher le téléphone à la main. Pour rentrer, tout le monde prend une voiture avec une application.' },
+  ],
   hr: [
     { title: 'Pozdrav', text: 'Među ženama, i između muškarca i žene, uobičajen je poljubac u obraz, jedan ili dva. Muškarci se obično rukuju ili zagrle.' },
     { title: '„Tô chegando”', text: '„Stižem” često znači da je osoba tek izašla iz kuće. Kratko kašnjenje na neformalnim susretima je normalno.' },
@@ -77,6 +85,15 @@ const tips: Record<string, Tip[]> = {
     { title: 'Na escada rolante', text: 'No metrô, fique parado à direita e deixe a esquerda livre para quem anda.' },
     { title: 'Educação e ironia', text: '“Sorry”, “please” e “cheers” o tempo todo. E muito do que parece elogio pode ser ironia.' },
   ],
+  'pt-fr': [
+    { title: 'Bonjour primeiro', text: 'Diga “bonjour” ao entrar na loja, no ônibus e no elevador, antes de qualquer pedido. Sem isso, a conversa já começa mal.' },
+    { title: 'La bise', text: 'Amigos se cumprimentam encostando o rosto, quase sempre duas vezes. Em Marselha, muita gente começa pela esquerda e, na dúvida, siga o outro.' },
+    { title: 'Tu ou vous', text: 'Use “vous” com desconhecidos, vendedores e gente mais velha. Espere a pessoa propor o “tu”.' },
+    { title: 'Pão na mesa', text: 'O pão é servido sem manteiga e fica direto na mesa, ao lado do prato. Serve até para limpar o molho.' },
+    { title: 'Gorjeta', text: 'O serviço já vem incluído na conta por lei. Deixar umas moedas é gentileza, não obrigação.' },
+    { title: 'Nas Calanques', text: 'No verão, algumas trilhas fecham por risco de incêndio. Confira antes de ir e leve bastante água.' },
+  ],
+  'fr-pt': rio.fr,
   'pt-ja': [
     { title: 'A reverência', text: 'No Japão, a gente se cumprimenta com uma leve inclinação da cabeça. Beijo no rosto e abraço não são comuns, nem entre amigos.' },
     { title: 'Sapato na porta', text: 'Em casas, templos e alguns restaurantes, tira-se o sapato na entrada. Se houver chinelos, use-os.' },

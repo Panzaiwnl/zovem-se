@@ -9,6 +9,7 @@ const countries: Record<City, { region: string; timeZone: string }> = {
   torino: { region: 'IT', timeZone: 'Europe/Rome' },
   london: { region: 'GB', timeZone: 'Europe/London' },
   kyoto: { region: 'JP', timeZone: 'Asia/Tokyo' },
+  marseille: { region: 'FR', timeZone: 'Europe/Paris' },
 }
 
 interface Local {
@@ -57,6 +58,24 @@ const locals: Record<string, Local> = {
       'O Reino Unido reúne quatro nações: Inglaterra, Escócia, País de Gales e Irlanda do Norte.',
       'O metrô de Londres é o mais antigo do mundo. Abriu em 1863, com trens a vapor.',
       'Big Ben é o apelido do sino, não da torre. Ela se chama Elizabeth Tower.',
+    ],
+  },
+  'pt-fr': {
+    city: 'Marselha',
+    capital: 'Paris',
+    facts: [
+      'Marselha é a cidade mais antiga da França. Marinheiros gregos a fundaram por volta de 600 a.C.',
+      'O hino da França se chama “A Marselhesa” porque voluntários de Marselha o cantaram ao chegar a Paris, em 1792.',
+      'A maior fronteira terrestre da França é com o Brasil: fica na Guiana Francesa, na divisa com o Amapá.',
+    ],
+  },
+  'fr-pt': {
+    city: 'Rio de Janeiro',
+    capital: 'Brasília',
+    facts: [
+      'Le Brésil doit son nom à un arbre, le pau-brasil, dont on tirait une teinture rouge.',
+      'Rio a été la capitale du pays jusqu’en 1960, quand Brasília a pris sa place.',
+      'La plus longue frontière terrestre de la France est avec le Brésil : elle se trouve en Guyane.',
     ],
   },
   'pt-ja': {

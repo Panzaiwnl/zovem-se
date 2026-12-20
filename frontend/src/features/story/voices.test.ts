@@ -14,6 +14,8 @@ const recorded = {
   'hr-pt': ['pt-BR', 'hr'],
   'it-pt': ['pt-BR', 'it'],
   'ja-pt': ['pt-BR', 'ja'],
+  'pt-fr': ['fr-FR', 'pt-BR'],
+  'fr-pt': ['pt-BR', 'fr-FR'],
 }
 const episodes = 3
 

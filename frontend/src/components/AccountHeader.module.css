@@ -69,6 +69,13 @@
   }
 }
 
+/* On computers, the side menu already shows the avatar beside Profile. */
+@media (min-width: 700px) {
+  .standing .face {
+    display: none;
+  }
+}
+
 /* The name of the app makes room for them: its drawing is enough to go home. */
 @media (max-width: 479px) {
   header:has(.standing) [data-name] {

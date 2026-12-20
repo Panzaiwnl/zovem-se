@@ -24,6 +24,7 @@ var azureVoices = map[string]struct{ woman, man string }{
 	"it":    {"it-IT-ElsaNeural", "it-IT-DiegoNeural"},
 	"en-GB": {"en-GB-SoniaNeural", "en-GB-RyanNeural"},
 	"ja":    {"ja-JP-NanamiNeural", "ja-JP-KeitaNeural"},
+	"fr-FR": {"fr-FR-DeniseNeural", "fr-FR-HenriNeural"},
 }
 
 var azureRegion = regexp.MustCompile(`^[a-z0-9]+$`)

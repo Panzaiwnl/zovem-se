@@ -19,6 +19,8 @@ const doing: Record<string, Pose> = {
   trabalho: 'trabalhar',
   transporte: 'viajar',
   hospedagem: 'viajar',
+  receita: 'trabalhar',
+  calanques: 'viajar',
   basicos: 'estudar',
 }
 

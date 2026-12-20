@@ -1468,5 +1468,300 @@
     "who": "kimiko",
     "text": "Eu preciso de você! Você é meu professor.",
     "file": "kimiko-pt-a640aa995317.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Salut ! Tu cherches quelque chose ?",
+    "file": "remy-fr-18dfdf7dd78f.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Bonjour ! Oui, je suis perdu.",
+    "file": "julian-fr-3f3f6c329b16.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Pas de souci. Moi, c'est Rémy. Et toi ?",
+    "file": "remy-fr-0d07d2f60fbe.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Comment tu t'appelles ?",
+    "file": "remy-fr-0f43a089ca09.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Enchanté, Rémy !",
+    "file": "julian-fr-925b96983844.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Ça va, Julian ?",
+    "file": "remy-fr-634d63e0186f.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Ça va bien, merci.",
+    "file": "julian-fr-5a0c591100da.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Mon bistrot est juste là. Passe demain !",
+    "file": "remy-fr-1ec26457f4b5.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Merci beaucoup ! À bientôt !",
+    "file": "julian-fr-ccfd48990e28.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Tu viens d'où, Julian ?",
+    "file": "remy-fr-7d088dafc58b.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Je suis brésilien. Je viens de Rio.",
+    "file": "julian-fr-c076544a877d.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Du Brésil ? Génial ! Moi, je suis français.",
+    "file": "remy-fr-6116db09d0d9.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Tu es de Marseille ?",
+    "file": "julian-fr-caeb1afa52ea.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Oui, je suis né ici. J'ai vingt-huit ans.",
+    "file": "remy-fr-9844519cec0a.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Tu parles français ?",
+    "file": "remy-fr-bf799c4c0cd0.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Qu'est-ce que tu fais dans la vie ?",
+    "file": "julian-fr-ed348411ce03.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Je suis cuisinier. C'est ma grand-mère qui m'a appris.",
+    "file": "remy-fr-6fd4da9d17e8.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "On fait un échange ?",
+    "file": "julian-fr-05c8d311d41c.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "D'accord ! Première leçon demain, au marché.",
+    "file": "remy-fr-04b00614fb5f.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Regarde ! Les tomates sont belles aujourd'hui.",
+    "file": "remy-fr-bd6ec489521e.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Qu'est-ce que c'est ?",
+    "file": "julian-fr-a613425a5105.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "C'est du romarin. Ça sent bon, non ?",
+    "file": "remy-fr-5ec7074d1e7a.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "J'adore le fromage !",
+    "file": "julian-fr-2e123ef680e6.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Alors, on prend du fromage et du pain.",
+    "file": "remy-fr-d26f096f56c4.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "On prend aussi des citrons ?",
+    "file": "remy-fr-01b468ca1bf3.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Je peux goûter une olive ?",
+    "file": "julian-fr-31602a523667.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Bien sûr ! Goûte aussi la pomme.",
+    "file": "remy-fr-02f8a22e1aef.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "J'ai faim, maintenant !",
+    "file": "julian-fr-ab731b989158.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Moi aussi. Mais d'abord, il faut payer.",
+    "file": "remy-fr-53d0bba572ec.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Oi! Tá procurando alguma coisa?",
+    "file": "remy-pt-11cc1d9aeecf.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Bom dia! Tô, sim. Eu tô perdido.",
+    "file": "julian-pt-97abcfcdd223.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Tranquilo. Eu sou o Rémy. E você?",
+    "file": "remy-pt-59bcb2894501.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Como você se chama?",
+    "file": "julian-pt-a9d695e5c63d.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Prazer, Rémy!",
+    "file": "julian-pt-ad19a8500349.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Tudo bem, Julian?",
+    "file": "remy-pt-43245e3d4302.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Tudo bem, obrigado.",
+    "file": "julian-pt-11cd0e4f5b0e.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Meu bistrô é logo ali. Passa lá amanhã!",
+    "file": "remy-pt-30b19731cefb.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Muito obrigado! Até logo!",
+    "file": "julian-pt-b048f197986c.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Você é de onde, Julian?",
+    "file": "remy-pt-863c502655e4.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Eu sou brasileiro. Eu sou do Rio.",
+    "file": "julian-pt-a0b4b9a480ed.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Do Brasil? Que legal! Eu sou francês.",
+    "file": "remy-pt-1e29a07cce1d.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Você é de Marselha?",
+    "file": "julian-pt-bd5736f68e30.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Sou. Eu nasci aqui. Tenho vinte e oito anos.",
+    "file": "remy-pt-0325ade002a6.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Eu tô em Marselha, mas sou do Rio.",
+    "file": "julian-pt-b4757797bf64.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Onde você tá agora?",
+    "file": "julian-pt-9a99e1bbf481.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Você trabalha com quê?",
+    "file": "julian-pt-26a0cac046a2.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Eu sou cozinheiro. Foi minha avó que me ensinou.",
+    "file": "remy-pt-6920a8327644.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "A gente faz uma troca?",
+    "file": "julian-pt-d90a817236d5.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Combinado! Primeira aula amanhã, no mercado.",
+    "file": "remy-pt-f9ba59b7531c.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Olha! Os tomates tão bonitos hoje.",
+    "file": "remy-pt-93b97ac62228.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "O que é isso?",
+    "file": "julian-pt-d6dd68b73151.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "É alecrim. Que cheiro bom, né?",
+    "file": "remy-pt-af97be6f46e7.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Eu adoro queijo!",
+    "file": "julian-pt-de5e6146819e.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Então, a gente leva queijo e pão.",
+    "file": "remy-pt-c6039f349e2a.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "O que mais a gente leva?",
+    "file": "julian-pt-bb8a9a859b53.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Em português, é o tomate. É masculino.",
+    "file": "julian-pt-d2c553943c6c.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "O tomate, a maçã, o pão. É isso?",
+    "file": "remy-pt-c815d5da4349.mp3"
+  },
+  {
+    "who": "julian",
+    "text": "Agora eu tô com fome!",
+    "file": "julian-pt-a61bd25bbf71.mp3"
+  },
+  {
+    "who": "remy",
+    "text": "Eu também. Mas primeiro a gente tem que pagar.",
+    "file": "remy-pt-2777c58ca849.mp3"
   }
 ]

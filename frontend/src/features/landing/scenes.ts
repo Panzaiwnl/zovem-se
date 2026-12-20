@@ -6,6 +6,9 @@ import fushimi from '../../assets/scenes/kyoto-fushimi-inari.webp'
 import matcha from '../../assets/scenes/kyoto-matcha.webp'
 import ramen from '../../assets/scenes/toquio-ramen.webp'
 import shibuya from '../../assets/scenes/toquio-shibuya.webp'
+import vieuxPort from '../../assets/scenes/marseille-encontro.webp'
+import kitchen from '../../assets/scenes/marseille-cozinha.webp'
+import calanques from '../../assets/scenes/marseille-calanques.webp'
 import caffe from '../../assets/scenes/torino-caffe.webp'
 import piazzaCastello from '../../assets/scenes/torino-piazza-castello.webp'
 import strettaDiMano from '../../assets/scenes/torino-stretta-di-mano.webp'
@@ -25,5 +28,6 @@ export const scenesOf: Record<string, { images: string[]; wide?: boolean }> = {
   london: { images: [londonWalk, autumn] },
   japao: { images: [shibuya, ramen] },
   'kimiko-pt': { images: [shibuya, ramen] },
+  marseille: { images: [vieuxPort, kitchen, calanques], wide: true },
   kyoto: { images: [fushimi, matcha] },
 }

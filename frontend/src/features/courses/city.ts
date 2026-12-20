@@ -1,4 +1,4 @@
-export type City = 'zagreb' | 'rio' | 'buenos-aires' | 'torino' | 'london' | 'kyoto'
+export type City = 'zagreb' | 'rio' | 'buenos-aires' | 'torino' | 'london' | 'kyoto' | 'marseille'
 
 /** Where the language of a course is spoken the way we teach it. */
 export function cityOf(language: string | undefined): City {
@@ -7,6 +7,7 @@ export function cityOf(language: string | undefined): City {
   if (language?.startsWith('it')) return 'torino'
   if (language?.startsWith('en')) return 'london'
   if (language?.startsWith('ja')) return 'kyoto'
+  if (language?.startsWith('fr')) return 'marseille'
   return 'zagreb'
 }
 
@@ -48,5 +49,11 @@ export const cityPhotos = [
     author: 'New Japan',
     license: 'CC BY-SA 3.0',
     source: 'https://commons.wikimedia.org/wiki/File:Kiyomizu-dera_in_Kyoto.jpg',
+  },
+  {
+    place: 'Marseille',
+    author: 'Chensiyuan',
+    license: 'CC BY-SA 4.0',
+    source: 'https://commons.wikimedia.org/wiki/File:1_marseille_vieux_port_pano.jpg',
   },
 ]

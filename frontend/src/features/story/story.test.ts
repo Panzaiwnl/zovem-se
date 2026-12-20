@@ -6,6 +6,8 @@ import ptEn from '../../../../backend/db/content/pt-en.txt?raw'
 import ptEs from '../../../../backend/db/content/pt-es.txt?raw'
 import jaPt from '../../../../backend/db/content/ja-pt.txt?raw'
 import hrJa from '../../../../backend/db/content/hr-ja.txt?raw'
+import frPt from '../../../../backend/db/content/fr-pt.txt?raw'
+import ptFr from '../../../../backend/db/content/pt-fr.txt?raw'
 import ptJa from '../../../../backend/db/content/pt-ja.txt?raw'
 import ptIt from '../../../../backend/db/content/pt-it.txt?raw'
 import { julianAndKat, julianAndMaggie } from '../characters/interactions'
@@ -14,7 +16,7 @@ import { episodeToWatch, inLanguage, isLocked, isSolved, nextEpisode, posesOf, p
 import type { Choice, Localized } from './types'
 
 /** The decks of each course with a story, as the server imports them. */
-const contents: Record<string, string> = { 'pt-hr': ptHr, 'hr-pt': hrPt, 'pt-it': ptIt, 'it-pt': itPt, 'pt-es': ptEs, 'pt-en': ptEn, 'pt-ja': ptJa, 'hr-ja': hrJa, 'ja-pt': jaPt }
+const contents: Record<string, string> = { 'pt-hr': ptHr, 'hr-pt': hrPt, 'pt-it': ptIt, 'it-pt': itPt, 'pt-es': ptEs, 'pt-en': ptEn, 'pt-ja': ptJa, 'hr-ja': hrJa, 'ja-pt': jaPt, 'pt-fr': ptFr, 'fr-pt': frPt }
 
 function cardsOf(content: string, situation: string) {
   const deck = content.split(/^# /m).find((part) => part.split('\n')[0].split('|')[1]?.trim() === situation) ?? ''
@@ -33,7 +35,10 @@ const frontsOf = (content: string, situation: string) => cardsOf(content, situat
 const situationsOf = (content: string) => [...content.matchAll(/^#[^|]*\|([^|]*)\|/gm)].map((m) => m[1].trim())
 
 /** Courses whose every deck already has its episode. The others still get theirs. */
-const complete = ['pt-hr', 'pt-es', 'pt-en', 'pt-ja', 'hr-ja', 'ja-pt']
+const complete = ['pt-hr', 'pt-es', 'pt-en', 'pt-ja', 'hr-ja', 'ja-pt', 'pt-fr', 'fr-pt']
+
+/** In these, the deck of letters has no episode. */
+const lettersAlone = ['pt-fr', 'fr-pt']
 
 describe('every episode', () => {
   for (const season of seasons) {
@@ -101,7 +106,7 @@ describe('Rio', () => {
 describe('a story for every deck', () => {
   for (const course of complete) {
     const season = seasonOf(course)!
-    const situations = situationsOf(contents[course])
+    const situations = situationsOf(contents[course]).filter((situation) => !(lettersAlone.includes(course) && letterDecks.includes(situation)))
 
     test(`${course} has one episode for each deck, in the order of the path`, () => {
       expect(season.episodes.map((e) => e.situation)).toEqual(situations)
@@ -124,10 +129,11 @@ describe('a story for every deck', () => {
         const used = deck.filter((card) => said.some((text) => says(text, heard(card.front))))
         expect(used.length).toBeGreaterThanOrEqual(Math.min(10, deck.length))
         // Whatever a question practises was said in the story by then.
-        for (const step of episode.steps) {
+        const steps = stepsFor(episode, course, true)
+        for (const step of steps) {
           if (step.type !== 'choice') continue
           for (const front of step.cards[course] ?? []) {
-            const before = episode.steps.slice(0, episode.steps.indexOf(step) + 1)
+            const before = steps.slice(0, steps.indexOf(step) + 1)
             const texts = before.flatMap((s) => [inLanguage(s.text, target), ...(s.type === 'choice' ? s.options.map((o) => inLanguage(o.text, target)) : [])])
             expect(texts.some((text) => says(text, heard(front))), `${step.id}: ${front}`).toBe(true)
           }
@@ -301,6 +307,28 @@ describe('Turin', () => {
         if (step.interaction) expect(julianAndMaggie.clips[step.interaction]).toBeDefined()
       }
     }
+  })
+})
+
+describe('Marseille', () => {
+  const season = seasonOf('pt-fr')!
+
+  test('Julian tells it to who learns French, Rémy to who learns Portuguese', () => {
+    expect(seasonOf('fr-pt')).toBe(season)
+    for (const episode of season.episodes) {
+      for (const step of episode.steps) if (step.type === 'narration') expect(step.narrator).toEqual({ 'pt-fr': 'julian', 'fr-pt': 'remy' })
+      // Each course has questions of its own.
+      for (const course of season.courses) {
+        const questions = stepsFor(episode, course).filter((s) => s.type === 'choice')
+        expect(questions.length).toBeGreaterThan(0)
+        for (const q of questions) expect(q.courses).toEqual([course])
+      }
+    }
+  })
+
+  test('French marks never go alone to the next line', () => {
+    const texts = (value: unknown): string[] => (typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(texts) : [])
+    for (const text of [...texts(season), ptFr.split('\n').slice(1).map((l) => l.split(' | ')[0]).join('\n'), frPt]) expect(text).not.toMatch(/\S [?!;»]|« /)
   })
 })
 

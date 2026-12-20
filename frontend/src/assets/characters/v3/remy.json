@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "pair": [
+    "julian",
+    "remy"
+  ],
+  "animations": [
+    {
+      "id": "greeting",
+      "descriptionPt": "Cumprimento",
+      "webp": "/characters/interactions/remy/julian_remy_greeting.webp",
+      "poster": "/characters/interactions/remy/julian_remy_greeting_poster.png",
+      "width": 312,
+      "height": 312,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 16,
+          "durationMs": 1120
+        }
+      }
+    },
+    {
+      "id": "high_five",
+      "descriptionPt": "Toca aqui",
+      "webp": "/characters/interactions/remy/julian_remy_high_five.webp",
+      "poster": "/characters/interactions/remy/julian_remy_high_five_poster.png",
+      "width": 312,
+      "height": 312,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": false,
+      "encoded": {
+        "webp": {
+          "frames": 16,
+          "durationMs": 1120
+        }
+      }
+    },
+    {
+      "id": "cooking",
+      "descriptionPt": "Cozinhando",
+      "webp": "/characters/interactions/remy/julian_remy_cooking.webp",
+      "poster": "/characters/interactions/remy/julian_remy_cooking_poster.png",
+      "width": 312,
+      "height": 312,
+      "hasSourceAlpha": false,
+      "interpolated": false,
+      "suggestedLoop": true,
+      "encoded": {
+        "webp": {
+          "frames": 16,
+          "durationMs": 1120
+        }
+      }
+    }
+  ]
+}

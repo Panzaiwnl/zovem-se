@@ -34,6 +34,21 @@ svg.avatar {
   overflow-wrap: anywhere;
 }
 
+.editor {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.photoSection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
 .form {
   display: grid;
   gap: 1.25rem;

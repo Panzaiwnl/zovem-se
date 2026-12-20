@@ -1,0 +1,95 @@
+import place from '../../../assets/scenes/marseille-cozinha.webp'
+import type { Episode } from '../types'
+import { ask, note, say, tell } from './marseille-steps'
+
+/** A draft: native speakers still have to review the French and the Portuguese. */
+export const verbos: Episode = {
+  id: 'marseille-07',
+  number: 7,
+  title: { 'pt-BR': 'Bem-vindo à cozinha', 'fr-FR': 'Bienvenue en cuisine' },
+  place: 'A cozinha do bistrô',
+  picture: { image: place },
+  situation: 'verbos',
+  vocabulary: {
+    'pt-fr': [
+      "Qu'est-ce qu'on prépare ?",
+      'Je coupe les légumes.',
+      'Je lave les tomates.',
+      'On mélange et on goûte.',
+      'Et après ?',
+      'Je ne comprends pas.',
+      'Tu peux répéter ?',
+      'Je cherche le sel.',
+      'derrière toi',
+      'Tu travailles bien !',
+      "J'ai chaud.",
+    ],
+    'fr-pt': [
+      'O que a gente vai preparar?',
+      'Eu corto os legumes.',
+      'Você lava.',
+      'A gente mistura e prova.',
+      'E depois?',
+      'Não entendi.',
+      'Pode repetir?',
+      'Tô procurando o sal.',
+      'atrás de você',
+      'Você trabalha bem!',
+      'Tô com calor.',
+    ],
+  },
+  steps: [
+    tell(
+      'apron',
+      'Às oito da manhã, o Rémy me jogou um avental. “Hoje você aprende os verbos com as mãos”, ele disse. E a cozinha nem tinha aberto ainda.',
+      "À huit heures, j'ai lancé un tablier à Julian. Chez moi, les verbes s'apprennent avec les mains. Les miens en portugais aussi, d'ailleurs.",
+    ),
+    say('welcome', 'remy', 'Bienvenue dans ma cuisine !', 'Bem-vindo à minha cozinha!'),
+    say('start', 'julian', "Merci ! Qu'est-ce qu'on prépare ?", 'Obrigado! O que a gente vai preparar?'),
+    say('ratatouille', 'remy', 'On fait une ratatouille.', 'A gente vai fazer uma ratatouille.'),
+    say('i-cut', 'remy', 'Je coupe les légumes. Toi, tu laves les tomates.', 'Eu corto os legumes. Você lava os tomates.', 'pt-fr'),
+    say('i-wash', 'julian', 'Je lave, tu coupes. Et après ?', 'Eu lavo, você corta. E depois?', 'pt-fr'),
+    say('we-cook', 'remy', 'Après, on mélange et on goûte.', 'Depois a gente mistura e prova.', 'pt-fr'),
+    note(
+      'verbs-f',
+      'Nos verbos em “-er”, quase tudo soa igual: “je coupe”, “tu coupes”, “il coupe”. Muda a escrita, mas o ouvido só escuta “cup”.',
+      "Le verbe change avec la personne, et ça s'entend : « eu corto », « você corta ». Bonne nouvelle : « você », « ele » et « a gente » ont la même forme.",
+    ),
+    say('you-cut', 'julian', 'Tu coupes les légumes et je lave les tomates.', 'Você corta os legumes e eu lavo os tomates.', 'fr-pt'),
+    say('i-cut-pt', 'remy', 'Je coupe, tu laves. Et après ?', 'Eu corto, você lava. E depois?', 'fr-pt'),
+    say('we-mix', 'julian', 'Après, on mélange et on goûte.', 'Depois a gente mistura e prova.', 'fr-pt'),
+    ask('what-do', 'pt-fr', {
+      speaker: 'remy',
+      said: ["Qu'est-ce que tu fais, Julian ?", 'O que você tá fazendo, Julian?'],
+      prompt: 'Você está lavando os tomates. O que responde?',
+      options: [
+        ['Tu laves les tomates.', 'Você lava os tomates.', '“Tu” é “você”. Para falar de si, é “je”.'],
+        ['Je lave les tomates.', 'Eu lavo os tomates.'],
+        ['Je goûte la sauce.', 'Eu provo o molho.', 'Isso é “provo o molho”. As suas mãos estão na água.'],
+      ],
+      cards: ['Je lave les tomates.'],
+    }),
+    ask('what-do-pt', 'fr-pt', {
+      speaker: 'julian',
+      said: ['Qui coupe les légumes ?', 'Quem corta os legumes?'],
+      prompt: "C'est toi. Que réponds-tu ?",
+      options: [
+        ['Je coupe les légumes.', 'Eu corta os legumes.', 'Presque ! Avec « eu », le verbe finit par « o » : « eu corto ».'],
+        ['Tu coupes les légumes.', 'Você corta os legumes.', "« Você », c'est l'autre. Pour toi, dis « eu »."],
+        ['Je coupe les légumes.', 'Eu corto os legumes.'],
+      ],
+      cards: ['Eu corto os legumes.'],
+    }),
+    say('what-now', 'julian', 'Je ne comprends pas. Tu peux répéter ?', 'Não entendi. Pode repetir?'),
+    say('show', 'remy', "Regarde-moi : je verse l'huile.", 'Olha pra mim: eu coloco o azeite.'),
+    say('smell', 'julian', 'Ça chauffe ! Je cherche le sel.', 'Tá esquentando! Tô procurando o sal.'),
+    say('there', 'remy', 'Il est là, derrière toi.', 'Tá ali, atrás de você.'),
+    tell(
+      'rhythm',
+      'Depois de meia hora, eu parei de traduzir na cabeça. Ele falava, e as minhas mãos obedeciam.',
+      "Au bout d'une demi-heure, je ne traduisais plus. « Corto, lavo, misturo » : c'était devenu le rythme de la cuisine.",
+    ),
+    say('work', 'remy', 'Tu travailles bien !', 'Você trabalha bem!'),
+    say('tired', 'julian', "J'ai chaud et je veux de l'eau !", 'Tô com calor e quero água!'),
+  ],
+}

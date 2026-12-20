@@ -192,7 +192,8 @@
   .sample[data-speaker='maggie'],
   .sample[data-speaker='facundo'],
   .sample[data-speaker='archie'],
-  .sample[data-speaker='kimiko'] {
+  .sample[data-speaker='kimiko'],
+  .sample[data-speaker='remy'] {
     margin-left: 34%;
   }
 

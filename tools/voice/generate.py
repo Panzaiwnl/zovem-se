@@ -19,14 +19,14 @@ ROOT = Path(__file__).resolve().parents[2] / "backend"
 TTS = "sherpa-onnx-supertonic-3-tts-int8-2026-05-11"
 ASR = "sherpa-onnx-whisper-small"
 # Which of the ten voices of the model each character has. 0 to 4 are women.
-VOICES = {"julian": 5, "kat": 4, "maggie": 0, "facundo": 9, "archie": 7, "kimiko": 2}
+VOICES = {"julian": 5, "kat": 4, "maggie": 0, "facundo": 9, "archie": 7, "kimiko": 2, "remy": 8}
 # Who says the cards of each course. Whoever the language belongs to says all of
 # them, and the others only where they talk in the story. A course may be cut
 # down to one deck: course/deck.
 PLAN = {
     "kat/hr": ["pt-hr"],
     "julian/hr": ["pt-hr"],
-    "julian/pt-BR": ["hr-pt", "es-pt", "it-pt", "en-pt", "ja-pt"],
+    "julian/pt-BR": ["hr-pt", "es-pt", "it-pt", "en-pt", "ja-pt", "fr-pt"],
     "kat/pt-BR": ["hr-pt"],
     "maggie/pt-BR": ["it-pt"],
     "kimiko/pt-BR": ["ja-pt"],
@@ -39,6 +39,9 @@ PLAN = {
     "kimiko/ja": ["pt-ja", "hr-ja"],
     "kat/ja": ["hr-ja"],
     "julian/ja": ["pt-ja"],
+    "remy/fr-FR": ["pt-fr"],
+    "julian/fr-FR": ["pt-fr"],
+    "remy/pt-BR": ["fr-pt"],
 }
 TAKES = 4
 GOOD_ENOUGH = 0.15
@@ -58,6 +61,7 @@ def load_voice(models):
     tts = sherpa.OfflineTts(sherpa.OfflineTtsConfig(model=sherpa.OfflineTtsModelConfig(supertonic=config, num_threads=4)))
 
     def speak(text, voice, language, take):
+        text = text.replace("\u00a0", " ")  # French has spaces that never break
         options = sherpa.GenerationConfig()
         options.sid = VOICES[voice]
         options.speed = 1 - 0.05 * take  # a little slower on each new take

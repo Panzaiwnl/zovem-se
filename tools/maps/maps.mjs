@@ -14,6 +14,7 @@ const views = {
   'buenos-aires': { id: '032', at: [-58.38, -34.6], box: [-74, -53, -56, -21] },
   torino: { id: '380', at: [7.69, 45.07], box: [6.3, 18.8, 36.4, 47.3] },
   london: { id: '826', at: [-0.13, 51.51], box: [-8.5, 2, 49.8, 59.5] },
+  marseille: { id: '250', at: [5.37, 43.3], box: [-5, 9.7, 41.3, 51.2] },
   kyoto: { id: '392', at: [135.77, 35.01], box: [128.5, 146, 30.8, 45.8] },
 }
 const clip = (pts, inside, cut) => pts.flatMap((p, i) => {

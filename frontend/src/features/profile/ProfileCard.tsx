@@ -66,24 +66,27 @@ function ProfileForm({ me, onDone }: { me: Me; onDone: () => void }) {
   }
 
   return (
-    <form className={styles.form} onSubmit={submit}>
-      <div className={styles.name}>
+    <div className={styles.editor}>
+      <div className={styles.photoSection}>
         <Avatar who={avatar} color={color} photo={now.photo} size={5} />
-        <div>
-          <label htmlFor={`${id}-name`}>
-            {t.profile.name} <span>({t.optional})</span>
-          </label>
-          <input
-            id={`${id}-name`}
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            autoComplete="nickname"
-            maxLength={40}
-            autoFocus
-          />
-        </div>
+        <PhotoPicker hasPhoto={now.photo !== undefined} />
       </div>
-      <PhotoPicker hasPhoto={now.photo !== undefined} />
+      <form className={styles.form} onSubmit={submit}>
+        <div className={styles.name}>
+          <div>
+            <label htmlFor={`${id}-name`}>
+              {t.profile.name} <span>({t.optional})</span>
+            </label>
+            <input
+              id={`${id}-name`}
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              autoComplete="nickname"
+              maxLength={40}
+              autoFocus
+            />
+          </div>
+        </div>
       {/* The photo takes the place of the face. The one chosen before comes back without it. */}
       {!now.photo && (
         <>
@@ -130,5 +133,6 @@ function ProfileForm({ me, onDone }: { me: Me; onDone: () => void }) {
         </Button>
       </div>
     </form>
+    </div>
   )
 }

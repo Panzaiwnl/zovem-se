@@ -6,11 +6,13 @@ import ptEs from '../../../../backend/db/content/pt-es.txt?raw'
 import ptJa from '../../../../backend/db/content/pt-ja.txt?raw'
 import jaPt from '../../../../backend/db/content/ja-pt.txt?raw'
 import hrJa from '../../../../backend/db/content/hr-ja.txt?raw'
+import ptFr from '../../../../backend/db/content/pt-fr.txt?raw'
+import frPt from '../../../../backend/db/content/fr-pt.txt?raw'
 import ptHr from '../../../../backend/db/content/pt-hr.txt?raw'
 import { describe, expect, it } from 'vitest'
 import { findLetter, letterDecks, soundOf } from './sound'
 
-const files: Record<string, string> = { 'en-pt': enPt, 'es-pt': esPt, 'hr-pt': hrPt, 'pt-en': ptEn, 'pt-es': ptEs, 'pt-hr': ptHr, 'pt-ja': ptJa, 'hr-ja': hrJa, 'ja-pt': jaPt }
+const files: Record<string, string> = { 'en-pt': enPt, 'es-pt': esPt, 'hr-pt': hrPt, 'pt-en': ptEn, 'pt-es': ptEs, 'pt-hr': ptHr, 'pt-ja': ptJa, 'hr-ja': hrJa, 'ja-pt': jaPt, 'pt-fr': ptFr, 'fr-pt': frPt }
 
 /** The official cards of every deck about sounds, from the files the server loads. */
 function soundCards() {

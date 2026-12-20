@@ -13,6 +13,13 @@ import dubrovnik from '../../assets/scenes/dubrovnik.webp'
 import firenze from '../../assets/scenes/firenze-tramonto.webp'
 import stadium from '../../assets/scenes/la-boca-estadio.webp'
 import laBoca from '../../assets/scenes/la-boca-passeio.webp'
+import marseilleMercado from '../../assets/scenes/marseille-mercado.webp'
+import marseilleBistro from '../../assets/scenes/marseille-bistro.webp'
+import marseilleCozinha from '../../assets/scenes/marseille-cozinha.webp'
+import marseillePasseio from '../../assets/scenes/marseille-passeio.webp'
+import marseilleFutebol from '../../assets/scenes/marseille-futebol.webp'
+import marseilleCalanques from '../../assets/scenes/marseille-calanques.webp'
+import marseilleDespedida from '../../assets/scenes/marseille-despedida.webp'
 import milano from '../../assets/scenes/milano-duomo.webp'
 import roma from '../../assets/scenes/roma-selfie.webp'
 import venezia from '../../assets/scenes/venezia-gelato.webp'
@@ -37,6 +44,7 @@ const postcards: Record<string, string[]> = {
   es: [laBoca, stadium],
   en: [londonWalk, londonTea, londonTube, londonBorough, londonPub, londonFootball, londonCamden, londonRain, londonThames, autumn],
   ja: [shibuya, ramen, fushimi, matcha],
+  'fr-FR': [marseilleMercado, marseilleBistro, marseilleCozinha, marseillePasseio, marseilleFutebol, marseilleCalanques, marseilleDespedida],
 }
 
 /** What whoever finishes the day gets: a different one each day. Some languages have none yet. */

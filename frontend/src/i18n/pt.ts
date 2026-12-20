@@ -145,6 +145,7 @@ export const pt = {
     londres: 'Londres',
     torino: 'Turim',
     kyoto: 'Kyoto',
+    marselha: 'Marselha',
   } as Record<string, string>,
   profanity: ['', 'Informal', 'Palavrão', 'Ofensivo'],
 
@@ -379,6 +380,7 @@ export const pt = {
       facundo: 'Argentino, de Buenos Aires, louco por futebol e torcedor do Boca. Ensina espanhol argentino.',
       archie: 'Inglês, de Londres. Muito educado e elegante. Ensina inglês britânico.',
       kimiko: 'Japonesa, de Kyoto, sempre com a raposinha no ombro. Ensina japonês.',
+      remy: 'Francês, de Marselha. Cozinheiro do próprio bistrô e louco por futebol. Ensina francês.',
     },
     how: 'Como você aprende',
     street: 'A frase que se usa de verdade',

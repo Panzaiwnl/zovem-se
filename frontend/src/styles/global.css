@@ -44,6 +44,7 @@
   --torino-bg: #f8edee;
   --london-bg: #eef1f7;
   --kyoto-bg: #fbefea;
+  --marseille-bg: #eaf3f9;
 
   --font-title: 'Space Grotesk Variable', system-ui, sans-serif;
   --font-ui: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
@@ -125,6 +126,17 @@
   --city-pattern-size: 32px 16px;
 }
 
+/* Marseille: the blue of the sea, the ochre of the houses and the sails of the old port. */
+[data-city='marseille'] {
+  --city: #1769a5;
+  --city-ink: #125788;
+  --city-second: #f0a030;
+  --city-bg: var(--marseille-bg);
+  --city-photo: url('../assets/cities/marseille.webp');
+  --city-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M15 4v18H4zM18 9v13h8zM4 25h24l-4 4H8z'/%3E%3C/svg%3E");
+  --city-pattern-size: 32px 32px;
+}
+
 /* Keep both dark blocks identical: one follows the system, one the setting. */
 :root[data-theme='dark'] {
   color-scheme: dark;
@@ -155,6 +167,7 @@
   --torino-bg: #3a2230;
   --london-bg: #1d2436;
   --kyoto-bg: #3a2426;
+  --marseille-bg: #1b2d3b;
 }
 
 :root[data-theme='dark'],
@@ -188,6 +201,11 @@
   --city-ink: #ff9680;
 }
 
+:root[data-theme='dark'][data-city='marseille'],
+:root[data-theme='dark'] [data-city='marseille'] {
+  --city-ink: #82c4f5;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
@@ -218,6 +236,7 @@
     --torino-bg: #3a2230;
     --london-bg: #1d2436;
     --kyoto-bg: #3a2426;
+    --marseille-bg: #1b2d3b;
   }
 
   :root:not([data-theme='light']),
@@ -249,6 +268,11 @@
   :root:not([data-theme='light'])[data-city='kyoto'],
   :root:not([data-theme='light']) [data-city='kyoto'] {
     --city-ink: #ff9680;
+  }
+
+  :root:not([data-theme='light'])[data-city='marseille'],
+  :root:not([data-theme='light']) [data-city='marseille'] {
+    --city-ink: #82c4f5;
   }
 }
 

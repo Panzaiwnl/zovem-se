@@ -3,12 +3,13 @@ import { errorText, textsFor } from '.'
 import { es } from './es'
 import { hr } from './hr'
 import { en } from './en'
+import { fr } from './fr'
 import { it } from './it'
 import { ja } from './ja'
 import { pt } from './pt'
 
 test('every language translates every error and region', () => {
-  for (const t of [hr, es, it, en, ja]) {
+  for (const t of [hr, es, it, en, ja, fr]) {
     expect(Object.keys(t.errors).sort()).toEqual(Object.keys(pt.errors).sort())
     expect(Object.keys(t.regions).sort()).toEqual(Object.keys(pt.regions).sort())
   }
@@ -28,7 +29,8 @@ test('Croatian plurals', () => {
 })
 
 test('falls back to Portuguese and to the server message', () => {
-  expect(textsFor('fr-FR')).toBe(pt)
+  expect(textsFor('de-DE')).toBe(pt)
+  expect(textsFor('fr-FR')).toBe(fr)
   expect(textsFor('es-AR')).toBe(es)
   expect(textsFor('it')).toBe(it)
   expect(textsFor('ja-JP')).toBe(ja)

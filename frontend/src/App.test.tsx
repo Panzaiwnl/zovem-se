@@ -209,6 +209,8 @@ test('in the menu, the language spoken only lists its courses until one is chose
   open('/')
   expect(await screen.findByText('Cumprimentos')).toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Trocar de idioma: Croata' }))
+  expect(screen.queryByRole('radio', { name: 'Hrvatski' })).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: /Eu falo/ }))
   await userEvent.click(screen.getByRole('radio', { name: 'Hrvatski' }))
 
   // Nothing changed yet: the menu stays open, in Croatian, asking for a course.

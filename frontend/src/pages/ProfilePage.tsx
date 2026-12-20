@@ -13,14 +13,14 @@ export function ProfilePage() {
   const t = useTexts()
   const p = t.progress
   const stats = useQuery({ queryKey: ['account', 'stats'], queryFn: fetchStats })
-  const { goal, setGoal, error } = useDailyGoal()
+  const { goal, setGoal, saved, error } = useDailyGoal()
 
   return (
     <>
       <AccountHeader />
       <main className={styles.main}>
         <h1>{t.menu.profile}</h1>
-        <ProfileCard className={styles.card} />
+        <ProfileCard className={`${styles.card} ${styles.wide}`} />
         {stats.isPending && <p role="status">{t.loading}</p>}
         {stats.error && <p role="alert">{errorText(t, stats.error)}</p>}
         {stats.data && (
@@ -57,6 +57,9 @@ export function ProfilePage() {
                   </label>
                 ))}
               </fieldset>
+              <p role="status" className={styles.saved}>
+                {saved && t.settingsSaved}
+              </p>
               {error && <p role="alert">{errorText(t, error)}</p>}
             </section>
           </>

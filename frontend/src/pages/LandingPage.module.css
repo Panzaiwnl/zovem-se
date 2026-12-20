@@ -277,9 +277,17 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  /* Six people: three by three, so no row is left half empty. */
+  /* Seven people: four and three, with the second row in the middle. */
   .people {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .people > li {
+    grid-column: span 2;
+  }
+
+  .people > li:nth-child(5) {
+    grid-column: 2 / span 2;
   }
 
   .scenes {

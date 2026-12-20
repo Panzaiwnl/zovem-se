@@ -7,6 +7,7 @@ import { duoHeaderOf, headers } from '../features/characters/art'
 import { characters, speakerOf } from '../features/characters/characters'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
 import { cityOf, cityPhotos } from '../features/courses/city'
+import { CourseMenu } from '../features/courses/CourseMenu'
 import { CoursePicker } from '../features/courses/CoursePicker'
 import { useCourse } from '../features/courses/CourseProvider'
 import { hear, people, voiceOf } from '../features/landing/samples'
@@ -40,6 +41,7 @@ export function LandingPage() {
   return (
     <div className={styles.page} data-city={cityOf(home)}>
       <Header>
+        <CourseMenu />
         <Link to="/entrar" className={styles.login}>
           {t.login}
         </Link>

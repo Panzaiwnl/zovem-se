@@ -9,12 +9,13 @@ import { japan } from './content/japan'
 import { kimikoPt } from './content/kimiko-pt'
 import { kyoto } from './content/kyoto'
 import { london } from './content/london'
+import { marseille } from './content/marseille'
 import { rio } from './content/rio'
 import { torino } from './content/torino'
 import type { EpisodeProgress } from './progress'
 import type { Build, Choice, Episode, Localized, Season, Step } from './types'
 
-export const seasons: Season[] = [croatia, rio, torino, buenosAires, london, japan, kyoto, kimikoPt]
+export const seasons: Season[] = [croatia, rio, torino, buenosAires, london, japan, kyoto, kimikoPt, marseille]
 
 export const seasonOf = (course: string) => seasons.find((season) => season.courses.includes(course))
 

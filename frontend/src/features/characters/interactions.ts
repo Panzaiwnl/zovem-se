@@ -4,6 +4,7 @@ import kimikoManifest from '../../assets/characters/v3/kimiko.json'
 import katManifest from '../../assets/characters/v3/kat.json'
 import facundoManifest from '../../assets/characters/v3/facundo.json'
 import maggieManifest from '../../assets/characters/v3/maggie.json'
+import remyManifest from '../../assets/characters/v3/remy.json'
 import type { CharacterId } from './characters'
 
 /** What a cast can be doing. Whatever was not drawn yet shows the idle one. */
@@ -219,10 +220,25 @@ export const katAndKimiko: Cast = {
   speaking: { kat: 'conversation', kimiko: 'conversation' },
 }
 
+const remy = animations(remyManifest)
+
+/** Julian and Rémy, in Marseille. They move when they greet, celebrate and cook, and stand still while they talk. */
+export const julianAndRemy: Cast = {
+  clips: {
+    idle: remy.still('greeting'),
+    greeting: remy.play('greeting'),
+    high_five: remy.play('high_five'),
+    encouragement: remy.play('high_five'),
+    learning: remy.play('cooking'),
+    explaining: remy.still('cooking'),
+  },
+  speaking: { julian: 'idle', remy: 'idle' },
+}
+
 const speaks = (course: { base_language: string; target_language: string } | undefined, language: string) =>
   !!course && (course.base_language.startsWith(language) || course.target_language.startsWith(language))
 
-/** Maggie lives in Turin, Facundo in Buenos Aires, Archie in London, Kimiko in Kyoto: the courses with their language. Kat goes everywhere else. */
+/** Maggie lives in Turin, Facundo in Buenos Aires, Archie in London, Kimiko in Kyoto, Rémy in Marseille: the courses with their language. Kat goes everywhere else. */
 export const castOf = (course: { base_language: string; target_language: string } | undefined) =>
   speaks(course, 'ja')
     ? course?.base_language.startsWith('hr')
@@ -234,7 +250,9 @@ export const castOf = (course: { base_language: string; target_language: string 
       ? julianAndFacundo
       : speaks(course, 'en')
         ? julianAndArchie
-        : julianAndKat
+        : speaks(course, 'fr')
+          ? julianAndRemy
+          : julianAndKat
 
 export const clipOf = (cast: Cast, state: InteractionState) => cast.clips[state] ?? cast.clips.idle
 

@@ -8,10 +8,12 @@ import julianKat from '../../assets/headers/header-julian-kat.webp'
 import julianKimiko from '../../assets/headers/header-julian-kimiko.webp'
 import julianMaggie from '../../assets/headers/header-julian-maggie.webp'
 import julian from '../../assets/headers/header-julian.webp'
+import julianRemy from '../../assets/headers/header-julian-remy.webp'
 import katKimiko from '../../assets/headers/header-kat-kimiko.webp'
 import kat from '../../assets/headers/header-kat.webp'
 import kimiko from '../../assets/headers/header-kimiko.webp'
 import maggie from '../../assets/headers/header-maggie.webp'
+import remy from '../../assets/headers/header-remy.webp'
 import { type CharacterId, speakerOf } from './characters'
 
 /** A wide drawing, with whoever it is on the right and room for words on the left. */
@@ -30,6 +32,7 @@ export const headers: Record<CharacterId, Header> = {
   facundo: header(facundo, '#001b49', '#03265a'),
   archie: header(archie, '#04163f', '#0f2356'),
   kimiko: header(kimiko, '#2d0720', '#410a26'),
+  remy: header(remy, '#003c4c', '#003f53'),
 }
 
 const withJulian: Record<Exclude<CharacterId, 'julian'>, Header> = {
@@ -38,6 +41,7 @@ const withJulian: Record<Exclude<CharacterId, 'julian'>, Header> = {
   facundo: header(julianFacundo, '#031b4d', '#092e6a'),
   archie: header(julianArchie, '#061734', '#163057'),
   kimiko: header(julianKimiko, '#25051d', '#400f2a'),
+  remy: header(julianRemy, '#002927', '#013131'),
 }
 const katAndKimiko = header(katKimiko, '#27041d', '#3e0924')
 
@@ -59,5 +63,5 @@ export function duoHeaderOf(code: string): Header {
 export function coverOf(code: string): string | undefined {
   const { base, target } = languagesOf(code)
   if (target === 'hr') return julianKatCover
-  return target === 'pt' && base !== 'it' ? julianCover : undefined
+  return target === 'pt' && base !== 'it' && base !== 'fr' ? julianCover : undefined
 }

@@ -3,7 +3,7 @@ import { type Hints, parseHints, piecesOf, withBuilds } from './hints'
 import { inLanguage, seasons, stepsFor, wordsOf } from './story'
 
 const files = import.meta.glob<string>('./hints/*.txt', { query: '?raw', import: 'default', eager: true })
-const languages: Record<string, string> = { pt: 'pt-BR', es: 'es-AR', en: 'en-GB', hr: 'hr', it: 'it', ja: 'ja' }
+const languages: Record<string, string> = { pt: 'pt-BR', es: 'es-AR', en: 'en-GB', hr: 'hr', it: 'it', ja: 'ja', fr: 'fr-FR' }
 const courses = seasons.flatMap((season) => season.courses.map((course) => ({ course, season })))
 
 const small = parseHints(['@ kat', 'zovem se = me chamo', 'zovem = chamo', 'bok = oi | bók', '> one | name | reply | zovem/se/Kat | bok | Me chamo Kat.'].join('\n'))

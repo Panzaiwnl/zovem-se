@@ -81,7 +81,7 @@ export function CourseMenu() {
         </svg>
       </button>
       <div id={`${id}-list`} className={styles.list} hidden={!open}>
-        {open && <CoursePicker waitForCourse />}
+        {open && <CoursePicker waitForCourse compactBase />}
       </div>
     </div>
   )

@@ -1,0 +1,254 @@
+@ pt-fr | pt-BR | fr-FR | Francês | Marselha | Ça va ?
+
+# sons | alfabeto | Sons do francês
+U u | ü | Faça bico de "u" e tente dizer "i". Ex.: rue (rua) | | neutro padrao | | rue
+Ou ou | u | Como o "u" de "uva". Ex.: rouge (vermelho) | | neutro padrao | | rouge
+Eu eu | ê com bico | Faça bico de "ô" e diga "ê". Ex.: bleu (azul) | | neutro padrao | | bleu
+É é | ê | Fechado, como em "você". Ex.: café (café) | | neutro padrao | | café
+È è | é | Aberto, como em "pé". Ex.: mère (mãe) | | neutro padrao | | mère
+Oi oi | uá | As duas letras juntas soam "uá". Ex.: trois (três) | | neutro padrao | | trois
+Eau, au | ô | Três letras para um som só: "ô". Ex.: bateau (barco) | | neutro padrao | | bateau
+An, en | ã | Pelo nariz, com a boca aberta. Ex.: enfant (criança) | | neutro padrao | | enfant
+On on | õ | Pelo nariz, como em "bom". Ex.: maison (casa) | | neutro padrao | | maison
+In, ain | ẽ aberto | Pelo nariz, entre "ã" e "é". Ex.: demain (amanhã) | | neutro padrao | | demain
+R r | rr | Raspa na garganta, como o "r" carioca de "rua". Ex.: merci (obrigado) | | neutro padrao | | merci
+Ch ch | x | Como o "ch" de "chuva". Ex.: chocolat (chocolate) | | neutro padrao | | chocolat
+Gn gn | nh | Como o "nh" de "banho". Ex.: montagne (montanha) | | neutro padrao | | montagne
+E final | mudo | Sem acento, o "e" do fim quase não soa. Ex.: table (mesa) | | neutro padrao | No sul, em Marselha, ele costuma soar bem mais. | table
+T final | mudo | Quase toda consoante do fim fica muda. Ex.: petit (pequeno) | | neutro padrao | | petit
+
+# cumprimentos | cumprimentos | Cumprimentos
+Salut ! | Salü | Oi! | E aí! | rua padrao | Também serve para se despedir de um amigo.
+Bonjour ! | Bõ-júr | Bom dia! / Olá! | | neutro padrao | Usa-se até o fim da tarde. Diga sempre ao entrar numa loja.
+Je suis perdu. | Jê suí perdü | Eu tô perdido. | | neutro padrao | Uma mulher escreve “perdue”, e o som é o mesmo.
+Moi, c'est Rémy. | Muá, sé remí | Eu sou o Rémy. | | neutro padrao | Jeito simples e comum de se apresentar.
+Et toi ? | Ê tuá | E você? | | neutro padrao | Com desconhecidos mais velhos, diga “Et vous ?”.
+Comment tu t'appelles ? | Comã tü tapél | Como você se chama? | | neutro padrao
+Je m'appelle Julian. | Jê mapél Julián | Eu me chamo Julian. | | neutro padrao
+Enchanté ! | Ãchãtê | Prazer! | | neutro padrao | Uma mulher escreve “enchantée”, e o som é o mesmo.
+Ça va ? | Sá vá | Tudo bem? | Beleza? | neutro padrao | A resposta pode ser só “ça va”.
+Merci beaucoup ! | Mercí bocú | Muito obrigado! | Valeu mesmo! | neutro padrao
+À bientôt ! | A biãtô | Até logo! | | neutro padrao
+
+# ser-estar | ser_estar | De onde você é
+Tu viens d'où ? | Tü viã dú | Você é de onde? | | neutro padrao | Com desconhecidos, diga “Vous venez d'où ?”.
+Je suis brésilien. | Jê suí brezilhã | Eu sou brasileiro. | | neutro padrao | Uma mulher diz “brésilienne”, e o “n” soa no fim.
+Je viens de Rio. | Jê viã dê riô | Eu sou do Rio. | | neutro padrao | Ao pé da letra, “eu venho do Rio”.
+Je suis français. | Jê suí frãcé | Eu sou francês. | | neutro padrao | Uma mulher diz “française”.
+Je suis né ici. | Jê suí nê icí | Eu nasci aqui. | | neutro padrao
+J'ai vingt-huit ans. | Jê vãtuí-tã | Tenho vinte e oito anos. | | neutro padrao | A idade vai com “ter”, como em português.
+Tu parles français ? | Tü parl frãcé | Você fala francês? | | neutro padrao
+Je parle un peu français. | Jê parl ã pê frãcé | Eu falo um pouco de francês. | | neutro padrao
+Je suis cuisinier. | Jê suí cuiziniê | Eu sou cozinheiro. | | neutro padrao | Para dizer a profissão, não se usa artigo.
+On fait un échange ? | Õ fé ã nechãj | A gente faz uma troca? | Bora trocar? | neutro padrao | “On” é o “a gente” do francês.
+D'accord ! | Dacór | Combinado! / Tá bom! | Fechou! | neutro padrao
+
+# il-mercato | il_mercato | No mercado
+Regarde ! | Rêgárd | Olha! | | neutro padrao
+Qu'est-ce que c'est ? | Késkê sé | O que é isso? | | neutro padrao | Escreve-se comprido, mas se fala rápido, em três sílabas.
+du romarin | Dü romarã | alecrim | | neutro padrao | “Du” indica um pouco de algo que não se conta.
+Ça sent bon ! | Sá sã bõ | Que cheiro bom! | | neutro padrao
+J'adore le fromage ! | Jadór lê fromáj | Eu adoro queijo! | | neutro padrao | Para falar de gostos, use “le” ou “la”, não “du”.
+du pain | Dü pã | pão | | neutro padrao
+On prend aussi des citrons ? | Õ prã ossí dê citrõ | A gente leva limões também? | | neutro padrao
+Je peux goûter une olive ? | Jê pê gutê ün olív | Posso provar uma azeitona? | | neutro padrao
+la pomme | Lá póm | a maçã | | neutro padrao | Não confunda com “pomme de terre”, que é batata.
+J'ai faim. | Jê fã | Eu tô com fome. | Tô morrendo de fome | neutro padrao | Ao pé da letra, “eu tenho fome”.
+Moi aussi. | Muá ossí | Eu também. | | neutro padrao
+
+# numeros | numeros | Números e preços
+Je voudrais des tomates, s'il vous plaît. | Jê vudré dê tomát, sil vu plé | Eu queria uns tomates, por favor. | | neutro padrao
+Ça coûte combien ? | Sá cut cõbiã | Quanto custa? | Quanto é? | neutro padrao | Também se ouve “C'est combien ?”.
+Trois euros le kilo. | Truá zerô lê kilô | Três euros o quilo. | | neutro padrao | O “s” de “trois” se liga ao “e” e soa como “z”.
+Deux kilos, s'il vous plaît. | Dê kilô, sil vu plé | Dois quilos, por favor. | | neutro padrao
+un peu de persil | Ã pê dê persí | um pouco de salsinha | | neutro padrao | O “l” do fim não soa.
+dix, vingt, trente | Dís, vã, trãt | dez, vinte, trinta | | neutro padrao
+quarante, cinquante | Carãt, cãcãt | quarenta, cinquenta | | neutro padrao
+C'est trop cher ! | Sé trô chér | Tá muito caro! | Tá salgado! | neutro padrao
+Vous faites un prix ? | Vu fét ã prí | Faz um desconto? | | neutro padrao | Só em feira e mercado de rua. Em loja, o preço é fixo.
+En espèces. | Ã nespés | Em dinheiro. | | neutro padrao
+par carte | Par cart | no cartão | | neutro padrao
+Voilà ! | Vualá | Aqui está! / Pronto! | | neutro padrao
+
+# un-caffe | un_caffe | Pedir no café
+Vous désirez ? | Vu dezirê | O que vai querer? | | formal padrao | Quem diz isso é o garçom ou o vendedor.
+Un café, s'il vous plaît. | Ã cafê, sil vu plé | Um café, por favor. | | neutro padrao
+autre chose | Ôtr chôz | mais alguma coisa / outra coisa | | neutro padrao
+Je vais prendre un croissant. | Jê vé prãdr ã cruassã | Vou querer um croissant. | | neutro padrao | Ao pé da letra, “vou pegar um croissant”.
+Sur place ou à emporter ? | Sür plas u a ãportê | Pra comer aqui ou pra viagem? | | neutro padrao
+un verre d'eau | Ã vér dô | um copo d'água | | neutro padrao | Peça “une carafe d'eau”: a jarra de água da torneira é de graça.
+C'est bon ! | Sé bõ | Tá gostoso! / Tá bom! | | neutro padrao
+C'est délicieux ! | Sé deliciê | Tá uma delícia! | | neutro padrao
+Où sont les toilettes ? | U sõ lê tualét | Onde fica o banheiro? | | neutro padrao | Sempre no plural.
+Au fond, à droite. | Ô fõ, a druát | No fundo, à direita. | | neutro padrao
+Plus lentement, s'il te plaît. | Plü lãtmã, sil tê plé | Mais devagar, por favor. | | neutro padrao | Com desconhecidos, troque por “s'il vous plaît”.
+
+# comida | comida | Comida e gostos
+Qu'est-ce que tu me conseilles ? | Késkê tü mê cõséi | O que você me recomenda? | | neutro padrao | Ao garçom, diga “Qu'est-ce que vous me conseillez ?”.
+une soupe de poisson | Ün sup dê puassõ | uma sopa de peixe | | neutro padrao | “Poisson” é peixe, com som de “ss”. Com um “s” só, vira “poison”, veneno!
+Tu manges de la viande ? | Tü mãj dê lá viãd | Você come carne? | | neutro padrao
+Je préfère le poisson. | Jê prefér lê puassõ | Eu prefiro peixe. | | neutro padrao
+Je n'aime pas le piment. | Jê ném pá lê pimã | Eu não gosto de pimenta. | | neutro padrao | Na fala, sai “j'aime pas”.
+Bon appétit ! | Bõ napetí | Bom apetite! | | neutro padrao
+encore un peu | Ãcór ã pê | mais um pouco | | neutro padrao
+Je n'ai plus faim. | Jê né plü fã | Eu não tô mais com fome. | | neutro padrao | Para recusar mais comida, evite “je suis plein”: soa grosseiro.
+C'était très bon ! | Seté tré bõ | Tava muito bom! | | neutro padrao
+L'addition, s'il vous plaît ! | Ladiciõ, sil vu plé | A conta, por favor! | | neutro padrao
+Je rigole ! | Jê rigól | Tô brincando! | Tô zoando! | rua padrao
+C'est pour moi. | Sé pur muá | É por minha conta. | | neutro padrao
+
+# verbos | verbos | Verbos na cozinha
+Qu'est-ce qu'on prépare ? | Kés kõ prepár | O que a gente vai preparar? | | neutro padrao
+Je coupe les légumes. | Jê cup lê legüm | Eu corto os legumes. | | neutro padrao
+Je lave les tomates. | Jê láv lê tomát | Eu lavo os tomates. | | neutro padrao
+On mélange et on goûte. | Õ melãj ê õ gút | A gente mistura e prova. | | neutro padrao
+Et après ? | Ê apré | E depois? | | neutro padrao
+Je ne comprends pas. | Jê nê cõprã pá | Não entendi. / Eu não entendo. | | neutro padrao | Na fala, sai “je comprends pas”.
+Tu peux répéter ? | Tü pê repetê | Pode repetir? | | neutro padrao
+Je cherche le sel. | Jê chérch lê sél | Tô procurando o sal. | | neutro padrao | O presente também diz o que você está fazendo agora.
+derrière toi | Deriér tuá | atrás de você | | neutro padrao
+Tu travailles bien ! | Tü travái biã | Você trabalha bem! | | neutro padrao
+J'ai chaud. | Jê chô | Tô com calor. | | neutro padrao | Não diga “je suis chaud”: tem sentido sexual ou quer dizer “topo tudo”.
+
+# receita | receita | Receita e instruções
+Tu es prêt ? | Tü é pré | Tá pronto? | | neutro padrao | Para uma mulher: “Tu es prête ?”, e o “t” soa.
+Coupe les tomates. | Cup lê tomát | Corta os tomates. | | neutro padrao
+en petits morceaux | Ã pêtí morsô | em pedaços pequenos | | neutro padrao
+une pincée de sel | Ün pãcê dê sél | uma pitada de sal | | neutro padrao
+Combien d'huile ? | Cõbiã duíl | Quanto de azeite? / Quanto de óleo? | | neutro padrao | “Huile” é qualquer óleo. Azeite é “huile d'olive”.
+deux cuillères | Dê cuiér | duas colheres | | neutro padrao
+Mélange doucement. | Melãj dusmã | Mistura devagar. | | neutro padrao
+Baisse le feu ! | Bés lê fê | Abaixa o fogo! | | neutro padrao
+Attention, c'est chaud ! | Atãciõ, sé chô | Cuidado, tá quente! | | neutro padrao
+Laisse cuire vingt minutes. | Lés cuír vã minüt | Deixa cozinhar por vinte minutos. | | neutro padrao
+Pas encore ! | Pá zãcór | Ainda não! | | neutro padrao
+
+# prato | prato | Emoções e pedir ajuda
+Qu'est-ce qui se passe ? | Késki sê páss | O que tá acontecendo? | | neutro padrao
+Au secours ! | Ô scúr | Socorro! | | neutro padrao | Só em emergência de verdade, ou de brincadeira.
+Ça brûle ! | Sá brül | Tá queimando! | | neutro padrao
+Du calme ! | Dü cálm | Calma! | | neutro padrao
+Je suis désolé. | Jê suí dezolê | Desculpa. / Sinto muito. | Foi mal. | neutro padrao
+Je ne suis pas fâché. | Jê nê suí pá fachê | Eu não tô bravo. | | neutro padrao | Uma mulher escreve “fâchée”, com o mesmo som.
+J'ai honte. | Jê õt | Tô com vergonha. | | neutro padrao
+Tu peux m'aider ? | Tü pê medê | Você pode me ajudar? | Me dá uma força? | neutro padrao
+Ce n'est pas grave. | Sê né pá gráv | Não tem problema. | Tranquilo | neutro padrao | Na fala, sai “c'est pas grave”.
+On recommence ? | Õ rêcomãs | Vamos começar de novo? | | neutro padrao
+Je suis trop content ! | Jê suí trô cõtã | Tô feliz demais! | | rua padrao | “Trop” é “demais”, e entre jovens serve para elogiar.
+
+# lugar | lugar | Lugares e onde fica
+Tu habites où ? | Tü abít u | Onde você mora? | | neutro padrao
+J'habite près d'ici. | Jabít pré dicí | Eu moro aqui perto. | | neutro padrao
+Où est le chat ? | U é lê chá | Cadê o gato? / Onde tá o gato? | | neutro padrao
+sur le mur | Sür lê mür | em cima do muro | | neutro padrao | “Sur” é em cima e “sous”, embaixo: faça bico no “ü”.
+en bas | Ã bá | lá embaixo | | neutro padrao
+derrière l'église | Deriér leglíz | atrás da igreja | | neutro padrao
+Il y a une boulangerie ? | Iliá ün bulãjrí | Tem uma padaria? | | neutro padrao | “Il y a” é “tem” ou “há”. Na fala, sai “ya”.
+en face de la place | Ã fás dê lá plás | em frente à praça | | neutro padrao
+à côté du café | A cotê dü cafê | do lado do café | | neutro padrao | “De” com “le” vira “du”.
+C'est magnifique ! | Sé manhifík | É lindo! | Que maneiro! | neutro padrao
+le vieux quartier | Lê viê cartiê | o bairro antigo | | neutro padrao
+
+# transporte | transporte | Caminhos e transporte
+Excusez-moi, où est le port ? | Ekscüzê muá, u é lê pór | Com licença, onde fica o porto? | | neutro padrao
+Va tout droit. | Vá tu druá | Segue em frente. | | neutro padrao | Sem “t” no fim de “droit”. Com ele, vira “direita”.
+Tourne à gauche. | Turn a gôch | Vira à esquerda. | | neutro padrao
+Je tourne à droite. | Jê turn a druát | Eu viro à direita. | | neutro padrao
+C'est loin ? | Sé luã | É longe? | | neutro padrao
+à pied | A piê | a pé | | neutro padrao
+Quel bus va à la plage ? | Kél büs vá a lá plaj | Que ônibus vai pra praia? | | neutro padrao
+un ticket | Ã tiké | uma passagem | | neutro padrao | Serve para ônibus e metrô. Para trem e avião, é “un billet”.
+au prochain arrêt | Ô prochã naré | no próximo ponto | | neutro padrao
+À quelle heure part le métro ? | A kél ér par lê metrô | Que horas sai o metrô? | | neutro padrao
+On y va ! | Õ ni vá | Vamos nessa! | Bora! | neutro padrao
+
+# futebol | futebol | Futebol e lazer
+Tu aimes le foot ? | Tü ém lê fut | Você gosta de futebol? | | neutro padrao
+J'adore ! | Jadór | Adoro! | | neutro padrao
+tous les dimanches | Tu lê dimãch | todo domingo | | neutro padrao
+Tu es pour quelle équipe ? | Tü é pur kél ekíp | Você torce pra que time? | | neutro padrao
+Je suis pour Marseille ! | Jê suí pur marséi | Eu torço pra Marselha! | | neutro padrao
+Je regarde le match avec mes amis. | Jê rêgárd lê mátch avék mê zamí | Eu vejo o jogo com meus amigos. | | neutro padrao
+Ça commence ! | Sá comãs | Vai começar! / Tá começando! | | neutro padrao
+On boit quelque chose ? | Õ buá kélkê chôz | Vamos beber alguma coisa? | Bora tomar uma? | neutro padrao
+tout le monde | Tu lê mõd | todo mundo | | neutro padrao
+Je suis gardien. | Jê suí gardiã | Eu sou goleiro. | | neutro padrao | “Gardien” sozinho também é vigia ou zelador.
+Je suis trop nerveux ! | Jê suí trô nervê | Tô nervoso demais! | | neutro padrao | Uma mulher diz “nerveuse”.
+
+# girias | girias | Gírias e reações
+Allez ! | Alê | Vai! / Vamos! | Bora! | neutro padrao | Vale para torcer e também para apressar alguém.
+Oh là là ! | Ô lá lá | Nossa! | Caraca! | neutro padrao | Serve para susto, espanto e preocupação. Não tem nada de sensual.
+Il est fada ! | Ilé fadá | Ele é doido! | Ele é maluco! | rua marselha | Quase sempre com carinho. Falta a revisão de um marselhês.
+Peuchère ! | Pêchér | Coitado! | | rua marselha | Típico do sul da França. Falta a revisão de um marselhês. | Peuchèr !
+Quel but ! | Kél büt | Que golaço! | | neutro padrao | “But” é gol, e o “t” soa.
+T'as vu ça ? | Tá vü sá | Você viu isso? | | rua padrao | “Tu as” vira “t'as” na fala.
+C'est un truc de ouf ! | Sétã trük dê uf | Que coisa de louco! | Sinistro! | rua padrao | “Ouf” é “fou” (louco) com as sílabas trocadas, uma gíria chamada verlan.
+C'est trop bien ! | Sé trô biã | É bom demais! | Maneiro demais! | rua padrao
+On a gagné ! | Õ ná ganhê | A gente ganhou! | | neutro padrao
+T'inquiète ! | Tãkiét | Relaxa! | Fica tranquilo! | rua padrao
+Je kiffe cette ville ! | Jê kíf sét víl | Eu curto demais essa cidade! | | rua padrao | “Kiffer” vem do árabe e é gíria de jovens.
+
+# calanques | calanques | Natureza e tempo
+Il fait beau. | Il fé bô | O tempo tá bonito. | | neutro padrao
+Il fait très chaud. | Il fé tré chô | Tá muito calor. | | neutro padrao | Para o tempo, é “il fait chaud”. Para você, “j'ai chaud”.
+Il y a du mistral. | Iliá dü mistrál | Tem mistral. | | neutro marselha | Vento frio e forte que desce o vale do Ródano até o mar.
+L'eau est froide ? | Lô é fruád | A água tá fria? | | neutro padrao
+On va se baigner ? | Õ vá sê benhê | Vamos dar um mergulho? | Bora cair na água? | neutro padrao
+Avec plaisir ! | Avék plezír | Com prazer! | | neutro padrao
+La vue est incroyable ! | Lá vü étãcruaiábl | A vista é incrível! | | neutro padrao
+à l'ombre | A lõbr | na sombra | | neutro padrao
+Tu as de la crème solaire ? | Tü á dê lá crém solér | Você tem protetor solar? | | neutro padrao
+la serviette | Lá serviét | a toalha | | neutro padrao | Também é guardanapo.
+S'il pleut, on reste au bistrot. | Sil plê, õ rést ô bistrô | Se chover, a gente fica no bistrô. | | neutro padrao
+
+# passado | passado | O que aconteceu
+hier soir | Iér suár | ontem à noite | | neutro padrao
+Hier, j'ai pris le bus. | Iér, jê prí lê büs | Ontem eu peguei o ônibus. | | neutro padrao
+J'ai oublié mon sac. | Jê ubliê mõ sák | Eu esqueci minha mochila. | | neutro padrao | “Sac” é bolsa, mochila ou sacola.
+C'est pas vrai ! | Sé pá vré | Mentira! / Não acredito! | Tá de sacanagem! | rua padrao | É espanto, não acusação.
+J'ai couru. | Jê curü | Eu corri. | | neutro padrao
+J'ai retrouvé mon sac. | Jê rêtruvê mõ sák | Eu achei minha mochila. | | neutro padrao | “Retrouver” é achar o que se perdeu.
+On a beaucoup rigolé. | Õ ná bocú rigolê | A gente riu muito. | | neutro padrao
+On a trop mangé ! | Õ ná trô mãjê | A gente comeu demais! | | neutro padrao
+Je suis tombé. | Jê suí tõbê | Eu caí. | | neutro padrao
+J'ai bien dormi. | Jê biã dormí | Eu dormi bem. | | neutro padrao
+C'était une super journée ! | Seté ün süpér jurnê | Foi um dia muito legal! | | neutro padrao
+
+# infancia | infancia | Como era antes
+quand tu étais petit | Cã tü eté pêtí | quando você era pequeno | | neutro padrao
+J'étais timide. | Jeté timíd | Eu era tímido. | | neutro padrao
+Je jouais au foot dans la rue. | Jê jué ô fut dã lá rü | Eu jogava bola na rua. | | neutro padrao
+tous les jours | Tu lê júr | todo dia | | neutro padrao
+ma grand-mère | Má grã mér | minha avó | | neutro padrao | No dia a dia, as crianças dizem “mamie”.
+J'habitais avec mes parents. | Jabité avék mê parã | Eu morava com meus pais. | | neutro padrao
+un jour | Ã júr | um dia | | neutro padrao
+J'ai cassé son plat préféré. | Jê cassê sõ plá preferê | Eu quebrei o prato preferido dela. | | neutro padrao | “Son” pode ser “dele” ou “dela”.
+tout le temps | Tu lê tã | o tempo todo | | neutro padrao
+Elle te manque ? | Él tê mãk | Você sente saudade dela? | | neutro padrao | Funciona ao contrário do português: “ela faz falta a você”.
+le plus beau compliment du monde | Lê plü bô cõplimã dü mõd | o elogio mais bonito do mundo | | neutro padrao
+
+# futuro | futuro | Planos e convites
+Tu pars quand ? | Tü pár cã | Quando você vai embora? | | neutro padrao
+Je pars demain soir. | Jê pár dêmã suár | Eu vou embora amanhã à noite. | | neutro padrao | O presente serve para planos já marcados.
+Le temps passe vite ! | Lê tã pás vít | O tempo passa rápido! | | neutro padrao
+Tu vas revenir ? | Tü vá rêvnír | Você vai voltar? | | neutro padrao
+Je vais continuer à apprendre le français. | Jê vé cõtinüê a aprãdr lê frãcé | Eu vou continuar aprendendo francês. | | neutro padrao
+Viens chez moi ! | Viã chê muá | Vem pra minha casa! | Cola lá em casa! | neutro padrao | “Chez” é “na casa de”: “chez toi”, “chez Rémy”.
+C'est vrai ? | Sé vré | Sério? / É verdade? | | neutro padrao
+Bien sûr ! | Biã sür | Claro! | | neutro padrao
+l'année prochaine | Lanê prochén | ano que vem | | neutro padrao
+On s'appelle ce soir ? | Õ sapél sê suár | A gente se fala hoje à noite? | | neutro padrao
+Je vais préparer une surprise. | Jê vé preparê ün sürpríz | Eu vou preparar uma surpresa. | | neutro padrao
+
+# a-presto | a_presto | Amizade e despedida
+Tu veux goûter ? | Tü vê gutê | Quer provar? | | neutro padrao
+Je suis ému. | Jê suí emü | Tô emocionado. | | neutro padrao | Uma mulher escreve “émue”, com o mesmo som.
+À notre amitié ! | A nótr amitiê | À nossa amizade! | | neutro padrao
+Santé ! | Sãtê | Saúde! | Tim-tim! | neutro padrao | Só para brindar. Para quem espirra, é “à tes souhaits”.
+Merci pour tout, mon ami. | Mercí pur tu, mõ namí | Obrigado por tudo, meu amigo. | | neutro padrao
+J'ai beaucoup appris avec toi. | Jê bocú aprí avék tuá | Eu aprendi muito com você. | | neutro padrao
+Tu vas me manquer. | Tü vá mê mãkê | Vou sentir saudade de você. | | neutro padrao | Ao pé da letra, “você vai me fazer falta”.
+C'est pour toi. | Sé pur tuá | É pra você. | | neutro padrao
+Bon voyage ! | Bõ vuaiáj | Boa viagem! | | neutro padrao
+Donne-moi des nouvelles. | Dón muá dê nuvél | Me dá notícias. | Dá um alô! | neutro padrao
+On se voit à Rio ! | Õ sê vuá a riô | A gente se vê no Rio! | | neutro padrao

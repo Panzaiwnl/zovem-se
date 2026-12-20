@@ -148,6 +148,7 @@ export const hr: Texts = {
     londres: 'London',
     torino: 'Torino',
     kyoto: 'Kyoto',
+    marselha: 'Marseille',
   },
   profanity: ['', 'Neformalno', 'Psovka', 'Uvredljivo'],
 
@@ -382,6 +383,7 @@ export const hr: Texts = {
       facundo: 'Argentinac iz Buenos Airesa, lud za nogometom i navijač Boce. Uči te argentinski španjolski.',
       archie: 'Englez iz Londona. Vrlo pristojan i elegantan. Uči te britanski engleski.',
       kimiko: 'Japanka iz Kyota, uvijek s malom lisicom na ramenu. Uči te japanski.',
+      remy: 'Francuz iz Marseillea. Kuha u svom bistrou i lud je za nogometom. Uči te francuski.',
     },
     how: 'Kako učiš',
     street: 'Rečenice koje se stvarno koriste',

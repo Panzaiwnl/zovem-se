@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 import maps from './maps.json'
 import { curiositiesOf, placeOf, timeIn } from './places'
 
-const courses = ['pt-hr', 'pt-es', 'pt-it', 'pt-en', 'pt-ja', 'hr-pt', 'hr-ja', 'ja-pt', 'es-pt', 'it-pt', 'en-pt']
+const courses = ['pt-hr', 'pt-es', 'pt-it', 'pt-en', 'pt-ja', 'pt-fr', 'fr-pt', 'hr-pt', 'hr-ja', 'ja-pt', 'es-pt', 'it-pt', 'en-pt']
 
 test('every course has its place on the map and three facts', () => {
   for (const course of courses) {

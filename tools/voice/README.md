@@ -4,11 +4,12 @@ Cada personagem tem a sua voz, igual em todos os aparelhos. As fichas oficiais s
 
 | Personagem | Voz do modelo | Fala |
 | --- | --- | --- |
-| Julian | 5, masculina | Português e o que diz na história em croata, italiano, espanhol, inglês e japonês |
+| Julian | 5, masculina | Português e o que diz na história em croata, italiano, espanhol, inglês, japonês e francês |
 | Kat | 4, feminina | Croata, português e o que diz na história em japonês |
 | Maggie | 0, feminina | Italiano e o que diz na história em português |
 | Facundo | 9, masculina | Espanhol argentino |
 | Archie | 7, masculina | Inglês britânico |
+| Rémy | 8, masculina | Francês, e o português que diz na história de Marselha |
 | Kimiko | 2, feminina | Japonês, e o português que diz na história do Rio |
 
 Quem grava o quê está em `PLAN`, no `generate.py`. As fichas que cada pessoa cria não são gravadas: usam a voz da Azure, se houver chave, ou a do navegador.

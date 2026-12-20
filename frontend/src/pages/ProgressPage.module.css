@@ -90,6 +90,15 @@
   background: var(--city-bg);
 }
 
+.saved {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.saved:empty {
+  display: none;
+}
+
 /* With room, the cards go side by side, in the order they are read. */
 @media (min-width: 1100px) {
   .main {
@@ -101,7 +110,8 @@
     max-width: none;
   }
 
-  .main h1 {
+  .main h1,
+  .wide {
     grid-column: 1 / -1;
   }
 }

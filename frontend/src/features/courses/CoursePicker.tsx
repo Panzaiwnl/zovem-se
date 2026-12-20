@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { Choices } from '../../components/Choices'
 import { Flag } from '../../components/Flag'
 import { errorText, textsFor } from '../../i18n'
@@ -12,40 +12,57 @@ interface Props {
    * lists what that language can learn. Without it, every choice applies.
    */
   waitForCourse?: boolean
+  /**
+   * Keeps "I speak" tucked under the courses until asked for, so people who
+   * already logged in go straight to the language they want to learn.
+   */
+  compactBase?: boolean
 }
 
 /** "I speak" and "I want to learn". */
-export function CoursePicker({ waitForCourse = false }: Props) {
+export function CoursePicker({ waitForCourse = false, compactBase = false }: Props) {
   const id = useId()
+  const pickerRef = useRef<HTMLDivElement>(null)
   const { code, course, courses, choose, error, t: current } = useCourse()
   const [wanted, setWanted] = useState<string>()
+  const [pickingBase, setPickingBase] = useState(!compactBase)
 
   // One entry per base language, pointing to its first course.
   const bases = courses.filter((c, i) => courses.findIndex((o) => o.base_language === c.base_language) === i)
   const base = (waitForCourse && wanted) || course?.base_language
+  const currentBase = bases.find((b) => b.base_language === base)
   const options = courses.filter((c) => c.base_language === base)
   // Whoever picks another language they speak reads the rest in it.
   const t = base && base !== course?.base_language ? textsFor(base) : current
 
+  const baseChoices = bases.length > 1 && (
+    <Choices
+      legend={t.iSpeak}
+      value={base}
+      options={bases.map((b) => ({
+        value: b.base_language,
+        label: b.base_language_name,
+        lang: b.base_language,
+        icon: <Flag language={b.base_language} />,
+      }))}
+      onChange={(language) => {
+        if (waitForCourse) {
+          setWanted(language)
+          if (compactBase) {
+            setPickingBase(false)
+            pickerRef.current?.parentElement?.scrollTo?.({ top: 0 })
+          }
+          return
+        }
+        const first = bases.find((b) => b.base_language === language)
+        if (first) choose(first.code)
+      }}
+    />
+  )
+
   return (
-    <div className={styles.picker}>
-      {bases.length > 1 && (
-        <Choices
-          legend={t.iSpeak}
-          value={base}
-          options={bases.map((b) => ({
-            value: b.base_language,
-            label: b.base_language_name,
-            lang: b.base_language,
-            icon: <Flag language={b.base_language} />,
-          }))}
-          onChange={(language) => {
-            if (waitForCourse) return setWanted(language)
-            const first = bases.find((b) => b.base_language === language)
-            if (first) choose(first.code)
-          }}
-        />
-      )}
+    <div ref={pickerRef} className={styles.picker}>
+      {!compactBase && baseChoices}
 
       <fieldset className={styles.courses}>
         <legend>{t.iWantToLearn}</legend>
@@ -69,6 +86,29 @@ export function CoursePicker({ waitForCourse = false }: Props) {
           </label>
         ))}
       </fieldset>
+
+      {compactBase && bases.length > 1 && (
+        <div className={styles.baseSection}>
+          <button
+            type="button"
+            className={styles.baseToggle}
+            aria-expanded={pickingBase}
+            onClick={() => setPickingBase((open) => !open)}
+          >
+            <span className={styles.baseLabel}>{t.iSpeak}</span>
+            {currentBase && (
+              <span className={styles.baseCurrent} lang={currentBase.base_language}>
+                <Flag language={currentBase.base_language} />
+                {currentBase.base_language_name}
+              </span>
+            )}
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          {pickingBase && baseChoices}
+        </div>
+      )}
 
       <div role="alert" className={styles.error}>
         {errorText(t, error)}

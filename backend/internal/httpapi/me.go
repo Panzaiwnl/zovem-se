@@ -41,7 +41,7 @@ const maxNameLength = 40
 
 // What can be chosen in the profile. The empty one takes the choice back.
 var (
-	avatars      = []string{"", "julian", "kat", "maggie", "facundo", "archie", "kimiko"}
+	avatars      = []string{"", "julian", "kat", "maggie", "facundo", "archie", "kimiko", "remy"}
 	avatarColors = []string{"", "green", "blue", "purple", "red", "orange", "yellow"}
 	reasons      = []string{"", "travel", "family", "love", "work", "curiosity"}
 )

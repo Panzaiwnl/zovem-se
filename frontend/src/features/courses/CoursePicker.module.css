@@ -195,3 +195,61 @@ label:has(:checked) > .check::after {
   color: var(--danger);
   font-weight: 600;
 }
+
+.baseSection {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.baseToggle {
+  --flag-height: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms, background-color 160ms;
+}
+
+.baseToggle:hover,
+.baseToggle[aria-expanded='true'] {
+  border-color: var(--outline);
+  background: var(--city-bg);
+}
+
+.baseLabel {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.baseCurrent {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.baseToggle > svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 160ms;
+}
+
+.baseToggle[aria-expanded='true'] > svg {
+  transform: rotate(180deg);
+}

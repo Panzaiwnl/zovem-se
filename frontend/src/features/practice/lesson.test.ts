@@ -74,7 +74,7 @@ function checkPart(exercises: Exercise[], part: Card[], earlier: Card[], focus: 
 }
 
 describe('every official deck', () => {
-  expect(courses).toHaveLength(11)
+  expect(courses).toHaveLength(13)
   for (const [code, content] of courses) {
     test(`${code} is taught in small parts, each phrase shown before it is asked`, () => {
       const [, base, target] = content.split(/\r?\n/)[0].slice(1).split('|').map((c) => c.trim())

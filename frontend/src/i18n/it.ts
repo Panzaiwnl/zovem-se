@@ -140,6 +140,7 @@ export const it: Texts = {
     londres: 'Londra',
     torino: 'Torino',
     kyoto: 'Kyoto',
+    marselha: 'Marsiglia',
   } as Record<string, string>,
   profanity: ['', 'Informale', 'Parolaccia', 'Offensivo'],
 
@@ -374,6 +375,7 @@ export const it: Texts = {
       facundo: 'Argentino, di Buenos Aires, pazzo per il calcio e tifoso del Boca. Insegna spagnolo argentino.',
       archie: 'Inglese, di Londra. Molto educato ed elegante. Insegna inglese britannico.',
       kimiko: 'Giapponese, di Kyoto, sempre con la sua volpina sulla spalla. Insegna giapponese.',
+      remy: 'Francese, di Marsiglia. Cucina nel suo bistrot ed è pazzo per il calcio. Insegna il francese.',
     },
     how: 'Come impari',
     street: 'La frase che si usa davvero',

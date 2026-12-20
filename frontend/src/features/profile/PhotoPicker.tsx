@@ -86,7 +86,8 @@ interface FramingProps {
 }
 
 function Framing({ url, isSaving, onBroken, onCancel, onDone }: FramingProps) {
-  const p = useTexts().profile.photo
+  const t = useTexts()
+  const p = t.profile.photo
   const picture = useRef<HTMLImageElement>(null)
   const last = useRef<{ x: number; y: number }>(undefined)
   const [size, setSize] = useState<{ width: number; height: number }>()
@@ -165,8 +166,8 @@ function Framing({ url, isSaving, onBroken, onCancel, onDone }: FramingProps) {
         />
       </label>
       <div className={styles.actions}>
-        <Button disabled={!size || isSaving} onClick={() => picture.current && shrink(picture.current, crop).then(onDone, onBroken)}>
-          {p.save}
+        <Button disabled={!size || isSaving} aria-busy={isSaving || undefined} onClick={() => picture.current && shrink(picture.current, crop).then(onDone, onBroken)}>
+          {isSaving ? t.loading : p.save}
         </Button>
         <Button variant="quiet" disabled={isSaving} onClick={onCancel}>
           {p.cancel}

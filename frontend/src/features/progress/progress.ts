@@ -80,7 +80,7 @@ export function useDailyGoal() {
   const before = (goals as readonly number[]).includes(kept) ? kept : 20
   // What was just chosen shows up before the server answers.
   const goal = (save.isPending ? save.variables.daily_goal : undefined) ?? me?.settings.daily_goal ?? before
-  return { goal, setGoal: (next: number) => save.mutate({ daily_goal: next }), error: save.error }
+  return { goal, setGoal: (next: number) => save.mutate({ daily_goal: next }), saved: save.isSuccess, error: save.error }
 }
 
 export type BadgeId =

@@ -8,6 +8,7 @@ test('each course shows its two friends, in both directions', () => {
     ['es', 'facundo'],
     ['en', 'archie'],
     ['ja', 'kimiko'],
+    ['fr', 'remy'],
   ]) {
     expect(duoHeaderOf(`pt-${language}`).image).toContain(`julian-${friend}`)
     expect(duoHeaderOf(`${language}-pt`).image).toContain(`julian-${friend}`)
@@ -20,5 +21,6 @@ test('only Zagreb and Rio have a cover', () => {
   expect(coverOf('hr-pt')).toContain('cover-julian')
   // Italians meet Maggie first.
   expect(coverOf('it-pt')).toBeUndefined()
+  expect(coverOf('fr-pt')).toBeUndefined()
   expect(coverOf('pt-ja')).toBeUndefined()
 })
