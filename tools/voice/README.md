@@ -1,8 +1,8 @@
 # Gravações das fichas
 
-Cada personagem tem a sua voz, igual em todos os aparelhos. As fichas oficiais são gravadas aqui, com vozes sintéticas abertas, e vão junto com o backend em `backend/internal/tts/recordings/<personagem>/<língua>`.
+Cada personagem tem a sua voz, igual em todos os aparelhos. As fichas oficiais são gravadas aqui, com as vozes do ElevenLabs (modelo `eleven_v4`), e vão junto com o backend em `backend/internal/tts/recordings/<personagem>/<língua>`.
 
-| Personagem | Voz do modelo | Fala |
+| Personagem | Voz aberta (reserva) | Fala |
 | --- | --- | --- |
 | Julian | 5, masculina | Português e o que diz na história em croata, italiano, espanhol, inglês, japonês e francês |
 | Kat | 4, feminina | Croata, português e o que diz na história em japonês |
@@ -12,11 +12,13 @@ Cada personagem tem a sua voz, igual em todos os aparelhos. As fichas oficiais s
 | Rémy | 8, masculina | Francês, e o português que diz na história de Marselha |
 | Kimiko | 2, feminina | Japonês, e o português que diz na história do Rio |
 
+A voz de cada um no ElevenLabs está em `ELEVEN_VOICES`, no `generate.py`. A chave fica em `ELEVENLABS_API_KEY`, no `tools/voice/.env`, que nunca vai para o Git. Cada gravação gasta créditos da conta: cerca de 0,6 por caractere, e o app inteiro uns 50 mil. Com `--open-voice`, grava com a voz aberta (Supertonic), sem conta e sem custo.
+
 Quem grava o quê está em `PLAN`, no `generate.py`. As fichas que cada pessoa cria não são gravadas: usam a voz da Azure, se houver chave, ou a do navegador.
 
 Cada frase é gravada, ouvida de volta por um reconhecedor de fala e, se não for bem entendida, gravada de novo. Isso pega erros grosseiros, mas não substitui um nativo.
 
-Perguntas de sim ou não ("Você fala inglês?", "Ça va ?") precisam terminar com a voz subindo, e esta voz costuma terminá-las caindo. Por isso a voz lê essas perguntas com "??", que faz o fim subir quase sempre, e entre as tentativas fica a que sobe mais (`best_take`, no `generate.py`). A tela continua com um "?" só. Perguntas que começam com palavra de pergunta ("Onde fica?") podem terminar caindo e ficam como estão. Para regravar uma pergunta antiga, apague o arquivo dela e rode de novo.
+Perguntas de sim ou não ("Você fala inglês?", "Ça va ?") precisam terminar com a voz subindo, e a voz às vezes as termina caindo. Entre as tentativas fica a que sobe mais (`best_take`, no `generate.py`). A voz aberta precisa ler essas perguntas com "??" para subir; a tela continua com um "?" só. Perguntas que começam com palavra de pergunta ("Onde fica?") podem terminar caindo e ficam como estão. Para regravar uma pergunta antiga, apague o arquivo dela e rode de novo.
 
 Depois de mudar o texto de uma ficha, rode de novo. Só o que falta é gravado:
 
@@ -29,7 +31,9 @@ curl -L $BASE/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj
 cd .. && .venv/bin/python generate.py --models models
 ```
 
-Para gravar só uma parte, diga qual: `generate.py --models models julian/it`.
+Para gravar só uma parte, diga qual: `generate.py --models models julian/it`. Para gravar muita coisa, `--check-later` pula o reconhecedor e é umas cinco vezes mais rápido, mas ninguém confere o que foi dito: ouça depois.
+
+As frases da página inicial (`frontend/src/assets/voices/*.mp3`) são cópias: mudou a voz de alguém, atualize-as também.
 
 O número no começo de cada linha do resultado é a parte das letras que o reconhecedor não entendeu: 0 é perfeito. Ele erra bastante em palavras curtas e gírias, então um número alto ali não quer dizer que a gravação está ruim.
 
@@ -48,5 +52,6 @@ Atenção às palavras soltas com letra maiúscula: "Đak" sai "dak"; "đak" sai
 
 ## Licenças
 
-- Voz: [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), da Supertone, sob OpenRAIL-M. O app avisa que a voz é sintética.
+- Voz: [ElevenLabs](https://elevenlabs.io), pelos termos do plano pago da conta. O app avisa que a voz é sintética.
+- Voz aberta: [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), da Supertone, sob OpenRAIL-M. O app avisa que a voz é sintética.
 - Reconhecedor: [Whisper](https://github.com/openai/whisper), da OpenAI, sob MIT.

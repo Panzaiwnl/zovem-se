@@ -10,7 +10,7 @@ import argparse
 import json
 from pathlib import Path
 
-from generate import best_take, load_listener, load_voice, mp3
+from generate import best_take, in_turns, load_eleven, load_listener, load_voice, mp3
 
 SITE = Path(__file__).resolve().parents[2] / "frontend/src"
 LINES = SITE / "features/story/content/voices.json"
@@ -37,7 +37,9 @@ SAY = {
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--models", type=Path, required=True)
+    parser.add_argument("--models", type=Path, required=True, help="the open voice and the recognizer")
+    parser.add_argument("--open-voice", action="store_true", help="record with the open voice, without ElevenLabs")
+    parser.add_argument("--check-later", action="store_true", help="do not listen back to each line, which is much faster")
     args = parser.parse_args()
 
     lines = json.loads(LINES.read_text("utf-8"))
@@ -46,19 +48,21 @@ def main():
         if old.name not in {line["file"] for line in lines}:
             old.unlink()
 
-    speak = load_voice(args.models)
+    speak = load_voice(args.models) if args.open_voice else load_eleven()
     listeners = {}
-    for line in lines:
+    missing = [line for line in lines if not (FOLDER / line["file"]).exists()]
+    for language in {line["file"].split("-")[1] for line in missing}:
+        listeners[language] = None if args.check_later else load_listener(args.models, language)
+
+    def one(line):
         who, text, path = line["who"], line["text"], FOLDER / line["file"]
-        if path.exists():
-            continue
         language = line["file"].split("-")[1]
-        if language not in listeners:
-            listeners[language] = load_listener(args.models, language)
         samples, rate, heard, take, score, rise = best_take(text, SAY.get(text, text), who, language, speak, listeners[language], TAKES)
         path.write_bytes(mp3(samples, rate))
         ends = "" if rise is None else f" | ends {rise:.2f}"
         print(f"{who} | {score:.2f} | take {take + 1}{ends} | {len(samples) / rate:.1f}s | {text} | {heard}", flush=True)
+
+    in_turns(one, missing)
 
 
 if __name__ == "__main__":

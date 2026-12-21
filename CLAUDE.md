@@ -75,7 +75,7 @@ Fluxo: `cmd/api` → `internal/httpapi` (rotas e validação) → `internal/revi
 
 Cada personagem tem a sua: Julian, Facundo, Archie e Rémy masculinas, Kat, Maggie e Kimiko femininas. O inglês é o `en-GB`, de Londres (migração `00007_english.sql`). O site diz quem fala em `/api/tts?voice=`. Ordem: gravação do personagem → Azure (se configurada; gera uma vez e guarda em `tts_cache`) → gravação de quem fala a língua → voz do navegador. As fichas oficiais são todas gravadas; só as criadas pelas pessoas chegam à Azure ou ao navegador.
 
-A voz das gravações (Supertonic) junta vogais separadas por acento: "caô" sai "cao", "coé" sai "quê". A saída é a coluna de texto para a voz com um "h" que separa as vogais ("Cahô", "Sem cahôô", "Cohé?"); a tela continua mostrando a grafia certa. A voz também varia de uma tentativa para outra: se o reconhecedor entender errado, grave de novo até sair certo. Mudar só essa coluna mantém o progresso, mas exige rodar `migrate` em produção.
+As gravações são do ElevenLabs (`eleven_v4`), com uma voz por personagem (`ELEVEN_VOICES`, em `tools/voice/generate.py`); a chave fica em `tools/voice/.env`, e cada gravação gasta créditos. A voz aberta de antes (Supertonic, `--open-voice`) junta vogais separadas por acento: "caô" sai "cao", "coé" sai "quê". Para ela, a saída é a coluna de texto para a voz com um "h" que separa as vogais ("Cahô", "Sem cahôô", "Cohé?"); a tela continua mostrando a grafia certa, e o gravador desfaz o "h" para o ElevenLabs. A voz também varia de uma tentativa para outra: se o reconhecedor entender errado, grave de novo até sair certo. Mudar só essa coluna mantém o progresso, mas exige rodar `migrate` em produção.
 
 ## Frontend
 

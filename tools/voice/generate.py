@@ -8,7 +8,14 @@ recorded, and recordings nobody uses are deleted. See README.md.
 
 import argparse
 import hashlib
+import json
+import os
 import re
+import threading
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import lameenc
@@ -45,6 +52,27 @@ PLAN = {
 }
 TAKES = 4
 GOOD_ENOUGH = 0.15
+# The voices of each character at ElevenLabs, which records the official cards
+# now. The open voices above stay for recording without an account.
+ELEVEN_VOICES = {
+    "julian": "xaYEgNJAMzIbdupVlfDq",
+    "kat": "2ZF8KaOKIbyb4JqexNso",
+    "facundo": "txi9LWuE8tUdrmjnPriY",
+    "archie": "J6fZJ9oZVkfNAzrfGJiQ",
+    "maggie": "vQ4VsFS4R5ChYsyWm95H",
+    "kimiko": "nLem4vre0WX4FpjUOmml",
+    "remy": "vRlSfwHNbnvmJgGM7Bqc",
+}
+ELEVEN_MODEL = "eleven_v4"
+ELEVEN_RATE = 24000
+# Most of the time goes waiting for ElevenLabs, so several lines go at once.
+TOGETHER = 10
+# Spellings the open voice needed ("Cohé" so it would not say "quê"). The
+# ElevenLabs voices read the real word.
+OPEN_VOICE_ONLY = {"Cohé": "Coé", "cohé": "coé", "Cahô": "Caô", "cahôô": "caô", "cahô": "caô"}
+# The open voice raises the end of a question asked twice ("??"); ElevenLabs
+# does not need it.
+ASK_TWICE = True
 
 
 def load_voice(models):
@@ -79,6 +107,65 @@ def load_voice(models):
     return speak
 
 
+def api_key():
+    """ELEVENLABS_API_KEY, from the environment or from the .env beside this file."""
+    if os.environ.get("ELEVENLABS_API_KEY"):
+        return os.environ["ELEVENLABS_API_KEY"]
+    env = Path(__file__).with_name(".env")
+    if env.exists():
+        for line in env.read_text("utf-8").splitlines():
+            name, _, value = line.partition("=")
+            if name.strip() == "ELEVENLABS_API_KEY":
+                return value.strip().strip('"').strip("'")
+    raise SystemExit("ELEVENLABS_API_KEY is missing: put it in tools/voice/.env (never in git).")
+
+
+def load_eleven():
+    """Speaks with each character's ElevenLabs voice. Every call is a new take."""
+    global ASK_TWICE
+    ASK_TWICE = False
+    key = api_key()
+    with_language = [True]
+
+    def request(text, voice, language):
+        body = {"text": text, "model_id": ELEVEN_MODEL}
+        if with_language[0]:
+            body["language_code"] = language
+        req = urllib.request.Request(
+            f"https://api.elevenlabs.io/v1/text-to-speech/{ELEVEN_VOICES[voice]}?output_format=pcm_{ELEVEN_RATE}",
+            data=json.dumps(body).encode(), method="POST",
+            headers={"xi-api-key": key, "Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=60) as res:
+            return res.read()
+
+    def speak(text, voice, language, take):
+        for old, new in OPEN_VOICE_ONLY.items():
+            text = text.replace(old, new)
+        text = text.replace("\u00a0", " ")
+        for attempt in range(9):
+            try:
+                pcm = request(text, voice, language)
+                break
+            except urllib.error.HTTPError as err:
+                detail = err.read().decode("utf-8", "replace")
+                if err.code in (400, 422) and with_language[0] and "language" in detail:
+                    with_language[0] = False  # this model picks the language itself
+                    continue
+                if err.code in (429, 500, 502, 503, 504) and attempt < 8:
+                    time.sleep(min(2 ** attempt, 20))
+                    continue
+                raise RuntimeError(f"ElevenLabs {err.code}: {detail[:300]}")
+            except (urllib.error.URLError, TimeoutError):
+                if attempt == 8:
+                    raise
+                time.sleep(min(2 ** attempt, 20))
+        samples = np.frombuffer(pcm, dtype="<i2").astype(np.float32) / 32768
+        return trim(samples, ELEVEN_RATE), ELEVEN_RATE
+
+    return speak
+
+
 def load_listener(models, language):
     prefix = str(models / ASR / "small-")
     recognizer = sherpa.OfflineRecognizer.from_whisper(
@@ -86,12 +173,15 @@ def load_listener(models, language):
         tokens=prefix + "tokens.txt", language=language, num_threads=4,
     )
 
+    one_at_a_time = threading.Lock()
+
     def listen(samples, rate):
         silence = np.zeros(rate // 3, dtype=np.float32)
-        stream = recognizer.create_stream()
-        stream.accept_waveform(rate, np.concatenate([silence, samples, silence]))
-        recognizer.decode_stream(stream)
-        return stream.result.text.strip()
+        with one_at_a_time:
+            stream = recognizer.create_stream()
+            stream.accept_waveform(rate, np.concatenate([silence, samples, silence]))
+            recognizer.decode_stream(stream)
+            return stream.result.text.strip()
 
     return listen
 
@@ -174,14 +264,14 @@ def best_take(text, said, voice, language, speak, listen, takes):
     going up. Asked twice ("??"), the voice raises the end far more often; the
     screen keeps one mark."""
     asking = asks_yes_or_no(text, language)
-    if asking:
+    if asking and ASK_TWICE:
         said = said.rstrip("?") + "??"
     best = None
-    for take in range(takes * 2 if asking else takes):
+    for take in range(takes * 2 if asking and ASK_TWICE else takes):
         # Each take is a little slower; questions go through the speeds twice.
         samples, rate = speak(said, voice, language, take % takes)
-        heard = listen(samples, rate)
-        score = mistakes(text, heard)
+        heard = listen(samples, rate) if listen else "(not checked)"
+        score = mistakes(text, heard) if listen else 0.0
         rise = ending(samples, rate) if asking else None
         key = (score > GOOD_ENOUGH, asking and rise < RISES, score, -(rise or 0))
         if best is None or key < best[0]:
@@ -219,12 +309,14 @@ def texts(source):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("parts", nargs="*", help="such as julian/it; everything without it")
-    parser.add_argument("--models", type=Path, required=True)
+    parser.add_argument("--models", type=Path, required=True, help="the open voice and the recognizer")
+    parser.add_argument("--open-voice", action="store_true", help="record with the open voice, without ElevenLabs")
+    parser.add_argument("--check-later", action="store_true", help="do not listen back to each line, which is much faster")
     args = parser.parse_args()
 
-    speak = load_voice(args.models)
+    speak = load_voice(args.models) if args.open_voice else load_eleven()
     for part in args.parts or PLAN:
-        record(part, speak, args.models)
+        record(part, speak, None if args.check_later else args.models)
 
 
 def record(part, speak, models):
@@ -237,14 +329,27 @@ def record(part, speak, models):
         if old.name not in wanted:
             old.unlink()
 
-    listen = load_listener(models, language)
-    for name, text in wanted.items():
-        if (folder / name).exists():
-            continue
+    listen = load_listener(models, language) if models else None
+
+    def one(item):
+        name, text = item
         samples, rate, heard, take, score, rise = best_take(text, text, voice, language, speak, listen, TAKES)
         (folder / name).write_bytes(mp3(samples, rate))
         ends = "" if rise is None else f" | ends {rise:.2f}"
         print(f"{part} | {score:.2f} | take {take + 1}{ends} | {len(samples) / rate:.1f}s | {text} | {heard}", flush=True)
+
+    in_turns(one, [item for item in wanted.items() if not (folder / item[0]).exists()])
+
+
+def in_turns(work, items):
+    """Does several at once with ElevenLabs, and one by one with the open voice,
+    which already uses the whole processor. Stops at the first error."""
+    pool = ThreadPoolExecutor(1 if ASK_TWICE else TOGETHER)
+    try:
+        for _ in pool.map(work, items):
+            pass
+    finally:
+        pool.shutdown(cancel_futures=True)
 
 
 if __name__ == "__main__":
