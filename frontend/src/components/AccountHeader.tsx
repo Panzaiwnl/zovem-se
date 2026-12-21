@@ -4,8 +4,7 @@ import { fetchStats } from '../api/study'
 import { useCourse } from '../features/courses/CourseProvider'
 import { CourseMenu } from '../features/courses/CourseMenu'
 import { useMe } from '../features/auth/useAuth'
-import { Avatar } from '../features/profile/Avatar'
-import { profileOf } from '../features/profile/profile'
+import { ProfileMenu } from '../features/profile/ProfileMenu'
 import { levelOf, xpOf } from '../features/progress/progress'
 import styles from './AccountHeader.module.css'
 import { Header } from './Header'
@@ -24,17 +23,17 @@ export function AccountHeader() {
           </svg>
         </Link>
       )}
+      <ProfileMenu />
     </Header>
   )
 }
 
-/** Days in a row, level and the face of whoever learns, on every screen. The flame is out until something is done today. */
+/** Days in a row and level, on every screen. The flame is out until something is done today. */
 function Standing() {
   const { t } = useCourse()
   const { data: me } = useMe()
   const { data: stats } = useQuery({ queryKey: ['account', 'stats'], queryFn: fetchStats })
   if (!stats || !me) return null
-  const { avatar, color, photo } = profileOf(me)
   const { level } = levelOf(xpOf(stats))
   const label = [stats.streak > 0 && t.streak(stats.streak), t.progress.level(level)].filter(Boolean).join(' · ')
   return (
@@ -44,9 +43,6 @@ function Standing() {
       </span>
       <span className={styles.level}>
         <Icon name="level" size={1.75} /> {level}
-      </span>
-      <span className={styles.face}>
-        <Avatar who={avatar} color={color} photo={photo} size={2.25} />
       </span>
     </Link>
   )

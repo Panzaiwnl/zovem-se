@@ -63,15 +63,7 @@
     line-height: 1;
   }
 
-  .standing .level,
-  .standing .face {
-    display: none;
-  }
-}
-
-/* On computers, the side menu already shows the avatar beside Profile. */
-@media (min-width: 700px) {
-  .standing .face {
+  .standing .level {
     display: none;
   }
 }

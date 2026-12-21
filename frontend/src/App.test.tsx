@@ -779,7 +779,7 @@ describe('studying', () => {
     open('/')
     const menu = await screen.findByRole('navigation', { name: 'Menu' })
     expect(await within(menu).findByRole('link', { name: 'Treinar: 1 para revisar' })).toBeInTheDocument()
-    expect(within(menu).getAllByRole('link').slice(0, 5).map((a) => a.getAttribute('href'))).toEqual(['/', '/treinar', '/missoes', '/perfil', '/mais'])
+    expect(within(menu).getAllByRole('link').slice(0, 4).map((a) => a.getAttribute('href'))).toEqual(['/', '/treinar', '/missoes', '/mais'])
     expect(within(menu).getByRole('link', { name: 'Aprender' })).toHaveAttribute('aria-current', 'page')
 
     // The lesson is the button, and the review goes beside it.
@@ -1486,7 +1486,7 @@ describe('progress', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Editar perfil' }))
     // Until one is chosen, it is a figure without a face.
     expect(screen.getByRole('radio', { name: 'Sem personagem' })).toBeChecked()
-    expect(document.querySelector('nav [data-avatar="plain"]')).toBeInTheDocument()
+    expect(document.querySelector('header [data-avatar="plain"]')).toBeInTheDocument()
     await userEvent.type(screen.getByLabelText(/Nome ou apelido/), ' Ana ')
     await userEvent.click(screen.getByRole('radio', { name: 'Archie' }))
     await userEvent.click(screen.getByRole('radio', { name: 'Azul' }))
@@ -1500,13 +1500,15 @@ describe('progress', () => {
     expect(await screen.findByText('Oi, Ana!')).toBeInTheDocument()
     expect(document.querySelector('nav [data-avatar="plain"]')).not.toBeInTheDocument()
 
-    // The plain figure can come back.
+    // The plain figure can come back, reaching profile from the header menu.
+    await userEvent.click(screen.getByRole('button', { name: 'Perfil' }))
+    expect(screen.getByRole('button', { name: 'Sair' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('link', { name: 'Perfil' }))
     await userEvent.click(await screen.findByRole('button', { name: 'Editar perfil' }))
     await userEvent.click(screen.getByRole('radio', { name: 'Sem personagem' }))
     await userEvent.click(screen.getByRole('button', { name: 'Salvar' }))
     await waitFor(() => expect(sentTo('/api/me/settings')).toMatchObject({ avatar: '' }))
-    await waitFor(() => expect(document.querySelector('nav [data-avatar="plain"]')).toBeInTheDocument())
+    await waitFor(() => expect(document.querySelector('header [data-avatar="plain"]')).toBeInTheDocument())
   })
 
   test('a photo takes the place of the character, small, until it is removed', async () => {

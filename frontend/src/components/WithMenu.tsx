@@ -2,12 +2,9 @@ import { useQuery } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { fetchQueue, fetchStats } from '../api/study'
-import { useMe } from '../features/auth/useAuth'
 import { useCourse } from '../features/courses/CourseProvider'
 import { placeOf } from '../features/culture/places'
 import { Curiosity, Where } from '../features/culture/Where'
-import { Avatar } from '../features/profile/Avatar'
-import { profileOf } from '../features/profile/profile'
 import { questsOf } from '../features/progress/progress'
 import { Icon } from './Icon'
 import styles from './WithMenu.module.css'
@@ -17,7 +14,6 @@ const places = [
   { id: 'learn', to: '/', icon: 'read', under: ['/baralhos'] },
   { id: 'practice', to: '/treinar', icon: 'practice', under: [] },
   { id: 'quests', to: '/missoes', icon: 'goal', under: [] },
-  { id: 'profile', to: '/perfil', icon: undefined, under: [] },
   { id: 'more', to: '/mais', icon: undefined, under: ['/cultura', '/configuracoes', '/fichas'] },
 ] as const
 
@@ -27,7 +23,6 @@ const places = [
  */
 export function WithMenu({ children }: { children?: ReactNode }) {
   const { code, isSaving, t } = useCourse()
-  const { data: me } = useMe()
   const { pathname } = useLocation()
   const today = useQuery({ queryKey: ['account', 'today', code], queryFn: () => fetchQueue('all'), enabled: !isSaving })
   const stats = useQuery({ queryKey: ['account', 'stats'], queryFn: fetchStats })
@@ -38,7 +33,6 @@ export function WithMenu({ children }: { children?: ReactNode }) {
     practice: due > 0 ? { short: due, long: t.toReview(due) } : undefined,
     quests: left > 0 ? { short: left, long: t.menu.questsLeft(left) } : undefined,
   }
-  const profile = me && profileOf(me)
   // The culture page already shows all of it, larger.
   const place = pathname === '/cultura' ? undefined : placeOf(code)
 
@@ -60,8 +54,6 @@ export function WithMenu({ children }: { children?: ReactNode }) {
                   >
                     {icon ? (
                       <Icon name={icon} size={1.875} />
-                    ) : id === 'profile' ? (
-                      profile && <Avatar who={profile.avatar} color={profile.color} photo={profile.photo} size={1.875} />
                     ) : (
                       <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
                         <circle cx="5" cy="12" r="2.25" />
