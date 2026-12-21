@@ -197,10 +197,17 @@ export function PracticePage() {
     if (lastPart) complete()
   }, [done, lesson, isIdle, complete, lastPart, part, user, id])
 
+  /** Whether a right answer now makes five, ten... in a row. Phrases only shown do not count. */
+  function fiveInARow() {
+    let run = 1
+    for (let i = index - 1; i >= 0 && outcomes[i]?.right; i--) if (all[i].kind !== 'meet') run++
+    return run % 5 === 0
+  }
+
   function settle(result: Outcome) {
     if (outcome) return
     // Matching already sounds at each pair, unless settled by giving up.
-    if (exercise.kind !== 'match' || result.gaveUp) playEffect(result.right ? 'right' : 'wrong')
+    if (exercise.kind !== 'match' || result.gaveUp) playEffect(!result.right ? 'wrong' : fiveInARow() ? 'streak' : 'right')
     if (lesson && !result.right && comesBack(exercise)) setRetries((r) => [...r, exercise])
     setOutcomes((list) => {
       const next = [...list]

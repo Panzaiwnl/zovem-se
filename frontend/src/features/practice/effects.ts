@@ -1,6 +1,18 @@
 import { useSyncExternalStore } from 'react'
+import badge from '../../assets/effects/badge.mp3'
+import finished from '../../assets/effects/finished.mp3'
+import level from '../../assets/effects/level.mp3'
+import quest from '../../assets/effects/quest.mp3'
+import right from '../../assets/effects/right.mp3'
+import streak from '../../assets/effects/streak.mp3'
+import wrong from '../../assets/effects/wrong.mp3'
 
-export type Effect = 'right' | 'wrong' | 'finished'
+const files = { right, wrong, finished, streak, level, badge, quest }
+
+export type Effect = keyof typeof files
+
+/** Rewards wait for the sound before them, such as the end of the lesson. */
+const rewards: Effect[] = ['level', 'badge', 'quest']
 
 interface Note {
   /** Pitch, in hertz. */
@@ -10,8 +22,8 @@ interface Note {
   length: number
 }
 
-/** Two notes going up, two soft low ones going down, and a little fanfare. */
-const tunes: Record<Effect, { wave: OscillatorType; volume: number; notes: Note[] }> = {
+/** Made on the spot, for when the recorded sound has not arrived. */
+const tunes: Record<'right' | 'wrong' | 'finished', { wave: OscillatorType; volume: number; notes: Note[] }> = {
   right: {
     wave: 'triangle',
     volume: 0.22,
@@ -61,21 +73,58 @@ export function useEffectsSetting() {
       else localStorage.setItem(storageKey, 'off')
       for (const listener of listeners) listener()
       // Turning it on plays a sample.
-      if (next) playEffect('right')
+      if (next) {
+        loadEffects()
+        playEffect('right')
+      }
     },
   ] as const
 }
 
 let context: AudioContext | undefined
+const loaded: Partial<Record<Effect, AudioBuffer>> = {}
+let loading = false
+/** When the last sound ends, in the time of the context. */
+let busyUntil = 0
 
-/** Plays a short sound, made on the spot: there is no file to wait for, and voices go on. */
+/** Gets the sounds ready, so that none is late. Asking again does nothing. */
+export function loadEffects() {
+  if (loading || !isOn() || typeof OfflineAudioContext === 'undefined') return
+  loading = true
+  // Browsers let this one decode before the first touch, without warnings.
+  const decoder = new OfflineAudioContext(1, 1, 44100)
+  for (const [name, url] of Object.entries(files) as [Effect, string][]) {
+    fetch(url)
+      .then((res) => res.arrayBuffer())
+      .then((data) => decoder.decodeAudioData(data))
+      .then((sound) => {
+        loaded[name] = sound
+      })
+      .catch(() => {})
+  }
+}
+
+/** Plays a short sound, without stopping the voices. */
 export function playEffect(effect: Effect) {
   if (!isOn() || typeof AudioContext === 'undefined') return
   try {
     context ??= new AudioContext()
     // Browsers start it suspended, and iPhones suspend it again after the microphone.
     if (context.state !== 'running') context.resume().catch(() => {})
-    const { wave, volume, notes } = tunes[effect]
+    const sound = loaded[effect]
+    if (sound) {
+      const start = rewards.includes(effect) ? Math.max(context.currentTime, busyUntil) : context.currentTime
+      const source = context.createBufferSource()
+      const gain = context.createGain()
+      source.buffer = sound
+      gain.gain.value = 0.4
+      source.connect(gain).connect(context.destination)
+      source.start(start)
+      busyUntil = start + sound.duration
+      return
+    }
+    if (rewards.includes(effect)) return
+    const { wave, volume, notes } = tunes[effect === 'wrong' || effect === 'finished' ? effect : 'right']
     for (const { pitch, at, length } of notes) {
       const start = context.currentTime + at
       const tone = context.createOscillator()

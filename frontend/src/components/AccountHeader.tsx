@@ -7,6 +7,7 @@ import { useMe } from '../features/auth/useAuth'
 import { MessagesMenu } from '../features/friends/MessagesMenu'
 import { ProfileMenu } from '../features/profile/ProfileMenu'
 import { levelOf, xpOf } from '../features/progress/progress'
+import { useRewardSound } from '../features/progress/useRewardSound'
 import styles from './AccountHeader.module.css'
 import { Header } from './Header'
 import { Icon } from './Icon'
@@ -32,9 +33,10 @@ export function AccountHeader() {
 
 /** Days in a row and level, on every screen. The flame is out until something is done today. */
 function Standing() {
-  const { t } = useCourse()
+  const { t, code } = useCourse()
   const { data: me } = useMe()
   const { data: stats } = useQuery({ queryKey: ['account', 'stats'], queryFn: fetchStats })
+  useRewardSound(stats, code)
   if (!stats || !me) return null
   const { level } = levelOf(xpOf(stats))
   const label = [stats.streak > 0 && t.streak(stats.streak), t.progress.level(level)].filter(Boolean).join(' · ')

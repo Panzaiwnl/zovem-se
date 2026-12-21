@@ -2,6 +2,7 @@ import { expect, test } from 'vitest'
 import type { StudyStats } from '../../api/study'
 import { hasIcon } from '../../components/Icon'
 import { answersToday, badgesOf, levelOf, longestRun, questsOf, roundXp, xpOf } from './progress'
+import { rewardOf } from './useRewardSound'
 
 const stats = (extra: Partial<StudyStats> = {}): StudyStats => ({
   streak: 0,
@@ -20,6 +21,16 @@ const stats = (extra: Partial<StudyStats> = {}): StudyStats => ({
   total_round_questions: 0,
   total_round_right: 0,
   ...extra,
+})
+
+test('only the biggest reward makes a sound', () => {
+  const before = stats({ total_answers: 5, total_right: 5, answers_today: 5 })
+  expect(rewardOf(before, before, 20, 10)).toBeUndefined()
+  expect(rewardOf(before, { ...before, rounds_today: 1, total_rounds: 1 }, 20, 10)).toBe('quest')
+  expect(rewardOf(before, { ...before, rounds_today: 1, total_rounds: 1, best_streak: 3 }, 20, 10)).toBe('badge')
+  expect(rewardOf(before, { ...before, rounds_today: 1, total_rounds: 1, total_answers: 10, total_right: 10 }, 20, 10)).toBe('level')
+  // A new day starts the quests again, without a sound.
+  expect(rewardOf({ ...before, rounds_today: 1 }, { ...before, answers_today: 0 }, 20, 10)).toBeUndefined()
 })
 
 test('right answers are worth more than wrong ones, and both count', () => {
