@@ -12,7 +12,7 @@ import (
 )
 
 const getSettings = `-- name: GetSettings :one
-SELECT user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo FROM user_settings WHERE user_id = $1
+SELECT user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo, username, username_changed_at FROM user_settings WHERE user_id = $1
 `
 
 func (q *Queries) GetSettings(ctx context.Context, userID uuid.UUID) (UserSetting, error) {
@@ -32,6 +32,8 @@ func (q *Queries) GetSettings(ctx context.Context, userID uuid.UUID) (UserSettin
 		&i.Reason,
 		&i.DailyGoal,
 		&i.AvatarPhoto,
+		&i.Username,
+		&i.UsernameChangedAt,
 	)
 	return i, err
 }
@@ -50,7 +52,7 @@ UPDATE user_settings SET
     reason         = coalesce($10, reason),
     daily_goal     = coalesce($11, daily_goal)
 WHERE user_id = $12
-RETURNING user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo
+RETURNING user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo, username, username_changed_at
 `
 
 type UpdateSettingsParams struct {
@@ -98,6 +100,8 @@ func (q *Queries) UpdateSettings(ctx context.Context, arg UpdateSettingsParams) 
 		&i.Reason,
 		&i.DailyGoal,
 		&i.AvatarPhoto,
+		&i.Username,
+		&i.UsernameChangedAt,
 	)
 	return i, err
 }

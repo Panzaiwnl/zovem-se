@@ -10,6 +10,7 @@ import { Avatar } from './Avatar'
 import styles from './Profile.module.css'
 import { PhotoPicker } from './PhotoPicker'
 import { type AvatarColor, avatarColors, profileOf, reasons } from './profile'
+import { UsernameField } from './UsernameField'
 
 /** Who is learning: the face, the name and the reason, and a way to change them. */
 export function ProfileCard({ className }: { className: string }) {
@@ -32,6 +33,7 @@ export function ProfileCard({ className }: { className: string }) {
         <Avatar who={avatar} color={color} photo={photo} size={6} />
         <div>
           <h2>{name || t.profile.invite}</h2>
+          {me.settings.username && <p className={styles.handle}>@{me.settings.username}</p>}
           <p>{[course?.name, reason && t.profile.reasons[reason]].filter(Boolean).join(' · ')}</p>
           <Button variant="quiet" onClick={() => setEditing(true)}>
             {t.profile.edit}
@@ -70,6 +72,9 @@ function ProfileForm({ me, onDone }: { me: Me; onDone: () => void }) {
       <div className={styles.photoSection}>
         <Avatar who={avatar} color={color} photo={now.photo} size={5} />
         <PhotoPicker hasPhoto={now.photo !== undefined} />
+      </div>
+      <div className={styles.usernameSection}>
+        <UsernameField />
       </div>
       <form className={styles.form} onSubmit={submit}>
         <div className={styles.name}>

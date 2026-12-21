@@ -66,6 +66,16 @@ type DeckUnlock struct {
 	Day    pgtype.Date
 }
 
+type Friendship struct {
+	UserA       uuid.UUID
+	UserB       uuid.UUID
+	RequesterID uuid.UUID
+	Status      string
+	BlockedBy   *uuid.UUID
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
+}
+
 type Language struct {
 	Code     string
 	Name     string
@@ -87,6 +97,16 @@ type LetterPhoto struct {
 	UserID uuid.UUID
 	Name   string
 	Webp   []byte
+}
+
+type Message struct {
+	ID          uuid.UUID
+	SenderID    uuid.UUID
+	RecipientID uuid.UUID
+	ClientID    uuid.UUID
+	Body        string
+	CreatedAt   time.Time
+	ReadAt      *time.Time
 }
 
 type PracticeRound struct {
@@ -142,17 +162,19 @@ type User struct {
 }
 
 type UserSetting struct {
-	UserID        uuid.UUID
-	NewPerDay     int32
-	ShowProfanity bool
-	AutoSpeak     bool
-	SpeechRate    float64
-	Theme         string
-	CourseCode    string
-	DisplayName   string
-	Avatar        string
-	AvatarColor   string
-	Reason        string
-	DailyGoal     *int32
-	AvatarPhoto   *uuid.UUID
+	UserID            uuid.UUID
+	NewPerDay         int32
+	ShowProfanity     bool
+	AutoSpeak         bool
+	SpeechRate        float64
+	Theme             string
+	CourseCode        string
+	DisplayName       string
+	Avatar            string
+	AvatarColor       string
+	Reason            string
+	DailyGoal         *int32
+	AvatarPhoto       *uuid.UUID
+	Username          *string
+	UsernameChangedAt *time.Time
 }

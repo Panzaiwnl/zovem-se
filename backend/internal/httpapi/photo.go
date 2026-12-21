@@ -9,6 +9,7 @@ import (
 	"mime"
 	"net/http"
 
+	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
@@ -132,7 +133,34 @@ func (s *server) deletePhoto(w http.ResponseWriter, r *http.Request) {
 // getPhoto gives the photo of whoever asks, and of nobody else. Browsers may
 // keep it, but ask here each time, so that it does not outlive the session.
 func (s *server) getPhoto(w http.ResponseWriter, r *http.Request) {
-	photo, err := s.q.GetAvatarPhoto(r.Context(), currentUser(r).ID)
+	s.serveUserPhoto(w, r, currentUser(r).ID)
+}
+
+// getUserPhoto serves a user's photo only to themselves or to accepted friends.
+func (s *server) getUserPhoto(w http.ResponseWriter, r *http.Request) {
+	targetID, err := uuid.Parse(chi.URLParam(r, "id"))
+	if err != nil {
+		writeError(w, http.StatusNotFound, "not_found", "Não encontramos o que você procura.")
+		return
+	}
+	userID := currentUser(r).ID
+	if targetID != userID {
+		a, b := orderedPair(userID, targetID)
+		ok, err := s.q.AreFriends(r.Context(), store.AreFriendsParams{UserA: a, UserB: b})
+		if err != nil {
+			internalError(w, r, err)
+			return
+		}
+		if !ok {
+			writeError(w, http.StatusNotFound, "not_found", "Não encontramos o que você procura.")
+			return
+		}
+	}
+	s.serveUserPhoto(w, r, targetID)
+}
+
+func (s *server) serveUserPhoto(w http.ResponseWriter, r *http.Request, userID uuid.UUID) {
+	photo, err := s.q.GetAvatarPhoto(r.Context(), userID)
 	if errors.Is(err, pgx.ErrNoRows) || err == nil && photo.AvatarPhoto == nil {
 		writeError(w, http.StatusNotFound, "not_found", "Não encontramos o que você procura.")
 		return

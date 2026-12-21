@@ -24,6 +24,8 @@ const me = {
     reason: '',
     daily_goal: null,
     avatar_photo: null,
+    username: null as string | null,
+    username_changed_at: null as string | null,
   },
 }
 
@@ -91,6 +93,7 @@ beforeEach(() => {
   routes = {
     'GET /api/me': () => fail(401, 'unauthenticated', 'Entre na sua conta para continuar.'),
     'GET /api/courses': () => json(200, { courses }),
+    'GET /api/friends': () => json(200, { friends: [], incoming: [], outgoing: [], blocked: [] }),
     'GET /api/decks?course=pt-hr': () => json(200, { decks: [{ id: 'd1', name: 'Cumprimentos', card_count: 5, seen_count: 3, due_count: 2 }] }),
     'GET /api/decks?course=pt-es': () => json(200, { decks: [{ id: 'd2', name: 'Gírias porteñas', card_count: 1, seen_count: 0, due_count: 0 }] }),
   }
@@ -779,7 +782,7 @@ describe('studying', () => {
     open('/')
     const menu = await screen.findByRole('navigation', { name: 'Menu' })
     expect(await within(menu).findByRole('link', { name: 'Treinar: 1 para revisar' })).toBeInTheDocument()
-    expect(within(menu).getAllByRole('link').slice(0, 4).map((a) => a.getAttribute('href'))).toEqual(['/', '/treinar', '/missoes', '/mais'])
+    expect(within(menu).getAllByRole('link').slice(0, 5).map((a) => a.getAttribute('href'))).toEqual(['/', '/treinar', '/missoes', '/amigos', '/mais'])
     expect(within(menu).getByRole('link', { name: 'Aprender' })).toHaveAttribute('aria-current', 'page')
 
     // The lesson is the button, and the review goes beside it.
@@ -1568,5 +1571,101 @@ describe('progress', () => {
     routes['GET /api/study/mistakes?course=pt-hr'] = () => json(200, { cards: [] })
     open('/treinar/erros')
     expect(await screen.findByText('Nenhum erro nos últimos 30 dias. Muito bem!')).toBeInTheDocument()
+  })
+
+  test('users pick a username, send friend requests and accept incoming ones', async () => {
+    let saved = me
+    let state = {
+      friends: [] as Record<string, unknown>[],
+      incoming: [
+        {
+          id: 'u2',
+          username: 'luka_zg',
+          display_name: 'Luka',
+          avatar: 'kat',
+          avatar_color: 'blue',
+          avatar_photo: null,
+          course_code: 'hr-pt',
+          since: '2026-12-20T00:00:00Z',
+        },
+      ],
+      outgoing: [] as Record<string, unknown>[],
+      blocked: [] as Record<string, unknown>[],
+    }
+    routes['GET /api/me'] = () => json(200, saved)
+    routes['GET /api/friends'] = () => json(200, state)
+    routes['PUT /api/me/username'] = (init) => {
+      const { username } = JSON.parse(String(init?.body))
+      saved = { ...saved, settings: { ...saved.settings, username, username_changed_at: '2026-12-20T00:00:00Z' } }
+      return json(200, saved.settings)
+    }
+    routes['POST /api/friends/requests'] = () => {
+      state = {
+        ...state,
+        outgoing: [
+          {
+            id: 'u3',
+            username: 'marta_sp',
+            display_name: '',
+            avatar: '',
+            avatar_color: '',
+            avatar_photo: null,
+            course_code: '',
+            since: '2026-12-20T00:00:00Z',
+          },
+        ],
+      }
+      return json(201, { status: 'pending' })
+    }
+    routes['POST /api/friends/u2/accept'] = () => {
+      state = {
+        ...state,
+        incoming: [],
+        friends: [{ ...state.incoming[0], avatar_photo: 'p2' }],
+      }
+      return new Response(null, { status: 204 })
+    }
+
+    open('/amigos')
+    // Choose a unique @username first.
+    const inputs = await screen.findAllByLabelText('Nome de usuário')
+    await userEvent.type(inputs[0], 'Ana_SP')
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar usuário' }))
+    expect(await screen.findByText('@ana_sp')).toBeInTheDocument()
+    expect(sentTo('/api/me/username')).toEqual({ username: 'ana_sp' })
+
+    // Send a friend request by @username.
+    await userEvent.type(screen.getByLabelText('Nome de usuário'), 'marta_sp')
+    await userEvent.click(screen.getByRole('button', { name: 'Enviar pedido' }))
+    expect(await screen.findByText('Pedido de amizade enviado!')).toBeInTheDocument()
+    expect(sentTo('/api/friends/requests')).toEqual({ username: 'marta_sp' })
+
+    // Accept an incoming request and see their photo.
+    await userEvent.click(screen.getByRole('button', { name: 'Aceitar' }))
+    await waitFor(() => expect(document.querySelector('img[src="/api/users/u2/photo?v=p2"]')).toBeInTheDocument())
+
+    // Open chat with the accepted friend, read incoming messages and send a reply.
+    let markedRead = false
+    const chatMessages = [
+      { id: 'm1', sender_id: 'u2', recipient_id: '1', body: 'Bok!', created_at: '2026-12-20T12:00:00Z', read_at: null },
+    ]
+    routes['GET /api/messages/u2'] = () => json(200, { messages: chatMessages })
+    routes['POST /api/messages/u2/read'] = () => {
+      markedRead = true
+      return new Response(null, { status: 204 })
+    }
+    routes['POST /api/messages/u2'] = (init) => {
+      const { body } = JSON.parse(String(init?.body))
+      const created = { id: 'm2', sender_id: '1', recipient_id: 'u2', body, created_at: '2026-12-20T12:01:00Z', read_at: null }
+      chatMessages.push(created)
+      return json(201, created)
+    }
+
+    await userEvent.click(screen.getByRole('link', { name: /Mensagem/ }))
+    expect(await screen.findByText('Bok!')).toBeInTheDocument()
+    await waitFor(() => expect(markedRead).toBe(true))
+    await userEvent.type(screen.getByPlaceholderText('Escreva uma mensagem…'), 'Oi, tudo bem?')
+    await userEvent.click(screen.getByRole('button', { name: 'Enviar' }))
+    expect(await screen.findByText('Oi, tudo bem?')).toBeInTheDocument()
   })
 })

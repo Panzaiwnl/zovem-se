@@ -20,6 +20,10 @@ export interface Settings {
   daily_goal: number | null
   /** Changes with each photo. Null without one. */
   avatar_photo: string | null
+  /** Unique public handle (a-z, 0-9, _). Null until chosen. */
+  username: string | null
+  /** Last time the handle changed; next change waits 30 days. */
+  username_changed_at: string | null
 }
 
 export interface Me {
@@ -52,3 +56,4 @@ export const patchSettings = (changes: Partial<Settings>) => request<Settings>('
 /** Both answer with the settings, where the new photo shows. */
 export const savePhoto = (photo: Blob) => request<Settings>('PUT', '/me/photo', photo)
 export const removePhoto = () => request<Settings>('DELETE', '/me/photo')
+export const saveUsername = (username: string) => request<Settings>('PUT', '/me/username', { username })

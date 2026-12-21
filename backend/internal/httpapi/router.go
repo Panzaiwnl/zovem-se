@@ -98,6 +98,12 @@ func New(opt Options) http.Handler {
 			r.Get("/letter", s.getLetter)
 			r.Get("/letter/photos/{name}", s.getLetterPhoto)
 			r.Patch("/me/settings", s.patchSettings)
+			r.With(httprate.Limit(usernameRateLimit, time.Minute,
+				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
+					return currentUser(r).ID.String(), nil
+				}),
+				httprate.WithLimitHandler(writeRateLimited),
+			)).Put("/me/username", s.setUsername)
 			r.Get("/me/photo", s.getPhoto)
 			r.Delete("/me/photo", s.deletePhoto)
 			r.With(httprate.Limit(photoRateLimit, time.Minute,
@@ -106,6 +112,25 @@ func New(opt Options) http.Handler {
 				}),
 				httprate.WithLimitHandler(writeRateLimited),
 			)).Put("/me/photo", s.savePhoto)
+			r.Get("/users/{id}/photo", s.getUserPhoto)
+			r.Get("/friends", s.listFriends)
+			r.With(httprate.Limit(friendRequestRateLimit, time.Minute,
+				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
+					return currentUser(r).ID.String(), nil
+				}),
+				httprate.WithLimitHandler(writeRateLimited),
+			)).Post("/friends/requests", s.sendFriendRequest)
+			r.Post("/friends/{id}/accept", s.acceptFriend)
+			r.Delete("/friends/{id}", s.removeFriend)
+			r.Post("/friends/{id}/block", s.blockFriend)
+			r.Get("/messages/{id}", s.listMessages)
+			r.Post("/messages/{id}/read", s.markMessagesRead)
+			r.With(httprate.Limit(messageRateLimit, time.Minute,
+				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
+					return currentUser(r).ID.String(), nil
+				}),
+				httprate.WithLimitHandler(writeRateLimited),
+			)).Post("/messages/{id}", s.sendMessage)
 			r.Get("/decks", s.listDecks)
 			r.Get("/decks/{id}/cards", s.listCards)
 			r.Post("/decks/{id}/reset", s.resetDeck)

@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"slices"
 	"strings"
+	"time"
 	"unicode"
 	"unicode/utf8"
 
@@ -34,7 +35,9 @@ type settingsResponse struct {
 	Reason      string `json:"reason"`
 	DailyGoal   *int32 `json:"daily_goal"`
 	// AvatarPhoto changes with each photo. Without one, the avatar shows.
-	AvatarPhoto *uuid.UUID `json:"avatar_photo"`
+	AvatarPhoto       *uuid.UUID `json:"avatar_photo"`
+	Username          *string    `json:"username"`
+	UsernameChangedAt *time.Time `json:"username_changed_at"`
 }
 
 const maxNameLength = 40
@@ -75,8 +78,10 @@ func newSettingsResponse(st store.UserSetting) settingsResponse {
 		Avatar:        st.Avatar,
 		AvatarColor:   st.AvatarColor,
 		Reason:        st.Reason,
-		DailyGoal:     st.DailyGoal,
-		AvatarPhoto:   st.AvatarPhoto,
+		DailyGoal:         st.DailyGoal,
+		AvatarPhoto:       st.AvatarPhoto,
+		Username:          st.Username,
+		UsernameChangedAt: st.UsernameChangedAt,
 	}
 }
 

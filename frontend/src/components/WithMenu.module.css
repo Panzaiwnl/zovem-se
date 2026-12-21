@@ -51,7 +51,7 @@
   outline-offset: -3px;
 }
 
-.menu svg:not([data-avatar]) circle {
+.menu svg[data-dots] circle {
   fill: currentColor;
 }
 

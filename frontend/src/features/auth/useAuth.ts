@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { type Credentials, fetchMe, login, logout, type Me, patchSettings, removePhoto, savePhoto, type Settings, signup } from '../../api/me'
+import { type Credentials, fetchMe, login, logout, type Me, patchSettings, removePhoto, savePhoto, saveUsername, type Settings, signup } from '../../api/me'
 import { forgetLetter } from '../letter/opened'
 
 const meKey = ['me']
@@ -60,3 +60,4 @@ function useChangePhoto<T>(change: (input: T) => Promise<Settings>) {
 
 export const useSavePhoto = () => useChangePhoto((photo: Blob) => savePhoto(photo))
 export const useRemovePhoto = () => useChangePhoto<void>(() => removePhoto())
+export const useSaveUsername = () => useChangePhoto((username: string) => saveUsername(username))

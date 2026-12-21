@@ -64,7 +64,7 @@ export function ProfileMenu() {
               <Avatar who={avatar} color={color} photo={photo} size={2.5} />
               <div>
                 <strong>{name || t.menu.profile}</strong>
-                <span>{me.email}</span>
+                <span>{me.settings.username ? `@${me.settings.username}` : me.email}</span>
               </div>
             </div>
             <div className={styles.items}>

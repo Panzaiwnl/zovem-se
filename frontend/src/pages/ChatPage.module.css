@@ -1,0 +1,145 @@
+.main {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 0.75rem;
+  max-width: 44rem;
+  min-height: calc(100dvh - 8rem);
+  margin: 0 auto;
+  padding: 1rem 1rem 2rem;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.back {
+  color: var(--link);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.peer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.peer > div {
+  display: grid;
+  min-width: 0;
+}
+
+.peer h1 {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.peer span {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 16rem;
+  max-height: 58dvh;
+  overflow-y: auto;
+  padding: 1rem;
+  border: 2px solid var(--outline);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-hq);
+}
+
+.empty {
+  margin: auto;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mine,
+.theirs {
+  display: grid;
+  gap: 0.25rem;
+  max-width: min(82%, 28rem);
+  padding: 0.625rem 0.875rem;
+  border: 2px solid var(--outline);
+  border-radius: 16px;
+}
+
+.mine {
+  align-self: flex-end;
+  background: var(--city-bg);
+  color: var(--ink);
+}
+
+.theirs {
+  align-self: flex-start;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.mine p,
+.theirs p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mine time,
+.theirs time {
+  justify-self: end;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.composer textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  max-height: 9rem;
+  padding: 0.625rem 0.875rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.error:empty {
+  display: none;
+}
