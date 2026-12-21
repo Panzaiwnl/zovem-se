@@ -143,6 +143,7 @@ def load_eleven():
         for old, new in OPEN_VOICE_ONLY.items():
             text = text.replace(old, new)
         text = text.replace("\u00a0", " ")
+        text = text.replace(" / ", ", ")  # or it reads the bar aloud: "ele barra ela"
         for attempt in range(9):
             try:
                 pcm = request(text, voice, language)
