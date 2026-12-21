@@ -1,6 +1,8 @@
 package httpapi
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"log/slog"
 	"math"
@@ -62,14 +64,21 @@ func (s *server) speakCard(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusServiceUnavailable, "tts_unavailable", "Não há voz disponível para esse idioma.")
 		return
 	}
-	w.Header().Set("Content-Type", "audio/mpeg")
-	w.Header().Set("Content-Length", strconv.Itoa(len(speech.MP3)))
 	w.Header().Set("X-Speech-Rate", strconv.FormatFloat(float64(speech.RatePercent)/100, 'f', -1, 64))
 	if spoken.Official {
-		w.Header().Set("Cache-Control", "private, max-age=86400")
+		sum := sha256.Sum256(speech.MP3)
+		etag := `"` + hex.EncodeToString(sum[:16]) + `"`
+		w.Header().Set("Cache-Control", "private, no-cache")
+		w.Header().Set("ETag", etag)
+		if r.Header.Get("If-None-Match") == etag {
+			w.WriteHeader(http.StatusNotModified)
+			return
+		}
 	} else {
 		// Own cards can be edited in place under the same id.
 		w.Header().Set("Cache-Control", "private, no-store")
 	}
+	w.Header().Set("Content-Type", "audio/mpeg")
+	w.Header().Set("Content-Length", strconv.Itoa(len(speech.MP3)))
 	_, _ = w.Write(speech.MP3)
 }
