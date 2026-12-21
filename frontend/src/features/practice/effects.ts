@@ -9,7 +9,10 @@ import wrong from '../../assets/effects/wrong.mp3'
 
 const files = { right, wrong, finished, streak, level, badge, quest }
 
-export type Effect = keyof typeof files
+/** Sounds that have no file: they are always made on the spot. */
+type Made = 'message'
+
+export type Effect = keyof typeof files | Made
 
 /** Rewards wait for the sound before them, such as the end of the lesson. */
 const rewards: Effect[] = ['level', 'badge', 'quest']
@@ -23,7 +26,7 @@ interface Note {
 }
 
 /** Made on the spot, for when the recorded sound has not arrived. */
-const tunes: Record<'right' | 'wrong' | 'finished', { wave: OscillatorType; volume: number; notes: Note[] }> = {
+const tunes: Record<'right' | 'wrong' | 'finished' | Made, { wave: OscillatorType; volume: number; notes: Note[] }> = {
   right: {
     wave: 'triangle',
     volume: 0.22,
@@ -49,6 +52,15 @@ const tunes: Record<'right' | 'wrong' | 'finished', { wave: OscillatorType; volu
       { pitch: 784, at: 0.24, length: 0.18 },
       { pitch: 1047, at: 0.36, length: 0.7 },
       { pitch: 659, at: 0.36, length: 0.7 },
+    ],
+  },
+  // A soft "plim" when a friend writes.
+  message: {
+    wave: 'sine',
+    volume: 0.25,
+    notes: [
+      { pitch: 1175, at: 0, length: 0.12 },
+      { pitch: 1568, at: 0.08, length: 0.35 },
     ],
   },
 }
@@ -93,7 +105,7 @@ export function loadEffects() {
   loading = true
   // Browsers let this one decode before the first touch, without warnings.
   const decoder = new OfflineAudioContext(1, 1, 44100)
-  for (const [name, url] of Object.entries(files) as [Effect, string][]) {
+  for (const [name, url] of Object.entries(files) as [keyof typeof files, string][]) {
     fetch(url)
       .then((res) => res.arrayBuffer())
       .then((data) => decoder.decodeAudioData(data))
@@ -124,7 +136,7 @@ export function playEffect(effect: Effect) {
       return
     }
     if (rewards.includes(effect)) return
-    const { wave, volume, notes } = tunes[effect === 'wrong' || effect === 'finished' ? effect : 'right']
+    const { wave, volume, notes } = tunes[effect in tunes ? (effect as keyof typeof tunes) : 'right']
     for (const { pitch, at, length } of notes) {
       const start = context.currentTime + at
       const tone = context.createOscillator()
