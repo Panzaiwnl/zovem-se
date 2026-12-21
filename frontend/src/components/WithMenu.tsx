@@ -39,12 +39,10 @@ export function WithMenu({ children }: { children?: ReactNode }) {
   const quests = stats.data && today.data ? questsOf(stats.data, today.data.cards.length) : []
   const left = quests.filter((quest) => quest.done < quest.target).length
   const incoming = friends.data?.incoming.length ?? 0
-  const unread = friends.data?.friends.reduce((sum, person) => sum + (person.unread ?? 0), 0) ?? 0
-  const socialCount = incoming + unread
   const notes: Partial<Record<(typeof places)[number]['id'], { short: number; long: string }>> = {
     practice: due > 0 ? { short: due, long: t.toReview(due) } : undefined,
     quests: left > 0 ? { short: left, long: t.menu.questsLeft(left) } : undefined,
-    friends: socialCount > 0 ? { short: socialCount, long: t.menu.friendRequests(socialCount) } : undefined,
+    friends: incoming > 0 ? { short: incoming, long: t.menu.friendRequests(incoming) } : undefined,
   }
   // The culture page already shows all of it, larger.
   const place = pathname === '/cultura' ? undefined : placeOf(code)

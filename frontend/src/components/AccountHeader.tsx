@@ -4,6 +4,7 @@ import { fetchStats } from '../api/study'
 import { useCourse } from '../features/courses/CourseProvider'
 import { CourseMenu } from '../features/courses/CourseMenu'
 import { useMe } from '../features/auth/useAuth'
+import { MessagesMenu } from '../features/friends/MessagesMenu'
 import { ProfileMenu } from '../features/profile/ProfileMenu'
 import { levelOf, xpOf } from '../features/progress/progress'
 import styles from './AccountHeader.module.css'
@@ -23,6 +24,7 @@ export function AccountHeader() {
           </svg>
         </Link>
       )}
+      <MessagesMenu />
       <ProfileMenu />
     </Header>
   )

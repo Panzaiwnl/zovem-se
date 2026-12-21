@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"errors"
 	"net/http"
+	"slices"
 	"time"
 
 	"github.com/go-chi/chi/v5"
@@ -99,6 +100,12 @@ func (s *server) setUsername(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, newSettingsResponse(updated))
 }
 
+type lastMessageResponse struct {
+	Body      string    `json:"body"`
+	CreatedAt time.Time `json:"created_at"`
+	Mine      bool      `json:"mine"`
+}
+
 type friendResponse struct {
 	ID          uuid.UUID  `json:"id"`
 	Username    string     `json:"username"`
@@ -106,10 +113,11 @@ type friendResponse struct {
 	Avatar      string     `json:"avatar"`
 	AvatarColor string     `json:"avatar_color"`
 	// AvatarPhoto is only shared once the friendship is accepted.
-	AvatarPhoto *uuid.UUID `json:"avatar_photo"`
-	CourseCode  string     `json:"course_code"`
-	Since       time.Time  `json:"since"`
-	Unread      int32      `json:"unread,omitempty"`
+	AvatarPhoto *uuid.UUID           `json:"avatar_photo"`
+	CourseCode  string               `json:"course_code"`
+	Since       time.Time            `json:"since"`
+	Unread      int32                `json:"unread,omitempty"`
+	LastMessage *lastMessageResponse `json:"last_message,omitempty"`
 }
 
 func (s *server) listFriends(w http.ResponseWriter, r *http.Request) {
@@ -127,6 +135,19 @@ func (s *server) listFriends(w http.ResponseWriter, r *http.Request) {
 	unreadBy := make(map[uuid.UUID]int32, len(unreadRows))
 	for _, u := range unreadRows {
 		unreadBy[u.SenderID] = u.Unread
+	}
+	lastRows, err := s.q.ListLastMessages(r.Context(), userID)
+	if err != nil {
+		internalError(w, r, err)
+		return
+	}
+	lastBy := make(map[uuid.UUID]lastMessageResponse, len(lastRows))
+	for _, m := range lastRows {
+		lastBy[m.OtherID] = lastMessageResponse{
+			Body:      m.Body,
+			CreatedAt: m.CreatedAt,
+			Mine:      m.SenderID == userID,
+		}
 	}
 	friends := make([]friendResponse, 0)
 	incoming := make([]friendResponse, 0)
@@ -151,6 +172,9 @@ func (s *server) listFriends(w http.ResponseWriter, r *http.Request) {
 		case "accepted":
 			item.AvatarPhoto = row.AvatarPhoto
 			item.Unread = unreadBy[row.UserID]
+			if last, ok := lastBy[row.UserID]; ok {
+				item.LastMessage = &last
+			}
 			friends = append(friends, item)
 		case "pending":
 			if row.RequesterID == userID {
@@ -165,6 +189,24 @@ func (s *server) listFriends(w http.ResponseWriter, r *http.Request) {
 			blocked = append(blocked, item)
 		}
 	}
+
+	// Most recently active conversations first.
+	slices.SortStableFunc(friends, func(a, b friendResponse) int {
+		at, bt := a.Since, b.Since
+		if a.LastMessage != nil {
+			at = a.LastMessage.CreatedAt
+		}
+		if b.LastMessage != nil {
+			bt = b.LastMessage.CreatedAt
+		}
+		if bt.After(at) {
+			return 1
+		}
+		if at.After(bt) {
+			return -1
+		}
+		return 0
+	})
 
 	writeJSON(w, http.StatusOK, map[string]any{
 		"friends":  friends,

@@ -2,6 +2,12 @@ import type { CharacterId } from '../features/characters/characters'
 import type { AvatarColor } from '../features/profile/profile'
 import { request } from './client'
 
+export interface LastMessage {
+  body: string
+  created_at: string
+  mine: boolean
+}
+
 export interface Friend {
   id: string
   username: string
@@ -13,6 +19,7 @@ export interface Friend {
   course_code: string
   since: string
   unread?: number
+  last_message?: LastMessage
 }
 
 export interface FriendsData {

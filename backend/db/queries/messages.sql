@@ -29,3 +29,13 @@ SELECT sender_id, count(*)::int AS unread
 FROM messages
 WHERE recipient_id = $1 AND read_at IS NULL
 GROUP BY sender_id;
+
+-- name: ListLastMessages :many
+SELECT DISTINCT ON (other_id)
+    (CASE WHEN sender_id = sqlc.arg(user_id) THEN recipient_id ELSE sender_id END)::uuid AS other_id,
+    body,
+    created_at,
+    sender_id
+FROM messages
+WHERE sender_id = sqlc.arg(user_id) OR recipient_id = sqlc.arg(user_id)
+ORDER BY other_id, created_at DESC, id DESC;

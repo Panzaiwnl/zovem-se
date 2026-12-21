@@ -9,7 +9,6 @@ import { letterWasOpened } from './features/letter/opened'
 import { errorText } from './i18n'
 import { AuthPage } from './pages/AuthPage'
 import { EditCardPage, NewCardPage } from './pages/CardPage'
-import { ChatPage } from './pages/ChatPage'
 import { CulturePage } from './pages/CulturePage'
 import { DeckPage } from './pages/DeckPage'
 import { EpisodePage } from './pages/EpisodePage'
@@ -46,7 +45,7 @@ export function App() {
             <Route path="/treinar" element={<TrainPage />} />
             <Route path="/missoes" element={<QuestsPage />} />
             <Route path="/amigos" element={<FriendsPage />} />
-            <Route path="/amigos/:id" element={<ChatPage />} />
+            <Route path="/amigos/:id" element={<FriendsPage />} />
             <Route path="/perfil" element={<ProfilePage />} />
             <Route path="/progresso" element={<Navigate to="/perfil" replace />} />
             <Route path="/mais" element={<MorePage />} />

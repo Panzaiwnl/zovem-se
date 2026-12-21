@@ -87,6 +87,49 @@ func (q *Queries) CreateMessage(ctx context.Context, arg CreateMessageParams) (C
 	return i, err
 }
 
+const listLastMessages = `-- name: ListLastMessages :many
+SELECT DISTINCT ON (other_id)
+    (CASE WHEN sender_id = $1 THEN recipient_id ELSE sender_id END)::uuid AS other_id,
+    body,
+    created_at,
+    sender_id
+FROM messages
+WHERE sender_id = $1 OR recipient_id = $1
+ORDER BY other_id, created_at DESC, id DESC
+`
+
+type ListLastMessagesRow struct {
+	OtherID   uuid.UUID
+	Body      string
+	CreatedAt time.Time
+	SenderID  uuid.UUID
+}
+
+func (q *Queries) ListLastMessages(ctx context.Context, userID uuid.UUID) ([]ListLastMessagesRow, error) {
+	rows, err := q.db.Query(ctx, listLastMessages, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListLastMessagesRow
+	for rows.Next() {
+		var i ListLastMessagesRow
+		if err := rows.Scan(
+			&i.OtherID,
+			&i.Body,
+			&i.CreatedAt,
+			&i.SenderID,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listMessages = `-- name: ListMessages :many
 SELECT id, sender_id, recipient_id, body, created_at, read_at
 FROM (

@@ -1664,7 +1664,7 @@ describe('progress', () => {
       return json(201, created)
     }
 
-    await userEvent.click(screen.getByRole('link', { name: /Mensagem/ }))
+    await userEvent.click(screen.getByRole('link', { name: /Luka/ }))
     expect(await screen.findByText('Bok!')).toBeInTheDocument()
     await waitFor(() => expect(markedRead).toBe(true))
     await userEvent.type(screen.getByPlaceholderText('Escreva uma mensagem…'), 'Oi, tudo bem?')
