@@ -60,40 +60,62 @@ export function CoursePicker({ waitForCourse = false, compactBase = false }: Pro
     />
   )
 
+  const showCourses = !compactBase || !pickingBase
+
   return (
     <div ref={pickerRef} className={styles.picker}>
       {!compactBase && baseChoices}
 
-      <fieldset className={styles.courses}>
-        <legend>{t.iWantToLearn}</legend>
-        {base !== course?.base_language && <p className={styles.next}>{t.chooseCourse}</p>}
-        {options.map((option) => (
-          <label key={option.code} data-city={cityOf(option.target_language)}>
-            <input
-              type="radio"
-              name={`${id}-course`}
-              checked={option.code === code}
-              onChange={() => choose(option.code)}
-            />
-            <span className={styles.flag}>
-              <Flag language={option.target_language} />
-            </span>
-            <span className={styles.name}>{option.name}</span>
-            <span className={styles.detail}>
-              {option.place}, {t.cardCount(option.card_count)}
-            </span>
-            <span className={styles.check} aria-hidden="true" />
-          </label>
-        ))}
-      </fieldset>
+      {compactBase && pickingBase && (
+        <div className={styles.subView}>
+          <button
+            type="button"
+            className={styles.back}
+            onClick={() => setPickingBase(false)}
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            {t.iWantToLearn}
+          </button>
+          {baseChoices}
+        </div>
+      )}
 
-      {compactBase && bases.length > 1 && (
+      {showCourses && (
+        <fieldset className={styles.courses}>
+          <legend>{t.iWantToLearn}</legend>
+          {base !== course?.base_language && <p className={styles.next}>{t.chooseCourse}</p>}
+          {options.map((option) => (
+            <label key={option.code} data-city={cityOf(option.target_language)}>
+              <input
+                type="radio"
+                name={`${id}-course`}
+                checked={option.code === code}
+                onChange={() => choose(option.code)}
+              />
+              <span className={styles.flag}>
+                <Flag language={option.target_language} />
+              </span>
+              <span className={styles.name}>{option.name}</span>
+              <span className={styles.detail}>
+                {option.place}, {t.cardCount(option.card_count)}
+              </span>
+              <span className={styles.check} aria-hidden="true" />
+            </label>
+          ))}
+        </fieldset>
+      )}
+
+      {compactBase && !pickingBase && bases.length > 1 && (
         <div className={styles.baseSection}>
           <button
             type="button"
             className={styles.baseToggle}
-            aria-expanded={pickingBase}
-            onClick={() => setPickingBase((open) => !open)}
+            onClick={() => {
+              setPickingBase(true)
+              pickerRef.current?.parentElement?.scrollTo?.({ top: 0 })
+            }}
           >
             <span className={styles.baseLabel}>{t.iSpeak}</span>
             {currentBase && (
@@ -103,10 +125,9 @@ export function CoursePicker({ waitForCourse = false, compactBase = false }: Pro
               </span>
             )}
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-              <path d="m6 9 6 6 6-6" />
+              <path d="m9 18 6-6-6-6" />
             </svg>
           </button>
-          {pickingBase && baseChoices}
         </div>
       )}
 
