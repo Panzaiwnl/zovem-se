@@ -47,3 +47,9 @@ test('silent when turned off, and where the browser cannot play', async () => {
   vi.stubGlobal('AudioContext', undefined)
   expect(() => playEffect('right')).not.toThrow()
 })
+
+test('a message from a friend has its own tune, even without files', async () => {
+  const { playEffect } = await import('./effects')
+  playEffect('message')
+  expect(started).toEqual([1175, 1568])
+})

@@ -8,6 +8,7 @@ import { useCourse } from '../courses/CourseProvider'
 import { Avatar } from '../profile/Avatar'
 import { type AvatarColor, avatarColors } from '../profile/profile'
 import styles from './MessagesMenu.module.css'
+import { useFriendsMessageSound } from './messageSound'
 
 function avatarOf(friend: Friend): { who?: CharacterId; color: AvatarColor; photo?: string } {
   const who = (Object.keys(characters) as CharacterId[]).find((c) => c === friend.avatar)
@@ -34,6 +35,8 @@ export function MessagesMenu() {
     refetchInterval: 30_000,
     refetchIntervalInBackground: false,
   })
+
+  useFriendsMessageSound(list.data?.friends, /^\/amigos\/([^/]+)/.exec(pathname)?.[1])
 
   useEffect(() => {
     setOpen(false)

@@ -11,6 +11,7 @@ import { useCourse } from '../courses/CourseProvider'
 import { Avatar } from '../profile/Avatar'
 import { type AvatarColor, avatarColors } from '../profile/profile'
 import styles from './ChatPanel.module.css'
+import { useChatMessageSound } from './messageSound'
 
 const pollMs = 4_000
 
@@ -44,6 +45,8 @@ export function ChatPanel({ id, friend, onRemove, onBlock, busy }: Props) {
     refetchInterval: pollMs,
     refetchIntervalInBackground: false,
   })
+
+  useChatMessageSound(messages.data, id)
 
   const markRead = useMutation({
     mutationFn: () => markMessagesRead(id),
