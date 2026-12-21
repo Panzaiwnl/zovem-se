@@ -50,16 +50,24 @@ func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (User, e
 }
 
 const createUserSettings = `-- name: CreateUserSettings :exec
-INSERT INTO user_settings (user_id, course_code) VALUES ($1, $2)
+INSERT INTO user_settings (user_id, course_code, username, username_changed_at)
+VALUES ($1, $2, $3, $4)
 `
 
 type CreateUserSettingsParams struct {
-	UserID     uuid.UUID
-	CourseCode string
+	UserID            uuid.UUID
+	CourseCode        string
+	Username          *string
+	UsernameChangedAt *time.Time
 }
 
 func (q *Queries) CreateUserSettings(ctx context.Context, arg CreateUserSettingsParams) error {
-	_, err := q.db.Exec(ctx, createUserSettings, arg.UserID, arg.CourseCode)
+	_, err := q.db.Exec(ctx, createUserSettings,
+		arg.UserID,
+		arg.CourseCode,
+		arg.Username,
+		arg.UsernameChangedAt,
+	)
 	return err
 }
 

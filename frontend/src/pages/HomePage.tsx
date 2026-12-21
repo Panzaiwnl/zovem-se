@@ -12,6 +12,7 @@ import { useCourse } from '../features/courses/CourseProvider'
 import { useMe } from '../features/auth/useAuth'
 import { nextStep } from '../features/path/next'
 import { Path } from '../features/path/Path'
+import { UsernameField } from '../features/profile/UsernameField'
 import { LevelSummary } from '../features/progress/Level'
 import { Quests } from '../features/progress/Quests'
 import { useDailyGoal } from '../features/progress/progress'
@@ -107,6 +108,12 @@ export function HomePage() {
 
         <div className={styles.body}>
           <section aria-busy={isSaving || decks.isPending} className={styles.trail}>
+            {me && !me.settings.username && (
+              <div className={styles.pickHandle}>
+                <h2>{t.friends.pickUsernameTitle}</h2>
+                <UsernameField />
+              </div>
+            )}
             <h2>{t.home.path}</h2>
             {decks.isPending && <p role="status">{t.loading}</p>}
             {decks.error && <p role="alert">{errorText(t, decks.error)}</p>}

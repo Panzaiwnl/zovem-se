@@ -41,12 +41,13 @@ type credentials struct {
 func (s *server) signup(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		credentials
-		Course string `json:"course"`
+		Course   string `json:"course"`
+		Username string `json:"username"`
 	}
 	if !readJSON(w, r, &in) {
 		return
 	}
-	user, session, err := s.auth.Signup(r.Context(), in.Email, in.Password, in.Course)
+	user, session, err := s.auth.Signup(r.Context(), in.Email, in.Password, in.Course, in.Username)
 	s.finishLogin(w, r, http.StatusCreated, user, session, err)
 }
 
@@ -75,6 +76,12 @@ func (s *server) finishLogin(w http.ResponseWriter, r *http.Request, status int,
 		return
 	case errors.Is(err, auth.ErrEmailTaken):
 		writeError(w, http.StatusConflict, "email_taken", "Já existe uma conta com esse e-mail. Tente entrar.")
+		return
+	case errors.Is(err, auth.ErrInvalidUsername):
+		writeError(w, http.StatusUnprocessableEntity, "invalid_username", "Use de 3 a 20 letras sem acento, números ou _.")
+		return
+	case errors.Is(err, auth.ErrUsernameTaken):
+		writeError(w, http.StatusConflict, "username_taken", "Esse nome de usuário já está em uso.")
 		return
 	case errors.Is(err, auth.ErrInvalidCredentials):
 		writeError(w, http.StatusUnauthorized, "invalid_credentials", "E-mail ou senha incorretos.")

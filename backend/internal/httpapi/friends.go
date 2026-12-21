@@ -4,8 +4,6 @@ import (
 	"bytes"
 	"errors"
 	"net/http"
-	"slices"
-	"strings"
 	"time"
 
 	"github.com/go-chi/chi/v5"
@@ -13,42 +11,19 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 
+	"zovemse/backend/internal/auth"
 	"zovemse/backend/internal/store"
 )
 
 const (
-	minUsernameLength = 3
-	maxUsernameLength = 20
-	usernameCooldown  = 30 * 24 * time.Hour
+	usernameCooldown = 30 * 24 * time.Hour
 	// friendRequestRateLimit prevents username enumeration and request spam.
 	friendRequestRateLimit = 10
 	usernameRateLimit      = 10
 )
 
-var reservedUsernames = []string{
-	"admin", "administrator", "root", "support", "suporte",
-	"zovemse", "zovem_se", "mod", "moderator", "system", "sistema",
-	"api", "help", "ajuda", "perfil", "profile", "amigos", "friends",
-	"mensagens", "messages", "settings", "configuracoes",
-}
-
-// cleanUsername normalises a handle to lowercase ASCII [a-z0-9_] without a
-// leading "@". It rejects reserved words and anything outside 3..20 chars.
 func cleanUsername(raw string) (string, bool) {
-	s := strings.ToLower(strings.TrimPrefix(strings.TrimSpace(raw), "@"))
-	if len(s) < minUsernameLength || len(s) > maxUsernameLength {
-		return "", false
-	}
-	for i := range len(s) {
-		c := s[i]
-		if !((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_') {
-			return "", false
-		}
-	}
-	if slices.Contains(reservedUsernames, s) {
-		return "", false
-	}
-	return s, true
+	return auth.CleanUsername(raw)
 }
 
 // orderedPair puts two UUIDs in the same byte order Postgres uses for uuid < uuid.

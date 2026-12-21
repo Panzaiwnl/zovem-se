@@ -50,7 +50,7 @@ export async function fetchMe(): Promise<Me | null> {
 }
 
 export const login = (c: Credentials) => request<Me>('POST', '/auth/login', c)
-export const signup = (c: Credentials & { course: string }) => request<Me>('POST', '/auth/signup', c)
+export const signup = (c: Credentials & { course: string; username?: string }) => request<Me>('POST', '/auth/signup', c)
 export const logout = () => request<void>('POST', '/auth/logout')
 export const patchSettings = (changes: Partial<Settings>) => request<Settings>('PATCH', '/me/settings', changes)
 /** Both answer with the settings, where the new photo shows. */

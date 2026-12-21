@@ -9,6 +9,7 @@ import (
 	"encoding/base64"
 	"errors"
 	"net/mail"
+	"slices"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -26,6 +27,9 @@ const (
 	MinPasswordLen = 8
 	MaxPasswordLen = 200
 
+	MinUsernameLen = 3
+	MaxUsernameLen = 20
+
 	// DefaultCourse is used when signup does not say which one to study.
 	DefaultCourse = "pt-hr"
 )
@@ -35,10 +39,38 @@ var (
 	ErrPasswordTooShort   = errors.New("auth: password too short")
 	ErrPasswordTooLong    = errors.New("auth: password too long")
 	ErrEmailTaken         = errors.New("auth: email already registered")
+	ErrInvalidUsername    = errors.New("auth: invalid username")
+	ErrUsernameTaken      = errors.New("auth: username already taken")
 	ErrInvalidCredentials = errors.New("auth: invalid credentials")
 	ErrUnknownCourse      = errors.New("auth: unknown course")
 	ErrNoSession          = errors.New("auth: no valid session")
 )
+
+var reservedUsernames = []string{
+	"admin", "administrator", "root", "support", "suporte",
+	"zovemse", "zovem_se", "mod", "moderator", "system", "sistema",
+	"api", "help", "ajuda", "perfil", "profile", "amigos", "friends",
+	"mensagens", "messages", "settings", "configuracoes",
+}
+
+// CleanUsername normalises a handle to lowercase ASCII [a-z0-9_] without a
+// leading "@". It rejects reserved words and anything outside 3..20 chars.
+func CleanUsername(raw string) (string, bool) {
+	s := strings.ToLower(strings.TrimPrefix(strings.TrimSpace(raw), "@"))
+	if len(s) < MinUsernameLen || len(s) > MaxUsernameLen {
+		return "", false
+	}
+	for i := range len(s) {
+		c := s[i]
+		if !((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_') {
+			return "", false
+		}
+	}
+	if slices.Contains(reservedUsernames, s) {
+		return "", false
+	}
+	return s, true
+}
 
 // Session is a freshly created session. Token goes into the cookie and is
 // not recoverable afterwards.
@@ -64,7 +96,7 @@ func NewService(pool *pgxpool.Pool, secret []byte) *Service {
 }
 
 // Signup creates the account, set to study the given course, and logs it in.
-func (s *Service) Signup(ctx context.Context, email, password, course string) (store.User, Session, error) {
+func (s *Service) Signup(ctx context.Context, email, password, course, username string) (store.User, Session, error) {
 	email, err := normalizeEmail(email)
 	if err != nil {
 		return store.User{}, Session{}, err
@@ -74,6 +106,17 @@ func (s *Service) Signup(ctx context.Context, email, password, course string) (s
 		return store.User{}, Session{}, ErrPasswordTooShort
 	case n > MaxPasswordLen:
 		return store.User{}, Session{}, ErrPasswordTooLong
+	}
+	var handle *string
+	var changedAt *time.Time
+	if strings.TrimSpace(username) != "" {
+		clean, ok := CleanUsername(username)
+		if !ok {
+			return store.User{}, Session{}, ErrInvalidUsername
+		}
+		now := time.Now().UTC()
+		handle = &clean
+		changedAt = &now
 	}
 	if course == "" {
 		course = DefaultCourse
@@ -94,15 +137,25 @@ func (s *Service) Signup(ctx context.Context, email, password, course string) (s
 		if err != nil {
 			return err
 		}
-		if err := q.CreateUserSettings(ctx, store.CreateUserSettingsParams{UserID: user.ID, CourseCode: course}); err != nil {
+		if err := q.CreateUserSettings(ctx, store.CreateUserSettingsParams{
+			UserID:            user.ID,
+			CourseCode:        course,
+			Username:          handle,
+			UsernameChangedAt: changedAt,
+		}); err != nil {
 			return err
 		}
 		session, err = s.createSession(ctx, q, user)
 		return err
 	})
 	var pgErr *pgconn.PgError
-	if errors.As(err, &pgErr) && pgErr.ConstraintName == "users_email_key" {
-		return store.User{}, Session{}, ErrEmailTaken
+	if errors.As(err, &pgErr) && pgErr.Code == "23505" {
+		if pgErr.ConstraintName == "users_email_key" {
+			return store.User{}, Session{}, ErrEmailTaken
+		}
+		if pgErr.ConstraintName == "user_settings_username_key" {
+			return store.User{}, Session{}, ErrUsernameTaken
+		}
 	}
 	return user, session, err
 }

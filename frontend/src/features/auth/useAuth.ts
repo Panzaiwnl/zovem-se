@@ -12,7 +12,8 @@ export function useMe() {
 export function useEnter(mode: 'login' | 'signup', course: string) {
   const client = useQueryClient()
   return useMutation({
-    mutationFn: (c: Credentials) => (mode === 'login' ? login(c) : signup({ ...c, course })),
+    mutationFn: (c: Credentials & { username?: string }) =>
+      mode === 'login' ? login({ email: c.email, password: c.password }) : signup({ ...c, course }),
     onSuccess: (me) => {
       forgetLetter()
       // Drop any cached data from a previous account (e.g. after an expired session).

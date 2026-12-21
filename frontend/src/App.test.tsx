@@ -117,7 +117,10 @@ function open(path: string) {
 }
 
 async function fillAndSubmit(button: string) {
-  await userEvent.type(await screen.findByLabelText('E-mail'), 'ana@exemplo.com')
+  await screen.findByLabelText('E-mail')
+  const username = screen.queryByLabelText('Nome de usuário')
+  if (username) await userEvent.type(username, 'ana_sp')
+  await userEvent.type(screen.getByLabelText('E-mail'), 'ana@exemplo.com')
   await userEvent.type(screen.getByLabelText(/Senha/), 'senha-segura')
   await userEvent.click(screen.getByRole('button', { name: button }))
 }
@@ -151,7 +154,7 @@ test('visitors choose what to learn and sign up for that course', async () => {
   expect(await screen.findByText('Gírias porteñas')).toBeInTheDocument()
   // Facundo teaches Argentine Spanish.
   expect(document.querySelector('main img[src*="/characters/"]')).toHaveAttribute('src', expect.stringContaining('facundo'))
-  expect(sentTo('/api/auth/signup')).toEqual({ email: 'ana@exemplo.com', password: 'senha-segura', course: 'pt-es' })
+  expect(sentTo('/api/auth/signup')).toEqual({ email: 'ana@exemplo.com', password: 'senha-segura', course: 'pt-es', username: 'ana_sp' })
   expect(document.documentElement.dataset.theme).toBe('dark')
 
   await userEvent.click(await screen.findByRole('link', { name: 'Mais' }))

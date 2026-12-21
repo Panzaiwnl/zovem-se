@@ -17,6 +17,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
   const { code, course, t } = useCourse()
   const enter = useEnter(mode, code)
   const isSignup = mode === 'signup'
+  const [username, setUsername] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -31,7 +32,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
 
   function submit(event: FormEvent) {
     event.preventDefault()
-    if (!enter.isPending) enter.mutate({ email, password })
+    if (!enter.isPending) enter.mutate(isSignup ? { email, password, username } : { email, password })
   }
 
   return (
@@ -64,6 +65,33 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
           {isSignup && (
             <div className={styles.course}>
               <CoursePicker />
+            </div>
+          )}
+
+          {isSignup && (
+            <div className={styles.field}>
+              <label htmlFor={`${id}-username`}>{t.friends.username}</label>
+              <div className={styles.handle}>
+                <span aria-hidden="true">@</span>
+                <input
+                  id={`${id}-username`}
+                  type="text"
+                  autoComplete="username"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  placeholder={t.friends.usernamePlaceholder}
+                  minLength={3}
+                  maxLength={20}
+                  required
+                  aria-describedby={`${id}-username-hint`}
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))}
+                />
+              </div>
+              <p id={`${id}-username-hint`} className={styles.hint}>
+                {t.friends.usernameHelp}
+              </p>
             </div>
           )}
 
