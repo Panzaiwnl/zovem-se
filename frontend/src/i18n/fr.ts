@@ -265,6 +265,9 @@ export const fr: Texts = {
     messagePlaceholder: 'Écris un message…',
     send: 'Envoyer',
     noMessages: 'Aucun message pour l’instant. Dis bonjour\u00a0!',
+    older: 'Voir les messages précédents',
+    confirmRemove: (name: string) => `Retirer ${name} de tes amis\u00a0? Vous ne pourrez plus vous écrire.`,
+    confirmBlock: (name: string) => `Bloquer ${name}\u00a0? Cette personne ne pourra plus t’envoyer de messages ni de demandes d’ami. Elle n’est pas prévenue, et il n’y a que toi qui peux la débloquer.`,
   },
   profile: {
     photo: {
@@ -289,7 +292,7 @@ export const fr: Texts = {
     reasons: { travel: 'Pour voyager', family: 'Pour la famille', love: 'Par amour', work: 'Pour le travail', curiosity: 'Par curiosité' },
     noReason: 'Je préfère ne pas le dire',
     colors: { green: 'Vert', blue: 'Bleu', purple: 'Violet', red: 'Rouge', orange: 'Orange', yellow: 'Jaune' },
-    onlyYou: 'Il n’y a que toi qui vois ton profil.',
+    whoSees: 'Tes amis voient ton nom, ton avatar et ta photo. Ta raison, ton objectif et tes progrès, il n’y a que toi qui les vois.',
     save: 'Enregistrer',
     cancel: 'Annuler',
     hello: (name: string) => `Salut, ${name} !`,

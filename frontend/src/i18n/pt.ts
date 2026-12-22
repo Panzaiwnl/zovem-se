@@ -266,6 +266,9 @@ export const pt = {
     messagePlaceholder: 'Escreva uma mensagem…',
     send: 'Enviar',
     noMessages: 'Nenhuma mensagem ainda. Mande um oi!',
+    older: 'Ver mensagens anteriores',
+    confirmRemove: (name: string) => `Remover ${name} dos seus amigos? Vocês não vão mais poder trocar mensagens.`,
+    confirmBlock: (name: string) => `Bloquear ${name}? Essa pessoa não vai mais poder mandar mensagens nem pedidos de amizade para você. Ela não é avisada, e só você pode desbloquear.`,
   },
   profile: {
     photo: {
@@ -290,7 +293,7 @@ export const pt = {
     reasons: { travel: 'Para viajar', family: 'Pela família', love: 'Por amor', work: 'Pelo trabalho', curiosity: 'Por curiosidade' },
     noReason: 'Prefiro não dizer',
     colors: { green: 'Verde', blue: 'Azul', purple: 'Roxo', red: 'Vermelho', orange: 'Laranja', yellow: 'Amarelo' },
-    onlyYou: 'Só você vê o seu perfil.',
+    whoSees: 'Seus amigos veem seu nome, seu avatar e sua foto. Motivo, meta e progresso, só você vê.',
     save: 'Salvar',
     cancel: 'Cancelar',
     hello: (name: string) => `Oi, ${name}!`,

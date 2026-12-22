@@ -260,6 +260,9 @@ export const en: Texts = {
     messagePlaceholder: 'Write a message…',
     send: 'Send',
     noMessages: 'No messages yet. Say hello!',
+    older: 'Show earlier messages',
+    confirmRemove: (name: string) => `Remove ${name} from your friends? You will no longer be able to message each other.`,
+    confirmBlock: (name: string) => `Block ${name}? They will no longer be able to send you messages or friend requests. They are not told, and only you can unblock them.`,
   },
   profile: {
     photo: {
@@ -284,7 +287,7 @@ export const en: Texts = {
     reasons: { travel: 'To travel', family: 'For family', love: 'For love', work: 'For work', curiosity: 'Out of curiosity' },
     noReason: 'I’d rather not say',
     colors: { green: 'Green', blue: 'Blue', purple: 'Purple', red: 'Red', orange: 'Orange', yellow: 'Yellow' },
-    onlyYou: 'Only you can see your profile.',
+    whoSees: 'Your friends can see your name, avatar and photo. Only you can see your reason, goal and progress.',
     save: 'Save',
     cancel: 'Cancel',
     hello: (name: string) => `Hi, ${name}!`,

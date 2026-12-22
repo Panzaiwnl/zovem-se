@@ -510,11 +510,15 @@ func (q *Queries) ListNewCards(ctx context.Context, arg ListNewCardsParams) ([]L
 }
 
 const listStudyDays = `-- name: ListStudyDays :many
-SELECT (reviewed_at AT TIME ZONE $1::text)::date AS day
-FROM review_log WHERE review_log.user_id = $2
-UNION
-SELECT (finished_at AT TIME ZONE $1::text)::date
-FROM practice_rounds WHERE practice_rounds.user_id = $2
+SELECT day, sum(answers)::bigint AS answers
+FROM (
+    SELECT (reviewed_at AT TIME ZONE $1::text)::date AS day, 1 AS answers
+    FROM review_log WHERE review_log.user_id = $2
+    UNION ALL
+    SELECT (finished_at AT TIME ZONE $1::text)::date, questions
+    FROM practice_rounds WHERE practice_rounds.user_id = $2
+) done
+GROUP BY day
 ORDER BY day DESC
 `
 
@@ -523,20 +527,26 @@ type ListStudyDaysParams struct {
 	UserID   uuid.UUID
 }
 
-// Calendar days with at least one answer or finished round, latest first.
-func (q *Queries) ListStudyDays(ctx context.Context, arg ListStudyDaysParams) ([]pgtype.Date, error) {
+type ListStudyDaysRow struct {
+	Day     pgtype.Date
+	Answers int64
+}
+
+// Calendar days with at least one answer or finished round, latest first, and
+// how many cards and questions were answered in each.
+func (q *Queries) ListStudyDays(ctx context.Context, arg ListStudyDaysParams) ([]ListStudyDaysRow, error) {
 	rows, err := q.db.Query(ctx, listStudyDays, arg.TimeZone, arg.UserID)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var items []pgtype.Date
+	var items []ListStudyDaysRow
 	for rows.Next() {
-		var day pgtype.Date
-		if err := rows.Scan(&day); err != nil {
+		var i ListStudyDaysRow
+		if err := rows.Scan(&i.Day, &i.Answers); err != nil {
 			return nil, err
 		}
-		items = append(items, day)
+		items = append(items, i)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err

@@ -46,6 +46,34 @@ type messageResponse struct {
 	ReadAt      *time.Time `json:"read_at"`
 }
 
+// conversationResponse is a stretch of a conversation, oldest message first.
+type conversationResponse struct {
+	Messages []messageResponse `json:"messages"`
+	// More tells whether there are older ones.
+	More bool `json:"more"`
+}
+
+// messagePage takes up to one message more than a page. The one too many, which
+// is the oldest, only tells that there are more.
+func messagePage(rows []store.ListMessagesRow) conversationResponse {
+	more := len(rows) > maxMessagesPage
+	if more {
+		rows = rows[len(rows)-maxMessagesPage:]
+	}
+	out := make([]messageResponse, len(rows))
+	for i, m := range rows {
+		out[i] = messageResponse{
+			ID:          m.ID,
+			SenderID:    m.SenderID,
+			RecipientID: m.RecipientID,
+			Body:        m.Body,
+			CreatedAt:   m.CreatedAt,
+			ReadAt:      m.ReadAt,
+		}
+	}
+	return conversationResponse{Messages: out, More: more}
+}
+
 func (s *server) requireFriendship(w http.ResponseWriter, r *http.Request) (uuid.UUID, bool) {
 	friendID, err := uuid.Parse(chi.URLParam(r, "id"))
 	if err != nil {
@@ -70,32 +98,50 @@ func (s *server) requireFriendship(w http.ResponseWriter, r *http.Request) (uuid
 	return friendID, true
 }
 
+// listMessages answers with the latest messages or, with ?before= and the id of
+// one of them, with the ones right before it.
 func (s *server) listMessages(w http.ResponseWriter, r *http.Request) {
 	friendID, ok := s.requireFriendship(w, r)
 	if !ok {
 		return
 	}
+	if v := r.URL.Query().Get("before"); v != "" {
+		s.listOlderMessages(w, r, friendID, v)
+		return
+	}
 	rows, err := s.q.ListMessages(r.Context(), store.ListMessagesParams{
 		UserID:   currentUser(r).ID,
 		FriendID: friendID,
-		MaxRows:  maxMessagesPage,
+		MaxRows:  maxMessagesPage + 1,
 	})
 	if err != nil {
 		internalError(w, r, err)
 		return
 	}
-	out := make([]messageResponse, len(rows))
-	for i, m := range rows {
-		out[i] = messageResponse{
-			ID:          m.ID,
-			SenderID:    m.SenderID,
-			RecipientID: m.RecipientID,
-			Body:        m.Body,
-			CreatedAt:   m.CreatedAt,
-			ReadAt:      m.ReadAt,
-		}
+	writeJSON(w, http.StatusOK, messagePage(rows))
+}
+
+func (s *server) listOlderMessages(w http.ResponseWriter, r *http.Request, friendID uuid.UUID, before string) {
+	id, err := uuid.Parse(before)
+	if err != nil {
+		writeError(w, http.StatusNotFound, "not_found", "Não encontramos o que você procura.")
+		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"messages": out})
+	older, err := s.q.ListOlderMessages(r.Context(), store.ListOlderMessagesParams{
+		Before:   id,
+		UserID:   currentUser(r).ID,
+		FriendID: friendID,
+		MaxRows:  maxMessagesPage + 1,
+	})
+	if err != nil {
+		internalError(w, r, err)
+		return
+	}
+	rows := make([]store.ListMessagesRow, len(older))
+	for i, m := range older {
+		rows[i] = store.ListMessagesRow(m)
+	}
+	writeJSON(w, http.StatusOK, messagePage(rows))
 }
 
 func (s *server) sendMessage(w http.ResponseWriter, r *http.Request) {

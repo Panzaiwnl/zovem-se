@@ -111,12 +111,17 @@ INSERT INTO lesson_completions (user_id, deck_id) VALUES ($1, $2) ON CONFLICT DO
 INSERT INTO deck_unlocks (user_id, deck_id, day) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING;
 
 -- name: ListStudyDays :many
--- Calendar days with at least one answer or finished round, latest first.
-SELECT (reviewed_at AT TIME ZONE sqlc.arg(time_zone)::text)::date AS day
-FROM review_log WHERE review_log.user_id = sqlc.arg(user_id)
-UNION
-SELECT (finished_at AT TIME ZONE sqlc.arg(time_zone)::text)::date
-FROM practice_rounds WHERE practice_rounds.user_id = sqlc.arg(user_id)
+-- Calendar days with at least one answer or finished round, latest first, and
+-- how many cards and questions were answered in each.
+SELECT day, sum(answers)::bigint AS answers
+FROM (
+    SELECT (reviewed_at AT TIME ZONE sqlc.arg(time_zone)::text)::date AS day, 1 AS answers
+    FROM review_log WHERE review_log.user_id = sqlc.arg(user_id)
+    UNION ALL
+    SELECT (finished_at AT TIME ZONE sqlc.arg(time_zone)::text)::date, questions
+    FROM practice_rounds WHERE practice_rounds.user_id = sqlc.arg(user_id)
+) done
+GROUP BY day
 ORDER BY day DESC;
 
 -- name: SaveRound :exec

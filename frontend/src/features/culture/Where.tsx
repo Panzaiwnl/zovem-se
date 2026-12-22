@@ -1,9 +1,11 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { ErrorBoundary } from '../../components/ErrorBoundary'
 import { useCourse } from '../courses/CourseProvider'
 import { curiositiesOf, placeOf, timeIn } from './places'
 import styles from './Where.module.css'
 
-// The outlines are the heavy part, so they come after the page.
+// The outlines are the heavy part, so they come after the page. Their file may not
+// come at all: the old ones go away when a new version is published.
 const CountryMap = lazy(() => import('./CountryMap'))
 
 /** Where the language is spoken: the map, the capital and the time there now. */
@@ -18,9 +20,11 @@ export function Where() {
   if (!place) return null
   return (
     <div className={styles.where}>
-      <Suspense fallback={<div className={styles.map} />}>
-        <CountryMap map={place.map} city={place.city} label={t.culture.map(place.country, place.city)} />
-      </Suspense>
+      <ErrorBoundary fallback={<div className={styles.map} />}>
+        <Suspense fallback={<div className={styles.map} />}>
+          <CountryMap map={place.map} city={place.city} label={t.culture.map(place.country, place.city)} />
+        </Suspense>
+      </ErrorBoundary>
       <strong>{place.country}</strong>
       <span>{t.culture.capital(place.capital)}</span>
       <span>{t.culture.timeThere(timeIn(place.timeZone, now, code.split('-')[0]))}</span>

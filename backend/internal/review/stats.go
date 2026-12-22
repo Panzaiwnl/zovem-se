@@ -25,6 +25,8 @@ type Stats struct {
 	KnownCards  int64
 	DaysStudied int
 	BestStreak  int
+	// BestDay is the most answers in one day, in the cards and in the exercises.
+	BestDay int64
 	// Today and Ever sum up the rounds of exercises, which grade no cards.
 	Today, Ever Rounds
 }
@@ -61,8 +63,10 @@ func (s *Service) Stats(ctx context.Context, user uuid.UUID, now time.Time) (Sta
 		return Stats{}, err
 	}
 	days := make([]time.Time, len(rows))
+	var bestDay int64
 	for i, row := range rows {
-		days[i] = row.Time
+		days[i] = row.Day.Time
+		bestDay = max(bestDay, row.Answers)
 	}
 	since, until := dayBounds(now)
 	today, err := s.q.CountAnswersBetween(ctx, store.CountAnswersBetweenParams{UserID: user, Since: since, Until: until})
@@ -91,6 +95,7 @@ func (s *Service) Stats(ctx context.Context, user uuid.UUID, now time.Time) (Sta
 		KnownCards:   totals.KnownCards,
 		DaysStudied:  len(days),
 		BestStreak:   bestStreak(days),
+		BestDay:      bestDay,
 		Today:        roundsToday,
 		Ever:         roundsEver,
 	}, nil

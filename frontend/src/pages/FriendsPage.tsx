@@ -15,7 +15,9 @@ import { Button } from '../components/Button'
 import { useMe } from '../features/auth/useAuth'
 import { type CharacterId, characters } from '../features/characters/characters'
 import { useCourse } from '../features/courses/CourseProvider'
+import { AskFirst } from '../features/friends/AskFirst'
 import { ChatPanel } from '../features/friends/ChatPanel'
+import { whenOf } from '../features/friends/when'
 import { Avatar } from '../features/profile/Avatar'
 import { type AvatarColor, avatarColors } from '../features/profile/profile'
 import { UsernameField } from '../features/profile/UsernameField'
@@ -43,6 +45,8 @@ export function FriendsPage() {
   const [target, setTarget] = useState('')
   const [sentNotice, setSentNotice] = useState('')
   const [adding, setAdding] = useState(false)
+  /** Who may be blocked, while the question is open. */
+  const [blocking, setBlocking] = useState<string>()
 
   const list = useQuery({ queryKey: friendsKey, queryFn: fetchFriends })
 
@@ -81,7 +85,6 @@ export function FriendsPage() {
   const blocked = list.data?.blocked ?? []
   const activeFriend = activeId ? friends.find((person) => person.id === activeId) : undefined
   const showAddForm = adding || (list.data !== undefined && friends.length === 0)
-  const timeFormat = new Intl.DateTimeFormat(code.split('-')[0], { hour: '2-digit', minute: '2-digit' })
 
   function submitAdd(event: FormEvent) {
     event.preventDefault()
@@ -173,17 +176,27 @@ export function FriendsPage() {
                         <strong>{person.display_name || `@${person.username}`}</strong>
                         {person.username && <span>@{person.username}</span>}
                       </div>
-                      <div className={styles.actions}>
-                        <Button disabled={busy} onClick={() => accept.mutate(person.id)}>
-                          {f.accept}
-                        </Button>
-                        <Button variant="quiet" disabled={busy} onClick={() => remove.mutate(person.id)}>
-                          {f.decline}
-                        </Button>
-                        <Button variant="quiet" disabled={busy} onClick={() => block.mutate(person.id)}>
-                          {f.block}
-                        </Button>
-                      </div>
+                      {blocking === person.id ? (
+                        <AskFirst
+                          question={f.confirmBlock(person.display_name || `@${person.username}`)}
+                          action={f.block}
+                          busy={busy}
+                          onCancel={() => setBlocking(undefined)}
+                          onConfirm={() => block.mutate(person.id, { onSettled: () => setBlocking(undefined) })}
+                        />
+                      ) : (
+                        <div className={styles.actions}>
+                          <Button disabled={busy} onClick={() => accept.mutate(person.id)}>
+                            {f.accept}
+                          </Button>
+                          <Button variant="quiet" disabled={busy} onClick={() => remove.mutate(person.id)}>
+                            {f.decline}
+                          </Button>
+                          <Button variant="quiet" disabled={busy} onClick={() => setBlocking(person.id)}>
+                            {f.block}
+                          </Button>
+                        </div>
+                      )}
                     </li>
                   )
                 })}
@@ -213,7 +226,7 @@ export function FriendsPage() {
                           <div className={styles.chatMeta}>
                             <div className={styles.chatRow}>
                               <strong>{person.display_name || `@${person.username}`}</strong>
-                              {last && <time dateTime={last.created_at}>{timeFormat.format(new Date(last.created_at))}</time>}
+                              {last && <time dateTime={last.created_at}>{whenOf(last.created_at, code.split('-')[0])}</time>}
                             </div>
                             <span className={styles.preview}>
                               {last ? `${last.mine ? `${f.youPrefix} ` : ''}${last.body}` : `@${person.username}`}
@@ -283,6 +296,7 @@ export function FriendsPage() {
         <div className={styles.chatArea}>
           {activeId ? (
             <ChatPanel
+              key={activeId}
               id={activeId}
               friend={activeFriend}
               busy={busy}

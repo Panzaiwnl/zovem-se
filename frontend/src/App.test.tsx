@@ -1,11 +1,12 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
-import { beforeEach, describe, expect, test, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import * as effects from './features/practice/effects'
 import * as photo from './features/profile/photo'
 import { recordingOf } from './features/story/voices'
+import { expectErrors } from './test/expectErrors'
 import { App } from './App'
 
 const me = {
@@ -77,7 +78,7 @@ const json = (status: number, body: unknown) => new Response(JSON.stringify(body
 const fail = (status: number, code: string, message: string) => json(status, { error: { code, message } })
 
 /** Answers each "METHOD /path" with the given response. */
-let routes: Record<string, (init?: RequestInit) => Response>
+let routes: Record<string, (init?: RequestInit) => Response | Promise<Response>>
 const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
   const route = routes[`${init?.method} ${url}`]
   if (!route) throw new TypeError('network error')
@@ -90,6 +91,8 @@ beforeEach(() => {
   sessionStorage.clear()
   fetchMock.mockClear()
   vi.stubGlobal('fetch', fetchMock)
+  // The browser of the tests speaks English.
+  vi.spyOn(navigator, 'language', 'get').mockReturnValue('pt-BR')
   routes = {
     'GET /api/me': () => fail(401, 'unauthenticated', 'Entre na sua conta para continuar.'),
     'GET /api/courses': () => json(200, { courses }),
@@ -114,6 +117,7 @@ function open(path: string) {
       </MemoryRouter>
     </QueryClientProvider>,
   )
+  return client
 }
 
 async function fillAndSubmit(button: string) {
@@ -135,6 +139,17 @@ test('a visitor who learns Portuguese meets the friend from their own country, i
   expect(hero.querySelector('img')).toHaveAttribute('src', expect.stringContaining('julian-maggie'))
   expect(hero.closest('[data-city]')).toHaveAttribute('data-city', 'torino')
   expect(screen.getByText('E aí, beleza?')).toBeInTheDocument()
+})
+
+test.each([
+  ['en-US', 'en-pt', 'en-GB', 'Learn your first phrase'],
+  ['fr-CA', 'fr-pt', 'fr-FR', 'Apprendre la première phrase'],
+  ['ja', 'ja-pt', 'ja', '最初のフレーズを覚える'],
+])('a visitor whose browser speaks %s is greeted in that language', async (browser, code, base, join) => {
+  vi.spyOn(navigator, 'language', 'get').mockReturnValue(browser)
+  routes['GET /api/courses'] = () => json(200, { courses: [...courses, course(code, base, 'x', 'pt-BR', 'x', 'Fala, mermão!')] })
+  open('/')
+  expect((await screen.findAllByRole('link', { name: join })).length).toBeGreaterThan(0)
 })
 
 test('visitors choose what to learn and sign up for that course', async () => {
@@ -386,6 +401,16 @@ test('explains when the server is unreachable and lets the user retry', async ()
   routes = { ...working, 'GET /api/me': () => json(200, me) }
   await userEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
   expect(await screen.findByRole('link', { name: 'Mais' })).toBeInTheDocument()
+})
+
+test('a page that breaks becomes a message, instead of an empty screen', async () => {
+  expectErrors()
+  routes['GET /api/me'] = () => json(200, me)
+  // An answer without the cards, which the page counts on.
+  routes['GET /api/decks/d1/cards'] = () => json(200, { id: 'd1', name: 'Cumprimentos', official: true })
+  open('/baralhos/d1')
+  expect(await screen.findByText(/Algo deu errado do nosso lado/)).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeInTheDocument()
 })
 
 describe('the story', () => {
@@ -1444,6 +1469,7 @@ describe('progress', () => {
         known_cards: 3,
         days_studied: 5,
         best_streak: 4,
+        best_day: 12,
         ...noRounds,
       })
   })
@@ -1468,6 +1494,12 @@ describe('progress', () => {
     expect(await screen.findByRole('heading', { name: 'Conquistas' })).toBeInTheDocument()
     const earned = screen.getAllByRole('listitem').filter((li) => li.dataset.earned === 'true')
     expect(earned.map((li) => li.querySelector('strong')?.textContent)).toEqual(['Primeiro passo', 'Três dias seguidos', 'Meta cumprida'])
+  })
+
+  test('who edits the profile is told what friends see', async () => {
+    open('/perfil')
+    await userEvent.click(await screen.findByRole('button', { name: 'Editar perfil' }))
+    expect(screen.getByText('Seus amigos veem seu nome, seu avatar e sua foto. Motivo, meta e progresso, só você vê.')).toBeInTheDocument()
   })
 
   test('the goal kept on the device counts until one is chosen in the account', async () => {
@@ -1670,5 +1702,202 @@ describe('progress', () => {
     await userEvent.type(screen.getByPlaceholderText('Escreva uma mensagem…'), 'Oi, tudo bem?')
     await userEvent.click(screen.getByRole('button', { name: 'Enviar' }))
     expect(await screen.findByText('Oi, tudo bem?')).toBeInTheDocument()
+  })
+})
+
+describe('the chat', () => {
+  const luka = {
+    id: 'u2',
+    username: 'luka_zg',
+    display_name: 'Luka',
+    avatar: 'kat',
+    avatar_color: 'blue',
+    avatar_photo: null,
+    course_code: 'hr-pt',
+    since: '2026-12-01T00:00:00Z',
+  }
+  const marta = { ...luka, id: 'u3', username: 'marta_sp', display_name: 'Marta' }
+  const at = (day: number, hour: number, minute = 0) => new Date(2026, 11, day, hour, minute).toISOString()
+  /** Message number `n`, from Luka unless it says otherwise. */
+  const said = (n: number, by = 'u2', created_at = at(21, 8, n)) => ({
+    id: `m${n}`,
+    sender_id: by,
+    recipient_id: by === 'u2' ? '1' : 'u2',
+    body: `mensagem ${n}`,
+    created_at,
+    read_at: at(21, 12),
+  })
+  const page = (first: number, last: number, more: boolean) => () =>
+    json(200, { messages: Array.from({ length: last - first + 1 }, (_, i) => said(first + i)), more })
+  const chatWith = (friends: object[], incoming: object[] = []) => () => json(200, { friends, incoming, outgoing: [], blocked: [] })
+  const field = () => screen.getByPlaceholderText('Escreva uma mensagem…')
+  /** What happens every few seconds, while the chat is open. */
+  const poll = (client: QueryClient) => act(() => client.refetchQueries({ queryKey: ['account', 'messages', 'u2'] }))
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 21, 13) })
+    routes['GET /api/me'] = () => json(200, me)
+    routes['GET /api/friends'] = chatWith([luka])
+    routes['GET /api/messages/u2'] = page(1, 1, false)
+    routes['GET /api/messages/u3'] = () => json(200, { messages: [], more: false })
+  })
+  afterEach(() => void vi.useRealTimers())
+
+  test('follows the new messages, even after a hundred, and brings the older ones without losing the place', async () => {
+    // Nothing has a size in these tests, so each message is 50 pixels tall.
+    vi.spyOn(Element.prototype, 'scrollHeight', 'get').mockImplementation(function (this: Element) {
+      return this.querySelectorAll('li p').length * 50
+    })
+    routes['GET /api/messages/u2'] = page(11, 110, true)
+    const client = open('/amigos/u2')
+    await screen.findByText('mensagem 110')
+    const board = screen.getByRole('log', { name: 'Mensagens' })
+    expect(board.scrollTop).toBe(100 * 50)
+
+    routes['GET /api/messages/u2'] = page(12, 111, true)
+    await poll(client)
+    expect(await screen.findByText('mensagem 111')).toBeInTheDocument()
+    expect(board.scrollTop).toBe(101 * 50)
+
+    board.scrollTop = 0
+    fireEvent.scroll(board)
+    const older = screen.getByRole('button', { name: 'Ver mensagens anteriores' })
+    await userEvent.click(older)
+    expect(await within(older.parentElement!).findByText(/Sem conexão com o servidor/)).toBeInTheDocument()
+    routes['GET /api/messages/u2?before=m11'] = page(1, 10, false)
+    await userEvent.click(older)
+    expect(await screen.findByText('mensagem 1')).toBeInTheDocument()
+    expect(board.scrollTop).toBe(10 * 50)
+    expect(screen.queryByRole('button', { name: 'Ver mensagens anteriores' })).not.toBeInTheDocument()
+
+    // Who is reading the older ones is not taken away from them.
+    routes['GET /api/messages/u2'] = page(13, 112, true)
+    await poll(client)
+    expect(await screen.findByText('mensagem 112')).toBeInTheDocument()
+    expect(board.scrollTop).toBe(10 * 50)
+  })
+
+  test('the field keeps the focus, and what is typed while a message is on its way', async () => {
+    let arrive!: (answer: Response) => void
+    routes['POST /api/messages/u2'] = () => new Promise<Response>((done) => (arrive = done))
+    open('/amigos/u2')
+    await screen.findByText('mensagem 1')
+    await userEvent.type(field(), 'Oi!{Enter}')
+    // It already shows in the chat.
+    expect(await screen.findByText('Oi!', { selector: 'li p' })).toBeInTheDocument()
+    expect(field()).toHaveValue('')
+    expect(field()).toHaveFocus()
+    await userEvent.keyboard('Tudo bem?')
+    await act(async () => arrive(json(201, { ...said(2, '1'), body: 'Oi!' })))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Enviar' })).toBeEnabled())
+    expect(screen.getAllByText('Oi!', { selector: 'li p' })).toHaveLength(1)
+    expect(field()).toHaveValue('Tudo bem?')
+    // The button gives the focus back to the field.
+    await userEvent.click(screen.getByRole('button', { name: 'Enviar' }))
+    expect(field()).toHaveFocus()
+  })
+
+  test('a message that did not go comes back to the field, and sending it again is safe', async () => {
+    open('/amigos/u2')
+    await screen.findByText('mensagem 1')
+    await userEvent.type(field(), 'Oi!{Enter}')
+    expect(await screen.findByText(/Sem conexão com o servidor/)).toBeInTheDocument()
+    expect(field()).toHaveValue('Oi!')
+    expect(screen.queryByText('Oi!', { selector: 'li p' })).not.toBeInTheDocument()
+
+    // The server may have kept the first one, and knows it by the same id.
+    const first = sentTo('/api/messages/u2')
+    routes['POST /api/messages/u2'] = () => json(201, { ...said(2, '1'), body: 'Oi!' })
+    await userEvent.type(field(), '{Enter}')
+    await waitFor(() => expect(field()).toHaveValue(''))
+    expect(await screen.findByText('Oi!', { selector: 'li p' })).toBeInTheDocument()
+    expect(sentTo('/api/messages/u2')).toEqual(first)
+
+    // The same words later on are another message.
+    routes['POST /api/messages/u2'] = () => json(201, { ...said(3, '1'), body: 'Oi!' })
+    await userEvent.type(field(), 'Oi!{Enter}')
+    await waitFor(() => expect(screen.getAllByText('Oi!', { selector: 'li p' })).toHaveLength(2))
+    expect(sentTo('/api/messages/u2').client_id).not.toBe(first.client_id)
+  })
+
+  test('a moment without connection does not lock the field, but the end of the friendship does', async () => {
+    const client = open('/amigos/u2')
+    await screen.findByText('mensagem 1')
+    delete routes['GET /api/messages/u2']
+    await poll(client)
+    expect(await screen.findByText(/Sem conexão com o servidor/)).toBeInTheDocument()
+    expect(screen.getByText('mensagem 1')).toBeInTheDocument()
+    expect(field()).toBeEnabled()
+
+    routes['GET /api/messages/u2'] = () => fail(404, 'not_found', 'Não encontramos essa conversa.')
+    await poll(client)
+    expect(await screen.findByText('Não encontramos essa conversa.')).toBeInTheDocument()
+    expect(field()).toBeDisabled()
+  })
+
+  test('tells the day of the messages, and not only the hour', async () => {
+    const messages = [said(1, 'u2', at(18, 9)), said(2, '1', at(20, 22, 30)), said(3, 'u2', at(20, 22, 31)), said(4, 'u2', at(21, 8, 5))]
+    routes['GET /api/messages/u2'] = () => json(200, { messages, more: false })
+    routes['GET /api/friends'] = chatWith([{ ...luka, last_message: { body: 'até!', created_at: at(20, 22, 31), mine: false } }])
+    open('/amigos/u2')
+    const list = (await screen.findByText('mensagem 1')).closest('ol')!
+    expect(within(list).getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+      '18 de dezembro',
+      'mensagem 109:00',
+      'ontem',
+      'mensagem 222:30',
+      'mensagem 322:31',
+      'hoje',
+      'mensagem 408:05',
+    ])
+    expect(within(screen.getByRole('link', { name: /Luka/ })).getByText('ontem')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Mensagens' }))
+    for (const link of screen.getAllByRole('link', { name: /Luka/ })) expect(within(link).getByText('ontem')).toBeInTheDocument()
+  })
+
+  test('removing or blocking a friend asks first', async () => {
+    routes['GET /api/friends'] = chatWith([luka, marta])
+    routes['DELETE /api/friends/u2'] = () => new Response(null, { status: 204 })
+    routes['POST /api/friends/u3/block'] = () => new Response(null, { status: 204 })
+    const changes = () => fetchMock.mock.calls.filter(([url, init]) => url.startsWith('/api/friends/') && init?.method !== 'GET').map(([url]) => url)
+    open('/amigos/u2')
+    await userEvent.click(await screen.findByRole('button', { name: 'Remover' }))
+    expect(screen.getByText(/^Remover Luka dos seus amigos\?/)).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Cancelar' }))
+    expect(screen.queryByText(/^Remover Luka/)).not.toBeInTheDocument()
+
+    // The question is about Luka, and does not follow to the chat with Marta.
+    await userEvent.click(screen.getByRole('button', { name: 'Remover' }))
+    await userEvent.click(screen.getByRole('link', { name: /Marta/ }))
+    expect(await screen.findByRole('heading', { name: 'Marta' })).toBeInTheDocument()
+    expect(screen.queryByText(/dos seus amigos\?/)).not.toBeInTheDocument()
+    expect(changes()).toEqual([])
+
+    await userEvent.click(screen.getByRole('button', { name: 'Bloquear' }))
+    expect(screen.getByText(/^Bloquear Marta\?/)).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Bloquear' }))
+    await waitFor(() => expect(changes()).toEqual(['/api/friends/u3/block']))
+
+    await userEvent.click(await screen.findByRole('link', { name: /Luka/ }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Remover' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Remover' }))
+    await waitFor(() => expect(changes()).toEqual(['/api/friends/u3/block', '/api/friends/u2']))
+  })
+
+  test('blocking who asks to be a friend asks first', async () => {
+    routes['GET /api/friends'] = chatWith([], [luka, marta])
+    routes['POST /api/friends/u3/block'] = () => new Response(null, { status: 204 })
+    open('/amigos')
+    const ask = (await screen.findByText('Marta')).closest('li')!
+    await userEvent.click(within(ask).getByRole('button', { name: 'Bloquear' }))
+    expect(within(ask).getByText(/^Bloquear Marta\?/)).toBeInTheDocument()
+    expect(within(ask).queryByRole('button', { name: 'Aceitar' })).not.toBeInTheDocument()
+    await userEvent.click(within(ask).getByRole('button', { name: 'Cancelar' }))
+    expect(within(ask).getByRole('button', { name: 'Aceitar' })).toBeInTheDocument()
+    expect(fetchMock.mock.calls.filter(([url]) => url.endsWith('/block'))).toEqual([])
+
+    await userEvent.click(within(ask).getByRole('button', { name: 'Bloquear' }))
+    await userEvent.click(within(ask).getByRole('button', { name: 'Bloquear' }))
+    await waitFor(() => expect(fetchMock.mock.calls.filter(([url]) => url.endsWith('/block')).map(([url]) => url)).toEqual(['/api/friends/u3/block']))
   })
 })

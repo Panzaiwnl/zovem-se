@@ -14,6 +14,7 @@ const stats = (extra: Partial<StudyStats> = {}): StudyStats => ({
   known_cards: 0,
   days_studied: 0,
   best_streak: 0,
+  best_day: 0,
   rounds_today: 0,
   round_questions_today: 0,
   best_run_today: 0,
@@ -76,9 +77,19 @@ test('badges come from the totals, the best streak and the story', () => {
       .map((b) => b.id)
   expect(earned(stats())).toEqual([])
   expect(earned(stats({ total_answers: 120, best_streak: 8, streak: 0 }))).toEqual(['first-answer', 'streak-3', 'streak-7', 'answers-100'])
-  expect(earned(stats({ total_answers: 1, answers_today: 10 }), 1, 10)).toEqual(['first-answer', 'first-episode', 'goal-met'])
+  expect(earned(stats({ total_answers: 1, answers_today: 10, best_day: 10 }), 1, 10)).toEqual(['first-answer', 'first-episode', 'goal-met'])
   const half = badgesOf(stats({ total_answers: 50 }), 0, 20).find((b) => b.id === 'answers-100')!
   expect(half.progress).toBe(0.5)
+})
+
+test('the badge of the goal stays on the days after, and rings only once', () => {
+  const met = stats({ total_answers: 500, answers_today: 20, best_day: 20 })
+  const nextDay = { ...met, answers_today: 0 }
+  const goalMet = (s: StudyStats) => badgesOf(s, 0, 20).find((b) => b.id === 'goal-met')!.earned
+  expect(goalMet(met)).toBe(true)
+  expect(goalMet(nextDay)).toBe(true)
+  expect(rewardOf({ ...met, answers_today: 19, best_day: 19 }, met, 20, 10)).toBe('badge')
+  expect(rewardOf({ ...nextDay, answers_today: 19 }, { ...nextDay, answers_today: 20 }, 20, 10)).toBeUndefined()
 })
 
 test('every badge has its medal', () => {

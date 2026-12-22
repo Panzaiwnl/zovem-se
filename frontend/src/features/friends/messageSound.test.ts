@@ -41,3 +41,11 @@ test('the open chat rings for the friend, not for me', () => {
   rerender({ list: [message('1', 'a'), message('2', 'me'), message('3', 'a')] })
   expect(play).toHaveBeenCalledTimes(1)
 })
+
+test('older messages, which come before the ones on the screen, make no sound', () => {
+  const { rerender } = renderHook(({ list }) => useChatMessageSound(list, 'a'), { initialProps: { list: [message('8', 'a'), message('9', 'me')] } })
+  rerender({ list: [message('6', 'a'), message('7', 'a'), message('8', 'a'), message('9', 'me')] })
+  expect(play).not.toHaveBeenCalled()
+  rerender({ list: [message('6', 'a'), message('7', 'a'), message('8', 'a'), message('9', 'me'), message('10', 'a')] })
+  expect(play).toHaveBeenCalledTimes(1)
+})

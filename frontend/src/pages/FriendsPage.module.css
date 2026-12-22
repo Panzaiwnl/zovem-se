@@ -131,6 +131,10 @@
   font-size: 0.75rem;
 }
 
+.chatRow time::first-letter {
+  text-transform: uppercase;
+}
+
 .preview {
   overflow: hidden;
   color: var(--ink-soft);

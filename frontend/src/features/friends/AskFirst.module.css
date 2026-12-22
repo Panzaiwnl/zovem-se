@@ -1,0 +1,22 @@
+.ask {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.ask p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

@@ -12,10 +12,8 @@ function initialCourse() {
   const saved = localStorage.getItem(storageKey)
   if (saved) return saved
   const language = navigator.language.slice(0, 2).toLowerCase()
-  if (language === 'hr') return 'hr-pt'
-  if (language === 'es') return 'es-pt'
-  if (language === 'it') return 'it-pt'
-  return 'pt-hr'
+  // Who speaks another language of the app starts with Portuguese.
+  return ['hr', 'es', 'it', 'en', 'fr', 'ja'].includes(language) ? `${language}-pt` : 'pt-hr'
 }
 
 interface CourseContext {

@@ -26,7 +26,10 @@ export function useFriendsMessageSound(friends: Friend[] | undefined, openChat: 
   }, [friends, openChat])
 }
 
-/** Plays a sound when a new message from the friend arrives in the open chat. */
+/**
+ * Plays a sound when a new message from the friend arrives in the open chat.
+ * Older ones, which come before those already there, make no sound.
+ */
 export function useChatMessageSound(messages: Message[] | undefined, friendID: string) {
   const seen = useRef<{ friend: string; ids: Set<string> }>()
   useEffect(() => {
@@ -36,7 +39,8 @@ export function useChatMessageSound(messages: Message[] | undefined, friendID: s
       return
     }
     const ids = seen.current.ids
-    const arrived = messages.some((m) => !ids.has(m.id) && m.sender_id === friendID)
+    const known = messages.findIndex((m) => ids.has(m.id))
+    const arrived = messages.slice(known + 1).some((m) => !ids.has(m.id) && m.sender_id === friendID)
     for (const m of messages) ids.add(m.id)
     if (arrived) playEffect('message')
   }, [messages, friendID])

@@ -227,6 +227,7 @@ func (s *server) studyStats(w http.ResponseWriter, r *http.Request) {
 		"known_cards":   stats.KnownCards,
 		"days_studied":  stats.DaysStudied,
 		"best_streak":   stats.BestStreak,
+		"best_day":      stats.BestDay,
 
 		"rounds_today":          stats.Today.Count,
 		"round_questions_today": stats.Today.Questions,

@@ -106,8 +106,9 @@ export interface Badge {
 const share = (value: number, target: number) => Math.min(1, value / target)
 
 /**
- * Badges come from the totals of the answers, the best streak and the story.
- * They never go away: the best streak and the totals only grow.
+ * Badges come from the totals of the answers, the best streak, the best day and
+ * the story. These only grow, so badges do not go away. Only choosing a goal
+ * that was never met puts its badge back to be earned.
  */
 export function badgesOf(stats: StudyStats, episodesFinished: number, goal: number): Badge[] {
   const rules: [BadgeId, number, number][] = [
@@ -121,7 +122,7 @@ export function badgesOf(stats: StudyStats, episodesFinished: number, goal: numb
     ['known-10', stats.known_cards, 10],
     ['known-50', stats.known_cards, 50],
     ['first-episode', episodesFinished, 1],
-    ['goal-met', answersToday(stats), goal],
+    ['goal-met', stats.best_day, goal],
   ]
   return rules.map(([id, value, target]) => ({ id, earned: value >= target, progress: share(value, target) }))
 }
