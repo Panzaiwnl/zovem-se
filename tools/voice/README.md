@@ -12,7 +12,7 @@ Cada personagem tem a sua voz, igual em todos os aparelhos. As fichas oficiais s
 | Rémy | 8, masculina | Francês, e o português que diz na história de Marselha |
 | Kimiko | 2, feminina | Japonês, e o português que diz na história do Rio |
 
-A voz de cada um no ElevenLabs está em `ELEVEN_VOICES`, no `generate.py`. A chave fica em `ELEVENLABS_API_KEY`, no `tools/voice/.env`, que nunca vai para o Git. Cada gravação gasta créditos da conta: cerca de 0,6 por caractere, e o app inteiro uns 50 mil. Com `--open-voice`, grava com a voz aberta (Supertonic), sem conta e sem custo.
+A voz de cada um no ElevenLabs está em `ELEVEN_VOICES`, no `generate.py`. A chave fica em `ELEVENLABS_API_KEY`, no `tools/voice/.env`, que nunca vai para o Git. Cada gravação gasta créditos da conta: cerca de 0,6 por caractere, e o app inteiro uns 50 mil. Com `--open-voice`, grava com a voz aberta (Supertonic), sem conta e sem custo. As gravações do Julian estão hoje com a voz aberta: para trocar, apague as dele e grave `julian/...` com ou sem `--open-voice`. Antes de gravar com uma voz nova do ElevenLabs, confira o custo de uma frase: vozes da biblioteca podem custar dezenas de vezes mais.
 
 Quem grava o quê está em `PLAN`, no `generate.py`. As fichas que cada pessoa cria não são gravadas: usam a voz da Azure, se houver chave, ou a do navegador.
 
