@@ -125,7 +125,7 @@ function ProfileForm({ me, onDone }: { me: Me; onDone: () => void }) {
         options={[...reasons.map((value) => ({ value, label: t.profile.reasons[value] })), { value: '' as const, label: t.profile.noReason }]}
         onChange={setReason}
       />
-      <p className={styles.private}>{t.profile.onlyYou}</p>
+      <p className={styles.private}>{t.profile.whoSees}</p>
       <p role="alert" className={styles.error}>
         {errorText(t, save.error)}
       </p>

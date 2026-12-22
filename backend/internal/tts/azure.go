@@ -50,7 +50,7 @@ func NewAzure(key, region string) (*Azure, error) {
 
 func (a *Azure) Voice(speaker Speaker, language string) (string, bool) {
 	voices, ok := azureVoices[language]
-	if speaker == Julian || speaker == Facundo || speaker == Archie {
+	if speaker == Julian || speaker == Facundo || speaker == Archie || speaker == Remy {
 		return voices.man, ok
 	}
 	return voices.woman, ok

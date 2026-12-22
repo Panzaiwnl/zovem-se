@@ -1,8 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react'
+import { type FormEvent, Fragment, type KeyboardEvent, memo, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ApiError } from '../../api/client'
 import { type Friend, friendPhotoOf } from '../../api/friends'
-import { fetchMessages, markMessagesRead, type Message, sendMessage } from '../../api/messages'
+import { type Conversation, fetchMessages, markMessagesRead, type Message, sendMessage } from '../../api/messages'
 import { Button } from '../../components/Button'
 import { errorText } from '../../i18n'
 import { useMe } from '../auth/useAuth'
@@ -10,10 +11,19 @@ import { type CharacterId, characters } from '../characters/characters'
 import { useCourse } from '../courses/CourseProvider'
 import { Avatar } from '../profile/Avatar'
 import { type AvatarColor, avatarColors } from '../profile/profile'
+import { AskFirst } from './AskFirst'
 import styles from './ChatPanel.module.css'
+import { withLatest, withOlder, withSent } from './conversation'
 import { useChatMessageSound } from './messageSound'
+import { dayOf } from './when'
 
 const pollMs = 4_000
+
+/** A message on its way. The id makes it safe to send it again. */
+interface Outgoing {
+  body: string
+  clientId: string
+}
 
 interface Props {
   id: string
@@ -23,30 +33,50 @@ interface Props {
   busy?: boolean
 }
 
-/** Direct chat panel used both full-screen on phones and side-by-side on desktop. */
+/**
+ * Direct chat panel used both full-screen on phones and side-by-side on desktop.
+ * It is about one friend: give it the id as key, so that nothing goes on to the next chat.
+ */
 export function ChatPanel({ id, friend, onRemove, onBlock, busy }: Props) {
   const { code, t } = useCourse()
   const f = t.friends
   const client = useQueryClient()
   const { data: me } = useMe()
   const [draft, setDraft] = useState('')
-  const endRef = useRef<HTMLDivElement>(null)
+  const [asking, setAsking] = useState<'remove' | 'block'>()
+  const board = useRef<HTMLDivElement>(null)
+  const field = useRef<HTMLTextAreaElement>(null)
+  /** While the end of the chat is in view, new messages are followed. */
+  const atEnd = useRef(true)
+  /** How far from the end the reader was when older messages came. */
+  const fromEnd = useRef<number>()
   const lastMarked = useRef<string>('')
+  const unsent = useRef<Outgoing>()
 
-  useEffect(() => {
-    setDraft('')
-    lastMarked.current = ''
-  }, [id])
-
-  const messages = useQuery({
-    queryKey: ['account', 'messages', id],
-    queryFn: () => fetchMessages(id),
+  const key = ['account', 'messages', id]
+  const chat = useQuery({
+    queryKey: key,
+    queryFn: async () => {
+      const latest = await fetchMessages(id)
+      return withLatest(client.getQueryData<Conversation>(key), latest)
+    },
     enabled: Boolean(id),
     refetchInterval: pollMs,
     refetchIntervalInBackground: false,
   })
+  const messages = chat.data?.messages
+  // Other failures pass, and the next messages come by themselves.
+  const over = chat.error instanceof ApiError && chat.error.status === 404
 
-  useChatMessageSound(messages.data, id)
+  useChatMessageSound(messages, id)
+
+  const older = useMutation({
+    mutationFn: (before: string) => fetchMessages(id, before),
+    onSuccess: (page, before) => {
+      if (board.current) fromEnd.current = board.current.scrollHeight - board.current.scrollTop
+      client.setQueryData<Conversation>(key, (known) => known && withOlder(known, before, page))
+    },
+  })
 
   const markRead = useMutation({
     mutationFn: () => markMessagesRead(id),
@@ -54,39 +84,52 @@ export function ChatPanel({ id, friend, onRemove, onBlock, busy }: Props) {
   })
 
   const send = useMutation({
-    mutationFn: ({ body, clientId }: { body: string; clientId: string }) => sendMessage(id, body, clientId),
+    mutationFn: ({ body, clientId }: Outgoing) => sendMessage(id, body, clientId),
     onSuccess: (created) => {
-      setDraft('')
-      client.setQueryData<Message[]>(['account', 'messages', id], (old) => {
-        if (!old) return [created]
-        return old.some((m) => m.id === created.id) ? old : [...old, created]
-      })
+      unsent.current = undefined
+      client.setQueryData<Conversation>(key, (known) => withSent(known, created))
       void client.invalidateQueries({ queryKey: ['account', 'friends'] })
+    },
+    onError: (_error, message) => {
+      unsent.current = message
+      // It goes back to the field, before what was typed in the meantime.
+      setDraft((typed) => (typed ? `${message.body}\n${typed}` : message.body))
     },
   })
 
   // Mark incoming unread messages as read whenever new ones arrive.
   useEffect(() => {
-    const list = messages.data
-    if (!list || !me) return
-    const latestUnread = [...list].reverse().find((m) => m.sender_id === id && m.read_at === null)
+    if (!messages || !me) return
+    const latestUnread = [...messages].reverse().find((m) => m.sender_id === id && m.read_at === null)
     if (!latestUnread || lastMarked.current === latestUnread.id) return
     lastMarked.current = latestUnread.id
     markRead.mutate()
-  }, [messages.data, me, id, markRead])
+  }, [messages, me, id, markRead])
 
-  // Keep the newest message in view.
-  useEffect(() => {
-    endRef.current?.scrollIntoView?.({ block: 'end' })
-  }, [messages.data?.length, id])
+  // Older messages go above without moving the ones being read.
+  const first = messages?.[0]?.id
+  useLayoutEffect(() => {
+    if (!board.current || fromEnd.current === undefined) return
+    board.current.scrollTop = board.current.scrollHeight - fromEnd.current
+    fromEnd.current = undefined
+  }, [first])
 
-  const timeFormat = new Intl.DateTimeFormat(code.split('-')[0], { hour: '2-digit', minute: '2-digit' })
+  // Keep the newest message in view, unless the reader went up.
+  const last = messages?.at(-1)?.id
+  useLayoutEffect(() => {
+    if (board.current && atEnd.current) board.current.scrollTop = board.current.scrollHeight
+  }, [last, send.isPending])
 
   function submit(event?: FormEvent) {
     event?.preventDefault()
+    // The button took the focus, and phones close the keyboard without it.
+    field.current?.focus()
     const body = draft.trim()
-    if (!body || send.isPending) return
-    send.mutate({ body, clientId: crypto.randomUUID() })
+    if (!body || send.isPending || over) return
+    const again = unsent.current?.body === body ? unsent.current.clientId : undefined
+    atEnd.current = true
+    setDraft('')
+    send.mutate({ body, clientId: again ?? crypto.randomUUID() })
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -98,6 +141,7 @@ export function ChatPanel({ id, friend, onRemove, onBlock, busy }: Props) {
 
   const who = friend && (Object.keys(characters) as CharacterId[]).find((c) => c === friend.avatar)
   const color = (friend && (Object.keys(avatarColors) as AvatarColor[]).find((c) => c === friend.avatar_color)) ?? 'green'
+  const name = friend && (friend.display_name || `@${friend.username}`)
 
   return (
     <section className={styles.panel}>
@@ -109,52 +153,81 @@ export function ChatPanel({ id, friend, onRemove, onBlock, busy }: Props) {
           <div className={styles.peer}>
             <Avatar who={who} color={color} photo={friendPhotoOf(friend)} size={2.5} />
             <div>
-              <h2>{friend.display_name || `@${friend.username}`}</h2>
+              <h2>{name}</h2>
               {friend.username && <span>@{friend.username}</span>}
             </div>
           </div>
         )}
-        {friend && (onRemove || onBlock) && (
+        {friend && !asking && (onRemove || onBlock) && (
           <div className={styles.peerActions}>
             {onRemove && (
-              <Button variant="quiet" disabled={busy} onClick={() => onRemove(friend.id)}>
+              <Button variant="quiet" disabled={busy} onClick={() => setAsking('remove')}>
                 {f.remove}
               </Button>
             )}
             {onBlock && (
-              <Button variant="quiet" disabled={busy} onClick={() => onBlock(friend.id)}>
+              <Button variant="quiet" disabled={busy} onClick={() => setAsking('block')}>
                 {f.block}
               </Button>
             )}
           </div>
         )}
+        {friend && name && asking && (
+          <AskFirst
+            question={asking === 'remove' ? f.confirmRemove(name) : f.confirmBlock(name)}
+            action={asking === 'remove' ? f.remove : f.block}
+            busy={busy}
+            onCancel={() => setAsking(undefined)}
+            onConfirm={() => (asking === 'remove' ? onRemove : onBlock)?.(friend.id)}
+          />
+        )}
       </header>
 
-      <div className={styles.board} aria-live="polite">
-        {messages.isPending && <p role="status">{t.loading}</p>}
-        {messages.error && <p role="alert" className={styles.error}>{errorText(t, messages.error)}</p>}
-        {messages.data && messages.data.length === 0 && <p className={styles.empty}>{f.noMessages}</p>}
-        {messages.data && messages.data.length > 0 && (
+      <div
+        ref={board}
+        className={styles.board}
+        role="log"
+        aria-live="polite"
+        aria-label={f.messages}
+        // For the keyboard to reach the older ones.
+        tabIndex={0}
+        onScroll={({ currentTarget: el }) => {
+          atEnd.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40
+        }}
+      >
+        {chat.isPending && <p role="status">{t.loading}</p>}
+        {messages?.length === 0 && !send.isPending && <p className={styles.empty}>{f.noMessages}</p>}
+        {first && chat.data?.more && (
+          <div className={styles.older}>
+            <Button variant="quiet" disabled={older.isPending} onClick={() => older.mutate(first)}>
+              {f.older}
+            </Button>
+            {older.error && (
+              <p role="alert" className={styles.error}>
+                {errorText(t, older.error)}
+              </p>
+            )}
+          </div>
+        )}
+        {(first || send.isPending) && (
           <ol className={styles.list}>
-            {messages.data.map((m) => {
-              const mine = m.sender_id === me?.id
-              return (
-                <li key={m.id} className={mine ? styles.mine : styles.theirs}>
-                  <p>{m.body}</p>
-                  <time dateTime={m.created_at}>{timeFormat.format(new Date(m.created_at))}</time>
-                </li>
-              )
-            })}
+            {messages && <Messages messages={messages} me={me?.id} language={code.split('-')[0]} />}
+            {send.isPending && (
+              <li className={styles.mine} aria-hidden="true">
+                <p>{send.variables.body}</p>
+                <span>…</span>
+              </li>
+            )}
           </ol>
         )}
-        <div ref={endRef} />
       </div>
 
       <form className={styles.composer} onSubmit={submit}>
         <textarea
+          ref={field}
           value={draft}
           onChange={(event) => {
-            send.reset()
+            if (send.error) send.reset()
             setDraft(event.target.value)
           }}
           onKeyDown={onKeyDown}
@@ -162,15 +235,31 @@ export function ChatPanel({ id, friend, onRemove, onBlock, busy }: Props) {
           aria-label={f.messagePlaceholder}
           maxLength={1000}
           rows={2}
-          disabled={send.isPending || Boolean(messages.error)}
+          disabled={over}
         />
-        <Button type="submit" disabled={send.isPending || !draft.trim() || Boolean(messages.error)}>
+        <Button type="submit" disabled={send.isPending || !draft.trim() || over}>
           {f.send}
         </Button>
       </form>
       <p role="alert" className={styles.error}>
-        {errorText(t, send.error)}
+        {errorText(t, send.error ?? chat.error)}
       </p>
     </section>
   )
 }
+
+const dateOf = (message?: Message) => message && new Date(message.created_at).toDateString()
+
+/** The messages, under the day they were sent. Kept apart so that typing does not draw them all again. */
+const Messages = memo(function Messages({ messages, me, language }: { messages: Message[]; me?: string; language: string }) {
+  const hour = new Intl.DateTimeFormat(language, { hour: '2-digit', minute: '2-digit' })
+  return messages.map((m, i) => (
+    <Fragment key={m.id}>
+      {dateOf(m) !== dateOf(messages[i - 1]) && <li className={styles.day}>{dayOf(m.created_at, language)}</li>}
+      <li className={m.sender_id === me ? styles.mine : styles.theirs}>
+        <p>{m.body}</p>
+        <time dateTime={m.created_at}>{hour.format(new Date(m.created_at))}</time>
+      </li>
+    </Fragment>
+  ))
+})

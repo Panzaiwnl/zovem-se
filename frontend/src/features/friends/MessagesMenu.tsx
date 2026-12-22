@@ -9,6 +9,7 @@ import { Avatar } from '../profile/Avatar'
 import { type AvatarColor, avatarColors } from '../profile/profile'
 import styles from './MessagesMenu.module.css'
 import { useFriendsMessageSound } from './messageSound'
+import { whenOf } from './when'
 
 function avatarOf(friend: Friend): { who?: CharacterId; color: AvatarColor; photo?: string } {
   const who = (Object.keys(characters) as CharacterId[]).find((c) => c === friend.avatar)
@@ -64,7 +65,6 @@ export function MessagesMenu() {
 
   const friends = list.data?.friends ?? []
   const unreadTotal = friends.reduce((sum, person) => sum + (person.unread ?? 0), 0)
-  const timeFormat = new Intl.DateTimeFormat(code.split('-')[0], { hour: '2-digit', minute: '2-digit' })
 
   return (
     <div ref={wrap} className={styles.wrap}>
@@ -107,7 +107,7 @@ export function MessagesMenu() {
                         <div className={styles.meta}>
                           <div className={styles.row}>
                             <strong>{person.display_name || `@${person.username}`}</strong>
-                            {last && <time dateTime={last.created_at}>{timeFormat.format(new Date(last.created_at))}</time>}
+                            {last && <time dateTime={last.created_at}>{whenOf(last.created_at, code.split('-')[0])}</time>}
                           </div>
                           <span className={styles.preview}>
                             {last ? `${last.mine ? `${f.youPrefix} ` : ''}${last.body}` : `@${person.username}`}

@@ -9,8 +9,16 @@ export interface Message {
   read_at: string | null
 }
 
-export const fetchMessages = (friendID: string) =>
-  request<{ messages: Message[] }>('GET', `/messages/${encodeURIComponent(friendID)}`).then((r) => r.messages)
+/** A stretch of a chat, from the oldest message to the newest. */
+export interface Conversation {
+  messages: Message[]
+  /** Whether there are older ones. */
+  more: boolean
+}
+
+/** The latest messages or, with `before`, the ones right before that message. */
+export const fetchMessages = (friendID: string, before?: string) =>
+  request<Conversation>('GET', `/messages/${encodeURIComponent(friendID)}${before ? `?before=${encodeURIComponent(before)}` : ''}`)
 
 export const sendMessage = (friendID: string, body: string, clientId: string = crypto.randomUUID()) =>
   request<Message>('POST', `/messages/${encodeURIComponent(friendID)}`, { client_id: clientId, body })

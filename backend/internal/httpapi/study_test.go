@@ -284,7 +284,7 @@ func TestRoundsCountForTheDay(t *testing.T) {
 
 	stats := c.do("GET", "/api/study/stats", "", 200)
 	for key, want := range map[string]any{
-		"streak": 1.0, "best_streak": 1.0, "days_studied": 1.0, "studied_today": true,
+		"streak": 1.0, "best_streak": 1.0, "best_day": 12.0, "days_studied": 1.0, "studied_today": true,
 		"rounds_today": 2.0, "round_questions_today": 12.0, "best_run_today": 6.0,
 		"total_rounds": 2.0, "total_round_questions": 12.0, "total_round_right": 9.0,
 		// The cards were not graded.

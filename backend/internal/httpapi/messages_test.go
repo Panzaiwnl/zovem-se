@@ -3,7 +3,32 @@ package httpapi
 import (
 	"strings"
 	"testing"
+
+	"github.com/google/uuid"
+
+	"zovemse/backend/internal/store"
 )
+
+func TestMessagePage(t *testing.T) {
+	// The database is asked for one more than a page, which comes first.
+	rows := make([]store.ListMessagesRow, maxMessagesPage+1)
+	for i := range rows {
+		rows[i].ID = uuid.New()
+	}
+	full := messagePage(rows)
+	if len(full.Messages) != maxMessagesPage || !full.More {
+		t.Errorf("%d messages, more = %v", len(full.Messages), full.More)
+	}
+	if full.Messages[0].ID != rows[1].ID || full.Messages[maxMessagesPage-1].ID != rows[maxMessagesPage].ID {
+		t.Error("the one too many is not the oldest")
+	}
+	if all := messagePage(rows[1:]); len(all.Messages) != maxMessagesPage || all.More {
+		t.Errorf("a page with everything: %d messages, more = %v", len(all.Messages), all.More)
+	}
+	if none := messagePage(nil); none.Messages == nil || none.More {
+		t.Errorf("an empty chat = %+v", none)
+	}
+}
 
 func TestCleanMessageBody(t *testing.T) {
 	for in, want := range map[string]string{

@@ -42,6 +42,21 @@ func TestAzureSynthesize(t *testing.T) {
 	}
 }
 
+func TestAzureVoiceOfEachCharacter(t *testing.T) {
+	a, err := NewAzure("secret", "brazilsouth")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for speaker, want := range map[Speaker]string{
+		Julian: "fr-FR-HenriNeural", Facundo: "fr-FR-HenriNeural", Archie: "fr-FR-HenriNeural", Remy: "fr-FR-HenriNeural",
+		Kat: "fr-FR-DeniseNeural", Maggie: "fr-FR-DeniseNeural", Kimiko: "fr-FR-DeniseNeural",
+	} {
+		if got, ok := a.Voice(speaker, "fr-FR"); !ok || got != want {
+			t.Errorf("%s sounds like %s, want %s", speaker, got, want)
+		}
+	}
+}
+
 func TestAzureErrors(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusUnauthorized)

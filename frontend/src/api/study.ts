@@ -42,6 +42,8 @@ export interface StudyStats {
   known_cards: number
   days_studied: number
   best_streak: number
+  /** The most answers in one day, in the cards and in the exercises. */
+  best_day: number
   /** Rounds of exercises finished: parts of lessons and practice. They grade no cards. */
   rounds_today: number
   round_questions_today: number

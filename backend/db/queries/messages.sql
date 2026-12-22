@@ -10,6 +10,23 @@ FROM (
 ) m
 ORDER BY created_at ASC, id ASC;
 
+-- name: ListOlderMessages :many
+-- The messages of a conversation right before one of them, oldest first.
+SELECT id, sender_id, recipient_id, body, created_at, read_at
+FROM (
+    SELECT m.id, m.sender_id, m.recipient_id, m.body, m.created_at, m.read_at
+    FROM messages m
+    JOIN messages b ON b.id = sqlc.arg(before)
+    WHERE ((m.sender_id = sqlc.arg(user_id) AND m.recipient_id = sqlc.arg(friend_id))
+        OR (m.sender_id = sqlc.arg(friend_id) AND m.recipient_id = sqlc.arg(user_id)))
+      AND ((b.sender_id = sqlc.arg(user_id) AND b.recipient_id = sqlc.arg(friend_id))
+        OR (b.sender_id = sqlc.arg(friend_id) AND b.recipient_id = sqlc.arg(user_id)))
+      AND (m.created_at, m.id) < (b.created_at, b.id)
+    ORDER BY m.created_at DESC, m.id DESC
+    LIMIT sqlc.arg(max_rows)::int
+) older
+ORDER BY created_at ASC, id ASC;
+
 -- name: CreateMessage :one
 INSERT INTO messages (sender_id, recipient_id, client_id, body)
 VALUES (sqlc.arg(sender_id), sqlc.arg(recipient_id), sqlc.arg(client_id), sqlc.arg(body))

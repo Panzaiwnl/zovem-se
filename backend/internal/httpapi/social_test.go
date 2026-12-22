@@ -124,6 +124,22 @@ func TestFriendsAndMessages(t *testing.T) {
 	if got := bia.do("GET", "/api/messages/"+anaID, "", 200)["messages"].([]any); len(got) != 1 {
 		t.Errorf("messages = %v", got)
 	}
+
+	// The older ones come before a message of this chat, and only of this one.
+	second := bia.do("POST", "/api/messages/"+anaID, `{"body": "Kak si?"}`, 201)
+	third := ana.do("POST", "/api/messages/"+biaID, `{"body": "Super!"}`, 201)
+	older := ana.do("GET", "/api/messages/"+biaID+"?before="+third["id"].(string), "", 200)
+	if got := older["messages"].([]any); len(got) != 2 || older["more"] != false ||
+		got[0].(map[string]any)["id"] != first["id"] || got[1].(map[string]any)["id"] != second["id"] {
+		t.Errorf("before the last one = %v", older)
+	}
+	for _, before := range []any{first["id"], uuid.NewString()} {
+		if got := ana.do("GET", fmt.Sprintf("/api/messages/%s?before=%s", biaID, before), "", 200)["messages"].([]any); len(got) != 0 {
+			t.Errorf("before %v = %v", before, got)
+		}
+	}
+	ana.wantError("GET", "/api/messages/"+biaID+"?before=x", "", 404, "not_found")
+	caio.wantError("GET", "/api/messages/"+biaID+"?before="+third["id"].(string), "", 404, "not_found")
 	bia.do("POST", "/api/messages/"+anaID+"/read", "", 204)
 	if got := friendsOf(bia)["friends"]; got[0]["unread"] != nil {
 		t.Errorf("still unread: %v", got)

@@ -185,6 +185,72 @@ func (q *Queries) ListMessages(ctx context.Context, arg ListMessagesParams) ([]L
 	return items, nil
 }
 
+const listOlderMessages = `-- name: ListOlderMessages :many
+SELECT id, sender_id, recipient_id, body, created_at, read_at
+FROM (
+    SELECT m.id, m.sender_id, m.recipient_id, m.body, m.created_at, m.read_at
+    FROM messages m
+    JOIN messages b ON b.id = $1
+    WHERE ((m.sender_id = $2 AND m.recipient_id = $3)
+        OR (m.sender_id = $3 AND m.recipient_id = $2))
+      AND ((b.sender_id = $2 AND b.recipient_id = $3)
+        OR (b.sender_id = $3 AND b.recipient_id = $2))
+      AND (m.created_at, m.id) < (b.created_at, b.id)
+    ORDER BY m.created_at DESC, m.id DESC
+    LIMIT $4::int
+) older
+ORDER BY created_at ASC, id ASC
+`
+
+type ListOlderMessagesParams struct {
+	Before   uuid.UUID
+	UserID   uuid.UUID
+	FriendID uuid.UUID
+	MaxRows  int32
+}
+
+type ListOlderMessagesRow struct {
+	ID          uuid.UUID
+	SenderID    uuid.UUID
+	RecipientID uuid.UUID
+	Body        string
+	CreatedAt   time.Time
+	ReadAt      *time.Time
+}
+
+// The messages of a conversation right before one of them, oldest first.
+func (q *Queries) ListOlderMessages(ctx context.Context, arg ListOlderMessagesParams) ([]ListOlderMessagesRow, error) {
+	rows, err := q.db.Query(ctx, listOlderMessages,
+		arg.Before,
+		arg.UserID,
+		arg.FriendID,
+		arg.MaxRows,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListOlderMessagesRow
+	for rows.Next() {
+		var i ListOlderMessagesRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.SenderID,
+			&i.RecipientID,
+			&i.Body,
+			&i.CreatedAt,
+			&i.ReadAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const markMessagesRead = `-- name: MarkMessagesRead :exec
 UPDATE messages
 SET read_at = now()

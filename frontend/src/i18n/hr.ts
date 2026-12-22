@@ -269,6 +269,9 @@ export const hr: Texts = {
     messagePlaceholder: 'Napiši poruku…',
     send: 'Pošalji',
     noMessages: 'Još nema poruka. Javi se!',
+    older: 'Prikaži starije poruke',
+    confirmRemove: (name: string) => `Ukloniti osobu ${name} iz prijatelja? Više se nećete moći dopisivati.`,
+    confirmBlock: (name: string) => `Blokirati osobu ${name}? Više ti neće moći slati poruke ni zahtjeve za prijateljstvo. Neće dobiti obavijest, a odblokirati je možeš samo ti.`,
   },
   profile: {
     photo: {
@@ -293,7 +296,7 @@ export const hr: Texts = {
     reasons: { travel: 'Zbog putovanja', family: 'Zbog obitelji', love: 'Iz ljubavi', work: 'Zbog posla', curiosity: 'Iz znatiželje' },
     noReason: 'Radije ne bih',
     colors: { green: 'Zelena', blue: 'Plava', purple: 'Ljubičasta', red: 'Crvena', orange: 'Narančasta', yellow: 'Žuta' },
-    onlyYou: 'Svoj profil vidiš samo ti.',
+    whoSees: 'Prijatelji vide tvoje ime, avatar i fotografiju. Razlog, cilj i napredak vidiš samo ti.',
     save: 'Spremi',
     cancel: 'Odustani',
     hello: (name: string) => `Bok, ${name}!`,

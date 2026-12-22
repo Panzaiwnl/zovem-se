@@ -259,6 +259,9 @@ export const ja: Texts = {
     messagePlaceholder: 'メッセージを入力…',
     send: '送信',
     noMessages: 'まだメッセージはありません。あいさつしてみよう！',
+    older: '前のメッセージを見る',
+    confirmRemove: (name: string) => `${name}さんを友だちから削除しますか？メッセージのやりとりができなくなります。`,
+    confirmBlock: (name: string) => `${name}さんをブロックしますか？相手はあなたにメッセージも友だち申請も送れなくなります。相手には通知されません。解除できるのはあなただけです。`,
   },
   profile: {
     photo: {
@@ -283,7 +286,7 @@ export const ja: Texts = {
     reasons: { travel: '旅行のため', family: '家族のため', love: '愛する人のため', work: '仕事のため', curiosity: '興味があるから' },
     noReason: '答えない',
     colors: { green: '緑', blue: '青', purple: '紫', red: '赤', orange: 'オレンジ', yellow: '黄色' },
-    onlyYou: 'プロフィールはあなただけに表示されます。',
+    whoSees: '名前・アバター・写真は友だちにも表示されます。学ぶ理由・目標・進みぐあいは、あなただけに表示されます。',
     save: '保存',
     cancel: 'キャンセル',
     hello: (name: string) => `${name}さん、こんにちは！`,

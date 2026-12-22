@@ -56,7 +56,7 @@ func TestStudyStats(t *testing.T) {
 	if got["streak"] != 2.0 || got["studied_today"] != true || got["answers_today"] != 2.0 || got["right_today"] != 1.0 {
 		t.Errorf("stats = %v", got)
 	}
-	if got["total_answers"] != 3.0 || got["total_right"] != 2.0 || got["days_studied"] != 2.0 || got["best_streak"] != 2.0 || got["known_cards"] != 0.0 {
+	if got["total_answers"] != 3.0 || got["total_right"] != 2.0 || got["days_studied"] != 2.0 || got["best_streak"] != 2.0 || got["best_day"] != 2.0 || got["known_cards"] != 0.0 {
 		t.Errorf("totals = %v", got)
 	}
 }
