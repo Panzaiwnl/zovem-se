@@ -12,7 +12,6 @@ import (
 	"slices"
 	"strings"
 	"time"
-	"unicode/utf8"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
@@ -38,6 +37,7 @@ var (
 	ErrInvalidEmail       = errors.New("auth: invalid email")
 	ErrPasswordTooShort   = errors.New("auth: password too short")
 	ErrPasswordTooLong    = errors.New("auth: password too long")
+	ErrPasswordTooCommon  = errors.New("auth: password too common")
 	ErrEmailTaken         = errors.New("auth: email already registered")
 	ErrInvalidUsername    = errors.New("auth: invalid username")
 	ErrUsernameTaken      = errors.New("auth: username already taken")
@@ -102,11 +102,8 @@ func (s *Service) Signup(ctx context.Context, email, password, course, username 
 	if err != nil {
 		return store.User{}, Session{}, err
 	}
-	switch n := utf8.RuneCountInString(password); {
-	case n < MinPasswordLen:
-		return store.User{}, Session{}, ErrPasswordTooShort
-	case n > MaxPasswordLen:
-		return store.User{}, Session{}, ErrPasswordTooLong
+	if err := checkPassword(password, email, username); err != nil {
+		return store.User{}, Session{}, err
 	}
 	var handle *string
 	var changedAt *time.Time
@@ -149,34 +146,39 @@ func (s *Service) Signup(ctx context.Context, email, password, course, username 
 		session, err = s.createSession(ctx, q, user)
 		return err
 	})
-	var pgErr *pgconn.PgError
-	if errors.As(err, &pgErr) && pgErr.Code == "23505" {
-		if pgErr.ConstraintName == "users_email_key" {
-			return store.User{}, Session{}, ErrEmailTaken
-		}
-		if pgErr.ConstraintName == "user_settings_username_key" {
-			return store.User{}, Session{}, ErrUsernameTaken
-		}
-	}
-	return user, session, err
+	return user, session, takenError(err)
 }
 
-func (s *Service) Login(ctx context.Context, email, password string) (store.User, Session, error) {
-	user, err := s.q.GetUserByEmail(ctx, strings.TrimSpace(email))
-	if errors.Is(err, pgx.ErrNoRows) {
-		// Spend the same time as a real check, so that timing does not
-		// reveal which emails have an account.
-		VerifyPassword(password, s.dummyHash)
-		return store.User{}, Session{}, ErrInvalidCredentials
+// takenError says what somebody else already has.
+func takenError(err error) error {
+	var pgErr *pgconn.PgError
+	if errors.As(err, &pgErr) && pgErr.Code == "23505" {
+		switch pgErr.ConstraintName {
+		case "users_email_key":
+			return ErrEmailTaken
+		case "user_settings_username_key":
+			return ErrUsernameTaken
+		}
 	}
-	if err != nil {
+	return err
+}
+
+// Login checks the password. ip is the address of who asks, for the limits.
+func (s *Service) Login(ctx context.Context, email, password, ip string) (store.User, Session, error) {
+	email = strings.ToLower(strings.TrimSpace(email))
+	user, err := s.q.GetUserByEmail(ctx, email)
+	missing := errors.Is(err, pgx.ErrNoRows)
+	if missing {
+		// The same limits and the same time as a real check, so that neither
+		// reveals which emails have an account.
+		user.PasswordHash = s.dummyHash
+	} else if err != nil {
 		return store.User{}, Session{}, err
 	}
-	ok, err := VerifyPassword(password, user.PasswordHash)
-	if err != nil {
+	if err := s.checkCredentials(ctx, email, password, user.PasswordHash, ip); err != nil {
 		return store.User{}, Session{}, err
 	}
-	if !ok {
+	if missing {
 		return store.User{}, Session{}, ErrInvalidCredentials
 	}
 	if err := s.q.DeleteExpiredSessions(ctx, user.ID); err != nil {
@@ -210,11 +212,16 @@ func (s *Service) createSession(ctx context.Context, q *store.Queries, user stor
 		Token:     base64.RawURLEncoding.EncodeToString(raw),
 		ExpiresAt: time.Now().Add(SessionDuration),
 	}
-	err := q.CreateSession(ctx, store.CreateSessionParams{
-		TokenHash: s.hashToken(session.Token),
-		UserID:    user.ID,
-		ExpiresAt: session.ExpiresAt,
+	made, err := q.CreateSession(ctx, store.CreateSessionParams{
+		TokenHash:    s.hashToken(session.Token),
+		UserID:       user.ID,
+		PasswordHash: user.PasswordHash,
+		ExpiresAt:    session.ExpiresAt,
 	})
+	if err == nil && made == 0 {
+		// The password changed since it was checked.
+		return Session{}, ErrInvalidCredentials
+	}
 	return session, err
 }
 

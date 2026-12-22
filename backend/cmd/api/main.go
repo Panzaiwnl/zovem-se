@@ -21,6 +21,7 @@ import (
 	"zovemse/backend/db"
 	"zovemse/backend/internal/config"
 	"zovemse/backend/internal/httpapi"
+	"zovemse/backend/internal/mail"
 	"zovemse/backend/internal/tts"
 )
 
@@ -96,6 +97,26 @@ func connect(ctx context.Context, url string) (*pgxpool.Pool, error) {
 	return pool, nil
 }
 
+// newMailer returns nothing when a setting is missing or wrong: the app works
+// without emails, and a typo must not take it down.
+func newMailer(cfg config.Config) (httpapi.Mailer, string) {
+	if cfg.ResendKey == "" {
+		slog.Warn("RESEND_API_KEY is not set: nobody can ask for a new password by email or has to confirm theirs")
+		return nil, ""
+	}
+	site, err := mail.SiteURL(cfg.SiteURL)
+	if err != nil {
+		slog.Error("emails are off", "error", err)
+		return nil, ""
+	}
+	sender, err := mail.NewResend(cfg.ResendKey, cfg.MailFrom, cfg.ResendURL)
+	if err != nil {
+		slog.Error("emails are off", "error", err)
+		return nil, ""
+	}
+	return sender, site
+}
+
 func serve(ctx context.Context, cfg config.Config, pool *pgxpool.Pool) error {
 	var voice tts.Provider
 	if cfg.AzureSpeechKey != "" {
@@ -108,6 +129,8 @@ func serve(ctx context.Context, cfg config.Config, pool *pgxpool.Pool) error {
 		slog.Warn("AZURE_SPEECH_KEY is not set: cards are read by recordings or by the voice of each browser")
 	}
 
+	mailer, siteURL := newMailer(cfg)
+
 	srv := &http.Server{
 		Addr: cfg.Addr,
 		Handler: httpapi.New(httpapi.Options{
@@ -117,6 +140,8 @@ func serve(ctx context.Context, cfg config.Config, pool *pgxpool.Pool) error {
 			AuthRateLimit:  20,
 			ClientIPHeader: cfg.ClientIPHeader,
 			Voice:          voice,
+			Mail:           mailer,
+			SiteURL:        siteURL,
 		}),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       30 * time.Second,

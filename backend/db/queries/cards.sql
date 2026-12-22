@@ -25,3 +25,7 @@ RETURNING k.*;
 -- name: DeleteOwnCard :execrows
 DELETE FROM cards k USING decks d
 WHERE k.id = sqlc.arg(id) AND d.id = k.deck_id AND d.owner_id = sqlc.arg(user_id)::uuid;
+
+-- name: CountOwnCards :one
+SELECT count(*) FROM cards k JOIN decks d ON d.id = k.deck_id
+WHERE d.owner_id = sqlc.arg(user_id)::uuid;

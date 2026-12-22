@@ -6,6 +6,7 @@ import { type Friend, friendPhotoOf } from '../../api/friends'
 import { type Conversation, fetchMessages, markMessagesRead, type Message, sendMessage } from '../../api/messages'
 import { Button } from '../../components/Button'
 import { errorText } from '../../i18n'
+import { ConfirmEmail } from '../auth/ConfirmEmail'
 import { useMe } from '../auth/useAuth'
 import { type CharacterId, characters } from '../characters/characters'
 import { useCourse } from '../courses/CourseProvider'
@@ -222,25 +223,27 @@ export function ChatPanel({ id, friend, onRemove, onBlock, busy }: Props) {
         )}
       </div>
 
-      <form className={styles.composer} onSubmit={submit}>
-        <textarea
-          ref={field}
-          value={draft}
-          onChange={(event) => {
-            if (send.error) send.reset()
-            setDraft(event.target.value)
-          }}
-          onKeyDown={onKeyDown}
-          placeholder={f.messagePlaceholder}
-          aria-label={f.messagePlaceholder}
-          maxLength={1000}
-          rows={2}
-          disabled={over}
-        />
-        <Button type="submit" disabled={send.isPending || !draft.trim() || over}>
-          {f.send}
-        </Button>
-      </form>
+      <ConfirmEmail onDone={() => field.current?.focus()}>
+        <form className={styles.composer} onSubmit={submit}>
+          <textarea
+            ref={field}
+            value={draft}
+            onChange={(event) => {
+              if (send.error) send.reset()
+              setDraft(event.target.value)
+            }}
+            onKeyDown={onKeyDown}
+            placeholder={f.messagePlaceholder}
+            aria-label={f.messagePlaceholder}
+            maxLength={1000}
+            rows={2}
+            disabled={over}
+          />
+          <Button type="submit" disabled={send.isPending || !draft.trim() || over}>
+            {f.send}
+          </Button>
+        </form>
+      </ConfirmEmail>
       <p role="alert" className={styles.error}>
         {errorText(t, send.error ?? chat.error)}
       </p>

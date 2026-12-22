@@ -12,24 +12,147 @@ import (
 	"github.com/google/uuid"
 )
 
-const createSession = `-- name: CreateSession :exec
-INSERT INTO sessions (token_hash, user_id, expires_at) VALUES ($1, $2, $3)
+const addAttempt = `-- name: AddAttempt :one
+INSERT INTO auth_attempts (kind, account_key, client_key) VALUES ($1, $2, $3)
+RETURNING id
+`
+
+type AddAttemptParams struct {
+	Kind       string
+	AccountKey []byte
+	ClientKey  []byte
+}
+
+func (q *Queries) AddAttempt(ctx context.Context, arg AddAttemptParams) (int64, error) {
+	row := q.db.QueryRow(ctx, addAttempt, arg.Kind, arg.AccountKey, arg.ClientKey)
+	var id int64
+	err := row.Scan(&id)
+	return id, err
+}
+
+const confirmEmail = `-- name: ConfirmEmail :one
+UPDATE users SET email_confirmed_at = coalesce(email_confirmed_at, now())
+WHERE id = $1 AND email = $2
+RETURNING id, email, password_hash, created_at, email_confirmed_at
+`
+
+type ConfirmEmailParams struct {
+	ID    uuid.UUID
+	Email string
+}
+
+// Only the one that got the email, and not one written in its place since.
+func (q *Queries) ConfirmEmail(ctx context.Context, arg ConfirmEmailParams) (User, error) {
+	row := q.db.QueryRow(ctx, confirmEmail, arg.ID, arg.Email)
+	var i User
+	err := row.Scan(
+		&i.ID,
+		&i.Email,
+		&i.PasswordHash,
+		&i.CreatedAt,
+		&i.EmailConfirmedAt,
+	)
+	return i, err
+}
+
+const countAttempts = `-- name: CountAttempts :one
+SELECT
+    (SELECT count(*) FROM auth_attempts a
+     WHERE a.kind = $1 AND a.account_key = $2 AND a.created_at > $3) AS account,
+    (SELECT count(*) FROM auth_attempts c
+     WHERE c.kind = $1 AND c.client_key = $4 AND c.created_at > $3) AS client
+`
+
+type CountAttemptsParams struct {
+	Kind       string
+	AccountKey []byte
+	Since      time.Time
+	ClientKey  []byte
+}
+
+type CountAttemptsRow struct {
+	Account int64
+	Client  int64
+}
+
+func (q *Queries) CountAttempts(ctx context.Context, arg CountAttemptsParams) (CountAttemptsRow, error) {
+	row := q.db.QueryRow(ctx, countAttempts,
+		arg.Kind,
+		arg.AccountKey,
+		arg.Since,
+		arg.ClientKey,
+	)
+	var i CountAttemptsRow
+	err := row.Scan(&i.Account, &i.Client)
+	return i, err
+}
+
+const createPasswordReset = `-- name: CreatePasswordReset :execrows
+INSERT INTO password_resets (token_hash, user_id, expires_at)
+SELECT $1::bytea, u.id, $2::timestamptz
+FROM (
+    SELECT id FROM users
+    WHERE id = $3 AND email = $4
+    FOR SHARE
+) u
+`
+
+type CreatePasswordResetParams struct {
+	TokenHash []byte
+	ExpiresAt time.Time
+	UserID    uuid.UUID
+	Email     string
+}
+
+// Makes none if the email was corrected since: the link would go to the old one.
+func (q *Queries) CreatePasswordReset(ctx context.Context, arg CreatePasswordResetParams) (int64, error) {
+	result, err := q.db.Exec(ctx, createPasswordReset,
+		arg.TokenHash,
+		arg.ExpiresAt,
+		arg.UserID,
+		arg.Email,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const createSession = `-- name: CreateSession :execrows
+INSERT INTO sessions (token_hash, user_id, expires_at)
+SELECT $1::bytea, u.id, $2::timestamptz
+FROM (
+    SELECT id FROM users
+    WHERE id = $3 AND password_hash = $4
+    FOR SHARE
+) u
 `
 
 type CreateSessionParams struct {
-	TokenHash []byte
-	UserID    uuid.UUID
-	ExpiresAt time.Time
+	TokenHash    []byte
+	ExpiresAt    time.Time
+	UserID       uuid.UUID
+	PasswordHash string
 }
 
-func (q *Queries) CreateSession(ctx context.Context, arg CreateSessionParams) error {
-	_, err := q.db.Exec(ctx, createSession, arg.TokenHash, arg.UserID, arg.ExpiresAt)
-	return err
+// Makes none if the password changed since it was checked. The lock makes a
+// change of password wait, and then it finds this session to end.
+func (q *Queries) CreateSession(ctx context.Context, arg CreateSessionParams) (int64, error) {
+	result, err := q.db.Exec(ctx, createSession,
+		arg.TokenHash,
+		arg.ExpiresAt,
+		arg.UserID,
+		arg.PasswordHash,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const createUser = `-- name: CreateUser :one
 INSERT INTO users (email, password_hash) VALUES ($1, $2)
-RETURNING id, email, password_hash, created_at
+RETURNING id, email, password_hash, created_at, email_confirmed_at
 `
 
 type CreateUserParams struct {
@@ -45,6 +168,7 @@ func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (User, e
 		&i.Email,
 		&i.PasswordHash,
 		&i.CreatedAt,
+		&i.EmailConfirmedAt,
 	)
 	return i, err
 }
@@ -71,12 +195,94 @@ func (q *Queries) CreateUserSettings(ctx context.Context, arg CreateUserSettings
 	return err
 }
 
+const deleteAccountAttempts = `-- name: DeleteAccountAttempts :exec
+DELETE FROM auth_attempts WHERE kind = 'login' AND account_key = $1
+`
+
+func (q *Queries) DeleteAccountAttempts(ctx context.Context, accountKey []byte) error {
+	_, err := q.db.Exec(ctx, deleteAccountAttempts, accountKey)
+	return err
+}
+
+const deleteAttempt = `-- name: DeleteAttempt :exec
+DELETE FROM auth_attempts WHERE id = $1
+`
+
+func (q *Queries) DeleteAttempt(ctx context.Context, id int64) error {
+	_, err := q.db.Exec(ctx, deleteAttempt, id)
+	return err
+}
+
+const deleteClientAttempts = `-- name: DeleteClientAttempts :exec
+DELETE FROM auth_attempts WHERE kind = 'login' AND client_key = $1
+`
+
+func (q *Queries) DeleteClientAttempts(ctx context.Context, clientKey []byte) error {
+	_, err := q.db.Exec(ctx, deleteClientAttempts, clientKey)
+	return err
+}
+
+const deleteEmailCode = `-- name: DeleteEmailCode :exec
+DELETE FROM email_codes WHERE user_id = $1
+`
+
+func (q *Queries) DeleteEmailCode(ctx context.Context, userID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, deleteEmailCode, userID)
+	return err
+}
+
+const deleteExpiredResets = `-- name: DeleteExpiredResets :exec
+DELETE FROM password_resets WHERE user_id = $1 AND expires_at <= now()
+`
+
+func (q *Queries) DeleteExpiredResets(ctx context.Context, userID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, deleteExpiredResets, userID)
+	return err
+}
+
 const deleteExpiredSessions = `-- name: DeleteExpiredSessions :exec
 DELETE FROM sessions WHERE user_id = $1 AND expires_at <= now()
 `
 
 func (q *Queries) DeleteExpiredSessions(ctx context.Context, userID uuid.UUID) error {
 	_, err := q.db.Exec(ctx, deleteExpiredSessions, userID)
+	return err
+}
+
+const deleteOldAttempts = `-- name: DeleteOldAttempts :exec
+DELETE FROM auth_attempts WHERE id IN (
+    SELECT old.id FROM auth_attempts old
+    WHERE old.created_at < now() - interval '1 day'
+    LIMIT 500 FOR UPDATE SKIP LOCKED
+)
+`
+
+// Some at a time, because who logs in waits for it: an attack may leave many.
+func (q *Queries) DeleteOldAttempts(ctx context.Context) error {
+	_, err := q.db.Exec(ctx, deleteOldAttempts)
+	return err
+}
+
+const deleteOtherSessions = `-- name: DeleteOtherSessions :exec
+DELETE FROM sessions WHERE user_id = $1 AND token_hash <> $2::bytea
+`
+
+type DeleteOtherSessionsParams struct {
+	UserID uuid.UUID
+	Keep   []byte
+}
+
+func (q *Queries) DeleteOtherSessions(ctx context.Context, arg DeleteOtherSessionsParams) error {
+	_, err := q.db.Exec(ctx, deleteOtherSessions, arg.UserID, arg.Keep)
+	return err
+}
+
+const deletePasswordResets = `-- name: DeletePasswordResets :exec
+DELETE FROM password_resets WHERE user_id = $1
+`
+
+func (q *Queries) DeletePasswordResets(ctx context.Context, userID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, deletePasswordResets, userID)
 	return err
 }
 
@@ -89,8 +295,36 @@ func (q *Queries) DeleteSession(ctx context.Context, tokenHash []byte) error {
 	return err
 }
 
+const deleteSpentEmailCode = `-- name: DeleteSpentEmailCode :exec
+DELETE FROM email_codes WHERE user_id = $1 AND (tries_left <= 0 OR expires_at <= now())
+`
+
+func (q *Queries) DeleteSpentEmailCode(ctx context.Context, userID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, deleteSpentEmailCode, userID)
+	return err
+}
+
+const getPasswordReset = `-- name: GetPasswordReset :one
+SELECT u.id, u.email, u.password_hash, u.created_at, u.email_confirmed_at FROM password_resets p
+JOIN users u ON u.id = p.user_id
+WHERE p.token_hash = $1 AND p.expires_at > now()
+`
+
+func (q *Queries) GetPasswordReset(ctx context.Context, tokenHash []byte) (User, error) {
+	row := q.db.QueryRow(ctx, getPasswordReset, tokenHash)
+	var i User
+	err := row.Scan(
+		&i.ID,
+		&i.Email,
+		&i.PasswordHash,
+		&i.CreatedAt,
+		&i.EmailConfirmedAt,
+	)
+	return i, err
+}
+
 const getUserByEmail = `-- name: GetUserByEmail :one
-SELECT id, email, password_hash, created_at FROM users WHERE lower(email) = lower($1)
+SELECT id, email, password_hash, created_at, email_confirmed_at FROM users WHERE lower(email) = lower($1)
 `
 
 func (q *Queries) GetUserByEmail(ctx context.Context, email string) (User, error) {
@@ -101,12 +335,13 @@ func (q *Queries) GetUserByEmail(ctx context.Context, email string) (User, error
 		&i.Email,
 		&i.PasswordHash,
 		&i.CreatedAt,
+		&i.EmailConfirmedAt,
 	)
 	return i, err
 }
 
 const getUserBySession = `-- name: GetUserBySession :one
-SELECT u.id, u.email, u.password_hash, u.created_at FROM sessions s
+SELECT u.id, u.email, u.password_hash, u.created_at, u.email_confirmed_at FROM sessions s
 JOIN users u ON u.id = s.user_id
 WHERE s.token_hash = $1 AND s.expires_at > now()
 `
@@ -119,6 +354,101 @@ func (q *Queries) GetUserBySession(ctx context.Context, tokenHash []byte) (User,
 		&i.Email,
 		&i.PasswordHash,
 		&i.CreatedAt,
+		&i.EmailConfirmedAt,
 	)
 	return i, err
+}
+
+const hasEmailCode = `-- name: HasEmailCode :one
+SELECT EXISTS (SELECT 1 FROM email_codes WHERE user_id = $1 AND tries_left > 0 AND expires_at > now())
+`
+
+func (q *Queries) HasEmailCode(ctx context.Context, userID uuid.UUID) (bool, error) {
+	row := q.db.QueryRow(ctx, hasEmailCode, userID)
+	var exists bool
+	err := row.Scan(&exists)
+	return exists, err
+}
+
+const replaceEmail = `-- name: ReplaceEmail :one
+UPDATE users SET email = $2 WHERE id = $1 AND email_confirmed_at IS NULL
+RETURNING id, email, password_hash, created_at, email_confirmed_at
+`
+
+type ReplaceEmailParams struct {
+	ID    uuid.UUID
+	Email string
+}
+
+func (q *Queries) ReplaceEmail(ctx context.Context, arg ReplaceEmailParams) (User, error) {
+	row := q.db.QueryRow(ctx, replaceEmail, arg.ID, arg.Email)
+	var i User
+	err := row.Scan(
+		&i.ID,
+		&i.Email,
+		&i.PasswordHash,
+		&i.CreatedAt,
+		&i.EmailConfirmedAt,
+	)
+	return i, err
+}
+
+const replacePassword = `-- name: ReplacePassword :execrows
+UPDATE users SET password_hash = $1
+WHERE id = $2 AND password_hash = $3
+`
+
+type ReplacePasswordParams struct {
+	NewHash string
+	UserID  uuid.UUID
+	OldHash string
+}
+
+// Only if it is still the one that was checked.
+func (q *Queries) ReplacePassword(ctx context.Context, arg ReplacePasswordParams) (int64, error) {
+	result, err := q.db.Exec(ctx, replacePassword, arg.NewHash, arg.UserID, arg.OldHash)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const startEmailCode = `-- name: StartEmailCode :one
+INSERT INTO email_codes (user_id, nonce, tries_left, expires_at) VALUES ($1, $2, $3, $4)
+ON CONFLICT (user_id) DO UPDATE SET expires_at = excluded.expires_at
+RETURNING nonce
+`
+
+type StartEmailCodeParams struct {
+	UserID    uuid.UUID
+	Nonce     []byte
+	TriesLeft int32
+	ExpiresAt time.Time
+}
+
+// Asked for again while it works, the code stays the same: the emails may
+// arrive late or out of order.
+func (q *Queries) StartEmailCode(ctx context.Context, arg StartEmailCodeParams) ([]byte, error) {
+	row := q.db.QueryRow(ctx, startEmailCode,
+		arg.UserID,
+		arg.Nonce,
+		arg.TriesLeft,
+		arg.ExpiresAt,
+	)
+	var nonce []byte
+	err := row.Scan(&nonce)
+	return nonce, err
+}
+
+const tryEmailCode = `-- name: TryEmailCode :one
+UPDATE email_codes SET tries_left = tries_left - 1
+WHERE user_id = $1 AND tries_left > 0 AND expires_at > now()
+RETURNING nonce
+`
+
+func (q *Queries) TryEmailCode(ctx context.Context, userID uuid.UUID) ([]byte, error) {
+	row := q.db.QueryRow(ctx, tryEmailCode, userID)
+	var nonce []byte
+	err := row.Scan(&nonce)
+	return nonce, err
 }

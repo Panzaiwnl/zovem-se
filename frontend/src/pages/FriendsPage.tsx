@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { type FormEvent, useId, useState } from 'react'
+import { type FormEvent, useId, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import {
   acceptFriend,
@@ -12,6 +12,7 @@ import {
 } from '../api/friends'
 import { AccountHeader } from '../components/AccountHeader'
 import { Button } from '../components/Button'
+import { ConfirmEmail } from '../features/auth/ConfirmEmail'
 import { useMe } from '../features/auth/useAuth'
 import { type CharacterId, characters } from '../features/characters/characters'
 import { useCourse } from '../features/courses/CourseProvider'
@@ -38,6 +39,7 @@ export function FriendsPage() {
   const { id: activeId } = useParams()
   const navigate = useNavigate()
   const inputId = useId()
+  const addField = useRef<HTMLInputElement>(null)
   const { code, t } = useCourse()
   const f = t.friends
   const client = useQueryClient()
@@ -125,31 +127,34 @@ export function FriendsPage() {
           {showAddForm && (
             <section className={cardStyles.card}>
               <h2>{f.addTitle}</h2>
-              <form className={styles.addForm} onSubmit={submitAdd}>
-                <div className={styles.atInput}>
-                  <span aria-hidden="true">@</span>
-                  <input
-                    id={inputId}
-                    value={target}
-                    onChange={(event) => {
-                      send.reset()
-                      setSentNotice('')
-                      setTarget(event.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))
-                    }}
-                    placeholder={f.usernamePlaceholder}
-                    aria-label={f.username}
-                    minLength={3}
-                    maxLength={20}
-                    autoCapitalize="none"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    disabled={send.isPending}
-                  />
-                </div>
-                <Button type="submit" disabled={send.isPending || target.trim().length < 3}>
-                  {f.sendRequest}
-                </Button>
-              </form>
+              <ConfirmEmail onDone={() => addField.current?.focus()}>
+                <form className={styles.addForm} onSubmit={submitAdd}>
+                  <div className={styles.atInput}>
+                    <span aria-hidden="true">@</span>
+                    <input
+                      ref={addField}
+                      id={inputId}
+                      value={target}
+                      onChange={(event) => {
+                        send.reset()
+                        setSentNotice('')
+                        setTarget(event.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))
+                      }}
+                      placeholder={f.usernamePlaceholder}
+                      aria-label={f.username}
+                      minLength={3}
+                      maxLength={20}
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      disabled={send.isPending}
+                    />
+                  </div>
+                  <Button type="submit" disabled={send.isPending || target.trim().length < 3}>
+                    {f.sendRequest}
+                  </Button>
+                </form>
+              </ConfirmEmail>
               <p role="status" className={cardStyles.saved}>
                 {sentNotice}
               </p>

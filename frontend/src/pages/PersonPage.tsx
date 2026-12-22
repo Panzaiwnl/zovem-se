@@ -9,6 +9,8 @@ import { Button } from '../components/Button'
 import buttonStyles from '../components/Button.module.css'
 import { Flag } from '../components/Flag'
 import { Icon } from '../components/Icon'
+import { ConfirmEmail } from '../features/auth/ConfirmEmail'
+import { useMe } from '../features/auth/useAuth'
 import { type CharacterId, characters } from '../features/characters/characters'
 import { useCourse } from '../features/courses/CourseProvider'
 import { authorKey, feedKey, removePosts } from '../features/feed/cache'
@@ -195,10 +197,12 @@ function Person({ person }: { person: PublicProfile }) {
 function Relation({ person }: { person: PublicProfile }) {
   const { t } = useCourse()
   const client = useQueryClient()
+  const { data: me } = useMe()
   const id = useId()
-  const [asking, setAsking] = useState<'block' | 'report'>()
+  const [asking, setAsking] = useState<'add' | 'block' | 'report'>()
   const [reason, setReason] = useState<ReportReason>()
   const [thanked, setThanked] = useState(false)
+  const addButton = useRef<HTMLButtonElement>(null)
   const blockButton = useRef<HTMLButtonElement>(null)
   const reportButton = useRef<HTMLButtonElement>(null)
   const actions = useRef<HTMLDivElement>(null)
@@ -229,17 +233,17 @@ function Relation({ person }: { person: PublicProfile }) {
     },
   })
 
-  function ask(about: 'block' | 'report') {
+  function ask(about: 'add' | 'block' | 'report') {
     act.reset()
     setReason(undefined)
     setThanked(false)
     setAsking(about)
   }
 
-  function close(about: 'block' | 'report') {
+  function close(about: 'add' | 'block' | 'report') {
     setAsking(undefined)
     // The button only comes back after this.
-    setTimeout(() => (about === 'block' ? blockButton : reportButton).current?.focus())
+    setTimeout(() => ({ add: addButton, block: blockButton, report: reportButton })[about].current?.focus())
   }
 
   // The button that was pressed gave its place to another.
@@ -257,7 +261,7 @@ function Relation({ person }: { person: PublicProfile }) {
     )
   }
 
-  if (asking) {
+  if (asking === 'block' || asking === 'report') {
     return (
       <>
         <AskFirst
@@ -287,11 +291,15 @@ function Relation({ person }: { person: PublicProfile }) {
     )
   }
 
-  return (
+  const options = (
     <>
       <div ref={actions} className={styles.actions}>
         {person.relation === 'none' && (
-          <Button disabled={act.isPending} onClick={() => act.mutate('add')}>
+          <Button
+            ref={addButton}
+            disabled={act.isPending}
+            onClick={() => (me?.confirm_email ? ask('add') : act.mutate('add'))}
+          >
             {t.friends.addTitle}
           </Button>
         )}
@@ -334,5 +342,20 @@ function Relation({ person }: { person: PublicProfile }) {
         {errorText(t, act.error)}
       </p>
     </>
+  )
+
+  if (asking !== 'add') return options
+  // Confirmed on another device, there is nothing to ask, and the options are back.
+  return (
+    <ConfirmEmail
+      autoFocus
+      onLater={() => close('add')}
+      onDone={() => {
+        setAsking(undefined)
+        act.mutate('add')
+      }}
+    >
+      {options}
+    </ConfirmEmail>
   )
 }

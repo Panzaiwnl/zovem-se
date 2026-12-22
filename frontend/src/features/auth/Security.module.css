@@ -1,0 +1,28 @@
+.form {
+  width: 100%;
+  max-width: 23rem;
+  margin-top: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.hint,
+.done {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.done:not(:empty),
+.error:not(:empty) {
+  margin-top: 0.75rem;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 600;
+}

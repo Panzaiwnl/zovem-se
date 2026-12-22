@@ -11,6 +11,18 @@ import (
 	"github.com/google/uuid"
 )
 
+const countOwnCards = `-- name: CountOwnCards :one
+SELECT count(*) FROM cards k JOIN decks d ON d.id = k.deck_id
+WHERE d.owner_id = $1::uuid
+`
+
+func (q *Queries) CountOwnCards(ctx context.Context, userID uuid.UUID) (int64, error) {
+	row := q.db.QueryRow(ctx, countOwnCards, userID)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const createCard = `-- name: CreateCard :one
 INSERT INTO cards (deck_id, front, pronunciation, translation, cultural_note, register, position)
 VALUES ($1, $2, $3, $4, $5, $6, (SELECT coalesce(max(k.position), 0) + 1 FROM cards k WHERE k.deck_id = $1))
