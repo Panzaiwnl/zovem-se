@@ -10,7 +10,9 @@
   box-shadow: var(--shadow-hq);
 }
 
+/* The emoji open under the form, over the page. */
 .form {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
@@ -50,8 +52,13 @@
   display: none;
 }
 
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .count {
-  justify-self: end;
   color: var(--ink-soft);
   font-size: 0.8125rem;
 }

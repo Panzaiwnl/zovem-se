@@ -17,6 +17,11 @@ export const reasons = ['travel', 'family', 'love', 'work', 'curiosity'] as cons
 
 export type Reason = (typeof reasons)[number]
 
+/** The public profile of a person. */
+export const profileKey = (username: string) => ['account', 'profile', username] as const
+
+export const personPath = (username: string) => `/pessoa/${encodeURIComponent(username)}`
+
 const known = <T extends string>(options: readonly T[], value: string): T | undefined => options.find((option) => option === value)
 
 /** What to show of a person. Until they choose a character, it is a figure without a face. */

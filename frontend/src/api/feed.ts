@@ -67,8 +67,9 @@ const query = (params: Record<string, string | undefined>) => {
 
 const postPath = (id: string) => `/posts/${encodeURIComponent(id)}`
 
-/** A page of posts, of one language or of all of them. */
-export const fetchFeed = (language?: string, cursor?: string) => request<Posts>('GET', `/feed${query({ language, cursor })}`)
+/** A page of posts, of one language or of all of them, by everyone or by one person. */
+export const fetchFeed = (language?: string, cursor?: string, author?: string) =>
+  request<Posts>('GET', `/feed${query({ language, cursor, author })}`)
 
 /** How many posts of others came after the cursor, up to 99. */
 export const fetchNewCount = (language: string | undefined, since: string) =>

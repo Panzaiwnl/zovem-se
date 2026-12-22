@@ -197,6 +197,14 @@ func (s *server) listFeed(w http.ResponseWriter, r *http.Request) {
 	userID := currentUser(r).ID
 	// One more than a page tells whether there is another.
 	params := store.ListFeedParams{ViewerID: userID, Language: language, MaxRows: feedPage + 1}
+	if v := r.URL.Query().Get("author"); v != "" {
+		author, err := uuid.Parse(v)
+		if err != nil {
+			writeNotFound(w)
+			return
+		}
+		params.AuthorID = &author
+	}
 	if cursor != nil {
 		params.BeforeAt, params.BeforeID = &cursor.at, &cursor.id
 	}

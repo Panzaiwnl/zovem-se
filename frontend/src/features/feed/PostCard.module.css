@@ -23,6 +23,15 @@
   overflow-wrap: anywhere;
 }
 
+.name {
+  color: inherit;
+  text-decoration: none;
+}
+
+.name:hover strong {
+  text-decoration: underline;
+}
+
 .who span,
 .about {
   color: var(--ink-soft);

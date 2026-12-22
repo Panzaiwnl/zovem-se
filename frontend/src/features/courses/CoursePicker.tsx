@@ -13,14 +13,15 @@ interface Props {
    */
   waitForCourse?: boolean
   /**
-   * Keeps "I speak" tucked under the courses until asked for, so people who
-   * already logged in go straight to the language they want to learn.
+   * Where "I speak" goes: over the courses, tucked under them until asked
+   * for, or nowhere.
    */
-  compactBase?: boolean
+  base?: 'shown' | 'tucked' | 'none'
 }
 
 /** "I speak" and "I want to learn". */
-export function CoursePicker({ waitForCourse = false, compactBase = false }: Props) {
+export function CoursePicker({ waitForCourse = false, base: place = 'shown' }: Props) {
+  const compactBase = place === 'tucked'
   const id = useId()
   const pickerRef = useRef<HTMLDivElement>(null)
   const { code, course, courses, choose, error, t: current } = useCourse()
@@ -64,7 +65,7 @@ export function CoursePicker({ waitForCourse = false, compactBase = false }: Pro
 
   return (
     <div ref={pickerRef} className={styles.picker}>
-      {!compactBase && baseChoices}
+      {place === 'shown' && baseChoices}
 
       {compactBase && pickingBase && (
         <div className={styles.subView}>

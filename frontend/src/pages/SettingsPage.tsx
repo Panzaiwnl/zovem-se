@@ -8,6 +8,7 @@ import { Button } from '../components/Button'
 import { useMotionSetting } from '../features/characters/motion'
 import { useEffectsSetting } from '../features/practice/effects'
 import { cityPhotos } from '../features/courses/city'
+import { CoursePicker } from '../features/courses/CoursePicker'
 import { useTexts } from '../features/courses/CourseProvider'
 import { Switch } from '../features/voice/Switch'
 import { useVoiceSettings } from '../features/voice/useVoice'
@@ -41,6 +42,7 @@ export function SettingsPage() {
         <p className={styles.email}>{me.email}</p>
 
         <div className={styles.groups}>
+          <CoursePicker waitForCourse />
           <Choices
             legend={t.appearance}
             value={settings.theme}

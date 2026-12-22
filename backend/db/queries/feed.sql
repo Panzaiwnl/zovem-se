@@ -119,7 +119,8 @@ WHERE p.id = sqlc.arg(id)
             WHERE pr.post_id = parent.id AND pr.reporter_id = sqlc.arg(viewer_id)::uuid)));
 
 -- name: ListFeed :many
--- The newest first, starting right after the post of the cursor.
+-- The newest first, starting right after the post of the cursor. With an
+-- author, only what that person posted.
 SELECT
     p.id, p.body, p.language, p.topic, p.swearing, p.status, p.created_at, p.author_id,
     coalesce(st.username, '')::text AS username,
@@ -149,6 +150,7 @@ FROM posts p
 JOIN user_settings st ON st.user_id = p.author_id
 WHERE p.reply_to IS NULL
   AND (sqlc.narg(language)::text IS NULL OR p.language = sqlc.narg(language))
+  AND (sqlc.narg(author_id)::uuid IS NULL OR p.author_id = sqlc.narg(author_id)::uuid)
   AND (sqlc.narg(before_at)::timestamptz IS NULL
        OR (p.created_at, p.id) < (sqlc.narg(before_at)::timestamptz, sqlc.narg(before_id)::uuid))
   AND (p.status = 'visible' OR (p.status = 'hidden' AND p.author_id = sqlc.arg(viewer_id)::uuid))

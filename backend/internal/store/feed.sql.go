@@ -346,8 +346,9 @@ FROM posts p
 JOIN user_settings st ON st.user_id = p.author_id
 WHERE p.reply_to IS NULL
   AND ($2::text IS NULL OR p.language = $2)
-  AND ($3::timestamptz IS NULL
-       OR (p.created_at, p.id) < ($3::timestamptz, $4::uuid))
+  AND ($3::uuid IS NULL OR p.author_id = $3::uuid)
+  AND ($4::timestamptz IS NULL
+       OR (p.created_at, p.id) < ($4::timestamptz, $5::uuid))
   AND (p.status = 'visible' OR (p.status = 'hidden' AND p.author_id = $1::uuid))
   AND NOT EXISTS (
       SELECT 1 FROM friendships f
@@ -358,12 +359,13 @@ WHERE p.reply_to IS NULL
       SELECT 1 FROM post_reports pr
       WHERE pr.post_id = p.id AND pr.reporter_id = $1::uuid)
 ORDER BY p.created_at DESC, p.id DESC
-LIMIT $5::int
+LIMIT $6::int
 `
 
 type ListFeedParams struct {
 	ViewerID uuid.UUID
 	Language *string
+	AuthorID *uuid.UUID
 	BeforeAt *time.Time
 	BeforeID *uuid.UUID
 	MaxRows  int32
@@ -387,11 +389,13 @@ type ListFeedRow struct {
 	Liked       bool
 }
 
-// The newest first, starting right after the post of the cursor.
+// The newest first, starting right after the post of the cursor. With an
+// author, only what that person posted.
 func (q *Queries) ListFeed(ctx context.Context, arg ListFeedParams) ([]ListFeedRow, error) {
 	rows, err := q.db.Query(ctx, listFeed,
 		arg.ViewerID,
 		arg.Language,
+		arg.AuthorID,
 		arg.BeforeAt,
 		arg.BeforeID,
 		arg.MaxRows,

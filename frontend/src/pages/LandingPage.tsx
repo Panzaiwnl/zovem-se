@@ -41,7 +41,7 @@ export function LandingPage() {
   return (
     <div className={styles.page} data-city={cityOf(home)}>
       <Header>
-        <CourseMenu />
+        <CourseMenu visitor />
         <Link to="/entrar" className={styles.login}>
           {t.login}
         </Link>

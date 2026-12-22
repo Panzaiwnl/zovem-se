@@ -20,6 +20,7 @@ import { LandingPage } from './pages/LandingPage'
 import { LetterPage } from './pages/LetterPage'
 import { ModerationPage } from './pages/ModerationPage'
 import { MorePage } from './pages/MorePage'
+import { PersonPage } from './pages/PersonPage'
 import { PostPage } from './pages/PostPage'
 import { PracticePage } from './pages/PracticePage'
 import { ProfilePage } from './pages/ProfilePage'
@@ -50,6 +51,7 @@ export function App() {
               <Route path="/treinar" element={<TrainPage />} />
               <Route path="/feed" element={<FeedPage />} />
               <Route path="/feed/:id" element={<PostPage />} />
+              <Route path="/pessoa/:username" element={<PersonPage />} />
               <Route path="/moderacao" element={<ModerationPage />} />
               <Route path="/missoes" element={<QuestsPage />} />
               <Route path="/amigos" element={<FriendsPage />} />

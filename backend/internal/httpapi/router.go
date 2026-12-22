@@ -120,6 +120,7 @@ func New(opt Options) http.Handler {
 				httprate.WithLimitHandler(writeRateLimited),
 			)).Put("/me/photo", s.savePhoto)
 			r.Get("/users/{id}/photo", s.getUserPhoto)
+			r.With(limitPerUser(profileRateLimit)).Get("/profiles/{username}", s.getProfile)
 			r.Get("/friends", s.listFriends)
 			r.With(httprate.Limit(friendRequestRateLimit, time.Minute,
 				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {

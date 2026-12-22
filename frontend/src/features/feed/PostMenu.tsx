@@ -5,6 +5,7 @@ import { blockFriend } from '../../api/friends'
 import { useDismiss } from '../../components/useDismiss'
 import { useTexts } from '../courses/CourseProvider'
 import { AskFirst } from '../friends/AskFirst'
+import { profileKey } from '../profile/profile'
 import { feedKey, removePosts, updatePost } from './cache'
 import { feedError } from './errors'
 import styles from './PostMenu.module.css'
@@ -51,7 +52,10 @@ export function PostMenu({ post, onRemoved }: { post: Post; onRemoved?: OnRemove
       title?.focus()
       onRemoved?.(gone)
       void client.invalidateQueries({ queryKey: feedKey })
-      if (action === 'block') void client.invalidateQueries({ queryKey: ['account', 'friends'] })
+      if (action === 'block') {
+        void client.invalidateQueries({ queryKey: ['account', 'friends'] })
+        void client.invalidateQueries({ queryKey: profileKey(author.username) })
+      }
     },
   })
 
