@@ -305,6 +305,11 @@ export const hr: Texts = {
   progress: {
     level: (n: number) => `Razina ${n}`,
     toNext: (n: number) => `Još ${n} XP do sljedeće razine`,
+    startStreak: 'Uči danas i započni niz.',
+    streakSafe: 'Današnji dan već se računa!',
+    bestStreak: (n: number) => `Najduži niz (u danima): ${n}`,
+    howStreak: 'U niz se računa svaki dan kad ponoviš karticu ili završiš dio lekcije ili jednu vježbu.',
+    howXp: 'Svaki točan odgovor vrijedi 10 XP, svaka pogreška 2, a završen dio lekcije ili vježba donosi još 10.',
     goal: 'Današnji cilj',
     goalAnswers: (done: number, goal: number) => `${done} od ${goal} odgovora danas`,
     goalMet: 'Današnji cilj je ispunjen!',

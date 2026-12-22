@@ -1,15 +1,14 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { useEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Deck } from '../../api/decks'
 import type { Grade, StudyQueue } from '../../api/study'
 import { Button } from '../../components/Button'
-import { StudyCard } from '../../components/FlashCard'
-import { CharacterInteraction } from '../characters/CharacterInteraction'
-import { castOf } from '../characters/interactions'
+import { StudyAnswer, StudyQuestion } from '../../components/FlashCard'
 import { useLead } from '../characters/useLead'
 import { useCourse, useTexts } from '../courses/CourseProvider'
 import { useMe } from '../auth/useAuth'
+import { Foot, Paper, RoundContext, RoundTop, Scene, Stage } from '../practice/Scene'
 import { useStoryProgress } from '../story/progress'
 import { isLocked, sceneOf, seasonOf } from '../story/story'
 import { prepare, stopSpeaking } from '../voice/speak'
@@ -19,7 +18,6 @@ import { VoiceNote } from '../voice/VoiceNote'
 import styles from './Session.module.css'
 import { answerFirst, applyResults, readableDelay, type SessionCard } from './cards'
 import { letterDecks, soundOf } from './sound'
-import { studyCue, studyNext } from './companions'
 import type { StudyMode } from './mode'
 import { useAnswers } from './useAnswers'
 
@@ -31,11 +29,13 @@ interface Props {
   /** Undefined while they load. */
   decks: Deck[] | undefined
   mode: StudyMode
+  /** What to review and how, below the card. */
+  settings: ReactNode
   /** Called once every card is done and every answer is saved. */
   onFinish: () => void
 }
 
-export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
+export function Session({ queue, decks, mode: chosenMode, settings, onFinish }: Props) {
   const t = useTexts()
   const client = useQueryClient()
   const [cards, setCards] = useState<SessionCard[]>(queue.cards)
@@ -49,14 +49,12 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
   const region = useRef<HTMLDivElement>(null)
   // Counts the cards shown, because the same one may come twice in a row.
   const [turn, setTurn] = useState(0)
-  const [lastGrade, setLastGrade] = useState<Grade>()
   const lang = queue.target_language
   const voice = useVoiceSettings()
   const speaker = useSpeaker(lang)
   const speaking = useSpeaking()
   const lead = useLead(lang)
-  const { code, course } = useCourse()
-  const cast = castOf(course)
+  const { code } = useCourse()
   // Where the card is said in the story, once the answer shows, if that episode is open.
   const me = useMe().data
   const story = useStoryProgress(me?.id ?? '')
@@ -118,7 +116,6 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
     setCards(answerFirst(cards, value))
     setRevealed(false)
     setTurn(turn + 1)
-    setLastGrade(value)
     region.current?.focus()
   }
 
@@ -144,75 +141,92 @@ export function Session({ queue, decks, mode: chosenMode, onFinish }: Props) {
   })
 
   const fresh = cards.filter((c) => c.new).length
+  const failed = answers.status === 'failed'
+  const pose = !card ? (failed ? 'incentivo' : 'estudar') : revealed || speaking ? 'falar' : asks === 'listen' ? 'ouvindo' : 'duvida'
+  const from = card && (
+    <span className={styles.counters}>
+      <span>{t.toReview(cards.length - fresh)}</span>
+      <span>{t.newCards(fresh)}</span>
+    </span>
+  )
+  const top = (
+    <RoundTop back="/" backLabel={t.backToDecks}>
+      <progress max={turn + cards.length || 1} value={turn} aria-label={t.studyAll} />
+    </RoundTop>
+  )
   return (
-    <>
-      <div className={styles.top}>
-        <p className={styles.counters}>
-          <span>{t.toReview(cards.length - fresh)}</span>
-          <span>{t.newCards(fresh)}</span>
-        </p>
-        <CharacterInteraction
-          cast={cast}
-          cue={studyCue({ turn, grade: lastGrade, revealed, speaking, lead, cast })}
-          next={studyNext(cast, lead)}
-          className={styles.companions}
-        />
-      </div>
-
-      {answers.status === 'failed' && (
-        <div role="alert" className={styles.unsaved}>
-          <p>{t.unsaved}</p>
-          <Button variant="quiet" onClick={() => answers.retry()}>
-            {t.retry}
-          </Button>
-        </div>
-      )}
-
-      {card ? (
-        <>
-          {/* Focus moves here on every step, so screen readers read the card. */}
-          <div ref={region} tabIndex={-1} className={styles.region} onClick={revealed ? undefined : reveal}>
-            <StudyCard card={card} lang={lang} mode={asks} revealed={revealed} isOwn={deck?.official === false} onSpeak={() => listen()} />
-          </div>
-          {revealed ? (
-            <div className={styles.grades}>
-              {grades.map((value, i) => (
-                <button key={value} type="button" className={tones[i]} onClick={() => grade(value)}>
-                  <span>{t.grades[i]}</span>
-                  <small>{card.delays ? t.delay(...readableDelay(card.delays[i])) : '…'}</small>
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div className={styles.flip}>
-              <Button onClick={reveal}>{t.flip}</Button>
-            </div>
-          )}
-          {scene && (
-            <p className={styles.scene}>
-              <Link to={`/historia/${scene.episode.id}?passo=${encodeURIComponent(scene.step.id)}`}>{t.story.seeInStory}</Link>
-            </p>
-          )}
-          <div className={styles.voice}>
-            {mode !== 'listen' && (
-              <Switch
-                label={t.autoRead}
-                checked={voice.auto}
-                onChange={(auto) => {
-                  voice.setAuto(auto)
-                  if (auto) listen()
-                  else stopSpeaking()
-                }}
-              />
+    <Stage>
+      <RoundContext.Provider value={{ who: lead, title: '', from, top }}>
+        {/* Focus moves here on every step, so screen readers read the card. */}
+        <div ref={region} tabIndex={-1} className={styles.region}>
+          <Scene pose={pose}>
+            {card ? (
+              <div className={styles.question} onClick={revealed ? undefined : reveal}>
+                <StudyQuestion card={card} lang={lang} mode={asks} revealed={revealed} onSpeak={() => listen()} />
+              </div>
+            ) : (
+              <p role="status">{failed ? t.unsaved : t.loading}</p>
             )}
-            <Switch label={t.slow} checked={voice.slow} onChange={(slow) => listen(voice.setSlow(slow))} />
-            <VoiceNote outcome={speaker.last?.outcome} />
-          </div>
-          <p className={styles.shortcuts}>{t.shortcuts}</p>
-        </>
-      ) : (
-        answers.status !== 'failed' && <p role="status">{t.loading}</p>
-      )}
-    </>
+          </Scene>
+        </div>
+
+        <Paper>
+          {failed && (
+            <div role="alert" className={styles.unsaved}>
+              {card && <p>{t.unsaved}</p>}
+              <Button variant="quiet" onClick={() => answers.retry()}>
+                {t.retry}
+              </Button>
+            </div>
+          )}
+          {card && revealed && (
+            <div key={turn} className={styles.answer}>
+              <StudyAnswer card={card} lang={lang} isOwn={deck?.official === false} onSpeak={() => listen()} />
+              {scene && (
+                <Link to={`/historia/${scene.episode.id}?passo=${encodeURIComponent(scene.step.id)}`}>{t.story.seeInStory}</Link>
+              )}
+            </div>
+          )}
+          {card && (
+            <div className={styles.settings}>
+              {settings}
+              <div className={styles.voice}>
+                {mode !== 'listen' && (
+                  <Switch
+                    label={t.autoRead}
+                    checked={voice.auto}
+                    onChange={(auto) => {
+                      voice.setAuto(auto)
+                      if (auto) listen()
+                      else stopSpeaking()
+                    }}
+                  />
+                )}
+                <Switch label={t.slow} checked={voice.slow} onChange={(slow) => listen(voice.setSlow(slow))} />
+                <VoiceNote outcome={speaker.last?.outcome} />
+              </div>
+              <p className={styles.shortcuts}>{t.shortcuts}</p>
+            </div>
+          )}
+        </Paper>
+
+        {card && (
+          <Foot>
+            {revealed ? (
+              <div className={styles.grades}>
+                {grades.map((value, i) => (
+                  <button key={value} type="button" className={tones[i]} onClick={() => grade(value)}>
+                    <span>{t.grades[i]}</span>
+                    <small>{card.delays ? t.delay(...readableDelay(card.delays[i])) : '…'}</small>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <Button onClick={reveal}>{t.flip}</Button>
+            )}
+          </Foot>
+        )}
+      </RoundContext.Provider>
+    </Stage>
   )
 }

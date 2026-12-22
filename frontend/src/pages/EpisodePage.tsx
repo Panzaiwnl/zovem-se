@@ -4,7 +4,6 @@ import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { type Course, fetchDeckCards, fetchDecks } from '../api/decks'
 import { Button } from '../components/Button'
 import buttonStyles from '../components/Button.module.css'
-import { Header } from '../components/Header'
 import { Notice } from '../components/Notice'
 import { useMe } from '../features/auth/useAuth'
 import { characters } from '../features/characters/characters'
@@ -16,9 +15,10 @@ import { useHints, withBuilds } from '../features/story/hints'
 import { useStoryProgress } from '../features/story/progress'
 import { Question } from '../features/story/Question'
 import { StoryScene } from '../features/story/StoryScene'
-import { RoundTop } from '../features/practice/Scene'
+import { Foot, Paper, RoundTop } from '../features/practice/Scene'
 import {
   cardsNamed,
+  castPoses,
   episodeToWatch,
   inLanguage,
   isLocked,
@@ -67,22 +67,33 @@ function Gate(props: PlayerProps) {
   const before = season.episodes[season.episodes.indexOf(episode) - 1]
   const next = episodeToWatch(season, course.code, progress, decks.data)
   return (
-    <>
-      <Header>
-        <Link to="/" className={styles.leave}>
-          {t.story.leave}
-        </Link>
-      </Header>
-      <main className={styles.locked}>
-        <h1>{t.story.episode(episode.number)}</h1>
-        <p>{t.progress.locked(before.number)}</p>
+    <main className={styles.page} data-city={season.city}>
+      <section className={styles.frame}>
+        <StoryScene
+          top={<RoundTop back="/" backLabel={t.story.leave} />}
+          heading={
+            <>
+              <h1>
+                {t.story.episode(episode.number)}: {inLanguage(episode.title, course.base_language)}
+              </h1>
+              <p>{t.progress.lockedShort}</p>
+            </>
+          }
+          cast={castPoses(castOf(course), 'incentivo', 'ouvindo')}
+          low
+        />
+        <Paper>
+          <p className={styles.locked}>{t.progress.locked(before.number)}</p>
+        </Paper>
         {next && (
-          <Link to={`/historia/${next.id}`} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
-            {t.story.episode(next.number)}: {inLanguage(next.title, course.base_language)}
-          </Link>
+          <Foot>
+            <Link to={`/historia/${next.id}`} className={`${buttonStyles.button} ${buttonStyles.primary}`}>
+              {t.story.episode(next.number)}: {inLanguage(next.title, course.base_language)}
+            </Link>
+          </Foot>
         )}
-      </main>
-    </>
+      </section>
+    </main>
   )
 }
 

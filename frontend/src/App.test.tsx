@@ -789,14 +789,25 @@ describe('studying', () => {
 
   test('home shows the quests of the day, and the header the streak and the level', async () => {
     routes['GET /api/study/stats'] = () =>
-      json(200, { streak: 4, studied_today: true, answers_today: 2, right_today: 2, total_answers: 2, total_right: 2, ...noRounds, rounds_today: 1, best_run_today: 3, total_rounds: 1, total_round_questions: 9, total_round_right: 8 })
+      json(200, { streak: 4, best_streak: 6, studied_today: true, answers_today: 2, right_today: 2, total_answers: 2, total_right: 2, ...noRounds, rounds_today: 1, best_run_today: 3, total_rounds: 1, total_round_questions: 9, total_round_right: 8 })
     open('/')
     expect(await screen.findByRole('heading', { name: 'Missões de hoje' })).toBeInTheDocument()
     expect(screen.getByText('Termine uma parte de aula ou um treino').closest('li')).toHaveTextContent('Feita!')
     expect(screen.getByText('Acerte 5 seguidas nos exercícios').closest('li')).toHaveTextContent('3/5')
     // Two answered, one to review and one new.
     expect(screen.getByText('Revise 4 fichas').closest('li')).toHaveTextContent('2/4')
-    expect(screen.getByRole('link', { name: 'Perfil: 4 dias seguidos · Nível 2' })).toHaveAttribute('href', '/perfil')
+
+    // Each one opens what is behind it, one at a time, without leaving the page.
+    await userEvent.click(screen.getByRole('button', { name: '4 dias seguidos' }))
+    const streak = screen.getByRole('group', { name: '4 dias seguidos' })
+    expect(within(streak).getByText('Melhor sequência: 6 dias')).toBeInTheDocument()
+    expect(within(streak).getByText('O dia de hoje já contou!')).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Nível 2' }))
+    expect(screen.queryByRole('group', { name: '4 dias seguidos' })).not.toBeInTheDocument()
+    expect(within(screen.getByRole('group', { name: 'Nível 2' })).getByText('112 XP')).toBeInTheDocument()
+    await userEvent.keyboard('{Escape}')
+    expect(screen.queryByRole('group', { name: 'Nível 2' })).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Missões de hoje' })).toBeInTheDocument()
   })
 
   test('the menu puts lessons and exercises first, and leaves the review alone', async () => {

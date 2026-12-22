@@ -1,16 +1,11 @@
-import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
-import { fetchStats } from '../api/study'
-import { useCourse } from '../features/courses/CourseProvider'
 import { CourseMenu } from '../features/courses/CourseMenu'
 import { useMe } from '../features/auth/useAuth'
 import { MessagesMenu } from '../features/friends/MessagesMenu'
 import { ProfileMenu } from '../features/profile/ProfileMenu'
-import { levelOf, xpOf } from '../features/progress/progress'
-import { useRewardSound } from '../features/progress/useRewardSound'
+import { Standing } from '../features/progress/Standing'
 import styles from './AccountHeader.module.css'
 import { Header } from './Header'
-import { Icon } from './Icon'
 
 export function AccountHeader() {
   const { data: me } = useMe()
@@ -28,26 +23,5 @@ export function AccountHeader() {
       <MessagesMenu />
       <ProfileMenu />
     </Header>
-  )
-}
-
-/** Days in a row and level, on every screen. The flame is out until something is done today. */
-function Standing() {
-  const { t, code } = useCourse()
-  const { data: me } = useMe()
-  const { data: stats } = useQuery({ queryKey: ['account', 'stats'], queryFn: fetchStats })
-  useRewardSound(stats, code)
-  if (!stats || !me) return null
-  const { level } = levelOf(xpOf(stats))
-  const label = [stats.streak > 0 && t.streak(stats.streak), t.progress.level(level)].filter(Boolean).join(' · ')
-  return (
-    <Link to="/perfil" className={styles.standing} aria-label={`${t.menu.profile}: ${label}`} title={label}>
-      <span data-out={!stats.studied_today || undefined}>
-        <Icon name="streak" size={1.75} /> {stats.streak}
-      </span>
-      <span className={styles.level}>
-        <Icon name="level" size={1.75} /> {level}
-      </span>
-    </Link>
   )
 }

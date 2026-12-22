@@ -4,11 +4,9 @@ import { Link, useParams } from 'react-router-dom'
 import type { Card, Deck } from '../api/decks'
 import { completeLesson, type DeckCards, fetchDeckCards, fetchDecks } from '../api/decks'
 import { fetchMistakes, saveRound } from '../api/study'
-import { AccountHeader } from '../components/AccountHeader'
 import { Button } from '../components/Button'
 import buttonStyles from '../components/Button.module.css'
 import { CardTags } from '../components/CardTags'
-import { CityPattern } from '../components/CityPattern'
 import { Icon } from '../components/Icon'
 import { useMe } from '../features/auth/useAuth'
 import { type Pose, poseFor, poseOf } from '../features/characters/poses'
@@ -20,7 +18,7 @@ import { drillsOf } from '../features/practice/drills'
 import { forgetLesson, learn, learnedIn } from '../features/practice/learned'
 import { buildPart, currentPart, lessonOrder, partsOf, sameMeaning } from '../features/practice/lesson'
 import { playEffect } from '../features/practice/effects'
-import { Answer, RoundContext, RoundTop, Scene } from '../features/practice/Scene'
+import { Answer, Foot, Paper, RoundContext, RoundTop, Scene, Stage } from '../features/practice/Scene'
 import { useDragWords } from '../features/practice/useDragWords'
 import { canRecognize, useRecognition } from '../features/practice/speech'
 import { longestRun, roundXp } from '../features/progress/progress'
@@ -28,7 +26,7 @@ import { StoryFirst } from '../features/story/LessonGate'
 import { useStoryProgress } from '../features/story/progress'
 import { dialoguesOf, inLanguage, isLocked, progressKey, sceneOf, seasonOf, stepsFor, storyFirst } from '../features/story/story'
 import { Vocabulary } from '../features/story/Vocabulary'
-import { letterDecks, soundOf } from '../features/study/sound'
+import { kanaOf, letterDecks, soundOf } from '../features/study/sound'
 import { SpeakButton } from '../features/voice/SpeakButton'
 import { useSpeaker, useVoiceSettings } from '../features/voice/useVoice'
 import { errorText } from '../i18n'
@@ -333,161 +331,173 @@ export function PracticePage() {
     }
     if (!exercise) {
       return (
-        <main className={styles.stage}>
+        <Stage>
           <RoundContext.Provider value={{ ...shared, title: '' }}>
-            <section className={styles.frame}>
-              <Scene pose="comemoracao">
-                <h1 className={styles.phrase}>
-                  {!lesson ? t.practice.done : lastPart ? t.practice.lessonDone : t.practice.partDone(at + 1, total)}
-                </h1>
-                {me?.settings.display_name && <p>{t.profile.wellDone(me.settings.display_name)}</p>}
-                <p>{t.practice.score(firstTry, questions)}</p>
-                {record.isSuccess && <p>{t.progress.earned(roundXp(questions, firstTry))}</p>}
-              </Scene>
-              <div className={styles.after}>
-                {lesson && !lastPart ? (
-                  <>
-                    {unsaved}
-                    <div className={styles.actions}>
-                      <Button onClick={() => again()} autoFocus>
-                        {t.practice.nextPart}
-                      </Button>
-                      <Link to="/" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
-                        {t.practice.stopToday}
-                      </Link>
-                    </div>
-                    <Vocabulary cards={part} lang={deck.data!.target_language} title={t.practice.learnedNow} />
-                  </>
-                ) : (
-                  finished
-                )}
-              </div>
-            </section>
+            <Scene pose="comemoracao">
+              <h1 className={styles.phrase}>
+                {!lesson ? t.practice.done : lastPart ? t.practice.lessonDone : t.practice.partDone(at + 1, total)}
+              </h1>
+              {me?.settings.display_name && <p>{t.profile.wellDone(me.settings.display_name)}</p>}
+              <p>{t.practice.score(firstTry, questions)}</p>
+              {record.isSuccess && <p>{t.progress.earned(roundXp(questions, firstTry))}</p>}
+            </Scene>
+            <div className={styles.after}>
+              {lesson && !lastPart ? (
+                <>
+                  {unsaved}
+                  <div className={styles.actions}>
+                    <Button onClick={() => again()} autoFocus>
+                      {t.practice.nextPart}
+                    </Button>
+                    <Link to="/" className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
+                      {t.practice.stopToday}
+                    </Link>
+                  </div>
+                  <Vocabulary cards={part} lang={deck.data!.target_language} title={t.practice.learnedNow} />
+                </>
+              ) : (
+                finished
+              )}
+            </div>
           </RoundContext.Provider>
-        </main>
+        </Stage>
       )
     }
     const isMeet = exercise.kind === 'meet'
     // What was missed and came back gets a push.
     const pose = isMeet ? poseFor(about?.situation) : index >= exercises.length ? 'incentivo' : undefined
     return (
-      <main className={styles.stage}>
+      <Stage labelledBy="kind">
         <RoundContext.Provider value={{ ...shared, title: t.practice.kinds[exercise.kind], pose }}>
-          <section className={styles.frame} aria-labelledby="kind">
-            <Question
-              key={`${round}-${index}`}
-              exercise={exercise}
-              cards={deck.data!.cards}
-              lang={deck.data!.target_language}
-              outcome={outcome}
-              onSettle={settle}
-            />
-            {!outcome && (
-              <div className={styles.foot}>
-                {isMeet && (
-                  <Button onClick={meetNext} autoFocus>
-                    {t.practice.next}
-                  </Button>
-                )}
-                {isMeet && index === 0 && (
-                  <button type="button" className={styles.quietLink} onClick={() => again(true)}>
-                    {t.practice.known}
-                  </button>
-                )}
-                {!isMeet && exercise.kind !== 'speak' && (
-                  <button type="button" className={styles.quietLink} onClick={() => settle({ right: false, gaveUp: true })}>
-                    {t.practice.dontKnow}
-                  </button>
-                )}
-                {canRedoFullLesson && (
-                  <button type="button" className={styles.quietLink} onClick={startFullLesson}>
-                    {t.practice.redoLesson}
-                  </button>
-                )}
-              </div>
-            )}
-            {outcome && !isMeet && (
-              <div className={styles.feedback} role="status" data-right={outcome.right}>
-                <img src={poseOf(who, reaction(outcome))} alt="" className={styles.reaction} />
-                <Feedback
-                  exercise={exercise}
-                  outcome={outcome}
-                  lang={deck.data!.target_language}
-                  decks={decks.data}
-                  about={about}
-                />
-                {lesson && !outcome.right && comesBack(exercise) && <p>{t.practice.comesBack}</p>}
-                <Button onClick={advance} autoFocus>
+          <Question
+            key={`${round}-${index}`}
+            exercise={exercise}
+            cards={deck.data!.cards}
+            lang={deck.data!.target_language}
+            outcome={outcome}
+            onSettle={settle}
+          />
+          {!outcome && (
+            <div className={styles.foot}>
+              {isMeet && (
+                <Button onClick={meetNext} autoFocus>
                   {t.practice.next}
                 </Button>
-              </div>
-            )}
-          </section>
+              )}
+              {isMeet && index === 0 && (
+                <button type="button" className={styles.quietLink} onClick={() => again(true)}>
+                  {t.practice.known}
+                </button>
+              )}
+              {!isMeet && exercise.kind !== 'speak' && (
+                <button type="button" className={styles.quietLink} onClick={() => settle({ right: false, gaveUp: true })}>
+                  {t.practice.dontKnow}
+                </button>
+              )}
+              {canRedoFullLesson && (
+                <button type="button" className={styles.quietLink} onClick={startFullLesson}>
+                  {t.practice.redoLesson}
+                </button>
+              )}
+            </div>
+          )}
+          {outcome && !isMeet && (
+            <div className={styles.feedback} role="status" data-right={outcome.right}>
+              <img src={poseOf(who, reaction(outcome))} alt="" className={styles.reaction} />
+              <Feedback
+                exercise={exercise}
+                outcome={outcome}
+                lang={deck.data!.target_language}
+                decks={decks.data}
+                about={about}
+              />
+              {lesson && !outcome.right && comesBack(exercise) && <p>{t.practice.comesBack}</p>}
+              <Button onClick={advance} autoFocus>
+                {t.practice.next}
+              </Button>
+            </div>
+          )}
         </RoundContext.Provider>
-      </main>
+      </Stage>
+    )
+  }
+
+  const top = <RoundTop back={back} backLabel={backLabel} />
+  if (!loading && season && episode && course) {
+    return (
+      <StoryFirst
+        top={top}
+        season={season}
+        episode={episode}
+        course={course}
+        onSkip={() => story.update(progressKey(season, code, episode), { skipped: true })}
+      />
+    )
+  }
+
+  const problem = deck.error ?? (isStreet ? decks.error : null)
+  // Letters have no phrases to practise: the lesson is getting to know them.
+  if (deck.data && !loading && !problem && lesson) {
+    const lessonName = t.practice.lesson(deck.data.name)
+    const learning = finish.isIdle
+    return (
+      <Stage>
+        <RoundContext.Provider value={{ who, title: '', from: finish.isSuccess ? lessonName : undefined, top }}>
+          <Scene pose={finish.isSuccess ? 'comemoracao' : 'falar'} low={learning}>
+            <h1 className={styles.phrase} data-long={(!finish.isSuccess && lessonName.length > 22) || undefined}>{finish.isSuccess ? t.practice.lessonDone : lessonName}</h1>
+            {learning && <p>{t.practice.lettersHelp}</p>}
+            {record.isSuccess && <p>{t.progress.earned(roundXp(0, 0))}</p>}
+          </Scene>
+          {learning ? (
+            <>
+              <Paper>
+                <ul className={styles.letters}>
+                  {deck.data.cards.map((card) => (
+                    <Letter key={card.id} card={card} lang={deck.data.target_language} />
+                  ))}
+                </ul>
+              </Paper>
+              <Foot>
+                <Button
+                  onClick={() => {
+                    finish.mutate(undefined, { onSuccess: () => playEffect('finished') })
+                    recordRound({ id: crypto.randomUUID(), questions: 0, right: 0, best_run: 0 })
+                  }}
+                >
+                  {t.practice.finishLesson}
+                </Button>
+              </Foot>
+            </>
+          ) : (
+            <div className={styles.after}>{finished}</div>
+          )}
+        </RoundContext.Provider>
+      </Stage>
     )
   }
 
   return (
-    <div className={styles.paper}>
-      <AccountHeader />
-      <main className={styles.main}>
-        <Link to={back} className={styles.back}>
-          {backLabel}
-        </Link>
-        {loading && <p role="status">{t.loading}</p>}
-        {deck.error && <p role="alert">{errorText(t, deck.error)}</p>}
-        {isStreet && decks.error && <p role="alert">{errorText(t, decks.error)}</p>}
-
-        {season && episode && course ? (
-          <StoryFirst episode={episode} course={course} onSkip={() => story.update(progressKey(season, code, episode), { skipped: true })} />
-        ) : (
-          !loading && (
-            <>
-              {deck.data && exercises.length === 0 && !lesson && <p>{emptyMessage}</p>}
-
-              {/* Letters have no phrases to practise: the lesson is getting to know them. */}
-              {deck.data && exercises.length === 0 && lesson && (
-                <section className={styles.done}>
-                  <div className={styles.strip} aria-hidden="true">
-                    <CityPattern className={styles.pattern} />
-                  </div>
-                  <h1>{t.practice.lesson(deck.data.name)}</h1>
-                  {finish.isIdle ? (
-                    <>
-                      <p>{t.practice.lettersHelp}</p>
-                      <ul className={styles.letters} lang={deck.data.target_language}>
-                        {deck.data.cards.map((card) => (
-                          <Letter key={card.id} card={card} lang={deck.data.target_language} baseLang={course?.base_language} />
-                        ))}
-                      </ul>
-                      <div className={styles.actions}>
-                        <Button
-                          disabled={!finish.isIdle}
-                          onClick={() => {
-                            if (!finish.isIdle) return
-                            finish.mutate(undefined, { onSuccess: () => playEffect('finished') })
-                            recordRound({ id: crypto.randomUUID(), questions: 0, right: 0, best_run: 0 })
-                          }}
-                        >
-                          {t.practice.finishLesson}
-                        </Button>
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      {finish.isSuccess && <h2>{t.practice.lessonDone}</h2>}
-                      {record.isSuccess && <p>{t.progress.earned(roundXp(0, 0))}</p>}
-                      {finished}
-                    </>
-                  )}
-                </section>
-              )}
-            </>
-          )
+    <Stage>
+      <RoundContext.Provider value={{ who, title: '', top }}>
+        <Scene pose={loading && !problem ? 'estudar' : 'incentivo'}>
+          {problem ? (
+            <p role="alert">{errorText(t, problem)}</p>
+          ) : loading ? (
+            <p role="status">{t.loading}</p>
+          ) : (
+            <p>{emptyMessage}</p>
+          )}
+        </Scene>
+        <Paper />
+        {(problem || !loading) && (
+          <Foot>
+            <Link to={back} className={`${buttonStyles.button} ${buttonStyles.quiet}`}>
+              {backLabel}
+            </Link>
+          </Foot>
         )}
-      </main>
-    </div>
+      </RoundContext.Provider>
+    </Stage>
   )
 }
 
@@ -607,20 +617,44 @@ function ChoiceOptions({
 }
 
 /** A letter, how it sounds and its example. The sound is of the example, never of the letter. */
-function Letter({ card, lang, baseLang }: { card: Card; lang: string; baseLang?: string }) {
+function Letter({ card, lang }: { card: Card; lang: string }) {
   const hear = useHear(lang)
   const sound = soundOf(card)
+  const kana = kanaOf(card.front)
+  const parts = sound?.example.parts
   return (
     <li>
-      <strong>{card.front}</strong> <span lang={baseLang}>{sound ? sound.explanation : card.translation}</span>
-      {sound && (
-        <p className={styles.example}>
-          <SpeakButton phrase={sound.example.word} onClick={() => hear(card)} />
-          <span>
-            <b>{sound.example.word}</b> {sound.example.meaning && <small lang={baseLang}>{sound.example.meaning}</small>}
-          </span>
-        </p>
-      )}
+      <strong className={styles.letter} lang={lang} data-long={(!kana && card.front.length > 6) || undefined}>
+        {kana ? (
+          <>
+            {kana.kana} <small>{kana.latin}</small>
+          </>
+        ) : (
+          card.front
+        )}
+      </strong>
+      <div className={styles.sound}>
+        <p>{sound ? sound.explanation : card.translation}</p>
+        {sound && (
+          <div className={styles.example}>
+            <SpeakButton phrase={sound.example.word} onClick={() => hear(card)} />
+            <p>
+              <b lang={lang}>
+                {parts ? (
+                  <>
+                    {parts[0]}
+                    <mark>{parts[1]}</mark>
+                    {parts[2]}
+                  </>
+                ) : (
+                  sound.example.word
+                )}
+              </b>
+              {sound.example.meaning && <small>{sound.example.meaning}</small>}
+            </p>
+          </div>
+        )}
+      </div>
     </li>
   )
 }

@@ -297,6 +297,11 @@ export const it: Texts = {
   progress: {
     level: (n: number) => `Livello ${n}`,
     toNext: (n: number) => `Mancano ${n} XP al prossimo livello`,
+    startStreak: 'Studia oggi per iniziare una serie.',
+    streakSafe: 'La giornata di oggi conta già!',
+    bestStreak: (n: number) => (n === 1 ? 'Serie migliore: 1 giorno' : `Serie migliore: ${n} giorni`),
+    howStreak: 'Ogni giorno in cui ripassi una scheda o finisci una parte di lezione o un allenamento conta per la serie.',
+    howXp: 'Ogni risposta giusta vale 10 XP, ogni errore 2, e finire una parte di lezione o un allenamento ne dà altri 10.',
     goal: 'Obiettivo del giorno',
     goalAnswers: (done: number, goal: number) => `${done} risposte su ${goal} oggi`,
     goalMet: 'Obiettivo di oggi raggiunto!',

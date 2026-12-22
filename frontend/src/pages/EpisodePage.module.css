@@ -1,9 +1,9 @@
 .page {
-  composes: stage from './PracticePage.module.css';
+  composes: stage from '../features/practice/Scene.module.css';
 }
 
 .frame {
-  composes: frame from './PracticePage.module.css';
+  composes: frame from '../features/practice/Scene.module.css';
 }
 
 .scene {
@@ -110,18 +110,8 @@
   cursor: pointer;
 }
 
-.leave {
-  padding: 10px 4px;
-}
-
 /* An episode opened before its turn: what to watch first. */
 .locked {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  max-width: 30rem;
-  margin: 0 auto;
-  padding: 4rem 1rem;
-  text-align: center;
+  font-size: 1.1875rem;
+  line-height: 1.5;
 }

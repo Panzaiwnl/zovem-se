@@ -1,154 +1,93 @@
-/* A sticker: ink outline, flat color, and the city showing behind it. */
-.card {
-  padding: 2rem 1.5rem 1.75rem;
-  border: 2px solid var(--outline);
-  border-radius: 20px;
-  background: var(--surface);
-  box-shadow: 6px 6px 0 var(--city);
-  color: var(--ink);
-}
-
 .front {
-  font: 700 clamp(1.875rem, 8vw, 2.625rem) / 1.1 var(--font-title);
-  letter-spacing: -0.025em;
+  font: 700 1.625rem / 1.15 var(--font-title);
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 
-.pronunciation {
-  margin-top: 0.5rem;
-  color: var(--link);
-  font-size: 1.125rem;
-}
-
-.card dl {
-  display: grid;
-  gap: 1rem;
-  margin: 1.5rem 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
-}
-
-.card dt {
-  color: var(--ink-soft);
-  font-size: 0.875rem;
-}
-
-.card dd {
-  margin: 0;
-  font-size: 1.125rem;
-}
-
-.card .equivalent {
+.front[data-long] {
   font-size: 1.25rem;
-  font-weight: 650;
-}
-
-.note {
-  margin: -0.25rem 0 1.25rem;
-  color: var(--ink-soft);
-}
-
-.spoken {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.spoken > p,
-.spoken > div {
-  min-width: 0;
 }
 
 .prompt {
   color: var(--ink-soft);
-  font-size: 1.125rem;
-}
-
-.prompt + .front {
-  margin-top: 0.5rem;
-}
-
-.study {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  /* On a phone, the button to flip stays on the screen. */
-  min-height: clamp(15rem, 42dvh, 24rem);
-  animation: flip 180ms ease-out;
-}
-
-.unreviewed {
-  margin-top: 1rem;
-  color: var(--ink-soft);
-  font-size: 0.875rem;
-}
-
-@keyframes flip {
-  from {
-    opacity: 0.4;
-    transform: perspective(60rem) rotateY(-35deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .study {
-    animation: none;
-  }
-}
-
-.explanation {
-  margin-top: 1.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border);
-  font-size: 1.125rem;
-}
-
-.front + .prompt {
-  margin-top: 0.75rem;
 }
 
 /* A kana card: the Japanese letter big, its Latin letters beside it, each with a label. */
-.card .kana {
-  display: flex;
-  align-items: flex-end;
-  gap: 2rem;
+.kana {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
   margin: 0;
-  padding: 0;
-  border: 0;
 }
 
-.card .kana dt {
+/* The labels start together, and the letters stand on the same line. */
+.kana > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kana dt {
+  color: var(--ink-soft);
   font-size: 0.8125rem;
   font-weight: 600;
 }
 
-.card .kana dd {
+.kana dd {
   margin: 0.25rem 0 0;
 }
 
-.card .kana .front {
-  font-size: clamp(3rem, 14vw, 4rem);
+.kana .front {
+  font-size: 3.25rem;
   line-height: 1;
 }
 
-.card .kana .latin {
-  font: 650 1.75rem / 1.1 var(--font-title);
+.kana .latin {
+  font: 650 1.625rem / 1.1 var(--font-title);
 }
 
-/* Before the answer, the question is alone: centered and larger, with the voice under it. */
-.study > .spoken:only-child {
+/* What the card means, on the paper. */
+.answer {
+  display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  text-align: center;
+  align-items: flex-start;
+  gap: 0.75rem;
 }
 
-.study > .spoken:only-child .front {
-  font-size: clamp(2.25rem, 10vw, 3.25rem);
+.answer dl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
 }
 
-.study > .spoken:only-child .kana {
-  justify-content: center;
-  text-align: left;
+.answer dt {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.answer dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.pronunciation {
+  color: var(--link);
+  font-size: 1.125rem;
+}
+
+.note {
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--city);
+  font-size: 0.9375rem;
+}
+
+.explanation {
+  font-size: 1.125rem;
+}
+
+.unreviewed {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
 }

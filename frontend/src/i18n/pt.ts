@@ -302,6 +302,11 @@ export const pt = {
   progress: {
     level: (n: number) => `Nível ${n}`,
     toNext: (n: number) => `Faltam ${n} XP para o próximo nível`,
+    startStreak: 'Estude hoje para começar uma sequência.',
+    streakSafe: 'O dia de hoje já contou!',
+    bestStreak: (n: number) => (n === 1 ? 'Melhor sequência: 1 dia' : `Melhor sequência: ${n} dias`),
+    howStreak: 'Cada dia em que você revisa uma ficha ou termina uma parte de aula ou um treino conta para a sequência.',
+    howXp: 'Cada acerto vale 10 XP, cada erro vale 2, e terminar uma parte de aula ou um treino dá mais 10.',
     goal: 'Meta do dia',
     goalAnswers: (done: number, goal: number) => `${done} de ${goal} respostas hoje`,
     goalMet: 'Meta de hoje cumprida!',

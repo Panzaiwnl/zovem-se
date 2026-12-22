@@ -301,6 +301,11 @@ export const fr: Texts = {
   progress: {
     level: (n: number) => `Niveau ${n}`,
     toNext: (n: number) => `Encore ${n} XP avant le niveau suivant`,
+    startStreak: 'Étudie aujourd’hui pour commencer une série.',
+    streakSafe: 'La journée d’aujourd’hui compte déjà !',
+    bestStreak: (n: number) => (n === 1 ? 'Meilleure série : 1 jour' : `Meilleure série : ${n} jours`),
+    howStreak: 'Chaque jour où tu révises une carte ou finis une partie de leçon ou un entraînement compte pour ta série.',
+    howXp: 'Chaque bonne réponse vaut 10 XP, chaque erreur 2, et finir une partie de leçon ou un entraînement en donne 10 de plus.',
     goal: 'Objectif du jour',
     goalAnswers: (done: number, goal: number) => `${done} réponses sur ${goal} aujourd’hui`,
     goalMet: 'Objectif du jour atteint !',
