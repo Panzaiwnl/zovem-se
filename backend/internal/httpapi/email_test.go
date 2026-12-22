@@ -142,7 +142,7 @@ func TestEmailCodeNotSent(t *testing.T) {
 	pool := testPool(t)
 	box := &fakeMail{err: errors.New("down")}
 	c := newClientAt(t, newMailServer(t, pool, box), newIP())
-	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 	c.wantError("POST", "/api/me/email/code", "", 502, "email_not_sent")
 	wantToConfirm(c, "needed")
 
@@ -161,7 +161,7 @@ func TestEmailCodeGuesses(t *testing.T) {
 	base := newMailServer(t, pool, box)
 	ip, email := newIP(), newEmail(t, pool)
 	c := newClientAt(t, base, ip)
-	c.do("POST", "/api/auth/signup", creds(email, "senha-segura"), 201)
+	c.do("POST", "/api/auth/signup", creds(email, "Senha-segura1"), 201)
 	c.do("POST", "/api/me/email/code", "", 200)
 	code := box.code(t)
 
@@ -198,32 +198,32 @@ func TestEmailCorrection(t *testing.T) {
 	base := newMailServer(t, pool, box)
 	mistyped, right, taken := newEmail(t, pool), newEmail(t, pool), newEmail(t, pool)
 	c, visitor := newClientAt(t, base, newIP()), newClientAt(t, base, newIP())
-	visitor.do("POST", "/api/auth/signup", creds(taken, "senha-segura"), 201)
-	c.do("POST", "/api/auth/signup", creds(mistyped, "senha-segura"), 201)
+	visitor.do("POST", "/api/auth/signup", creds(taken, "Senha-segura1"), 201)
+	c.do("POST", "/api/auth/signup", creds(mistyped, "Senha-segura1"), 201)
 	visitor.do("POST", "/api/auth/forgot", fmt.Sprintf(`{"email": %q}`, mistyped), 204)
 	link := box.secret(t)
 	c.do("POST", "/api/me/email/code", "", 200)
 	old := box.code(t)
 
 	c.wantError("PUT", "/api/me/email", creds(right, "senha-errada"), 403, "wrong_password")
-	c.wantError("PUT", "/api/me/email", creds("nada", "senha-segura"), 422, "invalid_email")
-	c.wantError("PUT", "/api/me/email", creds(taken, "senha-segura"), 409, "email_taken")
-	if me := c.do("PUT", "/api/me/email", creds(strings.ToUpper(right), "senha-segura"), 200); me["email"] != right || me["confirm_email"] != "needed" {
+	c.wantError("PUT", "/api/me/email", creds("nada", "Senha-segura1"), 422, "invalid_email")
+	c.wantError("PUT", "/api/me/email", creds(taken, "Senha-segura1"), 409, "email_taken")
+	if me := c.do("PUT", "/api/me/email", creds(strings.ToUpper(right), "Senha-segura1"), 200); me["email"] != right || me["confirm_email"] != "needed" {
 		t.Errorf("me = %v", me)
 	}
 
 	// Whoever got the emails at the wrong address can do nothing with them.
-	visitor.wantError("POST", "/api/auth/reset", fmt.Sprintf(`{"token": %q, "password": "outra-bem-boa"}`, link), 422, "invalid_reset")
+	visitor.wantError("POST", "/api/auth/reset", fmt.Sprintf(`{"token": %q, "password": "Outra-bem-boa2"}`, link), 422, "invalid_reset")
 	c.wantError("POST", "/api/me/email/confirm", typed(old), 422, "invalid_code")
-	visitor.wantError("POST", "/api/auth/login", creds(mistyped, "senha-segura"), 401, "invalid_credentials")
+	visitor.wantError("POST", "/api/auth/login", creds(mistyped, "Senha-segura1"), 401, "invalid_credentials")
 
 	c.do("POST", "/api/me/email/code", "", 200)
 	if to := box.sent[len(box.sent)-1].To; to != right {
 		t.Errorf("sent to %s", to)
 	}
 	c.do("POST", "/api/me/email/confirm", typed(box.code(t)), 200)
-	c.wantError("PUT", "/api/me/email", creds(mistyped, "senha-segura"), 409, "email_confirmed")
-	visitor.do("POST", "/api/auth/login", creds(right, "senha-segura"), 200)
+	c.wantError("PUT", "/api/me/email", creds(mistyped, "Senha-segura1"), 409, "email_confirmed")
+	visitor.do("POST", "/api/auth/login", creds(right, "Senha-segura1"), 200)
 }
 
 func TestEmailConfirmedByReset(t *testing.T) {
@@ -232,8 +232,8 @@ func TestEmailConfirmedByReset(t *testing.T) {
 	base := newMailServer(t, pool, box)
 	c, _, email := unconfirmed(t, pool, base, "Ana")
 	c.do("POST", "/api/auth/forgot", fmt.Sprintf(`{"email": %q}`, email), 204)
-	c.do("POST", "/api/auth/reset", fmt.Sprintf(`{"token": %q, "password": "outra-bem-boa"}`, box.secret(t)), 204)
-	if me := c.do("POST", "/api/auth/login", creds(email, "outra-bem-boa"), 200); me["confirm_email"] != nil {
+	c.do("POST", "/api/auth/reset", fmt.Sprintf(`{"token": %q, "password": "Outra-bem-boa2"}`, box.secret(t)), 204)
+	if me := c.do("POST", "/api/auth/login", creds(email, "Outra-bem-boa2"), 200); me["confirm_email"] != nil {
 		t.Errorf("me = %v", me)
 	}
 	c.do("POST", "/api/feed", newPost("bok"), 201)
@@ -245,7 +245,7 @@ func TestEmailLimits(t *testing.T) {
 	base := newMailServer(t, pool, box)
 	ip := newIP()
 	c := newClientAt(t, base, ip)
-	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 
 	for range 3 {
 		c.do("POST", "/api/me/email/code", "", 200)
@@ -260,7 +260,7 @@ func TestEmailLimits(t *testing.T) {
 		visitor.do("POST", "/api/auth/forgot", fmt.Sprintf(`{"email": "%s@example.com"}`, uuid.NewString()), 204)
 	}
 	visitor.wantError("POST", "/api/auth/forgot", fmt.Sprintf(`{"email": "%s@example.com"}`, uuid.NewString()), 429, "too_many_emails")
-	visitor.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	visitor.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 	visitor.wantError("POST", "/api/me/email/code", "", 429, "too_many_emails")
 }
 
@@ -271,7 +271,7 @@ func TestEmailLanguages(t *testing.T) {
 	subjects := map[string]string{}
 	for _, course := range []string{"pt-hr", "hr-pt", "es-pt", "it-pt", "en-pt", "ja-pt", "fr-pt"} {
 		c := newClientAt(t, base, newIP())
-		c.do("POST", "/api/auth/signup", fmt.Sprintf(`{"email": %q, "password": "senha-segura", "course": %q}`, newEmail(t, pool), course), 201)
+		c.do("POST", "/api/auth/signup", fmt.Sprintf(`{"email": %q, "password": "Senha-segura1", "course": %q}`, newEmail(t, pool), course), 201)
 		c.do("POST", "/api/me/email/code", "", 200)
 		subject := strings.ReplaceAll(box.sent[len(box.sent)-1].Subject, box.code(t), "")
 		if same, ok := subjects[subject]; ok {
@@ -288,5 +288,5 @@ func TestEmailNeedsNothingWithoutMail(t *testing.T) {
 	c.do("POST", "/api/feed", newPost("bok"), 201)
 	c.wantError("POST", "/api/me/email/code", "", 404, "not_found")
 	c.wantError("POST", "/api/me/email/confirm", typed("123456"), 404, "not_found")
-	c.wantError("PUT", "/api/me/email", creds("ana@example.com", "senha-segura"), 404, "not_found")
+	c.wantError("PUT", "/api/me/email", creds("ana@example.com", "Senha-segura1"), 404, "not_found")
 }

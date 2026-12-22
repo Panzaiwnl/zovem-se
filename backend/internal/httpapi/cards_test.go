@@ -9,9 +9,9 @@ func TestOwnCards(t *testing.T) {
 	pool := testPool(t)
 	base := newServer(t, pool, 1000)
 	c := newClient(t, base)
-	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 	other := newClient(t, base)
-	other.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	other.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 
 	c.wantError("POST", "/api/cards", `{"front":"  ","translation":"x"}`, 422, "invalid_card")
 	c.wantError("POST", "/api/cards", `{"front":"x","translation":"x","register":"y"}`, 422, "invalid_card")

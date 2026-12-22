@@ -133,10 +133,10 @@ func TestAccountFlow(t *testing.T) {
 	c := newClient(t, base)
 
 	c.wantError("GET", "/api/me", "", 401, "unauthenticated")
-	c.wantError("POST", "/api/auth/signup", creds("nada", "senha-segura"), 422, "invalid_email")
+	c.wantError("POST", "/api/auth/signup", creds("nada", "Senha-segura1"), 422, "invalid_email")
 	c.wantError("POST", "/api/auth/signup", creds(email, "curta"), 422, "password_too_short")
 
-	c.do("POST", "/api/auth/signup", creds(strings.ToUpper(email), "senha-segura"), 201)
+	c.do("POST", "/api/auth/signup", creds(strings.ToUpper(email), "Senha-segura1"), 201)
 	me := c.do("GET", "/api/me", "", 200)
 	if me["email"] != email {
 		t.Errorf("email = %v", me["email"])
@@ -155,17 +155,17 @@ func TestAccountFlow(t *testing.T) {
 	c.wantError("GET", "/api/me", "", 401, "unauthenticated")
 	stolen.wantError("GET", "/api/me", "", 401, "unauthenticated")
 
-	c.wantError("POST", "/api/auth/signup", creds(email, "senha-segura"), 409, "email_taken")
+	c.wantError("POST", "/api/auth/signup", creds(email, "Senha-segura1"), 409, "email_taken")
 	c.wantError("POST", "/api/auth/login", creds(email, "senha-errada"), 401, "invalid_credentials")
-	c.wantError("POST", "/api/auth/login", creds("ninguem@example.com", "senha-segura"), 401, "invalid_credentials")
-	c.do("POST", "/api/auth/login", creds(email, "senha-segura"), 200)
+	c.wantError("POST", "/api/auth/login", creds("ninguem@example.com", "Senha-segura1"), 401, "invalid_credentials")
+	c.do("POST", "/api/auth/login", creds(email, "Senha-segura1"), 200)
 	c.do("GET", "/api/me", "", 200)
 }
 
 func TestSettings(t *testing.T) {
 	pool := testPool(t)
 	c := newClient(t, newServer(t, pool, 1000))
-	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 
 	got := c.do("PATCH", "/api/me/settings", `{"new_per_day": 5, "show_profanity": true}`, 200)
 	if got["new_per_day"] != 5.0 || got["show_profanity"] != true || got["auto_speak"] != true {
@@ -188,7 +188,7 @@ func TestSettings(t *testing.T) {
 func TestProfile(t *testing.T) {
 	pool := testPool(t)
 	c := newClient(t, newServer(t, pool, 1000))
-	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 
 	got := c.do("GET", "/api/me", "", 200)["settings"].(map[string]any)
 	if got["display_name"] != "" || got["avatar"] != "" || got["reason"] != "" || got["daily_goal"] != nil {
@@ -216,9 +216,9 @@ func TestProfilePhoto(t *testing.T) {
 	pool := testPool(t)
 	base := newServer(t, pool, 1000)
 	c := newClient(t, base)
-	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 	other := newClient(t, base)
-	other.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	other.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 
 	send := func(method, kind string, body []byte, etag string) (*http.Response, []byte) {
 		t.Helper()
@@ -295,7 +295,7 @@ func TestProfilePhoto(t *testing.T) {
 
 func TestAuthRateLimit(t *testing.T) {
 	c := newClient(t, newServer(t, testPool(t), 2))
-	body := creds("ninguem@example.com", "senha-segura")
+	body := creds("ninguem@example.com", "Senha-segura1")
 	c.wantError("POST", "/api/auth/login", body, 401, "invalid_credentials")
 	c.wantError("POST", "/api/auth/login", body, 401, "invalid_credentials")
 	c.wantError("POST", "/api/auth/login", body, 429, "rate_limited")
@@ -332,8 +332,8 @@ func TestCoursesAndDecks(t *testing.T) {
 
 	email := newEmail(t, pool)
 	c.wantError("GET", "/api/decks", "", 401, "unauthenticated")
-	c.wantError("POST", "/api/auth/signup", `{"email":"`+email+`","password":"senha-segura","course":"xx"}`, 422, "unknown_course")
-	me := c.do("POST", "/api/auth/signup", `{"email":"`+email+`","password":"senha-segura","course":"es-pt"}`, 201)
+	c.wantError("POST", "/api/auth/signup", `{"email":"`+email+`","password":"Senha-segura1","course":"xx"}`, 422, "unknown_course")
+	me := c.do("POST", "/api/auth/signup", `{"email":"`+email+`","password":"Senha-segura1","course":"es-pt"}`, 201)
 	if me["settings"].(map[string]any)["course_code"] != "es-pt" {
 		t.Errorf("signup ignored the course: %v", me)
 	}

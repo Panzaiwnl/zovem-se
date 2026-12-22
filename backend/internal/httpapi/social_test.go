@@ -16,7 +16,7 @@ import (
 // person signs up, takes a display name and a handle, and returns its id.
 func person(t *testing.T, c *client, email, name, handle string) string {
 	t.Helper()
-	c.do("POST", "/api/auth/signup", creds(email, "senha-segura"), 201)
+	c.do("POST", "/api/auth/signup", creds(email, "Senha-segura1"), 201)
 	c.do("PATCH", "/api/me/settings", fmt.Sprintf(`{"display_name": %q, "avatar": "kat"}`, name), 200)
 	c.do("PUT", "/api/me/username", fmt.Sprintf(`{"username": %q}`, handle), 200)
 	return c.do("GET", "/api/me", "", 200)["id"].(string)
@@ -60,9 +60,11 @@ func TestUsername(t *testing.T) {
 	person(t, ana, newEmail(t, pool), "Ana", taken)
 
 	bia := newClient(t, base)
-	bia.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	bia.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 	bia.wantError("PUT", "/api/me/username", `{"username": "a"}`, 422, "invalid_username")
-	bia.wantError("PUT", "/api/me/username", `{"username": "admin"}`, 422, "invalid_username")
+	bia.wantError("PUT", "/api/me/username", `{"username": "admin"}`, 422, "username_reserved")
+	newClient(t, base).wantError("POST", "/api/auth/signup",
+		fmt.Sprintf(`{"email": %q, "password": "Senha-segura1", "username": "zovemse"}`, newEmail(t, pool)), 422, "username_reserved")
 	bia.wantError("PUT", "/api/me/username", fmt.Sprintf(`{"username": "@%s"}`, strings.ToUpper(taken)), 409, "username_taken")
 
 	mine := handle("bia")
@@ -86,6 +88,7 @@ func TestFriendsAndMessages(t *testing.T) {
 
 	ana.wantError("POST", "/api/friends/requests", fmt.Sprintf(`{"username": %q}`, anaHandle), 422, "cannot_add_self")
 	ana.wantError("POST", "/api/friends/requests", `{"username": "ninguem_aqui_xyz"}`, 404, "user_not_found")
+	ana.wantError("POST", "/api/friends/requests", `{"username": "admin"}`, 404, "user_not_found")
 	ana.do("POST", "/api/friends/requests", fmt.Sprintf(`{"username": %q}`, biaHandle), 201)
 	ana.wantError("POST", "/api/friends/requests", fmt.Sprintf(`{"username": %q}`, biaHandle), 409, "request_already_sent")
 

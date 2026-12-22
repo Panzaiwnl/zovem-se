@@ -92,12 +92,18 @@
   border-radius: 14px;
   background: var(--surface);
   color: var(--ink);
+  /* With its label when the page scrolls to it. */
+  scroll-margin-top: 3rem;
 }
 
 .field input:focus-visible {
   border-color: var(--link);
   outline-width: 2px;
   outline-offset: 0;
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--danger);
 }
 
 .password {
@@ -152,6 +158,39 @@
   background: var(--danger-bg);
   color: var(--danger);
   font-weight: 600;
+}
+
+.field .error:not(:empty) {
+  margin: 0.5rem 0 0;
+}
+
+.rules {
+  margin-top: 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.rules ul {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rules li {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  gap: 0.5rem;
+}
+
+.rules li[data-done] {
+  color: var(--ink);
+}
+
+.rules li[data-done] :first-child {
+  color: var(--link);
+  font-weight: 700;
 }
 
 .forgot {

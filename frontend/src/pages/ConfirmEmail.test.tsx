@@ -101,7 +101,7 @@ test('corrects a mistyped email before the code goes out', async () => {
   expect(field).toHaveValue('ana@exemplo.com')
   await userEvent.clear(field)
   await userEvent.type(field, 'ana.certa@exemplo.com')
-  await userEvent.type(screen.getByLabelText('Senha atual'), 'senha-segura')
+  await userEvent.type(screen.getByLabelText('Senha atual'), 'Senha-segura1')
   await userEvent.click(screen.getByRole('button', { name: 'Salvar e-mail' }))
   expect(await screen.findByText('A senha atual não está certa.')).toBeInTheDocument()
 
@@ -109,7 +109,7 @@ test('corrects a mistyped email before the code goes out', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Salvar e-mail' }))
   await waitFor(() => expect(screen.getByRole('button', { name: 'Enviar código' })).toHaveFocus())
   expect(screen.getByRole('group', question)).toHaveTextContent('ana.certa@exemplo.com')
-  expect(bodiesTo('PUT /api/me/email')[1]).toEqual({ email: 'ana.certa@exemplo.com', password: 'senha-segura' })
+  expect(bodiesTo('PUT /api/me/email')[1]).toEqual({ email: 'ana.certa@exemplo.com', password: 'Senha-segura1' })
   expect(callsTo('POST /api/me/email/code')).toHaveLength(0)
 })
 
@@ -173,7 +173,7 @@ test('whoever signs up is offered to confirm, and can leave it for later', async
   open('/cadastrar')
   await userEvent.type(await screen.findByLabelText('Nome de usuário'), 'ana_sp')
   await userEvent.type(screen.getByLabelText('E-mail'), 'ana@exemplo.com')
-  await userEvent.type(screen.getByLabelText('Senha'), 'senha-segura')
+  await userEvent.type(screen.getByLabelText('Senha'), 'Senha-segura1')
   await userEvent.click(screen.getByRole('button', { name: 'Criar conta' }))
   expect(await screen.findByRole('group', question)).toHaveTextContent('ana@exemplo.com')
   await userEvent.click(screen.getByRole('button', { name: 'Agora não' }))

@@ -28,17 +28,6 @@ func TestCleanUsername(t *testing.T) {
 		"joão",
 		"ana-sp",
 		"ana.sp",
-		"admin",
-		"feed",
-		"moderacao",
-		"moderador",
-		"moderadora",
-		"moderacion",
-		"administrador",
-		"moderator",
-		"administrator",
-		"@SUPORTE",
-		"zovemse",
 		"аna", // Cyrillic 'а'
 	} {
 		if got, ok := cleanUsername(bad); ok {

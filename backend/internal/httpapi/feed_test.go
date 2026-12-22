@@ -84,7 +84,7 @@ func feedIDs(c *client, query string) []string {
 func TestPostNeedsHandleAndTerms(t *testing.T) {
 	pool := testPool(t)
 	c := newClient(t, newServer(t, pool, 1000))
-	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 	id := c.do("GET", "/api/me", "", 200)["id"]
 
 	c.wantError("POST", "/api/feed", newPost("Bok!"), 422, "username_required")
@@ -494,7 +494,7 @@ func TestLikes(t *testing.T) {
 
 	// Liking needs a handle, but not the accepted terms.
 	bia := newClient(t, base)
-	bia.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	bia.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 	biaID := bia.do("GET", "/api/me", "", 200)["id"]
 	bia.wantError("PUT", like, "", 422, "username_required")
 	bia.wantError("DELETE", like, "", 422, "username_required")
