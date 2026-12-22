@@ -19,7 +19,8 @@
   line-height: 1.35;
 }
 
-.heading h1 {
+.heading h1,
+.heading h2 {
   font-size: 1.125rem;
 }
 

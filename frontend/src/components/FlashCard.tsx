@@ -13,57 +13,49 @@ interface Props {
   lang: string
 }
 
-/** One card with its answer. */
-export function FlashCard({ card, lang, onSpeak }: Props & { onSpeak: () => void }) {
-  return (
-    <article className={styles.card}>
-      <CardFront card={card} lang={lang} />
-      <CardBack card={card} lang={lang} onSpeak={onSpeak} />
-    </article>
-  )
-}
-
-interface StudyProps extends Props {
+interface QuestionProps extends Props {
   /** What the person sees, or only hears, before the answer. */
   mode: StudyMode
   revealed: boolean
-  /** Written by the person who studies it. */
-  isOwn: boolean
   onSpeak: () => void
 }
 
-/** A card under study: same size on both sides, with the answer on demand. */
-export function StudyCard({ card, lang, mode, revealed, isOwn, onSpeak }: StudyProps) {
+/** What a card under study asks and, once it is answered, its front. */
+export function StudyQuestion({ card, lang, mode, revealed, onSpeak }: QuestionProps) {
   const t = useTexts()
   const sound = soundOf(card)
   // A letter is always read: its sound is an example word, which comes with the answer.
   const asks = revealed || sound ? 'read' : mode
   return (
-    // The key restarts the animation on every flip and every card.
-    <article key={`${card.id} ${revealed}`} className={`${styles.card} ${styles.study}`}>
-      <div className={styles.spoken}>
-        {asks === 'read' && (
-          <div>
-            <CardFront card={card} lang={lang} />
-            {sound && !revealed && <p className={styles.prompt}>{t.soundPrompt}</p>}
-          </div>
-        )}
-        {asks === 'listen' && <p className={styles.prompt}>{t.listenPrompt}</p>}
-        {asks === 'speak' && (
-          <div>
-            <p className={styles.prompt}>{t.speakPrompt}</p>
-            <p className={styles.front}>{card.translation}</p>
-          </div>
-        )}
-        {asks !== 'speak' && !sound && <SpeakButton phrase={asks === 'read' ? card.front : undefined} onClick={onSpeak} />}
-      </div>
-      {revealed && (
-        <>
-          <CardBack card={card} lang={lang} onSpeak={onSpeak} />
-          {!isOwn && !card.native_reviewed && <p className={styles.unreviewed}>{t.notReviewedShort}</p>}
-        </>
+    <>
+      {asks === 'listen' && <p className={styles.prompt}>{t.listenPrompt}</p>}
+      {asks === 'speak' && <p className={styles.prompt}>{t.speakPrompt}</p>}
+      {asks === 'speak' && (
+        <p className={styles.front} data-long={card.translation.length > 22 || undefined}>
+          {card.translation}
+        </p>
       )}
-    </article>
+      {asks === 'read' && <CardFront card={card} lang={lang} />}
+      {asks === 'read' && sound && !revealed && <p className={styles.prompt}>{t.soundPrompt}</p>}
+      {asks !== 'speak' && !sound && <SpeakButton phrase={asks === 'read' ? card.front : undefined} onClick={onSpeak} />}
+    </>
+  )
+}
+
+interface AnswerProps extends Props {
+  /** Written by the person who studies it. */
+  isOwn: boolean
+  onSpeak: () => void
+}
+
+export function StudyAnswer({ card, lang, isOwn, onSpeak }: AnswerProps) {
+  const t = useTexts()
+  const sound = soundOf(card)
+  return (
+    <div className={styles.answer}>
+      {sound ? <SoundBack card={card} sound={sound} lang={lang} onSpeak={onSpeak} /> : <PhraseBack card={card} />}
+      {!isOwn && !card.native_reviewed && <p className={styles.unreviewed}>{t.notReviewedShort}</p>}
+    </div>
   )
 }
 
@@ -87,15 +79,10 @@ function CardFront({ card, lang }: Props) {
       </dl>
     )
   return (
-    <p className={styles.front} lang={lang}>
+    <p className={styles.front} lang={lang} data-long={card.front.length > 22 || undefined}>
       {card.front}
     </p>
   )
-}
-
-function CardBack({ card, lang, onSpeak }: Props & { onSpeak: () => void }) {
-  const sound = soundOf(card)
-  return sound ? <SoundBack card={card} sound={sound} lang={lang} onSpeak={onSpeak} /> : <PhraseBack card={card} />
 }
 
 function PhraseBack({ card }: { card: Card }) {
@@ -111,7 +98,7 @@ function PhraseBack({ card }: { card: Card }) {
         {card.street_equivalent && (
           <div>
             <dt>{t.onTheStreet}</dt>
-            <dd className={styles.equivalent}>{card.street_equivalent}</dd>
+            <dd>{card.street_equivalent}</dd>
           </div>
         )}
       </dl>

@@ -111,6 +111,12 @@ export const isSolved = (step: Choice | Build, picked: number[]) =>
 
 const doing: Partial<Record<InteractionState, Pose>> = { coffee: 'beber', learning: 'estudar', thinking: 'duvida' }
 
+/** The two of a cast, from left to right, with what each one does. */
+export function castPoses(cast: Cast, left: Pose, right: Pose): [CharacterId, Pose][] {
+  const [first, second] = Object.keys(cast.speaking) as CharacterId[]
+  return [[first, left], [second, right]]
+}
+
 /** Who is in the story, from left to right, and what each one does now. Without a step, the episode is over. */
 export function posesOf(cast: Cast, step: Step | Build | undefined, picked: number[], situation: string): [CharacterId, Pose][] {
   const [left, right] = Object.keys(cast.speaking) as CharacterId[]

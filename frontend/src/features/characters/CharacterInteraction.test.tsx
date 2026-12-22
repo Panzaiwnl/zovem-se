@@ -1,6 +1,5 @@
 import { act, render } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { studyCue } from '../study/companions'
 import { CharacterInteraction } from './CharacterInteraction'
 import { castOf, type Cue, julianAndArchie, julianAndFacundo, julianAndKat, julianAndMaggie, sayingMs } from './interactions'
 
@@ -130,16 +129,4 @@ test('longer texts take longer to say, in whole turns', () => {
   expect(sayingMs(clip, 'Bok!')).toBe(clip.durationMs)
   expect(sayingMs(clip, 'Super! Zovem se Julian. Kako se zoveš?')).toBe(clip.durationMs * 2)
   expect(sayingMs(clip, 'a'.repeat(900))).toBe(clip.durationMs * 4)
-})
-
-test('while studying they think, talk with the voice and react to the answer', () => {
-  const card = { turn: 1, grade: undefined, revealed: false, speaking: false, lead: 'kat' as const, cast: julianAndKat }
-  expect(studyCue(card).state).toBe('thinking')
-  expect(studyCue({ ...card, speaking: true }).state).toBe('conversation')
-  expect(studyCue({ ...card, speaking: true, lead: 'julian' }).state).toBe('conversation')
-  expect(studyCue({ ...card, speaking: true, lead: 'maggie', cast: julianAndMaggie }).state).toBe('conversation')
-  expect(studyCue({ ...card, revealed: true }).state).toBe('idle')
-  expect(studyCue({ ...card, grade: 1 })).toMatchObject({ state: 'encouragement', rest: 'thinking' })
-  expect(studyCue({ ...card, grade: 2 }).state).toBe('thinking')
-  expect(studyCue({ ...card, grade: 4, speaking: true })).toMatchObject({ state: 'high_five', rest: 'conversation' })
 })

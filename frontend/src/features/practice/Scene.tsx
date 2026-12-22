@@ -9,8 +9,8 @@ interface Round {
   who: CharacterId
   /** The name of the question. */
   title: string
-  /** The lesson or the practice it belongs to. */
-  from: ReactNode
+  /** The lesson or the practice it belongs to, above what the card says. */
+  from?: ReactNode
   /** How far the person is: the way out, the bar and the part. */
   top: ReactNode
   /** In place of the pose of the question. */
@@ -23,6 +23,27 @@ function useRound() {
   const round = useContext(RoundContext)
   if (!round) throw new Error('only inside a round')
   return round
+}
+
+/** The whole phone, or a card in the middle of a larger screen. */
+export function Stage({ labelledBy, children }: { labelledBy?: string; children: ReactNode }) {
+  return (
+    <main className={styles.stage}>
+      <section className={styles.frame} aria-labelledby={labelledBy}>
+        {children}
+      </section>
+    </main>
+  )
+}
+
+/** The quiet half of a screen that asks nothing. */
+export function Paper({ children }: { children?: ReactNode }) {
+  return <div className={styles.paper}>{children}</div>
+}
+
+/** What to do next, always at hand. */
+export function Foot({ children }: { children: ReactNode }) {
+  return <div className={styles.foot}>{children}</div>
 }
 
 /** The bar on top of the colors of the city. */
@@ -50,7 +71,7 @@ export function Scene({ pose, low, children }: { pose: Pose; low?: boolean; chil
     <div className={styles.scene} data-low={low || undefined}>
       {round.top}
       <div className={styles.card}>
-        <p className={styles.from}>{round.from}</p>
+        {round.from && <p className={styles.from}>{round.from}</p>}
         {children}
       </div>
       <img src={poseOf(round.who, round.pose ?? pose)} alt="" className={styles.character} />
