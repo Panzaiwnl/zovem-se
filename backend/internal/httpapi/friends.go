@@ -47,9 +47,9 @@ func (s *server) setUsername(w http.ResponseWriter, r *http.Request) {
 	if !readJSON(w, r, &in) {
 		return
 	}
-	clean, ok := cleanUsername(in.Username)
-	if !ok {
-		writeError(w, http.StatusUnprocessableEntity, "invalid_username", "Use de 3 a 20 letras sem acento, números ou _.")
+	clean, err := auth.NewUsername(in.Username)
+	if err != nil {
+		writeAuthError(w, r, err)
 		return
 	}
 
@@ -227,7 +227,7 @@ func (s *server) sendFriendRequest(w http.ResponseWriter, r *http.Request) {
 	}
 	clean, ok := cleanUsername(in.Username)
 	if !ok {
-		writeError(w, http.StatusUnprocessableEntity, "invalid_username", "Use de 3 a 20 letras sem acento, números ou _.")
+		writeAuthError(w, r, auth.ErrInvalidUsername)
 		return
 	}
 

@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"slices"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 )
 
@@ -29,8 +30,8 @@ var commonWords = []string{
 	"zovemse", "zovem se", "zovem-se", "zovem_se",
 }
 
-// checkPassword refuses a password that is too short, too long or among the
-// first ones anybody would try for this person.
+// checkPassword refuses a password that is too short, too long, made of too few
+// kinds of characters or among the first ones anybody would try for this person.
 func checkPassword(password, email, username string) error {
 	switch n := utf8.RuneCountInString(password); {
 	case n < MinPasswordLen:
@@ -38,22 +39,37 @@ func checkPassword(password, email, username string) error {
 	case n > MaxPasswordLen:
 		return ErrPasswordTooLong
 	}
+	if !isVaried(password) {
+		return ErrPasswordTooSimple
+	}
 	if isCommon(strings.ToLower(strings.TrimSpace(password)), email, username) {
 		return ErrPasswordTooCommon
 	}
 	return nil
 }
 
+// isVaried is for a password with a capital letter, a small one, a number and a
+// symbol. The site shows the same rules, from password.ts.
+func isVaried(password string) bool {
+	return strings.ContainsFunc(password, unicode.IsUpper) &&
+		strings.ContainsFunc(password, unicode.IsLower) &&
+		strings.ContainsFunc(password, unicode.IsDigit) &&
+		strings.ContainsFunc(password, func(r rune) bool { return unicode.IsPunct(r) || unicode.IsSymbol(r) })
+}
+
 func isCommon(password, email, username string) bool {
-	if _, found := slices.BinarySearch(commonPasswords, password); found {
-		return true
-	}
 	if isRun(password) || isRepeated(password) {
 		return true
 	}
 	mailbox, _, _ := strings.Cut(email, "@")
 	personal := []string{email, mailbox, strings.ToLower(strings.TrimPrefix(strings.TrimSpace(username), "@"))}
+	// People add a number and a symbol at the end, because they have to.
 	word := strings.TrimRight(password, "0123456789!@#$%&*?._- ")
+	for _, s := range []string{password, word} {
+		if _, found := slices.BinarySearch(commonPasswords, s); found {
+			return true
+		}
+	}
 	return slices.Contains(personal, password) ||
 		word != "" && (slices.Contains(commonWords, word) || slices.Contains(personal, word))
 }

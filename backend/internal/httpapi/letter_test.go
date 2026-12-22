@@ -13,7 +13,7 @@ func TestLetterIsForOneAccount(t *testing.T) {
 	signup := func() (*client, string) {
 		email := newEmail(t, pool)
 		c := newClient(t, base)
-		c.do("POST", "/api/auth/signup", fmt.Sprintf(`{"email":%q,"password":"senha-segura","course":"pt-hr"}`, email), http.StatusCreated)
+		c.do("POST", "/api/auth/signup", fmt.Sprintf(`{"email":%q,"password":"Senha-segura1","course":"pt-hr"}`, email), http.StatusCreated)
 		return c, email
 	}
 	hers, email := signup()

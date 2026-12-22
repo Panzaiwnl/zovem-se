@@ -20,14 +20,14 @@ test('changes the password in the settings', async () => {
   open('/configuracoes')
   await userEvent.click(await screen.findByRole('button', { name: 'Trocar a senha' }))
   await userEvent.type(screen.getByLabelText('Senha atual'), 'senha-errada')
-  await userEvent.type(screen.getByLabelText('Senha nova'), 'outra-bem-boa')
+  await userEvent.type(screen.getByLabelText('Senha nova'), 'Outra-bem-boa2')
   await userEvent.click(screen.getByRole('button', { name: 'Salvar senha' }))
   expect(await screen.findByText('A senha atual não está certa.')).toBeInTheDocument()
 
   answer = noContent
   await userEvent.click(screen.getByRole('button', { name: 'Salvar senha' }))
   expect(await screen.findByText('Senha trocada. Sua conta saiu dos outros aparelhos.')).toBeInTheDocument()
-  expect(bodiesTo('PUT /api/me/password')[1]).toEqual({ current: 'senha-errada', password: 'outra-bem-boa' })
+  expect(bodiesTo('PUT /api/me/password')[1]).toEqual({ current: 'senha-errada', password: 'Outra-bem-boa2' })
   // Nothing typed stays on the screen.
   await userEvent.click(screen.getByRole('button', { name: 'Trocar a senha' }))
   expect(screen.getByLabelText('Senha atual')).toHaveValue('')
@@ -65,13 +65,13 @@ test('the link leads to a new password', async () => {
   let answer = () => fail(422, 'password_too_common')
   routes['POST /api/auth/reset'] = () => answer()
   open('/nova-senha#segredo')
-  await userEvent.type(await screen.findByLabelText('Senha nova'), 'outra-bem-boa')
+  await userEvent.type(await screen.findByLabelText('Senha nova'), 'Outra-bem-boa2')
   await userEvent.click(screen.getByRole('button', { name: 'Salvar senha' }))
   expect(await screen.findByText('Essa senha é fácil de adivinhar. Escolha outra.')).toBeInTheDocument()
   answer = noContent
   await userEvent.click(screen.getByRole('button', { name: 'Salvar senha' }))
   expect(await screen.findByText('Senha trocada. Agora é só entrar com ela.')).toBeInTheDocument()
-  expect(bodiesTo('POST /api/auth/reset')[1]).toEqual({ token: 'segredo', password: 'outra-bem-boa' })
+  expect(bodiesTo('POST /api/auth/reset')[1]).toEqual({ token: 'segredo', password: 'Outra-bem-boa2' })
 })
 
 test('an old link offers another one', async () => {
@@ -79,7 +79,7 @@ test('an old link offers another one', async () => {
   routes['GET /api/me'] = () => json(200, me())
   routes['POST /api/auth/reset'] = () => fail(422, 'invalid_reset')
   open('/nova-senha#velho')
-  await userEvent.type(await screen.findByLabelText('Senha nova'), 'outra-bem-boa')
+  await userEvent.type(await screen.findByLabelText('Senha nova'), 'Outra-bem-boa2')
   await userEvent.click(screen.getByRole('button', { name: 'Salvar senha' }))
   expect(await screen.findByRole('alert')).toHaveTextContent('Esse link não vale mais.')
   expect(screen.getByRole('link', { name: 'Pedir outro link' })).toHaveAttribute('href', '/esqueci-a-senha')

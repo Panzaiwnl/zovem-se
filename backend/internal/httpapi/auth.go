@@ -93,8 +93,12 @@ func writeAuthError(w http.ResponseWriter, r *http.Request, err error) {
 		writeUnknownCourse(w)
 	case errors.Is(err, auth.ErrEmailTaken):
 		writeError(w, http.StatusConflict, "email_taken", "Já existe uma conta com esse e-mail. Tente entrar.")
+	case errors.Is(err, auth.ErrPasswordTooSimple):
+		writeError(w, http.StatusUnprocessableEntity, "password_too_simple", "A senha precisa de letra maiúscula, letra minúscula, número e caractere especial.")
 	case errors.Is(err, auth.ErrInvalidUsername):
-		writeError(w, http.StatusUnprocessableEntity, "invalid_username", "Use de 3 a 20 letras sem acento, números ou _.")
+		writeError(w, http.StatusUnprocessableEntity, "invalid_username", "O nome de usuário precisa ter de 3 a 20 letras sem acento, números ou _.")
+	case errors.Is(err, auth.ErrUsernameReserved):
+		writeError(w, http.StatusUnprocessableEntity, "username_reserved", "Esse nome de usuário é reservado. Escolha outro.")
 	case errors.Is(err, auth.ErrUsernameTaken):
 		writeError(w, http.StatusConflict, "username_taken", "Esse nome de usuário já está em uso.")
 	case errors.Is(err, auth.ErrInvalidCredentials):

@@ -37,9 +37,11 @@ var (
 	ErrInvalidEmail       = errors.New("auth: invalid email")
 	ErrPasswordTooShort   = errors.New("auth: password too short")
 	ErrPasswordTooLong    = errors.New("auth: password too long")
+	ErrPasswordTooSimple  = errors.New("auth: password too simple")
 	ErrPasswordTooCommon  = errors.New("auth: password too common")
 	ErrEmailTaken         = errors.New("auth: email already registered")
 	ErrInvalidUsername    = errors.New("auth: invalid username")
+	ErrUsernameReserved   = errors.New("auth: username reserved")
 	ErrUsernameTaken      = errors.New("auth: username already taken")
 	ErrInvalidCredentials = errors.New("auth: invalid credentials")
 	ErrUnknownCourse      = errors.New("auth: unknown course")
@@ -55,7 +57,7 @@ var reservedUsernames = []string{
 }
 
 // CleanUsername normalises a handle to lowercase ASCII [a-z0-9_] without a
-// leading "@". It rejects reserved words and anything outside 3..20 chars.
+// leading "@". It rejects anything outside 3..20 chars.
 func CleanUsername(raw string) (string, bool) {
 	s := strings.ToLower(strings.TrimPrefix(strings.TrimSpace(raw), "@"))
 	if len(s) < MinUsernameLen || len(s) > MaxUsernameLen {
@@ -67,10 +69,20 @@ func CleanUsername(raw string) (string, bool) {
 			return "", false
 		}
 	}
-	if slices.Contains(reservedUsernames, s) {
-		return "", false
-	}
 	return s, true
+}
+
+// NewUsername is CleanUsername for a name being chosen now. Some words are kept
+// for the app itself.
+func NewUsername(raw string) (string, error) {
+	clean, ok := CleanUsername(raw)
+	if !ok {
+		return "", ErrInvalidUsername
+	}
+	if slices.Contains(reservedUsernames, clean) {
+		return "", ErrUsernameReserved
+	}
+	return clean, nil
 }
 
 // Session is a freshly created session. Token goes into the cookie and is
@@ -108,9 +120,9 @@ func (s *Service) Signup(ctx context.Context, email, password, course, username 
 	var handle *string
 	var changedAt *time.Time
 	if strings.TrimSpace(username) != "" {
-		clean, ok := CleanUsername(username)
-		if !ok {
-			return store.User{}, Session{}, ErrInvalidUsername
+		clean, err := NewUsername(username)
+		if err != nil {
+			return store.User{}, Session{}, err
 		}
 		now := time.Now().UTC()
 		handle = &clean

@@ -17,7 +17,7 @@ import (
 func newcomer(t *testing.T, pool *pgxpool.Pool, base string) (*client, string) {
 	t.Helper()
 	c := newClient(t, base)
-	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 	return c, c.do("GET", "/api/me", "", 200)["id"].(string)
 }
 
@@ -483,7 +483,7 @@ func TestModerationIsPrivate(t *testing.T) {
 	wantUnknown(mod, "GET", "/api/moderation/"+id, "")
 	wantUnknown(mod, "DELETE", "/api/moderation/"+id, "")
 	wantUnknown(mod, "POST", "/api/moderation/"+id+"/more", `{"action": "keep"}`)
-	if me := newClient(t, base).do("POST", "/api/auth/login", creds(email, "senha-segura"), 200); me["moderator"] != true {
+	if me := newClient(t, base).do("POST", "/api/auth/login", creds(email, "Senha-segura1"), 200); me["moderator"] != true {
 		t.Errorf("login = %v, want moderator", me)
 	}
 }

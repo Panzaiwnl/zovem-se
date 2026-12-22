@@ -49,7 +49,7 @@ func (c *client) queue(deck string) (cards []map[string]any, fresh int, raw map[
 func newStudent(t *testing.T) *client {
 	pool := testPool(t)
 	c := newClient(t, newServer(t, pool, 1000))
-	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 	return c
 }
 
@@ -246,7 +246,7 @@ func TestSpeakCard(t *testing.T) {
 	defer srv.Close()
 	c := newClient(t, srv.URL)
 	c.wantError("GET", "/api/tts?card="+uuid.NewString(), "", 401, "unauthenticated")
-	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 
 	// Official cards are recorded. The ones people write are not.
 	card := c.do("POST", "/api/cards", `{"front":"Moja rečenica","translation":"Minha frase"}`, 201)

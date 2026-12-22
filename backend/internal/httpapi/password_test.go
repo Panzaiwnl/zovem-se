@@ -14,6 +14,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"zovemse/backend/internal/auth"
 	"zovemse/backend/internal/httpapi"
 	"zovemse/backend/internal/mail"
 )
@@ -80,7 +81,20 @@ func passwords(current, password string) string {
 func TestWeakPasswordAtSignup(t *testing.T) {
 	pool := testPool(t)
 	c := newClient(t, newServer(t, pool, 1000))
-	c.wantError("POST", "/api/auth/signup", creds(newEmail(t, pool), "12345678"), 422, "password_too_common")
+	c.wantError("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha123!"), 422, "password_too_common")
+	c.wantError("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 422, "password_too_simple")
+}
+
+func TestPasswordFromBeforeTheRules(t *testing.T) {
+	pool := testPool(t)
+	c := newClient(t, newServer(t, pool, 1000))
+	email := newEmail(t, pool)
+	c.do("POST", "/api/auth/signup", creds(email, "Senha-segura1"), 201)
+	if _, err := pool.Exec(t.Context(), "UPDATE users SET password_hash = $1 WHERE email = $2", auth.HashPassword("senha123"), email); err != nil {
+		t.Fatal(err)
+	}
+	c.do("POST", "/api/auth/login", creds(email, "senha123"), 200)
+	c.do("PUT", "/api/me/password", passwords("senha123", "Outra-bem-boa2"), 204)
 }
 
 func TestChangePassword(t *testing.T) {
@@ -89,29 +103,30 @@ func TestChangePassword(t *testing.T) {
 	email := newEmail(t, pool)
 	c, phone := newClientAt(t, base, newIP()), newClientAt(t, base, newIP())
 	c.wantError("PUT", "/api/me/password", passwords("a", "b"), 401, "unauthenticated")
-	c.do("POST", "/api/auth/signup", creds(email, "senha-segura"), 201)
-	phone.do("POST", "/api/auth/login", creds(email, "senha-segura"), 200)
+	c.do("POST", "/api/auth/signup", creds(email, "Senha-segura1"), 201)
+	phone.do("POST", "/api/auth/login", creds(email, "Senha-segura1"), 200)
 
-	c.wantError("PUT", "/api/me/password", passwords("senha-errada", "outra-bem-boa"), 403, "wrong_password")
-	c.wantError("PUT", "/api/me/password", passwords("senha-segura", "senha123"), 422, "password_too_common")
-	c.wantError("PUT", "/api/me/password", passwords("senha-segura", "curta"), 422, "password_too_short")
+	c.wantError("PUT", "/api/me/password", passwords("senha-errada", "Outra-bem-boa2"), 403, "wrong_password")
+	c.wantError("PUT", "/api/me/password", passwords("Senha-segura1", "Senha123!"), 422, "password_too_common")
+	c.wantError("PUT", "/api/me/password", passwords("Senha-segura1", "senha-segura"), 422, "password_too_simple")
+	c.wantError("PUT", "/api/me/password", passwords("Senha-segura1", "curta"), 422, "password_too_short")
 	phone.do("GET", "/api/me", "", 200)
 
-	c.do("PUT", "/api/me/password", passwords("senha-segura", "outra-bem-boa"), 204)
+	c.do("PUT", "/api/me/password", passwords("Senha-segura1", "Outra-bem-boa2"), 204)
 	c.do("GET", "/api/me", "", 200)
 	phone.wantError("GET", "/api/me", "", 401, "unauthenticated")
-	phone.wantError("POST", "/api/auth/login", creds(email, "senha-segura"), 401, "invalid_credentials")
-	phone.do("POST", "/api/auth/login", creds(email, "outra-bem-boa"), 200)
+	phone.wantError("POST", "/api/auth/login", creds(email, "Senha-segura1"), 401, "invalid_credentials")
+	phone.do("POST", "/api/auth/login", creds(email, "Outra-bem-boa2"), 200)
 }
 
 func TestLogoutOthers(t *testing.T) {
 	pool := testPool(t)
 	base := newMailServer(t, pool, nil)
 	email, other := newEmail(t, pool), newClientAt(t, base, newIP())
-	other.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "senha-segura"), 201)
+	other.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 	c, phone := newClientAt(t, base, newIP()), newClientAt(t, base, newIP())
-	c.do("POST", "/api/auth/signup", creds(email, "senha-segura"), 201)
-	phone.do("POST", "/api/auth/login", creds(email, "senha-segura"), 200)
+	c.do("POST", "/api/auth/signup", creds(email, "Senha-segura1"), 201)
+	phone.do("POST", "/api/auth/login", creds(email, "Senha-segura1"), 200)
 	c.do("DELETE", "/api/me/sessions", "", 204)
 	c.do("GET", "/api/me", "", 200)
 	phone.wantError("GET", "/api/me", "", 401, "unauthenticated")
@@ -123,13 +138,13 @@ func TestLoginLimitPerAccount(t *testing.T) {
 	base := newMailServer(t, pool, nil)
 	email := newEmail(t, pool)
 	owner := newClientAt(t, base, newIP())
-	owner.do("POST", "/api/auth/signup", creds(email, "senha-segura"), 201)
+	owner.do("POST", "/api/auth/signup", creds(email, "Senha-segura1"), 201)
 
 	// The right password forgives the wrong ones before it.
 	for range 9 {
 		owner.wantError("POST", "/api/auth/login", creds(email, "senha-errada"), 401, "invalid_credentials")
 	}
-	owner.do("POST", "/api/auth/login", creds(email, "senha-segura"), 200)
+	owner.do("POST", "/api/auth/login", creds(email, "Senha-segura1"), 200)
 
 	// Many at once do not slip past the limit, and an unknown email is no different.
 	for _, target := range []string{email, "ninguem-" + uuid.NewString() + "@example.com"} {
@@ -164,16 +179,16 @@ func TestLoginLimitPerAccount(t *testing.T) {
 			res.Body.Close()
 		}
 		// Now not even the right one goes through from there.
-		newClientAt(t, base, ip).wantError("POST", "/api/auth/login", creds(target, "senha-segura"), 429, "too_many_attempts")
+		newClientAt(t, base, ip).wantError("POST", "/api/auth/login", creds(target, "Senha-segura1"), 429, "too_many_attempts")
 	}
 	// The owner, somewhere else, still gets in.
-	owner.do("POST", "/api/auth/login", creds(email, "senha-segura"), 200)
+	owner.do("POST", "/api/auth/login", creds(email, "Senha-segura1"), 200)
 
 	// Attempts of days ago do not count, and are cleaned up on the way.
 	if _, err := pool.Exec(t.Context(), "INSERT INTO auth_attempts (kind, account_key, client_key, created_at) SELECT 'login', 'old', 'old', now() - interval '2 days' FROM generate_series(1, 20)"); err != nil {
 		t.Fatal(err)
 	}
-	owner.do("POST", "/api/auth/login", creds(email, "senha-segura"), 200)
+	owner.do("POST", "/api/auth/login", creds(email, "Senha-segura1"), 200)
 	var old int
 	if err := pool.QueryRow(t.Context(), "SELECT count(*) FROM auth_attempts WHERE account_key = 'old'").Scan(&old); err != nil || old != 0 {
 		t.Errorf("%d old attempts are left, %v", old, err)
@@ -196,7 +211,7 @@ func TestResetPassword(t *testing.T) {
 	base := newMailServer(t, pool, box)
 	email := newEmail(t, pool)
 	c, visitor := newClientAt(t, base, newIP()), newClientAt(t, base, newIP())
-	c.do("POST", "/api/auth/signup", creds(email, "senha-segura"), 201)
+	c.do("POST", "/api/auth/signup", creds(email, "Senha-segura1"), 201)
 	if got := visitor.do("GET", "/api/auth/options", "", 200); got["password_reset"] != true {
 		t.Errorf("options = %v", got)
 	}
@@ -223,15 +238,16 @@ func TestResetPassword(t *testing.T) {
 	second := box.secret(t)
 
 	// A bad password does not use the link up.
-	visitor.wantError("POST", "/api/auth/reset", reset(second, "12345678"), 422, "password_too_common")
-	visitor.wantError("POST", "/api/auth/reset", reset("inventado", "outra-bem-boa"), 422, "invalid_reset")
-	visitor.do("POST", "/api/auth/reset", reset(second, "outra-bem-boa"), 204)
+	visitor.wantError("POST", "/api/auth/reset", reset(second, "Senha123!"), 422, "password_too_common")
+	visitor.wantError("POST", "/api/auth/reset", reset(second, "senha-segura"), 422, "password_too_simple")
+	visitor.wantError("POST", "/api/auth/reset", reset("inventado", "Outra-bem-boa2"), 422, "invalid_reset")
+	visitor.do("POST", "/api/auth/reset", reset(second, "Outra-bem-boa2"), 204)
 	for _, used := range []string{first, second} {
 		visitor.wantError("POST", "/api/auth/reset", reset(used, "mais-uma-boa"), 422, "invalid_reset")
 	}
 	c.wantError("GET", "/api/me", "", 401, "unauthenticated")
-	c.wantError("POST", "/api/auth/login", creds(email, "senha-segura"), 401, "invalid_credentials")
-	c.do("POST", "/api/auth/login", creds(email, "outra-bem-boa"), 200)
+	c.wantError("POST", "/api/auth/login", creds(email, "Senha-segura1"), 401, "invalid_credentials")
+	c.do("POST", "/api/auth/login", creds(email, "Outra-bem-boa2"), 200)
 
 	// The third one is the last of the hour, and the fourth looks the same.
 	visitor.do("POST", "/api/auth/forgot", ask(email), 204)
@@ -284,7 +300,7 @@ func TestCardLimits(t *testing.T) {
 	pool := testPool(t)
 	c := newClient(t, newServer(t, pool, 1000))
 	email := newEmail(t, pool)
-	c.do("POST", "/api/auth/signup", creds(email, "senha-segura"), 201)
+	c.do("POST", "/api/auth/signup", creds(email, "Senha-segura1"), 201)
 	first := c.do("POST", "/api/cards", `{"front":"a","translation":"b"}`, 201)
 	if _, err := pool.Exec(t.Context(), `INSERT INTO cards (deck_id, front, pronunciation, translation, register, position)
 		SELECT $1, 'n' || n, '', 'b', 'neutro', n FROM generate_series(1, 1999) n`, first["deck_id"]); err != nil {
