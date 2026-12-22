@@ -109,6 +109,44 @@ type Message struct {
 	ReadAt      *time.Time
 }
 
+type Moderator struct {
+	UserID uuid.UUID
+}
+
+type Post struct {
+	ID         uuid.UUID
+	AuthorID   uuid.UUID
+	ClientID   uuid.UUID
+	ReplyTo    *uuid.UUID
+	Language   string
+	Topic      string
+	Swearing   bool
+	Body       string
+	Status     string
+	ReviewedAt *time.Time
+	CreatedAt  time.Time
+}
+
+type PostBan struct {
+	UserID    uuid.UUID
+	Until     *time.Time
+	CreatedAt time.Time
+}
+
+type PostLike struct {
+	UserID    uuid.UUID
+	PostID    uuid.UUID
+	CreatedAt time.Time
+}
+
+type PostReport struct {
+	ReporterID uuid.UUID
+	PostID     uuid.UUID
+	Reason     string
+	CreatedAt  time.Time
+	ResolvedAt *time.Time
+}
+
 type PracticeRound struct {
 	UserID       uuid.UUID
 	ClientID     uuid.UUID
@@ -177,4 +215,5 @@ type UserSetting struct {
 	AvatarPhoto       *uuid.UUID
 	Username          *string
 	UsernameChangedAt *time.Time
+	FeedAcceptedAt    *time.Time
 }

@@ -270,7 +270,7 @@ UPDATE user_settings
 SET username = $1,
     username_changed_at = $2
 WHERE user_id = $3
-RETURNING user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo, username, username_changed_at
+RETURNING user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo, username, username_changed_at, feed_accepted_at
 `
 
 type SetUsernameParams struct {
@@ -298,6 +298,7 @@ func (q *Queries) SetUsername(ctx context.Context, arg SetUsernameParams) (UserS
 		&i.AvatarPhoto,
 		&i.Username,
 		&i.UsernameChangedAt,
+		&i.FeedAcceptedAt,
 	)
 	return i, err
 }

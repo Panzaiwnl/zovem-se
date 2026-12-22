@@ -1,0 +1,70 @@
+.case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 2px solid var(--outline);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-hq);
+  overflow-wrap: anywhere;
+}
+
+.case p:empty {
+  display: none;
+}
+
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  --flag-height: 1rem;
+}
+
+.body {
+  white-space: pre-wrap;
+}
+
+.reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1rem;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+
+.tag {
+  justify-self: start;
+  padding: 0.2rem 0.625rem;
+  border-radius: 999px;
+  background: var(--tag-orange);
+  color: var(--tag-orange-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--selected);
+}

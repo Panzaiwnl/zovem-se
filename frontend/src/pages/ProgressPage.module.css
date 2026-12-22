@@ -90,6 +90,16 @@
   background: var(--city-bg);
 }
 
+.badge {
+  min-width: 1.5rem;
+  border-radius: 999px;
+  background: var(--danger);
+  color: var(--surface);
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+  text-align: center;
+}
+
 .saved {
   color: var(--ink-soft);
   font-weight: 600;

@@ -30,12 +30,28 @@ func TestMessagePage(t *testing.T) {
 	}
 }
 
+// tagged is the black flag with the region in tag characters.
+func tagged(region string) string {
+	flag := "\U0001f3f4"
+	for _, r := range region {
+		flag += string(0xe0000 + r)
+	}
+	return flag + "\U000e007f"
+}
+
 func TestCleanMessageBody(t *testing.T) {
 	for in, want := range map[string]string{
 		"  Oi!  ":                 "Oi!",
 		"linha 1\r\nlinha 2":      "linha 1\nlinha 2",
 		"Bok, kak si? 😀":          "Bok, kak si? 😀",
 		strings.Repeat("a", 1000): strings.Repeat("a", 1000),
+		// The joiner and the variation selectors are part of these emoji.
+		"\U0001f469\u200d\U0001f4bb": "\U0001f469\u200d\U0001f4bb",
+		" \u2764\ufe0f ":             "\u2764\ufe0f",
+		"1\ufe0f\u20e3":              "1\ufe0f\u20e3",
+		// Flags of England and of Scotland, and blanks inside a text.
+		"Oi " + tagged("gbeng") + tagged("gbsct"): "Oi " + tagged("gbeng") + tagged("gbsct"),
+		"a\u3164\u2800\u034fb":                    "a\u3164\u2800\u034fb",
 	} {
 		if got, ok := cleanMessageBody(in); !ok || got != want {
 			t.Errorf("cleanMessageBody(%q) = %q, %v; want %q, true", in, got, ok, want)
@@ -48,6 +64,16 @@ func TestCleanMessageBody(t *testing.T) {
 		strings.Repeat("a", 1001),
 		"oi\u202etudo",
 		"oi\x00fim",
+		"\u200d",
+		"\ufe0f",
+		" \u200d \n\ufe0f\u200d\U000e0100 ",
+		"\u115f", "\u1160", "\u3164", "\uffa0", "\u2800", "\u034f",
+		"\u3164 \u2800\u200d",
+		// Tags hide text anywhere but in a flag.
+		strings.TrimPrefix(tagged("gbeng"), "\U0001f3f4"),
+		"oi" + strings.TrimPrefix(tagged("gbeng"), "\U0001f3f4"),
+		"\U0001f3f4 " + strings.TrimPrefix(tagged("gbeng"), "\U0001f3f4"),
+		"\U0001f3f4\U000e0001",
 	} {
 		if got, ok := cleanMessageBody(bad); ok {
 			t.Errorf("cleanMessageBody(%q) = %q, want rejected", bad, got)

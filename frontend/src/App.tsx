@@ -13,11 +13,14 @@ import { EditCardPage, NewCardPage } from './pages/CardPage'
 import { CulturePage } from './pages/CulturePage'
 import { DeckPage } from './pages/DeckPage'
 import { EpisodePage } from './pages/EpisodePage'
+import { FeedPage } from './pages/FeedPage'
 import { FriendsPage } from './pages/FriendsPage'
 import { HomePage } from './pages/HomePage'
 import { LandingPage } from './pages/LandingPage'
 import { LetterPage } from './pages/LetterPage'
+import { ModerationPage } from './pages/ModerationPage'
 import { MorePage } from './pages/MorePage'
+import { PostPage } from './pages/PostPage'
 import { PracticePage } from './pages/PracticePage'
 import { ProfilePage } from './pages/ProfilePage'
 import { QuestsPage } from './pages/QuestsPage'
@@ -45,6 +48,9 @@ export function App() {
               <Route path="/baralhos/:deck/fichas/:card" element={<EditCardPage />} />
               <Route path="/fichas/nova" element={<NewCardPage />} />
               <Route path="/treinar" element={<TrainPage />} />
+              <Route path="/feed" element={<FeedPage />} />
+              <Route path="/feed/:id" element={<PostPage />} />
+              <Route path="/moderacao" element={<ModerationPage />} />
               <Route path="/missoes" element={<QuestsPage />} />
               <Route path="/amigos" element={<FriendsPage />} />
               <Route path="/amigos/:id" element={<FriendsPage />} />

@@ -70,9 +70,8 @@ func New(opt Options) http.Handler {
 	}
 	r.Use(middleware.Timeout(30 * time.Second))
 	r.Use(crossOrigin.Handler)
-	r.NotFound(func(w http.ResponseWriter, r *http.Request) {
-		writeError(w, http.StatusNotFound, "not_found", "Não encontramos o que você procura.")
-	})
+	unknownAddress := func(w http.ResponseWriter, _ *http.Request) { writeNotFound(w) }
+	r.NotFound(unknownAddress)
 	r.MethodNotAllowed(func(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusMethodNotAllowed, "method_not_allowed", "Este endereço não aceita esse tipo de pedido.")
 	})
@@ -91,6 +90,14 @@ func New(opt Options) http.Handler {
 			r.Post("/auth/login", s.login)
 		})
 		r.Post("/auth/logout", s.logout)
+
+		// Outside the group below, whose 401 would tell that the address exists.
+		r.Route("/moderation", func(r chi.Router) {
+			r.Use(s.requireModerator)
+			r.MethodNotAllowed(unknownAddress)
+			r.Get("/", s.listCases)
+			r.Post("/{id}", s.reviewCase)
+		})
 
 		r.Group(func(r chi.Router) {
 			r.Use(s.requireUser)
@@ -131,6 +138,18 @@ func New(opt Options) http.Handler {
 				}),
 				httprate.WithLimitHandler(writeRateLimited),
 			)).Post("/messages/{id}", s.sendMessage)
+			r.Put("/me/feed-terms", s.acceptFeedTerms)
+			r.Get("/feed", s.listFeed)
+			r.Get("/feed/new", s.countNewPosts)
+			r.With(limitPerUser(publishRateLimit)).Post("/feed", s.createPost)
+			r.Get("/posts/{id}", s.getPost)
+			r.Delete("/posts/{id}", s.deletePost)
+			r.With(limitPerUser(publishRateLimit)).Post("/posts/{id}/replies", s.createReply)
+			// Liking and taking it back share the limit.
+			likes := r.With(limitPerUser(likeRateLimit))
+			likes.Put("/posts/{id}/like", s.likePost)
+			likes.Delete("/posts/{id}/like", s.unlikePost)
+			r.With(limitPerUser(reportRateLimit)).Post("/posts/{id}/report", s.reportPost)
 			r.Get("/decks", s.listDecks)
 			r.Get("/decks/{id}/cards", s.listCards)
 			r.Post("/decks/{id}/reset", s.resetDeck)
@@ -159,6 +178,17 @@ func New(opt Options) http.Handler {
 		})
 	})
 	return r
+}
+
+// limitPerUser is how many requests a user may make per minute. Each call has
+// a count of its own.
+func limitPerUser(limit int) func(http.Handler) http.Handler {
+	return httprate.Limit(limit, time.Minute,
+		httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
+			return currentUser(r).ID.String(), nil
+		}),
+		httprate.WithLimitHandler(writeRateLimited),
+	)
 }
 
 func writeRateLimited(w http.ResponseWriter, _ *http.Request) {

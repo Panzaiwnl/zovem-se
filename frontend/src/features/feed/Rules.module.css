@@ -1,0 +1,18 @@
+.rules {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.rules summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--link);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rules ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}

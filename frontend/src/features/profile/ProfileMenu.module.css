@@ -96,6 +96,16 @@
   cursor: pointer;
 }
 
+/* Wins over the small grey text of the account block. */
+.items .count {
+  margin-left: auto;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--tag-red);
+  color: var(--tag-red-ink);
+  font-size: 0.8125rem;
+}
+
 .items a:hover,
 .leave button:hover {
   background: var(--city-bg);

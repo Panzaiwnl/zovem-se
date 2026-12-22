@@ -20,21 +20,43 @@ const (
 	messageRateLimit = 30
 )
 
-// cleanMessageBody trims surrounding whitespace, normalises line endings and
-// refuses invisible control / BiDi characters (except newline and emoji ZWJ).
 func cleanMessageBody(raw string) (string, bool) {
+	return cleanText(raw, maxMessageLength)
+}
+
+// cleanText trims surrounding whitespace, normalises line endings and refuses
+// invisible control / BiDi characters, except newline and the ones of emoji.
+// The result has from 1 to max letters, and at least one of them shows.
+func cleanText(raw string, max int) (string, bool) {
 	s := strings.ReplaceAll(raw, "\r\n", "\n")
 	s = strings.TrimSpace(s)
 	n := utf8.RuneCountInString(s)
-	if n < 1 || n > maxMessageLength {
+	if n < 1 || n > max {
 		return "", false
 	}
-	if strings.ContainsFunc(s, func(r rune) bool {
-		return unicode.Is(unicode.C, r) && r != '\n' && r != '\u200d'
-	}) {
-		return "", false
+	shows, inFlag := false, false
+	for _, r := range s {
+		// The flags of England, Scotland and Wales are a black flag and tags.
+		// Anywhere else, tags could hide a text.
+		inFlag = r == '\U0001f3f4' || inFlag && r >= 0xe0020 && r <= 0xe007f
+		if unicode.Is(unicode.C, r) && r != '\n' && r != '\u200d' && !inFlag {
+			return "", false
+		}
+		shows = shows || !isBlank(r)
 	}
-	return s, true
+	return s, shows
+}
+
+// isBlank is for characters that show nothing by themselves.
+func isBlank(r rune) bool {
+	switch r {
+	case '\u200d', // joiner
+		'\u034f',                               // combining grapheme joiner
+		'\u115f', '\u1160', '\u3164', '\uffa0', // Hangul fillers
+		'\u2800': // Braille without dots
+		return true
+	}
+	return unicode.IsSpace(r) || unicode.Is(unicode.Variation_Selector, r)
 }
 
 type messageResponse struct {

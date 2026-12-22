@@ -37,3 +37,9 @@ test('falls back to Portuguese and to the server message', () => {
   expect(errorText(pt, { code: 'brand_new', message: 'Mensagem do servidor' })).toBe('Mensagem do servidor')
   expect(errorText(pt, null)).toBeUndefined()
 })
+
+test('the name of the like button follows the punctuation of each language', () => {
+  expect(pt.feed.likeLabel('2 curtidas')).toBe('Curtir: 2 curtidas')
+  expect(fr.feed.likeLabel('2 j’aime')).toBe('J’aime\u00a0: 2 j’aime')
+  expect(ja.feed.likeLabel('いいね2件')).toBe('いいね：いいね2件')
+})

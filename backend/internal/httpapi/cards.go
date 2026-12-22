@@ -20,7 +20,10 @@ const (
 	maxNote   = 1000
 )
 
-const uniqueViolation = "23505"
+const (
+	uniqueViolation     = "23505"
+	foreignKeyViolation = "23503"
+)
 
 // ownDeckName is in the language of whoever studies the course, which is how
 // course codes start.
