@@ -19,6 +19,10 @@ export const settings = {
   username: 'ana_sp',
   username_changed_at: null,
   feed_accepted: true,
+  country: '',
+  bio: '',
+  languages: [],
+  interests: [],
 }
 
 export const me = (changes: object = {}) => ({ id: '1', email: 'ana@exemplo.com', settings, ...changes })

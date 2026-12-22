@@ -97,6 +97,7 @@ func New(opt Options) http.Handler {
 			r.MethodNotAllowed(unknownAddress)
 			r.Get("/", s.listCases)
 			r.Post("/{id}", s.reviewCase)
+			r.Post("/profiles/{id}", s.reviewProfile)
 		})
 
 		r.Group(func(r chi.Router) {
@@ -121,6 +122,7 @@ func New(opt Options) http.Handler {
 			)).Put("/me/photo", s.savePhoto)
 			r.Get("/users/{id}/photo", s.getUserPhoto)
 			r.With(limitPerUser(profileRateLimit)).Get("/profiles/{username}", s.getProfile)
+			r.With(limitPerUser(reportRateLimit)).Post("/profiles/{username}/report", s.reportProfile)
 			r.Get("/friends", s.listFriends)
 			r.With(httprate.Limit(friendRequestRateLimit, time.Minute,
 				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {

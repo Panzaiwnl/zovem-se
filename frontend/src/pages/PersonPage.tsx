@@ -1,9 +1,9 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { fetchFeed } from '../api/feed'
+import { fetchFeed, type ReportReason, reportReasons } from '../api/feed'
 import { acceptFriend, blockFriend, friendPhotoOf, removeFriend, sendFriendRequest } from '../api/friends'
-import { fetchProfile, type PublicProfile } from '../api/profiles'
+import { fetchProfile, type PublicProfile, reportProfile } from '../api/profiles'
 import { AccountHeader } from '../components/AccountHeader'
 import { Button } from '../components/Button'
 import buttonStyles from '../components/Button.module.css'
@@ -15,6 +15,7 @@ import { authorKey, feedKey, removePosts } from '../features/feed/cache'
 import { tabsFor } from '../features/feed/languages'
 import { PostCard } from '../features/feed/PostCard'
 import { AskFirst } from '../features/friends/AskFirst'
+import { nameOf } from '../features/profile/about'
 import { Avatar } from '../features/profile/Avatar'
 import { avatarColors, profileKey } from '../features/profile/profile'
 import { earnedBy, levelOf } from '../features/progress/progress'
@@ -110,8 +111,9 @@ export function PersonPage() {
 function Person({ person }: { person: PublicProfile }) {
   const { code, t } = useCourse()
   const studied = tabsFor(person.course_code)[0]
+  const reader = code.split('-')[0]
   const [year, month] = person.since.split('-').map(Number)
-  const since = new Intl.DateTimeFormat(code.split('-')[0], { month: 'long', year: 'numeric' }).format(new Date(year, month - 1))
+  const since = new Intl.DateTimeFormat(reader, { month: 'long', year: 'numeric' }).format(new Date(year, month - 1))
   const badges = earnedBy(person)
 
   return (
@@ -126,12 +128,15 @@ function Person({ person }: { person: PublicProfile }) {
         <div>
           <p className={styles.name}>{person.display_name || `@${person.username}`}</p>
           {person.display_name && <p>@{person.username}</p>}
+          {person.country && <p>{nameOf('region', person.country, reader)}</p>}
           <p className={styles.studies}>
             <Flag language={studied} /> {t.person.learning(t.feed.languages[studied])}
           </p>
           <p>{t.person.since(since)}</p>
         </div>
       </div>
+
+      {person.bio && <p className={styles.bio}>{person.bio}</p>}
 
       <ul className={styles.numbers}>
         <li>
@@ -141,6 +146,32 @@ function Person({ person }: { person: PublicProfile }) {
           <Icon name="level" size={2} /> {t.progress.level(levelOf(person.xp).level)}
         </li>
       </ul>
+
+      {person.languages.length > 0 && (
+        <>
+          <h2>{t.about.languages}</h2>
+          <ul className={styles.badges}>
+            {person.languages.map((spoken) => (
+              <li key={spoken.code}>
+                <span>
+                  <strong>{nameOf('language', spoken.code, reader)}</strong> · {t.about.levels[spoken.level]}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {person.interests.length > 0 && (
+        <>
+          <h2>{t.about.interests}</h2>
+          <ul className={styles.badges}>
+            {person.interests.map((interest) => (
+              <li key={interest}>{t.about.interest[interest]}</li>
+            ))}
+          </ul>
+        </>
+      )}
 
       {badges.length > 0 && (
         <>
@@ -164,18 +195,27 @@ function Person({ person }: { person: PublicProfile }) {
 function Relation({ person }: { person: PublicProfile }) {
   const { t } = useCourse()
   const client = useQueryClient()
-  const [asking, setAsking] = useState(false)
+  const id = useId()
+  const [asking, setAsking] = useState<'block' | 'report'>()
+  const [reason, setReason] = useState<ReportReason>()
+  const [thanked, setThanked] = useState(false)
   const blockButton = useRef<HTMLButtonElement>(null)
+  const reportButton = useRef<HTMLButtonElement>(null)
   const actions = useRef<HTMLDivElement>(null)
 
   const act = useMutation({
-    mutationFn: async (action: 'add' | 'accept' | 'undo' | 'block') => {
+    mutationFn: async (action: 'add' | 'accept' | 'undo' | 'block' | 'report') => {
       if (action === 'add') await sendFriendRequest(person.username)
       else if (action === 'accept') await acceptFriend(person.id)
       else if (action === 'undo') await removeFriend(person.id)
+      else if (action === 'report') await reportProfile(person.username, reason!)
       else await blockFriend(person.id)
     },
     onSuccess: async (_, action) => {
+      if (action === 'report') {
+        setThanked(true)
+        close('report')
+      }
       if (action === 'block') {
         await client.cancelQueries({ queryKey: feedKey })
         removePosts(client, (post) => post.author.id === person.id)
@@ -188,6 +228,19 @@ function Relation({ person }: { person: PublicProfile }) {
       await client.invalidateQueries({ queryKey: profileKey(person.username) })
     },
   })
+
+  function ask(about: 'block' | 'report') {
+    act.reset()
+    setReason(undefined)
+    setThanked(false)
+    setAsking(about)
+  }
+
+  function close(about: 'block' | 'report') {
+    setAsking(undefined)
+    // The button only comes back after this.
+    setTimeout(() => (about === 'block' ? blockButton : reportButton).current?.focus())
+  }
 
   // The button that was pressed gave its place to another.
   useEffect(() => {
@@ -208,17 +261,25 @@ function Relation({ person }: { person: PublicProfile }) {
     return (
       <>
         <AskFirst
-          question={t.feed.askBlock(person.display_name || `@${person.username}`)}
-          action={t.friends.block}
+          key={asking}
+          question={asking === 'block' ? t.feed.askBlock(person.display_name || `@${person.username}`) : t.feed.reportWhy}
+          action={asking === 'block' ? t.friends.block : t.feed.report}
+          busy={asking === 'report' && !reason}
           pending={act.isPending}
           onCancel={() => {
             act.reset()
-            setAsking(false)
-            // The button only comes back after this.
-            setTimeout(() => blockButton.current?.focus())
+            close(asking)
           }}
-          onConfirm={() => act.mutate('block')}
-        />
+          onConfirm={() => act.mutate(asking)}
+        >
+          {asking === 'report' &&
+            reportReasons.map((option) => (
+              <label key={option} className={styles.choice}>
+                <input type="radio" name={`${id}-reason`} checked={reason === option} onChange={() => setReason(option)} />
+                {t.feed.reasons[option]}
+              </label>
+            ))}
+        </AskFirst>
         <p role="alert" className={styles.error}>
           {errorText(t, act.error)}
         </p>
@@ -258,14 +319,17 @@ function Relation({ person }: { person: PublicProfile }) {
           ref={blockButton}
           variant="quiet"
           disabled={act.isPending}
-          onClick={() => {
-            act.reset()
-            setAsking(true)
-          }}
+          onClick={() => ask('block')}
         >
           {t.friends.block}
         </Button>
+        <Button ref={reportButton} variant="quiet" disabled={act.isPending} onClick={() => ask('report')}>
+          {t.about.report}
+        </Button>
       </div>
+      <p role="status" className={styles.thanks}>
+        {thanked && t.about.reportThanks}
+      </p>
       <p role="alert" className={styles.error}>
         {errorText(t, act.error)}
       </p>

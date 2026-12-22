@@ -26,7 +26,8 @@ export function ProfileMenu() {
 
   useDismiss(open, () => setOpen(false), menu, button)
 
-  const cases = useCases().data?.cases.length
+  const reported = useCases().data
+  const cases = reported && reported.cases.length + reported.profiles.length
 
   if (!me) return null
   const { name, avatar, color, photo } = profileOf(me)

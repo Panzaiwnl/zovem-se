@@ -36,6 +36,7 @@ type profileResponse struct {
 	XP         int64 `json:"xp"`
 	Answers    int64 `json:"total_answers"`
 	KnownCards int64 `json:"known_cards"`
+	aboutResponse
 }
 
 // xpOf is the same sum as in features/progress/progress.ts. It is made here so
@@ -59,22 +60,32 @@ func relationOf(p store.GetProfileRow, viewer uuid.UUID) string {
 	return "none"
 }
 
-func (s *server) getProfile(w http.ResponseWriter, r *http.Request) {
+// visibleProfile finds the person of the address. On failure it has already
+// written the response.
+func (s *server) visibleProfile(w http.ResponseWriter, r *http.Request) (store.GetProfileRow, bool) {
 	username, ok := cleanUsername(chi.URLParam(r, "username"))
 	if !ok {
 		writeNotFound(w)
+		return store.GetProfileRow{}, false
+	}
+	p, err := s.q.GetProfile(r.Context(), store.GetProfileParams{ViewerID: currentUser(r).ID, Username: username})
+	switch {
+	case errors.Is(err, pgx.ErrNoRows):
+		writeNotFound(w)
+	case err != nil:
+		internalError(w, r, err)
+	default:
+		return p, true
+	}
+	return store.GetProfileRow{}, false
+}
+
+func (s *server) getProfile(w http.ResponseWriter, r *http.Request) {
+	p, ok := s.visibleProfile(w, r)
+	if !ok {
 		return
 	}
 	viewer := currentUser(r).ID
-	p, err := s.q.GetProfile(r.Context(), store.GetProfileParams{ViewerID: viewer, Username: username})
-	if errors.Is(err, pgx.ErrNoRows) {
-		writeNotFound(w)
-		return
-	}
-	if err != nil {
-		internalError(w, r, err)
-		return
-	}
 	// The days are counted in the time zone of who looks, as the other one is
 	// not known. Around midnight, the streak may be a day apart.
 	stats, err := s.review.Stats(r.Context(), p.UserID, userNow(r))
@@ -96,6 +107,8 @@ func (s *server) getProfile(w http.ResponseWriter, r *http.Request) {
 		XP:          xpOf(stats),
 		Answers:     stats.TotalAnswers,
 		KnownCards:  stats.KnownCards,
+
+		aboutResponse: newAboutResponse(p.Country, p.Bio, p.Languages, p.Interests),
 	}
 	if out.Relation == "friends" {
 		out.AvatarPhoto = p.AvatarPhoto

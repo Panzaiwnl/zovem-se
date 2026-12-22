@@ -68,3 +68,8 @@
   height: 1.25rem;
   accent-color: var(--selected);
 }
+
+.error {
+  color: var(--danger);
+  font-weight: 600;
+}

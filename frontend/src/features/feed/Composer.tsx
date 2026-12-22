@@ -6,6 +6,7 @@ import { Button } from '../../components/Button'
 import { useMe } from '../auth/useAuth'
 import { useCourse } from '../courses/CourseProvider'
 import { EmojiPicker } from '../emoji/EmojiPicker'
+import { useCaret } from '../emoji/useCaret'
 import { UsernameField } from '../profile/UsernameField'
 import styles from './Composer.module.css'
 import { feedError } from './errors'
@@ -39,9 +40,8 @@ export function Composer({ replyTo, language, onSent }: Props) {
     setChosen(undefined)
   }
   const section = useRef<HTMLElement>(null)
-  const field = useRef<HTMLTextAreaElement>(null)
-  /** Where the next emoji goes: the place the field was left at. */
-  const caret = useRef({ start: 0, end: 0 })
+  const caret = useCaret()
+  const { field } = caret
   const [topic, setTopic] = useState<Topic>('chat')
   const [swearing, setSwearing] = useState(false)
   // The last draft sent without success. Sending it again unchanged keeps its id, so it is not posted twice.
@@ -68,7 +68,7 @@ export function Composer({ replyTo, language, onSent }: Props) {
     },
     onSuccess: (post) => {
       setBody('')
-      caret.current = { start: 0, end: 0 }
+      caret.reset()
       setSwearing(false)
       tried.current = undefined
       returnFocus()
@@ -84,17 +84,9 @@ export function Composer({ replyTo, language, onSent }: Props) {
     if (document.activeElement === document.body || section.current?.contains(document.activeElement)) field.current?.focus()
   }
 
-  function keepCaret() {
-    if (field.current) caret.current = { start: field.current.selectionStart, end: field.current.selectionEnd }
-  }
-
-  /** The field does not get the focus: on a phone, that would open the keyboard over the emoji. */
   function insert(emoji: string) {
-    if (document.activeElement === field.current) keepCaret()
-    const { start, end } = caret.current
-    caret.current = { start: start + emoji.length, end: start + emoji.length }
     send.reset()
-    setBody(body.slice(0, start) + emoji + body.slice(end))
+    setBody(caret.put(body, emoji))
   }
 
   const letters = [...body].length
@@ -157,9 +149,8 @@ export function Composer({ replyTo, language, onSent }: Props) {
           rows={expanded ? 3 : 1}
           value={body}
           readOnly={send.isPending}
-          onBlur={keepCaret}
-          // Emoji put in meanwhile moved it.
-          onFocus={(event) => event.target.setSelectionRange(caret.current.start, caret.current.end)}
+          onBlur={caret.onBlur}
+          onFocus={caret.onFocus}
           onChange={(event) => {
             send.reset()
             setBody(event.target.value)

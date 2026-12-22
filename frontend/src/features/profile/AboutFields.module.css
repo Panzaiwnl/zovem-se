@@ -1,0 +1,104 @@
+.hint {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+/* The emoji open under the field, over the rest of the form. */
+.field {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.375rem;
+}
+
+.field label,
+.languages legend {
+  font-weight: 600;
+}
+
+.field select,
+.field textarea,
+.languages select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 0.75rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field textarea {
+  padding: 0.625rem 0.875rem;
+  resize: vertical;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.count {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+
+.count[data-over] {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.languages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.languages legend {
+  margin-bottom: 0.375rem;
+  padding: 0;
+}
+
+.language {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.language button {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.language button:hover {
+  background: var(--city-bg);
+  color: var(--ink);
+}
+
+.language svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.interests label:has(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -7,6 +7,8 @@ import { errorText } from '../../i18n'
 import { useMe, useSaveSettings } from '../auth/useAuth'
 import { type CharacterId, characters } from '../characters/characters'
 import { useCourse } from '../courses/CourseProvider'
+import { type About, maxBio } from './about'
+import { AboutFields, bioLetters } from './AboutFields'
 import { Avatar } from './Avatar'
 import styles from './Profile.module.css'
 import { PhotoPicker } from './PhotoPicker'
@@ -55,6 +57,8 @@ function ProfileForm({ me, onDone }: { me: Me; onDone: () => void }) {
   const [avatar, setAvatar] = useState(now.avatar)
   const [color, setColor] = useState<AvatarColor>(now.color)
   const [reason, setReason] = useState<Settings['reason']>(now.reason ?? '')
+  const { country, bio, languages, interests } = me.settings
+  const [about, setAbout] = useState<About>({ country, bio, languages, interests })
 
   function submit(event: FormEvent) {
     event.preventDefault()
@@ -64,6 +68,8 @@ function ProfileForm({ me, onDone }: { me: Me; onDone: () => void }) {
         avatar: avatar ?? '',
         avatar_color: color,
         reason,
+        ...about,
+        bio: about.bio.trim(),
       },
       { onSuccess: onDone },
     )
@@ -121,6 +127,7 @@ function ProfileForm({ me, onDone }: { me: Me; onDone: () => void }) {
           </fieldset>
         </>
       )}
+      <AboutFields value={about} onChange={(changes) => setAbout((old) => ({ ...old, ...changes }))} />
       <Choices
         legend={t.profile.why}
         value={reason}
@@ -132,7 +139,7 @@ function ProfileForm({ me, onDone }: { me: Me; onDone: () => void }) {
         {errorText(t, save.error)}
       </p>
       <div className={styles.actions}>
-        <Button type="submit" disabled={save.isPending}>
+        <Button type="submit" disabled={save.isPending || bioLetters(about.bio) > maxBio}>
           {t.profile.save}
         </Button>
         <Button variant="quiet" onClick={onDone}>

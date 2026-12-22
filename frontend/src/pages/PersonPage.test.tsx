@@ -19,6 +19,10 @@ const bia: PublicProfile = {
   xp: 700,
   total_answers: 150,
   known_cards: 3,
+  country: '',
+  bio: '',
+  languages: [],
+  interests: [],
 }
 
 let person: PublicProfile
@@ -136,4 +140,73 @@ test('the notice opens the own profile, and waits for a @username', async () => 
   open('/feed')
   expect(await screen.findByRole('link', { name: 'Bia @bia_rj' })).toBeInTheDocument()
   expect(screen.queryByText('Agora você tem um perfil público')).not.toBeInTheDocument()
+})
+
+test('shows what the person told about themselves, and nothing where they did not', async () => {
+  open('/pessoa/bia_rj')
+  const about = await card()
+  expect(within(about).queryByRole('heading', { name: 'Idiomas' })).not.toBeInTheDocument()
+  expect(within(about).queryByRole('heading', { name: 'Interesses' })).not.toBeInTheDocument()
+
+  cleanup()
+  person = { ...bia, country: 'BR', bio: 'Viagens e café ☕', languages: [{ code: 'pt', level: 'native' }, { code: 'hr', level: 'beginner' }], interests: ['travel', 'music'] }
+  open('/pessoa/bia_rj')
+  const told = await card()
+  expect(told).toHaveTextContent('Brasil')
+  expect(told).toHaveTextContent('Viagens e café ☕')
+  expect(told).toHaveTextContent('Português · Nativo')
+  expect(told).toHaveTextContent('Croata · Iniciante')
+  expect(within(told).getByText('Viagens')).toBeInTheDocument()
+})
+
+test('a profile is reported with a reason', async () => {
+  routes['POST /api/profiles/bia_rj/report'] = () => noContent()
+  open('/pessoa/bia_rj')
+  await userEvent.click(await screen.findByRole('button', { name: 'Denunciar perfil' }))
+  expect(screen.getByRole('button', { name: 'Denunciar' })).toBeDisabled()
+  await userEvent.click(screen.getByRole('radio', { name: 'Spam' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Denunciar' }))
+  expect(await screen.findByText('Obrigado pela denúncia. Uma pessoa vai analisar.')).toBeInTheDocument()
+  expect(bodiesTo('POST /api/profiles/bia_rj/report')).toEqual([{ reason: 'spam' }])
+  await waitFor(() => expect(screen.getByRole('button', { name: 'Denunciar perfil' })).toHaveFocus())
+})
+
+test('the profile is filled in and saved in one go', async () => {
+  routes['PATCH /api/me/settings'] = (init) => json(200, { ...me().settings, ...JSON.parse(String(init?.body)) })
+  routes['GET /api/study/stats'] = () => fail(500, 'internal')
+  open('/perfil')
+  await userEvent.click(await screen.findByRole('button', { name: 'Editar perfil' }))
+  await userEvent.selectOptions(screen.getByLabelText('País'), 'Croácia')
+  await userEvent.type(screen.getByLabelText('Bio'), '  Oi! ')
+  const add = () => screen.getByRole('combobox', { name: 'Adicionar idioma' })
+  await userEvent.selectOptions(add(), 'Português')
+  await userEvent.selectOptions(add(), 'Alemão')
+  await userEvent.selectOptions(add(), 'Inglês')
+  expect(screen.getByRole('combobox', { name: 'Nível de português' })).toHaveDisplayValue('Nativo')
+  await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Nível de inglês' }), 'Avançado')
+  await userEvent.click(screen.getByRole('button', { name: 'Tirar alemão' }))
+  await waitFor(() => expect(add()).toHaveFocus())
+  for (const name of ['Viagens', 'Música', 'Futebol', 'Livros', 'Arte']) await userEvent.click(screen.getByRole('checkbox', { name }))
+  expect(screen.getByRole('checkbox', { name: 'Moda' })).toBeDisabled()
+  await userEvent.click(screen.getByRole('checkbox', { name: 'Arte' }))
+  expect(screen.getByRole('checkbox', { name: 'Moda' })).toBeEnabled()
+  await userEvent.click(screen.getByRole('button', { name: 'Salvar' }))
+  await waitFor(() => expect(bodiesTo('PATCH /api/me/settings')).toHaveLength(1))
+  expect(bodiesTo('PATCH /api/me/settings')[0]).toMatchObject({
+    country: 'HR',
+    bio: 'Oi!',
+    languages: [{ code: 'pt', level: 'native' }, { code: 'en', level: 'advanced' }],
+    interests: ['travel', 'music', 'football', 'books'],
+  })
+})
+
+test('a bio that is too long cannot be saved', async () => {
+  routes['GET /api/study/stats'] = () => fail(500, 'internal')
+  routes['GET /api/me'] = () => json(200, me({ settings: { ...me().settings, bio: 'ã'.repeat(160) } }))
+  open('/perfil')
+  await userEvent.click(await screen.findByRole('button', { name: 'Editar perfil' }))
+  expect(screen.getByText('160/160')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Salvar' })).toBeEnabled()
+  await userEvent.type(screen.getByLabelText('Bio'), 'b')
+  expect(screen.getByRole('button', { name: 'Salvar' })).toBeDisabled()
 })
