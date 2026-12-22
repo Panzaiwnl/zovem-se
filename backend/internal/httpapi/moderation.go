@@ -126,7 +126,8 @@ func (s *server) requireModerator(next http.Handler) http.Handler {
 }
 
 type casesResponse struct {
-	Cases []caseResponse `json:"cases"`
+	Cases    []caseResponse        `json:"cases"`
+	Profiles []profileCaseResponse `json:"profiles"`
 }
 
 // caseResponse is a post or a reply with open reports, the only ones counted.
@@ -153,7 +154,12 @@ func (s *server) listCases(w http.ResponseWriter, r *http.Request) {
 		internalError(w, r, err)
 		return
 	}
-	out := casesResponse{Cases: make([]caseResponse, len(rows))}
+	profiles, err := s.q.ListProfileCases(r.Context(), maxCases)
+	if err != nil {
+		internalError(w, r, err)
+		return
+	}
+	out := casesResponse{Cases: make([]caseResponse, len(rows)), Profiles: newProfileCases(profiles)}
 	for i, c := range rows {
 		out.Cases[i] = caseResponse{
 			Post: newPostResponse(store.GetPostRow{
@@ -182,6 +188,26 @@ func (s *server) listCases(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, out)
 }
 
+type decision struct {
+	// Action is keep or remove.
+	Action string `json:"action"`
+	// Suspend is empty, week or forever, and only comes with remove.
+	Suspend string `json:"suspend"`
+}
+
+// readDecision writes the response itself when it fails.
+func readDecision(w http.ResponseWriter, r *http.Request) (in decision, ok bool) {
+	if !readJSON(w, r, &in) {
+		return in, false
+	}
+	if in.Action == "keep" && in.Suspend == "" ||
+		in.Action == "remove" && slices.Contains([]string{"", "week", "forever"}, in.Suspend) {
+		return in, true
+	}
+	writeError(w, http.StatusUnprocessableEntity, "invalid_action", "Escolha uma das ações da moderação.")
+	return in, false
+}
+
 // reviewCase keeps the post up or takes it down, and closes its open reports.
 // Without any there is no case.
 func (s *server) reviewCase(w http.ResponseWriter, r *http.Request) {
@@ -189,22 +215,13 @@ func (s *server) reviewCase(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	var in struct {
-		Action  string `json:"action"`
-		Suspend string `json:"suspend"`
-	}
-	if !readJSON(w, r, &in) {
+	in, ok := readDecision(w, r)
+	if !ok {
 		return
 	}
-	var status string
-	switch {
-	case in.Action == "keep" && in.Suspend == "":
-		status = "visible"
-	case in.Action == "remove" && slices.Contains([]string{"", "week", "forever"}, in.Suspend):
+	status := "visible"
+	if in.Action == "remove" {
 		status = "removed"
-	default:
-		writeError(w, http.StatusUnprocessableEntity, "invalid_action", "Escolha uma das ações da moderação.")
-		return
 	}
 
 	tx, err := s.pool.Begin(r.Context())

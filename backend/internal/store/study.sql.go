@@ -175,7 +175,7 @@ func (q *Queries) GetNextDue(ctx context.Context, arg GetNextDueParams) (time.Ti
 }
 
 const getStudyContext = `-- name: GetStudyContext :one
-SELECT st.user_id, st.new_per_day, st.show_profanity, st.auto_speak, st.speech_rate, st.theme, st.course_code, st.display_name, st.avatar, st.avatar_color, st.reason, st.daily_goal, st.avatar_photo, st.username, st.username_changed_at, st.feed_accepted_at, c.target_language,
+SELECT st.user_id, st.new_per_day, st.show_profanity, st.auto_speak, st.speech_rate, st.theme, st.course_code, st.display_name, st.avatar, st.avatar_color, st.reason, st.daily_goal, st.avatar_photo, st.username, st.username_changed_at, st.feed_accepted_at, st.country, st.bio, st.languages, st.interests, c.target_language,
     coalesce((SELECT new_seen FROM daily_counters dc WHERE dc.user_id = st.user_id AND dc.day = $1), 0)::int AS new_seen
 FROM user_settings st
 JOIN courses c ON c.code = st.course_code
@@ -213,6 +213,10 @@ func (q *Queries) GetStudyContext(ctx context.Context, arg GetStudyContextParams
 		&i.UserSetting.Username,
 		&i.UserSetting.UsernameChangedAt,
 		&i.UserSetting.FeedAcceptedAt,
+		&i.UserSetting.Country,
+		&i.UserSetting.Bio,
+		&i.UserSetting.Languages,
+		&i.UserSetting.Interests,
 		&i.TargetLanguage,
 		&i.NewSeen,
 	)

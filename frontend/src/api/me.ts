@@ -1,10 +1,11 @@
 import type { CharacterId } from '../features/characters/characters'
+import type { About } from '../features/profile/about'
 import type { AvatarColor, Reason } from '../features/profile/profile'
 import { ApiError, request } from './client'
 
 export type Theme = 'system' | 'light' | 'dark'
 
-export interface Settings {
+export interface Settings extends About {
   course_code: string
   new_per_day: number
   show_profanity: boolean

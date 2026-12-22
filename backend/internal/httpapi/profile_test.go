@@ -40,8 +40,8 @@ func TestPublicProfile(t *testing.T) {
 		keys = append(keys, key)
 	}
 	slices.Sort(keys)
-	if want := []string{"avatar", "avatar_color", "avatar_photo", "best_streak", "course_code", "display_name", "id", "known_cards",
-		"relation", "since", "streak", "total_answers", "username", "xp"}; !slices.Equal(keys, want) {
+	if want := []string{"avatar", "avatar_color", "avatar_photo", "best_streak", "bio", "country", "course_code", "display_name", "id",
+		"interests", "known_cards", "languages", "relation", "since", "streak", "total_answers", "username", "xp"}; !slices.Equal(keys, want) {
 		t.Errorf("fields = %v", keys)
 	}
 	if self := see(bia, biaHandle); self["relation"] != "self" || self["avatar_photo"] != nil {

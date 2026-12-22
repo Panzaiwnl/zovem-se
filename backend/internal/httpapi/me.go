@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"slices"
 	"strings"
@@ -43,6 +44,7 @@ type settingsResponse struct {
 	UsernameChangedAt *time.Time `json:"username_changed_at"`
 	// FeedAccepted says that the person agreed to publish for everyone.
 	FeedAccepted bool `json:"feed_accepted"`
+	aboutResponse
 }
 
 const maxNameLength = 40
@@ -88,6 +90,7 @@ func newSettingsResponse(st store.UserSetting) settingsResponse {
 		Username:          st.Username,
 		UsernameChangedAt: st.UsernameChangedAt,
 		FeedAccepted:      st.FeedAcceptedAt != nil,
+		aboutResponse:     newAboutResponse(st.Country, st.Bio, st.Languages, st.Interests),
 	}
 }
 
@@ -132,6 +135,10 @@ func (s *server) patchSettings(w http.ResponseWriter, r *http.Request) {
 		AvatarColor   *string  `json:"avatar_color"`
 		Reason        *string  `json:"reason"`
 		DailyGoal     *int32   `json:"daily_goal"`
+		Country       *string  `json:"country"`
+		Bio           *string  `json:"bio"`
+		Languages     *[]spokenLanguage `json:"languages"`
+		Interests     *[]string `json:"interests"`
 	}
 	if !readJSON(w, r, &in) {
 		return
@@ -156,8 +163,18 @@ func (s *server) patchSettings(w http.ResponseWriter, r *http.Request) {
 		}
 		in.DisplayName = &name
 	}
+	if in.Bio != nil {
+		bio, ok := cleanBio(*in.Bio)
+		if !ok {
+			writeError(w, http.StatusUnprocessableEntity, "invalid_bio", "Use uma bio de até 160 letras.")
+			return
+		}
+		in.Bio = &bio
+	}
 	among := func(v *string, options []string) bool { return v == nil || slices.Contains(options, *v) }
-	if !among(in.Avatar, avatars) || !among(in.AvatarColor, avatarColors) || !among(in.Reason, reasons) {
+	if !among(in.Avatar, avatars) || !among(in.AvatarColor, avatarColors) || !among(in.Reason, reasons) ||
+		in.Country != nil && *in.Country != "" && !slices.Contains(countries, *in.Country) ||
+		in.Languages != nil && !validLanguages(*in.Languages) || in.Interests != nil && !validInterests(*in.Interests) {
 		writeError(w, http.StatusUnprocessableEntity, "invalid_profile", "Escolha uma das opções do perfil.")
 		return
 	}
@@ -177,6 +194,23 @@ func (s *server) patchSettings(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
+	if !s.mayWrite(w, r, in.DisplayName, in.Bio) {
+		return
+	}
+	// Nil leaves the list as it is.
+	var languages []byte
+	if in.Languages != nil && *in.Languages != nil {
+		var err error
+		if languages, err = json.Marshal(*in.Languages); err != nil {
+			internalError(w, r, err)
+			return
+		}
+	}
+	var chosen []string
+	if in.Interests != nil {
+		chosen = *in.Interests
+	}
+
 	settings, err := s.q.UpdateSettings(r.Context(), store.UpdateSettingsParams{
 		UserID:        currentUser(r).ID,
 		CourseCode:    in.CourseCode,
@@ -190,6 +224,10 @@ func (s *server) patchSettings(w http.ResponseWriter, r *http.Request) {
 		AvatarColor:   in.AvatarColor,
 		Reason:        in.Reason,
 		DailyGoal:     in.DailyGoal,
+		Country:       in.Country,
+		Bio:           in.Bio,
+		Languages:     languages,
+		Interests:     chosen,
 	})
 	if err != nil {
 		internalError(w, r, err)

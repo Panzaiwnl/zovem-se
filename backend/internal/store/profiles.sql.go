@@ -16,6 +16,7 @@ const getProfile = `-- name: GetProfile :one
 SELECT
     st.user_id, coalesce(st.username, '')::text AS username,
     st.display_name, st.avatar, st.avatar_color, st.avatar_photo, st.course_code,
+    st.country, st.bio, st.languages, st.interests,
     u.created_at,
     coalesce(f.status, '')::text AS friendship,
     coalesce(f.requester_id = $1::uuid, false)::bool AS asked_by_viewer
@@ -41,6 +42,10 @@ type GetProfileRow struct {
 	AvatarColor   string
 	AvatarPhoto   *uuid.UUID
 	CourseCode    string
+	Country       string
+	Bio           string
+	Languages     []byte
+	Interests     []string
 	CreatedAt     time.Time
 	Friendship    string
 	AskedByViewer bool
@@ -59,6 +64,10 @@ func (q *Queries) GetProfile(ctx context.Context, arg GetProfileParams) (GetProf
 		&i.AvatarColor,
 		&i.AvatarPhoto,
 		&i.CourseCode,
+		&i.Country,
+		&i.Bio,
+		&i.Languages,
+		&i.Interests,
 		&i.CreatedAt,
 		&i.Friendship,
 		&i.AskedByViewer,

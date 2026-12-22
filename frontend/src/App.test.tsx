@@ -27,6 +27,10 @@ const me = {
     avatar_photo: null,
     username: null as string | null,
     username_changed_at: null as string | null,
+    country: '',
+    bio: '',
+    languages: [],
+    interests: [],
   },
 }
 
@@ -1550,7 +1554,7 @@ describe('progress', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Salvar' }))
 
     expect(await screen.findByRole('heading', { name: 'Ana' })).toBeInTheDocument()
-    expect(sentTo('/api/me/settings')).toEqual({ display_name: 'Ana', avatar: 'archie', avatar_color: 'blue', reason: 'travel' })
+    expect(sentTo('/api/me/settings')).toEqual({ display_name: 'Ana', avatar: 'archie', avatar_color: 'blue', reason: 'travel', country: '', bio: '', languages: [], interests: [] })
     expect(screen.getByText('Croata · Para viajar')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('link', { name: 'Aprender' }))
     expect(await screen.findByText('Oi, Ana!')).toBeInTheDocument()

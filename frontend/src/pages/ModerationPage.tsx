@@ -1,22 +1,21 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useId, useRef, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
+import { useRef, useState } from 'react'
 import { Navigate } from 'react-router-dom'
-import { reportReasons } from '../api/feed'
-import { type Case, type Decision, decide } from '../api/moderation'
+import { type ReportReason, reportReasons } from '../api/feed'
+import { type Case, decide, decideProfile, type ProfileCase } from '../api/moderation'
 import { AccountHeader } from '../components/AccountHeader'
 import { Button } from '../components/Button'
 import { Flag } from '../components/Flag'
 import { useMe } from '../features/auth/useAuth'
 import { useCourse } from '../features/courses/CourseProvider'
 import { feedKey } from '../features/feed/cache'
-import { AskFirst } from '../features/friends/AskFirst'
 import { whenOf } from '../features/friends/when'
-import { casesKey, useCases } from '../features/moderation/useCases'
+import { Decide } from '../features/moderation/Decide'
+import { useCases } from '../features/moderation/useCases'
+import { profileKey } from '../features/profile/profile'
 import { errorText } from '../i18n'
 import feedStyles from './FeedPage.module.css'
 import styles from './ModerationPage.module.css'
-
-type Action = 'keep' | 'remove' | 'suspend'
 
 /** What was reported, for the moderator to decide. */
 export function ModerationPage() {
@@ -47,57 +46,46 @@ export function ModerationPage() {
             </Button>
           </>
         )}
-        {list.data?.cases.length === 0 && <p className={feedStyles.empty}>{t.moderation.empty}</p>}
+        {list.data && list.data.cases.length + list.data.profiles.length === 0 && <p className={feedStyles.empty}>{t.moderation.empty}</p>}
+        {list.data?.profiles.map((one) => <ProfileCard key={one.id} one={one} onGone={setGone} />)}
         {list.data?.cases.map((one) => <CaseCard key={one.post.id} one={one} onGone={setGone} />)}
       </main>
     </>
   )
 }
 
+const Who = ({ of }: { of: { username: string; display_name: string } }) => (
+  <p>
+    <strong>{of.display_name || `@${of.username}`}</strong> {of.display_name && <span>@{of.username}</span>}
+  </p>
+)
+
+function Reasons({ reasons }: { reasons: Record<ReportReason, number> }) {
+  const { t } = useCourse()
+  return (
+    <ul className={styles.reasons}>
+      {reportReasons
+        .filter((reason) => reasons[reason] > 0)
+        .map((reason) => (
+          <li key={reason}>
+            {t.feed.reasons[reason]}: {reasons[reason]}
+          </li>
+        ))}
+    </ul>
+  )
+}
+
 function CaseCard({ one, onGone }: { one: Case; onGone: (gone: boolean) => void }) {
-  const id = useId()
   const { code, t } = useCourse()
   const m = t.moderation
   const client = useQueryClient()
-  const [asking, setAsking] = useState<Action>()
-  /** The question just cancelled, whose button gets the focus back. */
-  const [cancelled, setCancelled] = useState<Action>()
-  const [length, setLength] = useState<Decision['suspend']>()
   const card = useRef<HTMLElement>(null)
   const { post } = one
-  const { author } = post
-
-  const focusTitle = () => card.current?.closest('main')?.querySelector('h1')?.focus()
-
-  const send = useMutation({
-    mutationFn: (decision: Decision) => decide(post.id, decision),
-    onMutate: () => onGone(false),
-    onError: (error) => {
-      if ((error as { code?: string }).code !== 'not_found') return
-      focusTitle()
-      onGone(true)
-      void client.invalidateQueries({ queryKey: casesKey })
-    },
-    onSuccess: () => {
-      focusTitle()
-      client.setQueryData<{ cases: Case[] }>(casesKey, (data) => data && { cases: data.cases.filter((other) => other.post.id !== post.id) })
-      void client.invalidateQueries({ queryKey: casesKey })
-      void client.invalidateQueries({ queryKey: feedKey })
-    },
-  })
-
-  const questions = {
-    keep: { button: m.keep, question: m.askKeep, confirm: m.confirmKeep },
-    remove: { button: m.remove, question: m.askRemove, confirm: m.remove },
-    suspend: { button: m.suspend, question: m.askSuspend(author.username), confirm: m.confirmSuspend },
-  }
 
   return (
     <article ref={card} className={styles.case}>
       <header>
-        <p>
-          <strong>{author.display_name || `@${author.username}`}</strong> {author.display_name && <span>@{author.username}</span>}
-        </p>
+        <Who of={post.author} />
         <p className={styles.about}>
           <Flag language={post.language} />
           <span>{t.feed.languages[post.language]}</span>
@@ -112,59 +100,56 @@ function CaseCard({ one, onGone }: { one: Case; onGone: (gone: boolean) => void 
         {post.body}
       </p>
 
-      <ul className={styles.reasons}>
-        {reportReasons
-          .filter((reason) => one.reasons[reason] > 0)
-          .map((reason) => (
-            <li key={reason}>
-              {t.feed.reasons[reason]}: {one.reasons[reason]}
-            </li>
-          ))}
-      </ul>
+      <Reasons reasons={one.reasons} />
       {one.status === 'hidden' && <p className={styles.tag}>{m.hidden}</p>}
       {one.suspended && <p className={styles.tag}>{m.suspended}</p>}
 
-      {asking ? (
-        <AskFirst
-          question={questions[asking].question}
-          action={questions[asking].confirm}
-          busy={asking === 'suspend' && !length}
-          pending={send.isPending}
-          onCancel={() => {
-            send.reset()
-            setCancelled(asking)
-            setAsking(undefined)
-          }}
-          onConfirm={() => send.mutate(asking === 'suspend' ? { action: 'remove', suspend: length } : { action: asking })}
-        >
-          {asking === 'suspend' &&
-            (['week', 'forever'] as const).map((option) => (
-              <label key={option} className={styles.choice}>
-                <input type="radio" name={`${id}-length`} checked={length === option} onChange={() => setLength(option)} />
-                {m.lengths[option]}
-              </label>
-            ))}
-        </AskFirst>
-      ) : (
-        <div className={styles.actions}>
-          {(['keep', 'remove', 'suspend'] as const).map((action) => (
-            <Button
-              key={action}
-              variant="quiet"
-              autoFocus={cancelled === action}
-              onClick={() => {
-                setLength(undefined)
-                setAsking(action)
-              }}
-            >
-              {questions[action].button}
-            </Button>
-          ))}
-        </div>
-      )}
-      <p role="alert" className={feedStyles.error}>
-        {(send.error as { code?: string } | null)?.code !== 'not_found' && errorText(t, send.error)}
-      </p>
+      <Decide
+        card={card}
+        onGone={onGone}
+        questions={{
+          keep: { button: m.keep, question: m.askKeep, confirm: m.confirmKeep },
+          remove: { button: m.remove, question: m.askRemove, confirm: m.remove },
+          suspend: { button: m.suspend, question: m.askSuspend(post.author.username), confirm: m.confirmSuspend },
+        }}
+        decide={(decision) => decide(post.id, decision)}
+        without={(list) => ({ ...list, cases: list.cases.filter((other) => other.post.id !== post.id) })}
+        onDone={() => void client.invalidateQueries({ queryKey: feedKey })}
+      />
+    </article>
+  )
+}
+
+function ProfileCard({ one, onGone }: { one: ProfileCase; onGone: (gone: boolean) => void }) {
+  const { t } = useCourse()
+  const m = t.moderation
+  const client = useQueryClient()
+  const card = useRef<HTMLElement>(null)
+
+  return (
+    <article ref={card} className={styles.case}>
+      <header>
+        <Who of={one} />
+        <p className={styles.about}>{m.profile.kind}</p>
+      </header>
+
+      <p className={styles.body}>{one.bio || m.profile.noBio}</p>
+
+      <Reasons reasons={one.reasons} />
+      {one.suspended && <p className={styles.tag}>{m.suspended}</p>}
+
+      <Decide
+        card={card}
+        onGone={onGone}
+        questions={{
+          keep: { button: m.keep, question: m.profile.askKeep, confirm: m.keep },
+          remove: { button: m.profile.erase, question: m.profile.askErase, confirm: m.profile.erase },
+          suspend: { button: m.suspend, question: m.profile.askSuspend(one.username), confirm: m.profile.confirmSuspend },
+        }}
+        decide={(decision) => decideProfile(one.id, decision)}
+        without={(list) => ({ ...list, profiles: list.profiles.filter((other) => other.id !== one.id) })}
+        onDone={() => void client.invalidateQueries({ queryKey: profileKey(one.username) })}
+      />
     </article>
   )
 }

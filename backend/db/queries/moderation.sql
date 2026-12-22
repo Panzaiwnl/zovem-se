@@ -87,3 +87,49 @@ FROM posts p WHERE p.id = sqlc.arg(post_id)
 ON CONFLICT (user_id) DO UPDATE SET until =
     CASE WHEN post_bans.until IS NULL OR excluded.until IS NULL THEN NULL
          ELSE greatest(post_bans.until, excluded.until) END;
+
+-- name: ReportProfile :exec
+-- An open report stays as it is. A closed one opens again.
+INSERT INTO profile_reports (reporter_id, user_id, reason) VALUES ($1, $2, $3)
+ON CONFLICT (reporter_id, user_id) DO UPDATE
+    SET reason = excluded.reason, created_at = now(), resolved_at = NULL
+    WHERE profile_reports.resolved_at IS NOT NULL;
+
+-- name: ListProfileCases :many
+-- The profiles with open reports, the most reported first, as they are now.
+SELECT
+    st.user_id, coalesce(st.username, '')::text AS username, st.display_name, st.bio,
+    EXISTS (
+        SELECT 1 FROM post_bans b
+        WHERE b.user_id = st.user_id AND (b.until IS NULL OR b.until > now())) AS suspended,
+    o.reports, o.spam, o.abuse, o.sexual, o.other
+FROM (
+    SELECT
+        user_id,
+        min(created_at) AS first_at,
+        count(*)::int AS reports,
+        (count(*) FILTER (WHERE reason = 'spam'))::int AS spam,
+        (count(*) FILTER (WHERE reason = 'abuse'))::int AS abuse,
+        (count(*) FILTER (WHERE reason = 'sexual'))::int AS sexual,
+        (count(*) FILTER (WHERE reason = 'other'))::int AS other
+    FROM profile_reports
+    WHERE resolved_at IS NULL
+    GROUP BY user_id
+) o
+JOIN user_settings st ON st.user_id = o.user_id
+ORDER BY o.reports DESC, o.first_at, st.user_id
+LIMIT sqlc.arg(max_rows)::int;
+
+-- name: ResolveProfileReports :execrows
+UPDATE profile_reports SET resolved_at = now() WHERE user_id = $1 AND resolved_at IS NULL;
+
+-- name: ClearBio :exec
+UPDATE user_settings SET bio = '' WHERE user_id = $1;
+
+-- name: SuspendPerson :exec
+-- The same as SuspendAuthor, for who has no post in the case.
+INSERT INTO post_bans (user_id, until)
+VALUES (sqlc.arg(user_id), CASE WHEN sqlc.arg(forever)::bool THEN NULL ELSE now() + interval '7 days' END)
+ON CONFLICT (user_id) DO UPDATE SET until =
+    CASE WHEN post_bans.until IS NULL OR excluded.until IS NULL THEN NULL
+         ELSE greatest(post_bans.until, excluded.until) END;

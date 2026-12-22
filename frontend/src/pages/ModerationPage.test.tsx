@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, test } from 'vitest'
+import type { ProfileCase } from '../api/moderation'
 import { bodiesTo, callsTo, fail, json, me, noContent, open, post, routes, startServer } from '../test/feed'
 
 const reported = (id: string, body: string, changes: object = {}) => ({
@@ -13,12 +14,14 @@ const reported = (id: string, body: string, changes: object = {}) => ({
 })
 
 let cases: ReturnType<typeof reported>[]
+let profiles: ProfileCase[]
 
 beforeEach(() => {
   startServer()
   cases = [reported('p1', 'Ma daj!', { status: 'hidden', suspended: true }), reported('p2', 'Kupi!', { reasons: { spam: 1, abuse: 0, sexual: 0, other: 0 }, reports: 1 })]
   routes['GET /api/me'] = () => json(200, me({ moderator: true }))
-  routes['GET /api/moderation'] = () => json(200, { cases })
+  profiles = []
+  routes['GET /api/moderation'] = () => json(200, { cases, profiles })
   for (const id of ['p1', 'p2']) {
     routes[`POST /api/moderation/${id}`] = () => {
       cases = cases.filter((one) => one.post.id !== id)
@@ -151,4 +154,25 @@ describe('the account menu', () => {
     expect(screen.queryByRole('link', { name: /Moderação/ })).not.toBeInTheDocument()
     expect(callsTo('GET /api/moderation')).toHaveLength(0)
   })
+})
+
+test('a reported bio is erased, and its author suspended', async () => {
+  cases = []
+  profiles = [
+    { id: '2', username: 'bia_rj', display_name: 'Bia', bio: 'Compre aqui', suspended: false, reasons: { spam: 2, abuse: 0, sexual: 0, other: 0 }, reports: 2 },
+  ]
+  routes['POST /api/moderation/profiles/2'] = () => {
+    profiles = []
+    return noContent()
+  }
+  open('/moderacao')
+  const card = (await screen.findByText('Compre aqui')).closest('article')!
+  expect(card).toHaveTextContent('@bia_rj')
+  expect(card).toHaveTextContent('Spam: 2')
+  await userEvent.click(within(card).getByRole('button', { name: 'Suspender' }))
+  await userEvent.click(within(card).getByRole('radio', { name: '7 dias' }))
+  await userEvent.click(within(card).getByRole('button', { name: 'Apagar bio e suspender' }))
+  expect(await screen.findByText('Nenhuma denúncia para analisar.')).toBeInTheDocument()
+  expect(bodiesTo('POST /api/moderation/profiles/2')).toEqual([{ action: 'remove', suspend: 'week' }])
+  expect(screen.getByRole('heading', { name: 'Moderação' })).toHaveFocus()
 })

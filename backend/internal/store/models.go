@@ -156,6 +156,14 @@ type PracticeRound struct {
 	FinishedAt   time.Time
 }
 
+type ProfileReport struct {
+	ReporterID uuid.UUID
+	UserID     uuid.UUID
+	Reason     string
+	CreatedAt  time.Time
+	ResolvedAt *time.Time
+}
+
 type ReviewLog struct {
 	ID          int64
 	UserID      uuid.UUID
@@ -216,4 +224,8 @@ type UserSetting struct {
 	Username          *string
 	UsernameChangedAt *time.Time
 	FeedAcceptedAt    *time.Time
+	Country           string
+	Bio               string
+	Languages         []byte
+	Interests         []string
 }

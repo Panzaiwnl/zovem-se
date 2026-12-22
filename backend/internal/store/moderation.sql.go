@@ -12,6 +12,15 @@ import (
 	"github.com/google/uuid"
 )
 
+const clearBio = `-- name: ClearBio :exec
+UPDATE user_settings SET bio = '' WHERE user_id = $1
+`
+
+func (q *Queries) ClearBio(ctx context.Context, userID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, clearBio, userID)
+	return err
+}
+
 const hasReported = `-- name: HasReported :one
 SELECT EXISTS (SELECT 1 FROM post_reports WHERE reporter_id = $1 AND post_id = $2)
 `
@@ -183,6 +192,76 @@ func (q *Queries) ListCases(ctx context.Context, arg ListCasesParams) ([]ListCas
 	return items, nil
 }
 
+const listProfileCases = `-- name: ListProfileCases :many
+SELECT
+    st.user_id, coalesce(st.username, '')::text AS username, st.display_name, st.bio,
+    EXISTS (
+        SELECT 1 FROM post_bans b
+        WHERE b.user_id = st.user_id AND (b.until IS NULL OR b.until > now())) AS suspended,
+    o.reports, o.spam, o.abuse, o.sexual, o.other
+FROM (
+    SELECT
+        user_id,
+        min(created_at) AS first_at,
+        count(*)::int AS reports,
+        (count(*) FILTER (WHERE reason = 'spam'))::int AS spam,
+        (count(*) FILTER (WHERE reason = 'abuse'))::int AS abuse,
+        (count(*) FILTER (WHERE reason = 'sexual'))::int AS sexual,
+        (count(*) FILTER (WHERE reason = 'other'))::int AS other
+    FROM profile_reports
+    WHERE resolved_at IS NULL
+    GROUP BY user_id
+) o
+JOIN user_settings st ON st.user_id = o.user_id
+ORDER BY o.reports DESC, o.first_at, st.user_id
+LIMIT $1::int
+`
+
+type ListProfileCasesRow struct {
+	UserID      uuid.UUID
+	Username    string
+	DisplayName string
+	Bio         string
+	Suspended   bool
+	Reports     int32
+	Spam        int32
+	Abuse       int32
+	Sexual      int32
+	Other       int32
+}
+
+// The profiles with open reports, the most reported first, as they are now.
+func (q *Queries) ListProfileCases(ctx context.Context, maxRows int32) ([]ListProfileCasesRow, error) {
+	rows, err := q.db.Query(ctx, listProfileCases, maxRows)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListProfileCasesRow
+	for rows.Next() {
+		var i ListProfileCasesRow
+		if err := rows.Scan(
+			&i.UserID,
+			&i.Username,
+			&i.DisplayName,
+			&i.Bio,
+			&i.Suspended,
+			&i.Reports,
+			&i.Spam,
+			&i.Abuse,
+			&i.Sexual,
+			&i.Other,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const lockPostForReview = `-- name: LockPostForReview :one
 SELECT id FROM posts WHERE id = $1 FOR NO KEY UPDATE
 `
@@ -209,6 +288,37 @@ type ReportPostParams struct {
 func (q *Queries) ReportPost(ctx context.Context, arg ReportPostParams) error {
 	_, err := q.db.Exec(ctx, reportPost, arg.ReporterID, arg.PostID, arg.Reason)
 	return err
+}
+
+const reportProfile = `-- name: ReportProfile :exec
+INSERT INTO profile_reports (reporter_id, user_id, reason) VALUES ($1, $2, $3)
+ON CONFLICT (reporter_id, user_id) DO UPDATE
+    SET reason = excluded.reason, created_at = now(), resolved_at = NULL
+    WHERE profile_reports.resolved_at IS NOT NULL
+`
+
+type ReportProfileParams struct {
+	ReporterID uuid.UUID
+	UserID     uuid.UUID
+	Reason     string
+}
+
+// An open report stays as it is. A closed one opens again.
+func (q *Queries) ReportProfile(ctx context.Context, arg ReportProfileParams) error {
+	_, err := q.db.Exec(ctx, reportProfile, arg.ReporterID, arg.UserID, arg.Reason)
+	return err
+}
+
+const resolveProfileReports = `-- name: ResolveProfileReports :execrows
+UPDATE profile_reports SET resolved_at = now() WHERE user_id = $1 AND resolved_at IS NULL
+`
+
+func (q *Queries) ResolveProfileReports(ctx context.Context, userID uuid.UUID) (int64, error) {
+	result, err := q.db.Exec(ctx, resolveProfileReports, userID)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const resolveReports = `-- name: ResolveReports :execrows
@@ -254,5 +364,24 @@ type SuspendAuthorParams struct {
 // For a week or for good. Never shortens a suspension.
 func (q *Queries) SuspendAuthor(ctx context.Context, arg SuspendAuthorParams) error {
 	_, err := q.db.Exec(ctx, suspendAuthor, arg.Forever, arg.PostID)
+	return err
+}
+
+const suspendPerson = `-- name: SuspendPerson :exec
+INSERT INTO post_bans (user_id, until)
+VALUES ($1, CASE WHEN $2::bool THEN NULL ELSE now() + interval '7 days' END)
+ON CONFLICT (user_id) DO UPDATE SET until =
+    CASE WHEN post_bans.until IS NULL OR excluded.until IS NULL THEN NULL
+         ELSE greatest(post_bans.until, excluded.until) END
+`
+
+type SuspendPersonParams struct {
+	UserID  uuid.UUID
+	Forever bool
+}
+
+// The same as SuspendAuthor, for who has no post in the case.
+func (q *Queries) SuspendPerson(ctx context.Context, arg SuspendPersonParams) error {
+	_, err := q.db.Exec(ctx, suspendPerson, arg.UserID, arg.Forever)
 	return err
 }

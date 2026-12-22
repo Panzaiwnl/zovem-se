@@ -12,7 +12,7 @@ import (
 )
 
 const getSettings = `-- name: GetSettings :one
-SELECT user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo, username, username_changed_at, feed_accepted_at FROM user_settings WHERE user_id = $1
+SELECT user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo, username, username_changed_at, feed_accepted_at, country, bio, languages, interests FROM user_settings WHERE user_id = $1
 `
 
 func (q *Queries) GetSettings(ctx context.Context, userID uuid.UUID) (UserSetting, error) {
@@ -35,6 +35,10 @@ func (q *Queries) GetSettings(ctx context.Context, userID uuid.UUID) (UserSettin
 		&i.Username,
 		&i.UsernameChangedAt,
 		&i.FeedAcceptedAt,
+		&i.Country,
+		&i.Bio,
+		&i.Languages,
+		&i.Interests,
 	)
 	return i, err
 }
@@ -51,9 +55,13 @@ UPDATE user_settings SET
     avatar         = coalesce($8, avatar),
     avatar_color   = coalesce($9, avatar_color),
     reason         = coalesce($10, reason),
-    daily_goal     = coalesce($11, daily_goal)
-WHERE user_id = $12
-RETURNING user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo, username, username_changed_at, feed_accepted_at
+    daily_goal     = coalesce($11, daily_goal),
+    country        = coalesce($12, country),
+    bio            = coalesce($13, bio),
+    languages      = coalesce($14, languages),
+    interests      = coalesce($15::text[], interests)
+WHERE user_id = $16
+RETURNING user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo, username, username_changed_at, feed_accepted_at, country, bio, languages, interests
 `
 
 type UpdateSettingsParams struct {
@@ -68,6 +76,10 @@ type UpdateSettingsParams struct {
 	AvatarColor   *string
 	Reason        *string
 	DailyGoal     *int32
+	Country       *string
+	Bio           *string
+	Languages     []byte
+	Interests     []string
 	UserID        uuid.UUID
 }
 
@@ -84,6 +96,10 @@ func (q *Queries) UpdateSettings(ctx context.Context, arg UpdateSettingsParams) 
 		arg.AvatarColor,
 		arg.Reason,
 		arg.DailyGoal,
+		arg.Country,
+		arg.Bio,
+		arg.Languages,
+		arg.Interests,
 		arg.UserID,
 	)
 	var i UserSetting
@@ -104,6 +120,10 @@ func (q *Queries) UpdateSettings(ctx context.Context, arg UpdateSettingsParams) 
 		&i.Username,
 		&i.UsernameChangedAt,
 		&i.FeedAcceptedAt,
+		&i.Country,
+		&i.Bio,
+		&i.Languages,
+		&i.Interests,
 	)
 	return i, err
 }
