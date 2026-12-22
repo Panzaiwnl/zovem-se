@@ -91,7 +91,7 @@ func (s *server) finishLogin(w http.ResponseWriter, r *http.Request, status int,
 		return
 	}
 
-	settings, letter, err := s.settingsOf(r.Context(), user)
+	me, err := s.meOf(r.Context(), user)
 	if err != nil {
 		internalError(w, r, err)
 		return
@@ -99,7 +99,7 @@ func (s *server) finishLogin(w http.ResponseWriter, r *http.Request, status int,
 	cookie := s.newCookie(session.Token)
 	cookie.Expires = session.ExpiresAt
 	http.SetCookie(w, cookie)
-	writeJSON(w, status, newMeResponse(user, settings, letter))
+	writeJSON(w, status, me)
 }
 
 func (s *server) logout(w http.ResponseWriter, r *http.Request) {

@@ -24,6 +24,8 @@ export interface Settings {
   username: string | null
   /** Last time the handle changed; next change waits 30 days. */
   username_changed_at: string | null
+  /** Said yes to who sees what is published in the feed, and to the minimum age. */
+  feed_accepted: boolean
 }
 
 export interface Me {
@@ -32,6 +34,8 @@ export interface Me {
   settings: Settings
   /** There is a page only for this account. */
   letter?: boolean
+  /** Decides what happens to reported posts. */
+  moderator?: boolean
 }
 
 export interface Credentials {

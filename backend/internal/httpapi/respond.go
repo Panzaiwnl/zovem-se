@@ -35,6 +35,11 @@ func writeError(w http.ResponseWriter, status int, code, message string) {
 	writeJSON(w, status, errorBody{errorDetail{Code: code, Message: message}})
 }
 
+// writeNotFound answers for an unknown address.
+func writeNotFound(w http.ResponseWriter) {
+	writeError(w, http.StatusNotFound, "not_found", "Não encontramos o que você procura.")
+}
+
 // internalError logs the cause and hides it from the user.
 func internalError(w http.ResponseWriter, r *http.Request, err error) {
 	slog.ErrorContext(r.Context(), "request failed", "method", r.Method, "path", r.URL.Path, "error", err)

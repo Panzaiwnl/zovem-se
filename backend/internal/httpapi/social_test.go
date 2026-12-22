@@ -191,3 +191,24 @@ func TestFriendsAndMessages(t *testing.T) {
 		t.Errorf("still blocked: %v", got)
 	}
 }
+
+// Blocking a stranger by id must not reveal anything about them, the course
+// included: the blocker only sees the handle, as for a pending request.
+func TestBlockedStrangerShowsNoCourse(t *testing.T) {
+	pool := testPool(t)
+	base := newServer(t, pool, 1000)
+	ana := newClient(t, base)
+	person(t, ana, newEmail(t, pool), "Ana", handle("ana"))
+
+	caio := newClient(t, base)
+	caioID := person(t, caio, newEmail(t, pool), "Caio", handle("caio"))
+	ana.do("POST", "/api/friends/"+caioID+"/block", "", 204)
+
+	blocked := friendsOf(ana)["blocked"]
+	if len(blocked) != 1 || blocked[0]["id"] != caioID {
+		t.Fatalf("blocked = %v, want Caio", blocked)
+	}
+	if got := blocked[0]["course_code"]; got != "" {
+		t.Errorf("blocked stranger course_code = %q, want empty", got)
+	}
+}

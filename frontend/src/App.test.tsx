@@ -821,7 +821,7 @@ describe('studying', () => {
     open('/')
     const menu = await screen.findByRole('navigation', { name: 'Menu' })
     expect(await within(menu).findByRole('link', { name: 'Treinar: 1 para revisar' })).toBeInTheDocument()
-    expect(within(menu).getAllByRole('link').slice(0, 5).map((a) => a.getAttribute('href'))).toEqual(['/', '/treinar', '/missoes', '/amigos', '/mais'])
+    expect(within(menu).getAllByRole('link').slice(0, 6).map((a) => a.getAttribute('href'))).toEqual(['/', '/treinar', '/feed', '/missoes', '/amigos', '/mais'])
     expect(within(menu).getByRole('link', { name: 'Aprender' })).toHaveAttribute('aria-current', 'page')
 
     // The lesson is the button, and the review goes beside it.
@@ -1510,7 +1510,7 @@ describe('progress', () => {
   test('who edits the profile is told what friends see', async () => {
     open('/perfil')
     await userEvent.click(await screen.findByRole('button', { name: 'Editar perfil' }))
-    expect(screen.getByText('Seus amigos veem seu nome, seu avatar e sua foto. Motivo, meta e progresso, só você vê.')).toBeInTheDocument()
+    expect(screen.getByText('No feed, todo mundo com conta vê seu @usuário, seu nome e seu avatar. Sua foto, só os amigos veem. Motivo, meta e progresso, só você vê.')).toBeInTheDocument()
   })
 
   test('the goal kept on the device counts until one is chosen in the account', async () => {

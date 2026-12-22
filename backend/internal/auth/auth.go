@@ -51,6 +51,7 @@ var reservedUsernames = []string{
 	"zovemse", "zovem_se", "mod", "moderator", "system", "sistema",
 	"api", "help", "ajuda", "perfil", "profile", "amigos", "friends",
 	"mensagens", "messages", "settings", "configuracoes",
+	"feed", "moderacao", "moderador", "moderadora", "moderacion", "administrador",
 }
 
 // CleanUsername normalises a handle to lowercase ASCII [a-z0-9_] without a

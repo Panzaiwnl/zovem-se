@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"context"
 	"net/http"
 	"slices"
 	"strings"
@@ -19,6 +20,8 @@ type meResponse struct {
 	Settings settingsResponse `json:"settings"`
 	// Letter says that there is a page only for this account.
 	Letter bool `json:"letter,omitempty"`
+	// Moderator says that this account reviews the reports of the feed.
+	Moderator bool `json:"moderator,omitempty"`
 }
 
 type settingsResponse struct {
@@ -38,6 +41,8 @@ type settingsResponse struct {
 	AvatarPhoto       *uuid.UUID `json:"avatar_photo"`
 	Username          *string    `json:"username"`
 	UsernameChangedAt *time.Time `json:"username_changed_at"`
+	// FeedAccepted says that the person agreed to publish for everyone.
+	FeedAccepted bool `json:"feed_accepted"`
 }
 
 const maxNameLength = 40
@@ -82,21 +87,35 @@ func newSettingsResponse(st store.UserSetting) settingsResponse {
 		AvatarPhoto:       st.AvatarPhoto,
 		Username:          st.Username,
 		UsernameChangedAt: st.UsernameChangedAt,
+		FeedAccepted:      st.FeedAcceptedAt != nil,
 	}
 }
 
-func newMeResponse(u store.User, st store.UserSetting, letter bool) meResponse {
-	return meResponse{ID: u.ID, Email: u.Email, Settings: newSettingsResponse(st), Letter: letter}
+func (s *server) meOf(ctx context.Context, u store.User) (meResponse, error) {
+	settings, letter, err := s.settingsOf(ctx, u)
+	if err != nil {
+		return meResponse{}, err
+	}
+	moderator, err := s.q.IsModerator(ctx, u.ID)
+	if err != nil {
+		return meResponse{}, err
+	}
+	return meResponse{
+		ID:        u.ID,
+		Email:     u.Email,
+		Settings:  newSettingsResponse(settings),
+		Letter:    letter,
+		Moderator: moderator,
+	}, nil
 }
 
 func (s *server) getMe(w http.ResponseWriter, r *http.Request) {
-	user := currentUser(r)
-	settings, letter, err := s.settingsOf(r.Context(), user)
+	me, err := s.meOf(r.Context(), currentUser(r))
 	if err != nil {
 		internalError(w, r, err)
 		return
 	}
-	writeJSON(w, http.StatusOK, newMeResponse(user, settings, letter))
+	writeJSON(w, http.StatusOK, me)
 }
 
 // patchSettings changes only the fields present in the body.

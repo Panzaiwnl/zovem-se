@@ -186,6 +186,8 @@ func (s *server) listFriends(w http.ResponseWriter, r *http.Request) {
 				incoming = append(incoming, item)
 			}
 		case "blocked":
+			// The course would show who is behind a stranger, so it stays out.
+			item.CourseCode = ""
 			blocked = append(blocked, item)
 		}
 	}
