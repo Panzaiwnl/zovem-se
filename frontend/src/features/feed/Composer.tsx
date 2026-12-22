@@ -3,6 +3,7 @@ import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { acceptFeedTerms, type Post, sendPost, sendReply, type Topic, topics } from '../../api/feed'
 import type { Me } from '../../api/me'
 import { Button } from '../../components/Button'
+import { ConfirmEmail } from '../auth/ConfirmEmail'
 import { useMe } from '../auth/useAuth'
 import { useCourse } from '../courses/CourseProvider'
 import { EmojiPicker } from '../emoji/EmojiPicker'
@@ -91,7 +92,7 @@ export function Composer({ replyTo, language, onSent }: Props) {
 
   const letters = [...body].length
   const hasName = !!me?.settings.username
-  const ready = hasName && body.trim() !== '' && letters <= maxLetters && !send.isPending
+  const ready = hasName && !me.confirm_email && body.trim() !== '' && letters <= maxLetters && !send.isPending
   const error = (send.error as { code?: string } | null)?.code === 'feed_terms_required' ? null : send.error
   const label = replyTo ? t.feed.replyLabel : t.feed.postLabel
   const expanded = open || nameAsked > 0 || body !== '' || asking || !!error
@@ -211,7 +212,9 @@ export function Composer({ replyTo, language, onSent }: Props) {
             }}
           />
         )}
-        {!hasName && (
+        {hasName ? (
+          <ConfirmEmail onDone={returnFocus} />
+        ) : (
           // A like without a name leads here.
           <div ref={nameForm} data-name-form="">
             <p>{t.feed.needName}</p>

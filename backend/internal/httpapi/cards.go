@@ -21,6 +21,13 @@ const (
 )
 
 const (
+	// maxOwnCards is how many cards a person may have, in all courses.
+	maxOwnCards = 2000
+	// cardRateLimit is how many cards a person may write per minute.
+	cardRateLimit = 30
+)
+
+const (
 	uniqueViolation     = "23505"
 	foreignKeyViolation = "23503"
 )
@@ -113,19 +120,44 @@ func (s *server) createCard(w http.ResponseWriter, r *http.Request) {
 		internalError(w, r, err)
 		return
 	}
-	deck, err := s.q.EnsureOwnDeck(r.Context(), store.EnsureOwnDeckParams{
+	tx, err := s.pool.Begin(r.Context())
+	if err != nil {
+		internalError(w, r, err)
+		return
+	}
+	defer func() { _ = tx.Rollback(r.Context()) }()
+	q := s.q.WithTx(tx)
+	// Cards of one person wait for each other, so none slips past the limit.
+	if err := q.LockUser(r.Context(), user.ID); err != nil {
+		internalError(w, r, err)
+		return
+	}
+	count, err := q.CountOwnCards(r.Context(), user.ID)
+	if err != nil {
+		internalError(w, r, err)
+		return
+	}
+	if count >= maxOwnCards {
+		writeError(w, http.StatusConflict, "card_limit", "Você chegou ao limite de 2000 fichas. Apague alguma para criar outra.")
+		return
+	}
+	deck, err := q.EnsureOwnDeck(r.Context(), store.EnsureOwnDeckParams{
 		CourseCode: settings.CourseCode, UserID: user.ID, Name: ownDeckName(settings.CourseCode),
 	})
 	if err != nil {
 		internalError(w, r, err)
 		return
 	}
-	card, err := s.q.CreateCard(r.Context(), store.CreateCardParams{
+	card, err := q.CreateCard(r.Context(), store.CreateCardParams{
 		DeckID: deck, Front: in.Front, Pronunciation: in.Pronunciation, Translation: in.Translation,
 		CulturalNote: in.note(), Register: in.Register,
 	})
 	if err != nil {
 		cardError(w, r, err)
+		return
+	}
+	if err := tx.Commit(r.Context()); err != nil {
+		internalError(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusCreated, newCardResponse(card))

@@ -32,6 +32,18 @@ Funciona sem configurar nada. As fichas oficiais já vêm gravadas com uma voz s
 
 Para uma voz melhor nas fichas criadas pelas pessoas, crie um recurso **Speech** no [portal da Azure](https://portal.azure.com) (o plano F0 é gratuito) e preencha `AZURE_SPEECH_KEY` e `AZURE_SPEECH_REGION` no `.env`. Cada frase é gerada uma vez só e fica guardada no banco.
 
+### E-mail
+
+Sem configurar nada, o app funciona, mas não mostra "Esqueci a senha" nem pede para confirmar o e-mail. Para ligar os dois:
+
+1. Tenha um domínio próprio. O Resend não envia para outras pessoas a partir de um endereço `vercel.app`.
+2. Crie uma conta no [Resend](https://resend.com), cadastre o domínio e copie os registros que ele mostra para o lugar onde o domínio foi comprado.
+3. Crie uma chave só com permissão de envio e preencha `RESEND_API_KEY`, `MAIL_FROM` (um endereço do domínio, como `zovem se <oi@exemplo.com>`) e `SITE_URL` (o endereço do site, como `https://exemplo.com`).
+
+Se um desses valores estiver errado, o app continua no ar sem os e-mails, e o motivo aparece no registro do servidor.
+
+Com os e-mails ligados, quem ainda não confirmou o seu continua estudando normalmente, mas precisa digitar um código recebido por e-mail para publicar, responder, pedir amizade e mandar mensagens. Isso vale também para as contas criadas antes.
+
 ## Comandos
 
 | Comando | O que faz |
@@ -55,6 +67,7 @@ O [`vercel.json`](vercel.json) sobe o frontend e o backend no mesmo projeto e no
    | `DATABASE_URL` | No Supabase, **Connect > Transaction pooler** (porta **6543**) |
    | `SESSION_SECRET` | Um novo, só para produção: `openssl rand -hex 32` |
    | `AZURE_SPEECH_KEY` e `AZURE_SPEECH_REGION` | Opcionais, para a voz da Azure |
+   | `RESEND_API_KEY`, `MAIL_FROM` e `SITE_URL` | Opcionais, para "Esqueci a senha" e a confirmação do e-mail (ver E-mail) |
 
    Não crie `ADDR` nem `COOKIE_SECURE`: os valores padrão já são os certos.
 3. Publique e abra `/api/health` no endereço do site. A resposta deve ser `{"status":"ok"}`.
@@ -72,6 +85,7 @@ backend/
   internal/srs/       regras da repetição espaçada, sem banco nem HTTP
   internal/review/    sessões de estudo: fila, respostas e recomeçar
   internal/auth/      contas, senhas e sessões
+  internal/mail/      envio de e-mails pelo Resend
   internal/tts/       voz das fichas e áudio guardado
   internal/httpapi/   rotas da API
   internal/store/     código gerado pelo sqlc, não editar

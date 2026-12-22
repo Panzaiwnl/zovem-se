@@ -26,14 +26,19 @@ type Options struct {
 	Pool          *pgxpool.Pool
 	SessionSecret []byte
 	CookieSecure  bool
-	// AuthRateLimit is how many signup and login attempts one IP may make
-	// per minute.
+	// AuthRateLimit is how many times one IP may sign up, log in or ask for a
+	// new password per minute. Each server counts on its own, so the limits that
+	// protect an account are in the database, in internal/auth/attempts.go.
 	AuthRateLimit int
 	// ClientIPHeader has the IP of the client when a proxy sits in front.
 	// The proxy must always overwrite it.
 	ClientIPHeader string
 	// Voice reads the cards aloud. Without one, browsers use their own.
 	Voice tts.Provider
+	// Mail sends the links for a new password, which open SiteURL, and the codes
+	// that confirm an email. Without it, the site offers and asks for neither.
+	Mail    Mailer
+	SiteURL string
 }
 
 type server struct {
@@ -43,6 +48,8 @@ type server struct {
 	review       *review.Service
 	tts          *tts.Service
 	cookieSecure bool
+	mail         Mailer
+	siteURL      string
 }
 
 func New(opt Options) http.Handler {
@@ -53,6 +60,8 @@ func New(opt Options) http.Handler {
 		review:       review.NewService(opt.Pool),
 		tts:          tts.NewService(opt.Pool, opt.Voice),
 		cookieSecure: opt.CookieSecure,
+		mail:         opt.Mail,
+		siteURL:      opt.SiteURL,
 	}
 
 	// Together with SameSite=Lax cookies, blocks requests from other sites.
@@ -83,13 +92,16 @@ func New(opt Options) http.Handler {
 		r.Group(func(r chi.Router) {
 			r.Use(httprate.Limit(opt.AuthRateLimit, time.Minute,
 				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
-					return httprate.CanonicalizeIP(middleware.GetClientIP(r.Context())), nil
+					return clientIP(r), nil
 				}),
 				httprate.WithLimitHandler(writeRateLimited)))
 			r.Post("/auth/signup", s.signup)
 			r.Post("/auth/login", s.login)
+			r.With(s.requireMail).Post("/auth/forgot", s.forgotPassword)
+			r.Post("/auth/reset", s.resetPassword)
 		})
 		r.Post("/auth/logout", s.logout)
+		r.Get("/auth/options", s.authOptions)
 
 		// Outside the group below, whose 401 would tell that the address exists.
 		r.Route("/moderation", func(r chi.Router) {
@@ -106,6 +118,12 @@ func New(opt Options) http.Handler {
 			r.Get("/letter", s.getLetter)
 			r.Get("/letter/photos/{name}", s.getLetterPhoto)
 			r.Patch("/me/settings", s.patchSettings)
+			r.With(limitPerUser(passwordRateLimit)).Put("/me/password", s.changePassword)
+			r.Delete("/me/sessions", s.logoutOthers)
+			emails := r.With(s.requireMail)
+			emails.Post("/me/email/code", s.sendEmailCode)
+			emails.With(limitPerUser(codeRateLimit)).Post("/me/email/confirm", s.confirmEmail)
+			emails.With(limitPerUser(passwordRateLimit)).Put("/me/email", s.correctEmail)
 			r.With(httprate.Limit(usernameRateLimit, time.Minute,
 				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
 					return currentUser(r).ID.String(), nil
@@ -124,7 +142,7 @@ func New(opt Options) http.Handler {
 			r.With(limitPerUser(profileRateLimit)).Get("/profiles/{username}", s.getProfile)
 			r.With(limitPerUser(reportRateLimit)).Post("/profiles/{username}/report", s.reportProfile)
 			r.Get("/friends", s.listFriends)
-			r.With(httprate.Limit(friendRequestRateLimit, time.Minute,
+			r.With(s.requireConfirmedEmail, httprate.Limit(friendRequestRateLimit, time.Minute,
 				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
 					return currentUser(r).ID.String(), nil
 				}),
@@ -135,7 +153,7 @@ func New(opt Options) http.Handler {
 			r.Post("/friends/{id}/block", s.blockFriend)
 			r.Get("/messages/{id}", s.listMessages)
 			r.Post("/messages/{id}/read", s.markMessagesRead)
-			r.With(httprate.Limit(messageRateLimit, time.Minute,
+			r.With(s.requireConfirmedEmail, httprate.Limit(messageRateLimit, time.Minute,
 				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
 					return currentUser(r).ID.String(), nil
 				}),
@@ -144,10 +162,10 @@ func New(opt Options) http.Handler {
 			r.Put("/me/feed-terms", s.acceptFeedTerms)
 			r.Get("/feed", s.listFeed)
 			r.Get("/feed/new", s.countNewPosts)
-			r.With(limitPerUser(publishRateLimit)).Post("/feed", s.createPost)
+			r.With(s.requireConfirmedEmail, limitPerUser(publishRateLimit)).Post("/feed", s.createPost)
 			r.Get("/posts/{id}", s.getPost)
 			r.Delete("/posts/{id}", s.deletePost)
-			r.With(limitPerUser(publishRateLimit)).Post("/posts/{id}/replies", s.createReply)
+			r.With(s.requireConfirmedEmail, limitPerUser(publishRateLimit)).Post("/posts/{id}/replies", s.createReply)
 			// Liking and taking it back share the limit.
 			likes := r.With(limitPerUser(likeRateLimit))
 			likes.Put("/posts/{id}/like", s.likePost)
@@ -157,8 +175,10 @@ func New(opt Options) http.Handler {
 			r.Get("/decks/{id}/cards", s.listCards)
 			r.Post("/decks/{id}/reset", s.resetDeck)
 			r.Post("/decks/{id}/lesson", s.completeLesson)
-			r.Post("/cards", s.createCard)
-			r.Put("/cards/{id}", s.updateCard)
+			// Writing a new one and changing one share the limit.
+			writeCards := r.With(limitPerUser(cardRateLimit))
+			writeCards.Post("/cards", s.createCard)
+			writeCards.Put("/cards/{id}", s.updateCard)
 			r.Delete("/cards/{id}", s.deleteCard)
 			r.Get("/study/queue", s.studyQueue)
 			r.Get("/study/stats", s.studyStats)

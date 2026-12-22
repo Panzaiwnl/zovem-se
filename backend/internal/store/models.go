@@ -11,6 +11,14 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+type AuthAttempt struct {
+	ID         int64
+	Kind       string
+	AccountKey []byte
+	ClientKey  []byte
+	CreatedAt  time.Time
+}
+
 type AvatarPhoto struct {
 	UserID uuid.UUID
 	Jpeg   []byte
@@ -66,6 +74,13 @@ type DeckUnlock struct {
 	Day    pgtype.Date
 }
 
+type EmailCode struct {
+	UserID    uuid.UUID
+	Nonce     []byte
+	TriesLeft int32
+	ExpiresAt time.Time
+}
+
 type Friendship struct {
 	UserA       uuid.UUID
 	UserB       uuid.UUID
@@ -111,6 +126,12 @@ type Message struct {
 
 type Moderator struct {
 	UserID uuid.UUID
+}
+
+type PasswordReset struct {
+	TokenHash []byte
+	UserID    uuid.UUID
+	ExpiresAt time.Time
 }
 
 type Post struct {
@@ -201,10 +222,11 @@ type TtsCache struct {
 }
 
 type User struct {
-	ID           uuid.UUID
-	Email        string
-	PasswordHash string
-	CreatedAt    time.Time
+	ID               uuid.UUID
+	Email            string
+	PasswordHash     string
+	CreatedAt        time.Time
+	EmailConfirmedAt *time.Time
 }
 
 type UserSetting struct {

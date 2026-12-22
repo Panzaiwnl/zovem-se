@@ -14,6 +14,7 @@ import { CulturePage } from './pages/CulturePage'
 import { DeckPage } from './pages/DeckPage'
 import { EpisodePage } from './pages/EpisodePage'
 import { FeedPage } from './pages/FeedPage'
+import { ForgotPage } from './pages/ForgotPage'
 import { FriendsPage } from './pages/FriendsPage'
 import { HomePage } from './pages/HomePage'
 import { LandingPage } from './pages/LandingPage'
@@ -25,6 +26,7 @@ import { PostPage } from './pages/PostPage'
 import { PracticePage } from './pages/PracticePage'
 import { ProfilePage } from './pages/ProfilePage'
 import { QuestsPage } from './pages/QuestsPage'
+import { ResetPage } from './pages/ResetPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { StudyPage } from './pages/StudyPage'
 import { TrainPage } from './pages/TrainPage'
@@ -43,6 +45,8 @@ export function App() {
           <Route path="/" element={<Start />} />
           <Route path="/entrar" element={<AuthPage key="login" mode="login" />} />
           <Route path="/cadastrar" element={<AuthPage key="signup" mode="signup" />} />
+          <Route path="/esqueci-a-senha" element={<ForgotPage />} />
+          <Route path="/nova-senha" element={<ResetPage />} />
           <Route element={<RequireUser />}>
             <Route element={<WithMenu />}>
               <Route path="/baralhos/:id" element={<DeckPage />} />

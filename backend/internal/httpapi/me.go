@@ -19,6 +19,9 @@ type meResponse struct {
 	ID       uuid.UUID        `json:"id"`
 	Email    string           `json:"email"`
 	Settings settingsResponse `json:"settings"`
+	// ConfirmEmail is there while the email must be confirmed to write to other
+	// people: "needed", or "sent" once there is a code to type.
+	ConfirmEmail string `json:"confirm_email,omitempty"`
 	// Letter says that there is a page only for this account.
 	Letter bool `json:"letter,omitempty"`
 	// Moderator says that this account reviews the reports of the feed.
@@ -103,17 +106,33 @@ func (s *server) meOf(ctx context.Context, u store.User) (meResponse, error) {
 	if err != nil {
 		return meResponse{}, err
 	}
+	confirm := ""
+	if s.mustConfirm(u) {
+		confirm = "needed"
+		sent, err := s.q.HasEmailCode(ctx, u.ID)
+		if err != nil {
+			return meResponse{}, err
+		}
+		if sent {
+			confirm = "sent"
+		}
+	}
 	return meResponse{
-		ID:        u.ID,
-		Email:     u.Email,
-		Settings:  newSettingsResponse(settings),
-		Letter:    letter,
-		Moderator: moderator,
+		ID:           u.ID,
+		Email:        u.Email,
+		Settings:     newSettingsResponse(settings),
+		ConfirmEmail: confirm,
+		Letter:       letter,
+		Moderator:    moderator,
 	}, nil
 }
 
 func (s *server) getMe(w http.ResponseWriter, r *http.Request) {
-	me, err := s.meOf(r.Context(), currentUser(r))
+	s.writeMe(w, r, currentUser(r))
+}
+
+func (s *server) writeMe(w http.ResponseWriter, r *http.Request, u store.User) {
+	me, err := s.meOf(r.Context(), u)
 	if err != nil {
 		internalError(w, r, err)
 		return

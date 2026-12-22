@@ -144,6 +144,15 @@
   font-size: 1.25rem;
 }
 
+.confirm:not(:empty) {
+  margin-bottom: 1.5rem;
+}
+
+/* One question at a time: on a phone, the notice about the public profile would cover this one. */
+:global(body:has([data-public-notice])) .confirm {
+  display: none;
+}
+
 /* A solid ground under the path, so that small text never sits on the photo. */
 .trail:has(ol) {
   padding: 1.25rem 1.25rem 0.75rem;

@@ -26,7 +26,7 @@ export function PublicNotice() {
   }
 
   return (
-    <section className={styles.notice} aria-labelledby={id}>
+    <section className={styles.notice} aria-labelledby={id} data-public-notice="">
       <h2 id={id}>{t.person.noticeTitle}</h2>
       <p>{t.profile.whoSees}</p>
       <div className={styles.actions}>

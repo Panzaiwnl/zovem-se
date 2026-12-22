@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fetchDecks } from '../api/decks'
 import { fetchQueue, fetchStats } from '../api/study'
@@ -9,6 +10,8 @@ import { headers } from '../features/characters/art'
 import { DialogueBubble } from '../features/characters/DialogueBubble'
 import { useLead } from '../features/characters/useLead'
 import { useCourse } from '../features/courses/CourseProvider'
+import { ConfirmEmail } from '../features/auth/ConfirmEmail'
+import { isOfferedToConfirm, stopOffering } from '../features/auth/confirmOffer'
 import { useMe } from '../features/auth/useAuth'
 import { nextStep } from '../features/path/next'
 import { Path } from '../features/path/Path'
@@ -44,6 +47,7 @@ export function HomePage() {
   const done = today.data !== undefined && !tasks
   // One button for the one thing to do now, the lesson, and the review beside it.
   const { data: me } = useMe()
+  const [offered, setOffered] = useState(() => !!me && isOfferedToConfirm(me.id))
   const story = useStoryProgress(me?.id ?? '')
   const next = decks.data && today.data ? nextStep(decks.data.filter((d) => d.official !== false), seasonOf(code), code, story.progress, due) : undefined
   const go =
@@ -112,6 +116,17 @@ export function HomePage() {
               <div className={styles.pickHandle}>
                 <h2>{t.friends.pickUsernameTitle}</h2>
                 <UsernameField />
+              </div>
+            )}
+            {me && offered && (
+              <div className={styles.confirm}>
+                <ConfirmEmail
+                  onDone={() => stopOffering(me.id)}
+                  onLater={() => {
+                    stopOffering(me.id)
+                    setOffered(false)
+                  }}
+                />
               </div>
             )}
             <h2>{t.home.path}</h2>

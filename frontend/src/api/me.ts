@@ -33,6 +33,8 @@ export interface Me {
   id: string
   email: string
   settings: Settings
+  /** Only there while the email must be confirmed to write to others: "sent" once there is a code to type. */
+  confirm_email?: 'needed' | 'sent'
   /** There is a page only for this account. */
   letter?: boolean
   /** Decides what happens to reported posts. */
@@ -56,6 +58,17 @@ export async function fetchMe(): Promise<Me | null> {
 
 export const login = (c: Credentials) => request<Me>('POST', '/auth/login', c)
 export const signup = (c: Credentials & { course: string; username?: string }) => request<Me>('POST', '/auth/signup', c)
+/** What the login screen can offer. */
+export const fetchAuthOptions = () => request<{ password_reset: boolean }>('GET', '/auth/options')
+export const forgotPassword = (email: string) => request<void>('POST', '/auth/forgot', { email })
+export const resetPassword = (c: { token: string; password: string }) => request<void>('POST', '/auth/reset', c)
+export const changePassword = (c: { current: string; password: string }) => request<void>('PUT', '/me/password', c)
+export const logoutOthers = () => request<void>('DELETE', '/me/sessions')
+/** The three answer with the account, where what is left to confirm shows. */
+export const sendEmailCode = () => request<Me>('POST', '/me/email/code')
+export const confirmEmail = (code: string) => request<Me>('POST', '/me/email/confirm', { code })
+/** Only while the email is not confirmed. */
+export const correctEmail = (c: Credentials) => request<Me>('PUT', '/me/email', c)
 export const logout = () => request<void>('POST', '/auth/logout')
 export const patchSettings = (changes: Partial<Settings>) => request<Settings>('PATCH', '/me/settings', changes)
 /** Both answer with the settings, where the new photo shows. */

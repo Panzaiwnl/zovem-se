@@ -22,6 +22,13 @@ type Config struct {
 	// Optional: without them, browsers read the cards with their own voices.
 	AzureSpeechKey    string
 	AzureSpeechRegion string
+	// Optional: without them, nobody can ask for a new password by email or has
+	// to confirm theirs.
+	ResendKey string
+	MailFrom  string
+	SiteURL   string
+	// ResendURL is only for trying it without sending anything.
+	ResendURL string
 }
 
 // LoadDotEnv loads the closest .env found in the working directory or one of
@@ -58,6 +65,11 @@ func Load() (Config, error) {
 
 		AzureSpeechKey:    os.Getenv("AZURE_SPEECH_KEY"),
 		AzureSpeechRegion: os.Getenv("AZURE_SPEECH_REGION"),
+
+		ResendKey: os.Getenv("RESEND_API_KEY"),
+		MailFrom:  os.Getenv("MAIL_FROM"),
+		SiteURL:   os.Getenv("SITE_URL"),
+		ResendURL: os.Getenv("RESEND_URL"),
 	}
 	if cfg.Addr == "" {
 		cfg.Addr = "127.0.0.1:8080"

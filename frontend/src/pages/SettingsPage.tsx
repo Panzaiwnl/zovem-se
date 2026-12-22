@@ -3,6 +3,7 @@ import type { Theme } from '../api/me'
 import { AccountHeader } from '../components/AccountHeader'
 import { Icon } from '../components/Icon'
 import { Choices } from '../components/Choices'
+import { Security } from '../features/auth/Security'
 import { useLogout, useMe, useSaveSettings } from '../features/auth/useAuth'
 import { Button } from '../components/Button'
 import { useMotionSetting } from '../features/characters/motion'
@@ -70,6 +71,7 @@ export function SettingsPage() {
               onChange={(show_profanity) => save.mutate({ show_profanity })}
             />
           </section>
+          <Security />
           <section>
             <h2>{t.photos}</h2>
             <ul className={styles.credits}>
