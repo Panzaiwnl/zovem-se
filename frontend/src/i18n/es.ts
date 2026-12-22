@@ -297,6 +297,11 @@ export const es: Texts = {
   progress: {
     level: (n: number) => `Nivel ${n}`,
     toNext: (n: number) => `Te faltan ${n} XP para el próximo nivel`,
+    startStreak: 'Estudiá hoy para empezar una racha.',
+    streakSafe: '¡El día de hoy ya cuenta!',
+    bestStreak: (n: number) => (n === 1 ? 'Mejor racha: 1 día' : `Mejor racha: ${n} días`),
+    howStreak: 'Cada día en que repasás una tarjeta o terminás una parte de una clase o una práctica suma a la racha.',
+    howXp: 'Cada acierto vale 10 XP, cada error vale 2, y terminar una parte de una clase o una práctica suma 10 más.',
     goal: 'Meta del día',
     goalAnswers: (done: number, goal: number) => `${done} de ${goal} respuestas hoy`,
     goalMet: '¡Meta de hoy cumplida!',

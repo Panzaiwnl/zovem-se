@@ -295,6 +295,11 @@ export const ja: Texts = {
   progress: {
     level: (n: number) => `レベル${n}`,
     toNext: (n: number) => `次のレベルまで${n} XP`,
+    startStreak: '今日学習して、連続記録を始めよう。',
+    streakSafe: '今日の分はもう記録済み！',
+    bestStreak: (n: number) => `最高記録：${n}日連続`,
+    howStreak: 'カードを復習するか、レッスンの1パートか練習を1回終えた日が、連続記録になる。',
+    howXp: '正解は10 XP、間違いは2 XP。レッスンの1パートか練習を1回終えると、さらに10 XP。',
     goal: '今日の目標',
     goalAnswers: (done: number, goal: number) => `今日は${goal}回中${done}回答えました`,
     goalMet: '今日の目標達成！',

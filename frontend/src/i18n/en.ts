@@ -296,6 +296,11 @@ export const en: Texts = {
   progress: {
     level: (n: number) => `Level ${n}`,
     toNext: (n: number) => `${n} XP to the next level`,
+    startStreak: 'Study today to start a streak.',
+    streakSafe: 'Today already counts!',
+    bestStreak: (n: number) => (n === 1 ? 'Best streak: 1 day' : `Best streak: ${n} days`),
+    howStreak: 'Every day you review a card or finish part of a lesson or a practice counts towards your streak.',
+    howXp: 'Each right answer is worth 10 XP, each mistake 2, and finishing part of a lesson or a practice gives you 10 more.',
     goal: 'Today’s goal',
     goalAnswers: (done: number, goal: number) => `${done} of ${goal} answers today`,
     goalMet: 'Today’s goal done!',
