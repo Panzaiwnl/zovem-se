@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import type { Post } from '../../api/feed'
 import { Flag } from '../../components/Flag'
 import { useMe } from '../auth/useAuth'
@@ -6,7 +7,7 @@ import { type CharacterId, characters } from '../characters/characters'
 import { useCourse } from '../courses/CourseProvider'
 import { whenOf } from '../friends/when'
 import { Avatar } from '../profile/Avatar'
-import { avatarColors } from '../profile/profile'
+import { avatarColors, personPath } from '../profile/profile'
 import { UsernameField } from '../profile/UsernameField'
 import { askForName } from './Composer'
 import { feedError } from './errors'
@@ -55,14 +56,19 @@ export function PostCard({ post, onOpen, onRemoved }: { post: Post; onOpen?: (po
   return (
     <article className={styles.post}>
       <header className={styles.head}>
-        <Avatar
-          who={author.avatar in characters ? (author.avatar as CharacterId) : undefined}
-          color={author.avatar_color && author.avatar_color in avatarColors ? author.avatar_color : 'green'}
-          size={2.75}
-        />
+        {/* The name beside it is the same link. */}
+        <Link to={personPath(author.username)} tabIndex={-1} aria-hidden="true">
+          <Avatar
+            who={author.avatar in characters ? (author.avatar as CharacterId) : undefined}
+            color={author.avatar_color && author.avatar_color in avatarColors ? author.avatar_color : 'green'}
+            size={2.75}
+          />
+        </Link>
         <div className={styles.who}>
           <p>
-            <strong>{name}</strong> {author.display_name && <span>@{author.username}</span>}
+            <Link to={personPath(author.username)} className={styles.name}>
+              <strong>{name}</strong> {author.display_name && <span>@{author.username}</span>}
+            </Link>
           </p>
           <p className={styles.about}>
             <Flag language={post.language} />

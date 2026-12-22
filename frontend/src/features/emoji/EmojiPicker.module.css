@@ -1,0 +1,143 @@
+.trigger {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.trigger:hover:not(:disabled),
+.trigger[aria-expanded='true'] {
+  background: var(--city-bg);
+  color: var(--ink);
+}
+
+.trigger:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Over the page: opening or closing it moves nothing, and the button that sends stays in reach. */
+.panel {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  width: min(100%, 24rem);
+  padding: 0.75rem;
+  border: 2px solid var(--outline);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-hq);
+  scroll-margin: 1rem;
+}
+
+.search {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.875rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.groups,
+.tones {
+  display: flex;
+}
+
+.groups button,
+.tones button,
+.grid button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.groups button {
+  flex: 1;
+  height: 40px;
+  font-size: 1.25rem;
+  opacity: 0.65;
+}
+
+.tones button {
+  width: 40px;
+  height: 40px;
+  font-size: 1.25rem;
+}
+
+.groups button[aria-pressed='true'],
+.tones button[aria-pressed='true'] {
+  background: var(--city-bg);
+  box-shadow: inset 0 -3px 0 var(--selected);
+  opacity: 1;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  align-content: start;
+  height: 13.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.grid button {
+  height: 44px;
+  font-size: 1.75rem;
+}
+
+.groups button:hover,
+.tones button:hover,
+.grid button:hover {
+  background: var(--city-bg);
+  opacity: 1;
+}
+
+.note {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  height: 13.5rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.note button {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 699.98px) {
+  /* The menu of the phone stays over the bottom of the page. */
+  .panel {
+    scroll-margin-bottom: 6rem;
+  }
+}

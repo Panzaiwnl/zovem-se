@@ -288,7 +288,8 @@ describe('reading', () => {
     expect(text.textContent).toBe('<b>oi</b>\nhttps://exemplo.com')
     expect(text).toHaveAttribute('lang', 'hr')
     expect(article.querySelector('b')).toBeNull()
-    expect(within(article).queryByRole('link')).not.toBeInTheDocument()
+    expect(text.querySelector('a')).toBeNull()
+    expect(within(article).getByRole('link')).toHaveAttribute('href', '/pessoa/bia_rj')
     expect(article).toHaveTextContent('Bia')
     expect(article).toHaveTextContent('@bia_rj')
     expect(article).toHaveTextContent('Gíria')
@@ -586,6 +587,7 @@ describe('the composer, closed until used', () => {
     ;(await draft()).focus()
     await act(async () => {})
     for (const next of [
+      screen.getByRole('button', { name: 'Emojis' }),
       screen.getByRole('combobox', { name: 'Língua da publicação' }),
       screen.getByRole('combobox', { name: 'Assunto' }),
       screen.getByRole('checkbox', { name: 'Tem palavrão' }),

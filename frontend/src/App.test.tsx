@@ -220,28 +220,35 @@ test('a logged in user switches course from home', async () => {
   expect(sentTo('/api/me/settings')).toEqual({ course_code: 'pt-es' })
 })
 
-test('in the menu, the language spoken only lists its courses until one is chosen', async () => {
+test('the language spoken changes in the settings and not in the header', async () => {
   let saved = me
   routes['GET /api/me'] = () => json(200, saved)
   routes['PATCH /api/me/settings'] = (init) => {
     saved = { ...me, settings: { ...me.settings, ...JSON.parse(String(init?.body)) } }
     return json(200, saved.settings)
   }
-  open('/')
-  expect(await screen.findByText('Cumprimentos')).toBeInTheDocument()
+  open('/configuracoes')
+  const spoken = await screen.findByRole('group', { name: 'Eu falo' })
   await userEvent.click(screen.getByRole('button', { name: 'Trocar de idioma: Croata' }))
-  expect(screen.queryByRole('radio', { name: 'Hrvatski' })).not.toBeInTheDocument()
-  await userEvent.click(screen.getByRole('button', { name: /Eu falo/ }))
-  await userEvent.click(screen.getByRole('radio', { name: 'Hrvatski' }))
+  expect(within(screen.getByRole('banner')).getByRole('radio', { name: /Espanhol argentino/ })).toBeInTheDocument()
+  expect(within(screen.getByRole('banner')).queryByText('Eu falo')).not.toBeInTheDocument()
+  await userEvent.keyboard('{Escape}')
 
-  // Nothing changed yet: the menu stays open, in Croatian, asking for a course.
+  // Nothing is saved yet: the courses of that language are listed, in Croatian.
+  await userEvent.click(within(spoken).getByRole('radio', { name: 'Hrvatski' }))
   expect(screen.getByText('Sad odaberi što želiš naučiti.')).toBeInTheDocument()
-  expect(screen.getByText('Cumprimentos')).toBeInTheDocument()
   expect(fetchMock.mock.calls.some(([url]) => url === '/api/me/settings')).toBe(false)
 
   await userEvent.click(screen.getByRole('radio', { name: /Brazilski portugalski/ }))
   await waitFor(() => expect(sentTo('/api/me/settings')).toEqual({ course_code: 'hr-pt' }))
-  expect(screen.queryByRole('radio')).not.toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'Postavke' })).toBeInTheDocument()
+})
+
+test('with a single course to learn, the header has nothing to change', async () => {
+  routes['GET /api/me'] = () => json(200, { ...me, settings: { ...me.settings, course_code: 'hr-pt' } })
+  open('/configuracoes')
+  expect(await screen.findByRole('group', { name: 'Govorim' })).toBeInTheDocument()
+  expect(within(screen.getByRole('banner')).queryByRole('button', { name: /Brazilski portugalski/ })).not.toBeInTheDocument()
 })
 
 test('settings are saved as soon as they are chosen', async () => {
@@ -1510,7 +1517,7 @@ describe('progress', () => {
   test('who edits the profile is told what friends see', async () => {
     open('/perfil')
     await userEvent.click(await screen.findByRole('button', { name: 'Editar perfil' }))
-    expect(screen.getByText('No feed, todo mundo com conta vê seu @usuário, seu nome e seu avatar. Sua foto, só os amigos veem. Motivo, meta e progresso, só você vê.')).toBeInTheDocument()
+    expect(screen.getByText('Todo mundo com conta vê seu @usuário, nome, avatar, língua que estuda, mês em que entrou, sequência, nível, conquistas e publicações. Sua foto, só os amigos veem. Motivo e meta, só você vê.')).toBeInTheDocument()
   })
 
   test('the goal kept on the device counts until one is chosen in the account', async () => {

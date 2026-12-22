@@ -5,8 +5,11 @@ import styles from './CourseMenu.module.css'
 import { CoursePicker } from './CoursePicker'
 import { useCourse } from './CourseProvider'
 
-/** The flags of the language spoken and of the one learned, which open the list of all courses. */
-export function CourseMenu() {
+/**
+ * What is being learned, which opens the list of courses. Visitors also choose
+ * the language they speak here. With an account, that is in the settings.
+ */
+export function CourseMenu({ visitor = false }: { visitor?: boolean }) {
   const id = useId()
   const navigate = useNavigate()
   const { code, course, courses, clearError, error, t } = useCourse()
@@ -52,7 +55,8 @@ export function CourseMenu() {
     }
   }, [open])
 
-  if (courses.length < 2 && !error) return null
+  const options = visitor ? courses : courses.filter((c) => c.base_language === course?.base_language)
+  if (options.length < 2 && !error) return null
 
   return (
     <div ref={menu}>
@@ -68,10 +72,14 @@ export function CourseMenu() {
       >
         {course && (
           <span className={styles.flags}>
-            <Flag language={course.base_language} />
-            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
-              <path d="M5 12h14m-5-5 5 5-5 5" />
-            </svg>
+            {visitor && (
+              <>
+                <Flag language={course.base_language} />
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                  <path d="M5 12h14m-5-5 5 5-5 5" />
+                </svg>
+              </>
+            )}
             <Flag language={course.target_language} />
           </span>
         )}
@@ -81,7 +89,7 @@ export function CourseMenu() {
         </svg>
       </button>
       <div id={`${id}-list`} className={styles.list} hidden={!open}>
-        {open && <CoursePicker waitForCourse compactBase />}
+        {open && <CoursePicker waitForCourse base={visitor ? 'tucked' : 'none'} />}
       </div>
     </div>
   )

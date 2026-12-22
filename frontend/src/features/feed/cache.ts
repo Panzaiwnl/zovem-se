@@ -6,6 +6,9 @@ export const feedKey = ['account', 'feed'] as const
 /** The list of a tab: a language, or "all". */
 export const listKey = (tab: string) => [...feedKey, 'list', tab] as const
 
+/** What one person posted, on their profile. */
+export const authorKey = (id: string) => [...feedKey, 'author', id] as const
+
 /** A post with its replies. */
 export const threadKey = (id: string) => [...feedKey, 'post', id] as const
 

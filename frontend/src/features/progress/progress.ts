@@ -110,7 +110,7 @@ const share = (value: number, target: number) => Math.min(1, value / target)
  * the story. These only grow, so badges do not go away. Only choosing a goal
  * that was never met puts its badge back to be earned.
  */
-export function badgesOf(stats: StudyStats, episodesFinished: number, goal: number): Badge[] {
+export function badgesOf(stats: Pick<StudyStats, 'total_answers' | 'best_streak' | 'known_cards' | 'best_day'>, episodesFinished: number, goal: number): Badge[] {
   const rules: [BadgeId, number, number][] = [
     ['first-answer', stats.total_answers, 1],
     ['streak-3', stats.best_streak, 3],
@@ -126,3 +126,12 @@ export function badgesOf(stats: StudyStats, episodesFinished: number, goal: numb
   ]
   return rules.map(([id, value, target]) => ({ id, earned: value >= target, progress: share(value, target) }))
 }
+
+/**
+ * The badges others see. The ones of the story and of the goal are left out: the
+ * first is only known on the device, and the second would tell the goal.
+ */
+export const earnedBy = (person: Pick<StudyStats, 'total_answers' | 'best_streak' | 'known_cards'>) =>
+  badgesOf({ ...person, best_day: 0 }, 0, Infinity)
+    .filter((badge) => badge.earned)
+    .map((badge) => badge.id)

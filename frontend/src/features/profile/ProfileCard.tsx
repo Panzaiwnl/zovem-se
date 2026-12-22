@@ -1,4 +1,5 @@
 import { type FormEvent, useId, useState } from 'react'
+import { Link } from 'react-router-dom'
 import type { Me, Settings } from '../../api/me'
 import { Button } from '../../components/Button'
 import { Choices } from '../../components/Choices'
@@ -9,7 +10,7 @@ import { useCourse } from '../courses/CourseProvider'
 import { Avatar } from './Avatar'
 import styles from './Profile.module.css'
 import { PhotoPicker } from './PhotoPicker'
-import { type AvatarColor, avatarColors, profileOf, reasons } from './profile'
+import { type AvatarColor, avatarColors, personPath, profileOf, reasons } from './profile'
 import { UsernameField } from './UsernameField'
 
 /** Who is learning: the face, the name and the reason, and a way to change them. */
@@ -38,6 +39,7 @@ export function ProfileCard({ className }: { className: string }) {
           <Button variant="quiet" onClick={() => setEditing(true)}>
             {t.profile.edit}
           </Button>
+          {me.settings.username && <Link to={personPath(me.settings.username)}>{t.person.asSeen}</Link>}
         </div>
       </div>
     </section>

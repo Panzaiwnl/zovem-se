@@ -5,6 +5,7 @@ import { fetchFriends } from '../api/friends'
 import { useCourse } from '../features/courses/CourseProvider'
 import { placeOf } from '../features/culture/places'
 import { Curiosity, Where } from '../features/culture/Where'
+import { PublicNotice } from '../features/profile/PublicNotice'
 import { useToday } from '../features/progress/useToday'
 import { Icon } from './Icon'
 import { useNarrow } from './useNarrow'
@@ -108,6 +109,7 @@ export function WithMenu({ children }: { children?: ReactNode }) {
           </aside>
         )}
       </div>
+      <PublicNotice />
       <div className={styles.page}>{children ?? <Outlet />}</div>
     </div>
   )
