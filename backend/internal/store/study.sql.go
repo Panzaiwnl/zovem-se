@@ -10,7 +10,6 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/jackc/pgx/v5/pgtype"
 )
 
 const deleteAnswersBetween = `-- name: DeleteAnswersBetween :exec
@@ -26,20 +25,6 @@ type DeleteAnswersBetweenParams struct {
 
 func (q *Queries) DeleteAnswersBetween(ctx context.Context, arg DeleteAnswersBetweenParams) error {
 	_, err := q.db.Exec(ctx, deleteAnswersBetween, arg.UserID, arg.Since, arg.Until)
-	return err
-}
-
-const deleteDailyCounter = `-- name: DeleteDailyCounter :exec
-DELETE FROM daily_counters WHERE user_id = $1 AND day = $2
-`
-
-type DeleteDailyCounterParams struct {
-	UserID uuid.UUID
-	Day    pgtype.Date
-}
-
-func (q *Queries) DeleteDailyCounter(ctx context.Context, arg DeleteDailyCounterParams) error {
-	_, err := q.db.Exec(ctx, deleteDailyCounter, arg.UserID, arg.Day)
 	return err
 }
 
@@ -137,43 +122,34 @@ func (q *Queries) GetNextDue(ctx context.Context, arg GetNextDueParams) (time.Ti
 }
 
 const getStudyContext = `-- name: GetStudyContext :one
-SELECT st.user_id, st.new_per_day, st.show_profanity, st.auto_speak, st.speech_rate, st.theme, st.course_code, c.target_language,
-    coalesce((SELECT new_seen FROM daily_counters dc WHERE dc.user_id = st.user_id AND dc.day = $1), 0)::int AS new_seen
+SELECT st.user_id, st.show_profanity, st.auto_speak, st.speech_rate, st.theme, st.course_code, c.target_language
 FROM user_settings st
 JOIN courses c ON c.code = st.course_code
-WHERE st.user_id = $2
+WHERE st.user_id = $1
 `
-
-type GetStudyContextParams struct {
-	Day    pgtype.Date
-	UserID uuid.UUID
-}
 
 type GetStudyContextRow struct {
 	UserSetting    UserSetting
 	TargetLanguage string
-	NewSeen        int32
 }
 
-func (q *Queries) GetStudyContext(ctx context.Context, arg GetStudyContextParams) (GetStudyContextRow, error) {
-	row := q.db.QueryRow(ctx, getStudyContext, arg.Day, arg.UserID)
+func (q *Queries) GetStudyContext(ctx context.Context, userID uuid.UUID) (GetStudyContextRow, error) {
+	row := q.db.QueryRow(ctx, getStudyContext, userID)
 	var i GetStudyContextRow
 	err := row.Scan(
 		&i.UserSetting.UserID,
-		&i.UserSetting.NewPerDay,
 		&i.UserSetting.ShowProfanity,
 		&i.UserSetting.AutoSpeak,
 		&i.UserSetting.SpeechRate,
 		&i.UserSetting.Theme,
 		&i.UserSetting.CourseCode,
 		&i.TargetLanguage,
-		&i.NewSeen,
 	)
 	return i, err
 }
 
 const listCardStates = `-- name: ListCardStates :many
-SELECT k.id AS card_id, k.deck_id, s."interval", s.ease, s.reps, s.due_at, s.first_seen_at
+SELECT k.id AS card_id, s."interval", s.ease, s.reps, s.due_at, s.first_seen_at
 FROM cards k
 JOIN decks d ON d.id = k.deck_id
 LEFT JOIN reviews_state s ON s.card_id = k.id AND s.user_id = $1
@@ -187,7 +163,6 @@ type ListCardStatesParams struct {
 
 type ListCardStatesRow struct {
 	CardID      uuid.UUID
-	DeckID      uuid.UUID
 	Interval    *float64
 	Ease        *float64
 	Reps        *int32
@@ -206,7 +181,6 @@ func (q *Queries) ListCardStates(ctx context.Context, arg ListCardStatesParams) 
 		var i ListCardStatesRow
 		if err := rows.Scan(
 			&i.CardID,
-			&i.DeckID,
 			&i.Interval,
 			&i.Ease,
 			&i.Reps,
@@ -328,36 +302,26 @@ func (q *Queries) ListKnownAnswers(ctx context.Context, arg ListKnownAnswersPara
 }
 
 const listNewCards = `-- name: ListNewCards :many
-SELECT k.id, k.deck_id, k.front, k.pronunciation, k.translation, k.street_equivalent, k.cultural_note, k.register, k.region, k.profanity_level, k.speak_text, k.native_reviewed, k.position, k.updated_at, EXISTS (
-    SELECT 1 FROM deck_unlocks u
-    WHERE u.user_id = $1 AND u.deck_id = d.id AND u.day = $2
-) AS unlocked
+SELECT k.id, k.deck_id, k.front, k.pronunciation, k.translation, k.street_equivalent, k.cultural_note, k.register, k.region, k.profanity_level, k.speak_text, k.native_reviewed, k.position, k.updated_at
 FROM cards k
 JOIN decks d ON d.id = k.deck_id
 WHERE NOT EXISTS (SELECT 1 FROM reviews_state s WHERE s.user_id = $1 AND s.card_id = k.id)
-    AND d.course_code = $3 AND (d.owner_id IS NULL OR d.owner_id = $1)
-    AND ($4::uuid IS NULL OR d.id = $4)
-    AND (k.profanity_level < 2 OR $5::bool)
+    AND d.course_code = $2 AND (d.owner_id IS NULL OR d.owner_id = $1)
+    AND ($3::uuid IS NULL OR d.id = $3)
+    AND (k.profanity_level < 2 OR $4::bool)
 ORDER BY (d.owner_id IS NULL) DESC, d.position, d.created_at, k.position, k.id
 `
 
 type ListNewCardsParams struct {
 	UserID        uuid.UUID
-	Day           pgtype.Date
 	CourseCode    string
 	DeckID        *uuid.UUID
 	ShowProfanity bool
 }
 
-type ListNewCardsRow struct {
-	Card     Card
-	Unlocked bool
-}
-
-func (q *Queries) ListNewCards(ctx context.Context, arg ListNewCardsParams) ([]ListNewCardsRow, error) {
+func (q *Queries) ListNewCards(ctx context.Context, arg ListNewCardsParams) ([]Card, error) {
 	rows, err := q.db.Query(ctx, listNewCards,
 		arg.UserID,
-		arg.Day,
 		arg.CourseCode,
 		arg.DeckID,
 		arg.ShowProfanity,
@@ -366,61 +330,25 @@ func (q *Queries) ListNewCards(ctx context.Context, arg ListNewCardsParams) ([]L
 		return nil, err
 	}
 	defer rows.Close()
-	var items []ListNewCardsRow
+	var items []Card
 	for rows.Next() {
-		var i ListNewCardsRow
+		var i Card
 		if err := rows.Scan(
-			&i.Card.ID,
-			&i.Card.DeckID,
-			&i.Card.Front,
-			&i.Card.Pronunciation,
-			&i.Card.Translation,
-			&i.Card.StreetEquivalent,
-			&i.Card.CulturalNote,
-			&i.Card.Register,
-			&i.Card.Region,
-			&i.Card.ProfanityLevel,
-			&i.Card.SpeakText,
-			&i.Card.NativeReviewed,
-			&i.Card.Position,
-			&i.Card.UpdatedAt,
-			&i.Unlocked,
+			&i.ID,
+			&i.DeckID,
+			&i.Front,
+			&i.Pronunciation,
+			&i.Translation,
+			&i.StreetEquivalent,
+			&i.CulturalNote,
+			&i.Register,
+			&i.Region,
+			&i.ProfanityLevel,
+			&i.SpeakText,
+			&i.NativeReviewed,
+			&i.Position,
+			&i.UpdatedAt,
 		); err != nil {
-			return nil, err
-		}
-		items = append(items, i)
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	return items, nil
-}
-
-const listUnlocks = `-- name: ListUnlocks :many
-SELECT deck_id, day FROM deck_unlocks
-WHERE user_id = $1 AND deck_id = ANY ($2::uuid[])
-`
-
-type ListUnlocksParams struct {
-	UserID  uuid.UUID
-	DeckIds []uuid.UUID
-}
-
-type ListUnlocksRow struct {
-	DeckID uuid.UUID
-	Day    pgtype.Date
-}
-
-func (q *Queries) ListUnlocks(ctx context.Context, arg ListUnlocksParams) ([]ListUnlocksRow, error) {
-	rows, err := q.db.Query(ctx, listUnlocks, arg.UserID, arg.DeckIds)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	var items []ListUnlocksRow
-	for rows.Next() {
-		var i ListUnlocksRow
-		if err := rows.Scan(&i.DeckID, &i.Day); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
@@ -465,20 +393,5 @@ type RestoreCardsAnsweredBetweenParams struct {
 
 func (q *Queries) RestoreCardsAnsweredBetween(ctx context.Context, arg RestoreCardsAnsweredBetweenParams) error {
 	_, err := q.db.Exec(ctx, restoreCardsAnsweredBetween, arg.UserID, arg.Since, arg.Until)
-	return err
-}
-
-const unlockDeck = `-- name: UnlockDeck :exec
-INSERT INTO deck_unlocks (user_id, deck_id, day) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING
-`
-
-type UnlockDeckParams struct {
-	UserID uuid.UUID
-	DeckID uuid.UUID
-	Day    pgtype.Date
-}
-
-func (q *Queries) UnlockDeck(ctx context.Context, arg UnlockDeckParams) error {
-	_, err := q.db.Exec(ctx, unlockDeck, arg.UserID, arg.DeckID, arg.Day)
 	return err
 }

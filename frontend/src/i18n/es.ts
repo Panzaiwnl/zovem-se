@@ -66,8 +66,6 @@ export const es: Texts = {
   doneTitle: 'Por hoy es todo',
   nothingToReview: 'No hay nada para repasar ahora.',
   nextReview: (when) => `El próximo repaso es el ${when}.`,
-  newTomorrow: (n) =>
-    n === 1 ? 'Todavía hay 1 tarjeta nueva esperando. Mañana hay más.' : `Todavía hay ${n} tarjetas nuevas esperando. Mañana hay más.`,
   unsaved: 'Tus últimas respuestas todavía no se guardaron.',
   notReviewedShort: 'Sin revisar por un nativo',
 
@@ -76,7 +74,7 @@ export const es: Texts = {
   undoToday: 'Deshacer lo que estudié hoy',
   undoTodayHelp: 'Cada tarjeta vuelve a como estaba antes de hoy, en todos los idiomas.',
   resetDeck: 'Reiniciar este mazo',
-  resetDeckHelp: 'Todas sus tarjetas vuelven a ser nuevas y aparecen de una, sin límite por día.',
+  resetDeckHelp: 'Todas sus tarjetas vuelven a ser nuevas.',
   resetDeckChoose: 'Elegí un mazo de la lista para poder reiniciarlo.',
   cancel: 'Cancelar',
 

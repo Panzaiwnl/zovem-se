@@ -4,7 +4,6 @@ export type Theme = 'system' | 'light' | 'dark'
 
 export interface Settings {
   course_code: string
-  new_per_day: number
   show_profanity: boolean
   auto_speak: boolean
   speech_rate: number

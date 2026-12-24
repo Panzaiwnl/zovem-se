@@ -101,7 +101,6 @@ function Done({ queue, onDue }: { queue: StudyQueue; onDue: () => void }) {
           )}
         </p>
       )}
-      {queue.new_waiting > 0 && <p>{t.newTomorrow(queue.new_waiting)}</p>}
       <Link to="/" className={`${buttonStyles.button} ${buttonStyles.primary}`}>
         {t.backToDecks}
       </Link>

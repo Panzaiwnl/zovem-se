@@ -91,7 +91,6 @@ func (s *server) studyQueue(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{
 		"target_language": queue.TargetLanguage,
 		"cards":           cards,
-		"new_waiting":     queue.NewWaiting,
 		"next_due_at":     queue.NextDue,
 	})
 }

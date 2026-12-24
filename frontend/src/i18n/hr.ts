@@ -75,7 +75,6 @@ export const hr: Texts = {
   doneTitle: 'To je sve za danas',
   nothingToReview: 'Trenutačno nema ničega za ponavljanje.',
   nextReview: (when) => `Sljedeće ponavljanje: ${when}.`,
-  newTomorrow: (n) => `Broj novih kartica koje još čekaju: ${n}. Sutra ih stiže još.`,
   unsaved: 'Tvoji zadnji odgovori još nisu spremljeni.',
   notReviewedShort: 'Nije pregledao izvorni govornik',
 
@@ -84,7 +83,7 @@ export const hr: Texts = {
   undoToday: 'Poništi današnje učenje',
   undoTodayHelp: 'Svaka kartica vraća se na stanje prije današnjeg dana, u svim jezicima.',
   resetDeck: 'Resetiraj ovaj špil',
-  resetDeckHelp: 'Sve njegove kartice ponovno postaju nove i pojavljuju se odjednom, bez dnevnog ograničenja.',
+  resetDeckHelp: 'Sve njegove kartice ponovno postaju nove.',
   resetDeckChoose: 'Za resetiranje prvo odaberi špil s popisa.',
   cancel: 'Odustani',
 

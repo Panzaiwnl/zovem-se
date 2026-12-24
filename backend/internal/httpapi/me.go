@@ -16,7 +16,6 @@ type meResponse struct {
 
 type settingsResponse struct {
 	CourseCode    string  `json:"course_code"`
-	NewPerDay     int32   `json:"new_per_day"`
 	ShowProfanity bool    `json:"show_profanity"`
 	AutoSpeak     bool    `json:"auto_speak"`
 	SpeechRate    float64 `json:"speech_rate"`
@@ -30,7 +29,6 @@ func writeInvalidSpeechRate(w http.ResponseWriter) {
 func newSettingsResponse(st store.UserSetting) settingsResponse {
 	return settingsResponse{
 		CourseCode:    st.CourseCode,
-		NewPerDay:     st.NewPerDay,
 		ShowProfanity: st.ShowProfanity,
 		AutoSpeak:     st.AutoSpeak,
 		SpeechRate:    st.SpeechRate,
@@ -56,17 +54,12 @@ func (s *server) getMe(w http.ResponseWriter, r *http.Request) {
 func (s *server) patchSettings(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		CourseCode    *string  `json:"course_code"`
-		NewPerDay     *int32   `json:"new_per_day"`
 		ShowProfanity *bool    `json:"show_profanity"`
 		AutoSpeak     *bool    `json:"auto_speak"`
 		SpeechRate    *float64 `json:"speech_rate"`
 		Theme         *string  `json:"theme"`
 	}
 	if !readJSON(w, r, &in) {
-		return
-	}
-	if v := in.NewPerDay; v != nil && (*v < 0 || *v > 500) {
-		writeError(w, http.StatusUnprocessableEntity, "invalid_new_per_day", "Escolha entre 0 e 500 fichas novas por dia.")
 		return
 	}
 	if v := in.SpeechRate; v != nil && (*v < 0.5 || *v > 1.5) {
@@ -92,7 +85,6 @@ func (s *server) patchSettings(w http.ResponseWriter, r *http.Request) {
 	settings, err := s.q.UpdateSettings(r.Context(), store.UpdateSettingsParams{
 		UserID:        currentUser(r).ID,
 		CourseCode:    in.CourseCode,
-		NewPerDay:     in.NewPerDay,
 		ShowProfanity: in.ShowProfanity,
 		AutoSpeak:     in.AutoSpeak,
 		SpeechRate:    in.SpeechRate,

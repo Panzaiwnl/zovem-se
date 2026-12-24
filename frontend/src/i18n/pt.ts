@@ -67,8 +67,6 @@ export const pt = {
   doneTitle: 'Por hoje é só',
   nothingToReview: 'Não há nada para revisar agora.',
   nextReview: (when: string) => `A próxima revisão é ${when}.`,
-  newTomorrow: (n: number) =>
-    n === 1 ? 'Ainda há 1 ficha nova esperando. Amanhã tem mais.' : `Ainda há ${n} fichas novas esperando. Amanhã tem mais.`,
   unsaved: 'Suas últimas respostas ainda não foram salvas.',
   notReviewedShort: 'Não revisada por nativo',
 
@@ -77,7 +75,7 @@ export const pt = {
   undoToday: 'Desfazer o que estudei hoje',
   undoTodayHelp: 'Cada ficha volta a ser como era antes de hoje, em todos os idiomas.',
   resetDeck: 'Zerar este baralho',
-  resetDeckHelp: 'Todas as fichas dele voltam a ser novas e aparecem de uma vez, sem limite por dia.',
+  resetDeckHelp: 'Todas as fichas dele voltam a ser novas.',
   resetDeckChoose: 'Escolha um baralho na lista para poder zerar.',
   cancel: 'Cancelar',
 

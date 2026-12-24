@@ -1,6 +1,5 @@
 -- name: GetStudyContext :one
-SELECT sqlc.embed(st), c.target_language,
-    coalesce((SELECT new_seen FROM daily_counters dc WHERE dc.user_id = st.user_id AND dc.day = sqlc.arg(day)), 0)::int AS new_seen
+SELECT sqlc.embed(st), c.target_language
 FROM user_settings st
 JOIN courses c ON c.code = st.course_code
 WHERE st.user_id = sqlc.arg(user_id);
@@ -17,10 +16,7 @@ WHERE s.user_id = sqlc.arg(user_id) AND s.due_at <= sqlc.arg(now)
 ORDER BY s.due_at, k.id;
 
 -- name: ListNewCards :many
-SELECT sqlc.embed(k), EXISTS (
-    SELECT 1 FROM deck_unlocks u
-    WHERE u.user_id = sqlc.arg(user_id) AND u.deck_id = d.id AND u.day = sqlc.arg(day)
-) AS unlocked
+SELECT k.*
 FROM cards k
 JOIN decks d ON d.id = k.deck_id
 WHERE NOT EXISTS (SELECT 1 FROM reviews_state s WHERE s.user_id = sqlc.arg(user_id) AND s.card_id = k.id)
@@ -50,15 +46,11 @@ SELECT client_id FROM review_log
 WHERE user_id = sqlc.arg(user_id) AND client_id = ANY (sqlc.arg(client_ids)::uuid[]);
 
 -- name: ListCardStates :many
-SELECT k.id AS card_id, k.deck_id, s."interval", s.ease, s.reps, s.due_at, s.first_seen_at
+SELECT k.id AS card_id, s."interval", s.ease, s.reps, s.due_at, s.first_seen_at
 FROM cards k
 JOIN decks d ON d.id = k.deck_id
 LEFT JOIN reviews_state s ON s.card_id = k.id AND s.user_id = sqlc.arg(user_id)
 WHERE k.id = ANY (sqlc.arg(card_ids)::uuid[]) AND (d.owner_id IS NULL OR d.owner_id = sqlc.arg(user_id));
-
--- name: ListUnlocks :many
-SELECT deck_id, day FROM deck_unlocks
-WHERE user_id = sqlc.arg(user_id) AND deck_id = ANY (sqlc.arg(deck_ids)::uuid[]);
 
 -- name: ForgetCardsFirstSeenBetween :exec
 -- Cards that were new when first answered in the period become new again.
@@ -93,12 +85,6 @@ DELETE FROM review_log l USING cards k
 WHERE l.user_id = sqlc.arg(user_id) AND l.reviewed_at >= sqlc.arg(since) AND l.reviewed_at < sqlc.arg(until)
     AND k.id = l.card_id AND k.deck_id = sqlc.arg(deck_id);
 
--- name: DeleteDailyCounter :exec
-DELETE FROM daily_counters WHERE user_id = $1 AND day = $2;
-
 -- name: ForgetDeck :exec
 DELETE FROM reviews_state s USING cards k
 WHERE s.user_id = sqlc.arg(user_id) AND k.id = s.card_id AND k.deck_id = sqlc.arg(deck_id);
-
--- name: UnlockDeck :exec
-INSERT INTO deck_unlocks (user_id, deck_id, day) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING;

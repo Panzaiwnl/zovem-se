@@ -8,7 +8,6 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/jackc/pgx/v5/pgtype"
 )
 
 type Card struct {
@@ -38,12 +37,6 @@ type Course struct {
 	Position       int32
 }
 
-type DailyCounter struct {
-	UserID  uuid.UUID
-	Day     pgtype.Date
-	NewSeen int32
-}
-
 type Deck struct {
 	ID         uuid.UUID
 	OwnerID    *uuid.UUID
@@ -53,12 +46,6 @@ type Deck struct {
 	Position   int32
 	CreatedAt  time.Time
 	CourseCode string
-}
-
-type DeckUnlock struct {
-	UserID uuid.UUID
-	DeckID uuid.UUID
-	Day    pgtype.Date
 }
 
 type Language struct {
@@ -112,7 +99,6 @@ type User struct {
 
 type UserSetting struct {
 	UserID        uuid.UUID
-	NewPerDay     int32
 	ShowProfanity bool
 	AutoSpeak     bool
 	SpeechRate    float64
