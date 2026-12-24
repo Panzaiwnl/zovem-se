@@ -9,6 +9,7 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/httprate"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/redis/go-redis/v9"
 
 	"zovemse/backend/internal/auth"
 	"zovemse/backend/internal/review"
@@ -39,6 +40,9 @@ type Options struct {
 	// that confirm an email. Without it, the site offers and asks for neither.
 	Mail    Mailer
 	SiteURL string
+	// Redis stores rate-limit counters across instances. Without it,
+	// counters stay in memory.
+	Redis *redis.Client
 }
 
 type server struct {
@@ -91,10 +95,9 @@ func New(opt Options) http.Handler {
 
 		r.Group(func(r chi.Router) {
 			r.Use(httprate.Limit(opt.AuthRateLimit, time.Minute,
-				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
+				rateLimitOptions(opt.Redis, "auth", func(r *http.Request) (string, error) {
 					return clientIP(r), nil
-				}),
-				httprate.WithLimitHandler(writeRateLimited)))
+				})...))
 			r.Post("/auth/signup", s.signup)
 			r.Post("/auth/login", s.login)
 			r.With(s.requireMail).Post("/auth/forgot", s.forgotPassword)
@@ -118,65 +121,45 @@ func New(opt Options) http.Handler {
 			r.Get("/letter", s.getLetter)
 			r.Get("/letter/photos/{name}", s.getLetterPhoto)
 			r.Patch("/me/settings", s.patchSettings)
-			r.With(limitPerUser(passwordRateLimit)).Put("/me/password", s.changePassword)
+			r.With(limitPerUser(opt.Redis, "password", passwordRateLimit)).Put("/me/password", s.changePassword)
 			r.Delete("/me/sessions", s.logoutOthers)
 			emails := r.With(s.requireMail)
 			emails.Post("/me/email/code", s.sendEmailCode)
-			emails.With(limitPerUser(codeRateLimit)).Post("/me/email/confirm", s.confirmEmail)
-			emails.With(limitPerUser(passwordRateLimit)).Put("/me/email", s.correctEmail)
-			r.With(httprate.Limit(usernameRateLimit, time.Minute,
-				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
-					return currentUser(r).ID.String(), nil
-				}),
-				httprate.WithLimitHandler(writeRateLimited),
-			)).Put("/me/username", s.setUsername)
+			emails.With(limitPerUser(opt.Redis, "email_confirm", codeRateLimit)).Post("/me/email/confirm", s.confirmEmail)
+			emails.With(limitPerUser(opt.Redis, "email_correct", passwordRateLimit)).Put("/me/email", s.correctEmail)
+			r.With(limitPerUser(opt.Redis, "username", usernameRateLimit)).Put("/me/username", s.setUsername)
 			r.Get("/me/photo", s.getPhoto)
 			r.Delete("/me/photo", s.deletePhoto)
-			r.With(httprate.Limit(photoRateLimit, time.Minute,
-				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
-					return currentUser(r).ID.String(), nil
-				}),
-				httprate.WithLimitHandler(writeRateLimited),
-			)).Put("/me/photo", s.savePhoto)
+			r.With(limitPerUser(opt.Redis, "photo", photoRateLimit)).Put("/me/photo", s.savePhoto)
 			r.Get("/users/{id}/photo", s.getUserPhoto)
-			r.With(limitPerUser(profileRateLimit)).Get("/profiles/{username}", s.getProfile)
-			r.With(limitPerUser(reportRateLimit)).Post("/profiles/{username}/report", s.reportProfile)
+			r.With(limitPerUser(opt.Redis, "profile", profileRateLimit)).Get("/profiles/{username}", s.getProfile)
+			r.With(limitPerUser(opt.Redis, "report_profile", reportRateLimit)).Post("/profiles/{username}/report", s.reportProfile)
 			r.Get("/friends", s.listFriends)
-			r.With(s.requireConfirmedEmail, httprate.Limit(friendRequestRateLimit, time.Minute,
-				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
-					return currentUser(r).ID.String(), nil
-				}),
-				httprate.WithLimitHandler(writeRateLimited),
-			)).Post("/friends/requests", s.sendFriendRequest)
+			r.With(s.requireConfirmedEmail, limitPerUser(opt.Redis, "friend_request", friendRequestRateLimit)).Post("/friends/requests", s.sendFriendRequest)
 			r.Post("/friends/{id}/accept", s.acceptFriend)
 			r.Delete("/friends/{id}", s.removeFriend)
 			r.Post("/friends/{id}/block", s.blockFriend)
 			r.Get("/messages/{id}", s.listMessages)
 			r.Post("/messages/{id}/read", s.markMessagesRead)
-			r.With(s.requireConfirmedEmail, httprate.Limit(messageRateLimit, time.Minute,
-				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
-					return currentUser(r).ID.String(), nil
-				}),
-				httprate.WithLimitHandler(writeRateLimited),
-			)).Post("/messages/{id}", s.sendMessage)
+			r.With(s.requireConfirmedEmail, limitPerUser(opt.Redis, "message", messageRateLimit)).Post("/messages/{id}", s.sendMessage)
 			r.Put("/me/feed-terms", s.acceptFeedTerms)
 			r.Get("/feed", s.listFeed)
 			r.Get("/feed/new", s.countNewPosts)
-			r.With(s.requireConfirmedEmail, limitPerUser(publishRateLimit)).Post("/feed", s.createPost)
+			r.With(s.requireConfirmedEmail, limitPerUser(opt.Redis, "feed_post", publishRateLimit)).Post("/feed", s.createPost)
 			r.Get("/posts/{id}", s.getPost)
 			r.Delete("/posts/{id}", s.deletePost)
-			r.With(s.requireConfirmedEmail, limitPerUser(publishRateLimit)).Post("/posts/{id}/replies", s.createReply)
+			r.With(s.requireConfirmedEmail, limitPerUser(opt.Redis, "feed_reply", publishRateLimit)).Post("/posts/{id}/replies", s.createReply)
 			// Liking and taking it back share the limit.
-			likes := r.With(limitPerUser(likeRateLimit))
+			likes := r.With(limitPerUser(opt.Redis, "feed_like", likeRateLimit))
 			likes.Put("/posts/{id}/like", s.likePost)
 			likes.Delete("/posts/{id}/like", s.unlikePost)
-			r.With(limitPerUser(reportRateLimit)).Post("/posts/{id}/report", s.reportPost)
+			r.With(limitPerUser(opt.Redis, "report_post", reportRateLimit)).Post("/posts/{id}/report", s.reportPost)
 			r.Get("/decks", s.listDecks)
 			r.Get("/decks/{id}/cards", s.listCards)
 			r.Post("/decks/{id}/reset", s.resetDeck)
 			r.Post("/decks/{id}/lesson", s.completeLesson)
 			// Writing a new one and changing one share the limit.
-			writeCards := r.With(limitPerUser(cardRateLimit))
+			writeCards := r.With(limitPerUser(opt.Redis, "cards", cardRateLimit))
 			writeCards.Post("/cards", s.createCard)
 			writeCards.Put("/cards/{id}", s.updateCard)
 			r.Delete("/cards/{id}", s.deleteCard)
@@ -185,19 +168,9 @@ func New(opt Options) http.Handler {
 			r.Get("/study/mistakes", s.studyMistakes)
 			r.Get("/study/preview/{cardID}", s.studyPreview)
 			r.Post("/study/review", s.submitReviews)
-			r.With(httprate.Limit(roundsRateLimit, time.Minute,
-				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
-					return currentUser(r).ID.String(), nil
-				}),
-				httprate.WithLimitHandler(writeRateLimited),
-			)).Post("/study/rounds", s.saveRound)
+			r.With(limitPerUser(opt.Redis, "rounds", roundsRateLimit)).Post("/study/rounds", s.saveRound)
 			r.Post("/study/reset-today", s.resetToday)
-			r.With(httprate.Limit(speechRateLimit, time.Minute,
-				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
-					return currentUser(r).ID.String(), nil
-				}),
-				httprate.WithLimitHandler(writeRateLimited),
-			)).Get("/tts", s.speakCard)
+			r.With(limitPerUser(opt.Redis, "tts", speechRateLimit)).Get("/tts", s.speakCard)
 		})
 	})
 	return r
@@ -205,13 +178,23 @@ func New(opt Options) http.Handler {
 
 // limitPerUser is how many requests a user may make per minute. Each call has
 // a count of its own.
-func limitPerUser(limit int) func(http.Handler) http.Handler {
+func limitPerUser(client *redis.Client, prefix string, limit int) func(http.Handler) http.Handler {
 	return httprate.Limit(limit, time.Minute,
-		httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
+		rateLimitOptions(client, prefix, func(r *http.Request) (string, error) {
 			return currentUser(r).ID.String(), nil
-		}),
-		httprate.WithLimitHandler(writeRateLimited),
+		})...,
 	)
+}
+
+func rateLimitOptions(client *redis.Client, prefix string, keyFunc httprate.KeyFunc) []httprate.Option {
+	opts := []httprate.Option{
+		httprate.WithKeyFuncs(keyFunc),
+		httprate.WithLimitHandler(writeRateLimited),
+	}
+	if client != nil {
+		opts = append(opts, httprate.WithLimitCounter(newRedisLimitCounter(client, prefix)))
+	}
+	return opts
 }
 
 func writeRateLimited(w http.ResponseWriter, _ *http.Request) {

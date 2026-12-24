@@ -29,6 +29,8 @@ type Config struct {
 	SiteURL   string
 	// ResendURL is only for trying it without sending anything.
 	ResendURL string
+	// Optional: without it, rate limits are kept in memory per instance.
+	RedisURL string
 }
 
 // LoadDotEnv loads the closest .env found in the working directory or one of
@@ -65,11 +67,11 @@ func Load() (Config, error) {
 
 		AzureSpeechKey:    os.Getenv("AZURE_SPEECH_KEY"),
 		AzureSpeechRegion: os.Getenv("AZURE_SPEECH_REGION"),
-
 		ResendKey: os.Getenv("RESEND_API_KEY"),
 		MailFrom:  os.Getenv("MAIL_FROM"),
 		SiteURL:   os.Getenv("SITE_URL"),
 		ResendURL: os.Getenv("RESEND_URL"),
+		RedisURL:  os.Getenv("ZOVEM_REDIS_URL"),
 	}
 	if cfg.Addr == "" {
 		cfg.Addr = "127.0.0.1:8080"
