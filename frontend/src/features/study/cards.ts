@@ -26,3 +26,15 @@ export function readableDelay(seconds: number): [number, DelayUnit] {
   if (days < 365) return [Math.round(days / 30.4), 'month']
   return [Math.round(days / 36.5) / 10, 'year']
 }
+
+/** Memory strength from 0 (new) to 4 (mastered), estimated from the "Good" interval. */
+export function memoryLevel(card: Pick<SessionCard, 'new' | 'delays'>): 0 | 1 | 2 | 3 | 4 {
+  if (card.new) return 0
+  const goodSeconds = card.delays?.[2]
+  if (goodSeconds == null) return 1
+  const days = goodSeconds / 86_400
+  if (days < 3) return 1
+  if (days < 14) return 2
+  if (days < 30) return 3
+  return 4
+}

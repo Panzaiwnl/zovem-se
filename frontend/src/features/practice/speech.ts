@@ -1,14 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { stopSpeaking } from '../voice/speak'
 
 /** The parts of the Web Speech API used here. Only Chrome, Edge and Safari have it. */
 interface Recognition {
   lang: string
+  continuous: boolean
   interimResults: boolean
   maxAlternatives: number
   onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
-  onerror: (() => void) | null
+  onerror: ((event: { error?: string }) => void) | null
   onend: (() => void) | null
   start: () => void
+  stop: () => void
   abort: () => void
 }
 
@@ -38,33 +41,48 @@ export function useRecognition(lang: string) {
       new Promise<string[]>((resolve) => {
         const Class = RecognitionClass()
         if (!Class) return resolve([])
+        // Release any active TTS/audio session before opening the mic (critical on iOS Safari).
+        stopSpeaking()
         current.current?.abort()
         const recognition = new Class()
         recognition.lang = lang
+        recognition.continuous = false
         recognition.interimResults = false
         recognition.maxAlternatives = 3
         let heard: string[] = []
-        recognition.onresult = (event) => {
-          const first = event.results[0]
-          heard = Array.from({ length: first.length }, (_, i) => first[i].transcript)
-        }
-        recognition.onerror = () => undefined
-        recognition.onend = () => {
+        let settled = false
+        const done = () => {
+          if (settled) return
+          settled = true
+          current.current = undefined
           setState('idle')
           resolve(heard)
         }
+        recognition.onresult = (event) => {
+          const last = event.results[event.results.length - 1]
+          if (last) heard = Array.from({ length: last.length }, (_, i) => last[i].transcript).filter(Boolean)
+        }
+        recognition.onerror = () => undefined
+        recognition.onend = done
         current.current = recognition
         setState('listening')
         try {
           recognition.start()
         } catch {
-          current.current = undefined
-          setState('idle')
-          resolve([])
+          done()
         }
       }),
     [lang],
   )
+
+  /** Stops listening and lets the browser deliver what it already heard (needed on mobile Safari). */
+  const finish = useCallback(() => {
+    try {
+      current.current?.stop()
+    } catch {
+      current.current?.abort()
+    }
+  }, [])
 
   const stop = useCallback(() => {
     current.current?.abort()
@@ -72,5 +90,5 @@ export function useRecognition(lang: string) {
     setState('idle')
   }, [])
 
-  return { listen, stop, listening: state === 'listening' }
+  return { listen, finish, stop, listening: state === 'listening' }
 }

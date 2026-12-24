@@ -141,7 +141,11 @@ export const fr: Texts = {
     `Aujourd’hui, tu as donné ${answers === 1 ? '1 réponse' : `${answers} réponses`}, dont ${Math.round((100 * right) / answers)} % de bonnes.`,
 
   studyMode: 'Comment étudier',
-  modes: { read: 'Lire', listen: 'Écouter', speak: 'Parler' },
+  modes: { mixed: 'Mixte', read: 'Lire', listen: 'Écouter', speak: 'Parler' },
+  memory: ['Nouvelle', 'En cours', 'Solide', 'Sur le bout de la langue', 'Maîtrisée'],
+  studyStreak: (n) => `${n} de suite`,
+  patternTitle: 'Comment la phrase fonctionne',
+  patternForms: { affirmative: 'Affirmative', negative: 'Négative', question: 'Question', past: 'Passé', future: 'Futur' },
   listenPrompt: 'Écoute et essaie de comprendre.',
   speakPrompt: 'Comment dit-on ?',
 

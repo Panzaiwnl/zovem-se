@@ -1,5 +1,5 @@
 import type { Card } from '../api/decks'
-import type { StudyMode } from '../features/study/mode'
+import type { ConcreteMode } from '../features/study/mode'
 import { useTexts } from '../features/courses/CourseProvider'
 import { kanaOf, soundOf, type Sound } from '../features/study/sound'
 import { SoundExample, SoundsLike } from '../features/study/SoundExample'
@@ -15,7 +15,7 @@ interface Props {
 
 interface QuestionProps extends Props {
   /** What the person sees, or only hears, before the answer. */
-  mode: StudyMode
+  mode: ConcreteMode
   revealed: boolean
   onSpeak: () => void
 }

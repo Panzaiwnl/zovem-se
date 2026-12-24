@@ -36,7 +36,7 @@ import styles from './PracticePage.module.css'
 type Outcome = { right: boolean; accents?: boolean; heard?: string; gaveUp?: boolean }
 
 /** Speech recognition wants a region for some languages. */
-const recognitionTag = (lang: string) => ({ hr: 'hr-HR', it: 'it-IT' })[lang] ?? lang
+const recognitionTag = (lang: string) => ({ hr: 'hr-HR', it: 'it-IT', ja: 'ja-JP' })[lang] ?? lang
 
 /** Questions missed in a lesson come back at its end, except speaking, which not every voice manages. */
 const comesBack = (exercise: Exercise) => !['speak', 'match', 'meet'].includes(exercise.kind)
@@ -1270,7 +1270,7 @@ function Match({
 
 function Speak({ card, cards, lang, outcome, onSettle }: { card: Card; cards: Card[]; lang: string; outcome?: Outcome; onSettle: QuestionProps['onSettle'] }) {
   const t = useTexts().practice
-  const { listen, stop, listening } = useRecognition(recognitionTag(lang))
+  const { listen, finish, stop, listening } = useRecognition(recognitionTag(lang))
   const [silent, setSilent] = useState(false)
 
   async function speak() {
@@ -1293,8 +1293,8 @@ function Speak({ card, cards, lang, outcome, onSettle }: { card: Card; cards: Ca
             type="button"
             className={styles.mic}
             data-listening={listening || undefined}
-            onClick={() => void speak()}
-            disabled={listening || outcome !== undefined}
+            onClick={() => (listening ? finish() : void speak())}
+            disabled={outcome !== undefined}
             aria-live="polite"
           >
             <Icon name="speak" size={5} />
