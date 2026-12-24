@@ -23,3 +23,16 @@ func TestLoadAddress(t *testing.T) {
 		}
 	}
 }
+
+func TestLoadRedisURL(t *testing.T) {
+	t.Setenv("DATABASE_URL", "postgres://localhost/x")
+	t.Setenv("SESSION_SECRET", "0123456789012345678901234567890123456789")
+	t.Setenv("ZOVEM_REDIS_URL", "rediss://default:secret@example.com:6379")
+	cfg, err := Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.RedisURL != "rediss://default:secret@example.com:6379" {
+		t.Errorf("got RedisURL=%q", cfg.RedisURL)
+	}
+}

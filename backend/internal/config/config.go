@@ -22,6 +22,8 @@ type Config struct {
 	// Optional: without them, browsers read the cards with their own voices.
 	AzureSpeechKey    string
 	AzureSpeechRegion string
+	// Optional: without it, rate limits are kept in memory per instance.
+	RedisURL string
 }
 
 // LoadDotEnv loads the closest .env found in the working directory or one of
@@ -58,6 +60,7 @@ func Load() (Config, error) {
 
 		AzureSpeechKey:    os.Getenv("AZURE_SPEECH_KEY"),
 		AzureSpeechRegion: os.Getenv("AZURE_SPEECH_REGION"),
+		RedisURL:          os.Getenv("ZOVEM_REDIS_URL"),
 	}
 	if cfg.Addr == "" {
 		cfg.Addr = "127.0.0.1:8080"

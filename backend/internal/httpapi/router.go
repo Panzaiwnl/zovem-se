@@ -9,6 +9,7 @@ import (
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/httprate"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/redis/go-redis/v9"
 
 	"zovemse/backend/internal/auth"
 	"zovemse/backend/internal/review"
@@ -31,6 +32,9 @@ type Options struct {
 	ClientIPHeader string
 	// Voice reads the cards aloud. Without one, browsers use their own.
 	Voice tts.Provider
+	// Redis stores rate-limit counters across instances. Without it,
+	// counters stay in memory.
+	Redis *redis.Client
 }
 
 type server struct {
@@ -80,10 +84,9 @@ func New(opt Options) http.Handler {
 
 		r.Group(func(r chi.Router) {
 			r.Use(httprate.Limit(opt.AuthRateLimit, time.Minute,
-				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
+				rateLimitOptions(opt.Redis, "auth", func(r *http.Request) (string, error) {
 					return httprate.CanonicalizeIP(middleware.GetClientIP(r.Context())), nil
-				}),
-				httprate.WithLimitHandler(writeRateLimited)))
+				})...))
 			r.Post("/auth/signup", s.signup)
 			r.Post("/auth/login", s.login)
 		})
@@ -101,14 +104,24 @@ func New(opt Options) http.Handler {
 			r.Post("/study/review", s.submitReviews)
 			r.Post("/study/reset-today", s.resetToday)
 			r.With(httprate.Limit(speechRateLimit, time.Minute,
-				httprate.WithKeyFuncs(func(r *http.Request) (string, error) {
+				rateLimitOptions(opt.Redis, "tts", func(r *http.Request) (string, error) {
 					return currentUser(r).ID.String(), nil
-				}),
-				httprate.WithLimitHandler(writeRateLimited),
+				})...,
 			)).Get("/tts", s.speakCard)
 		})
 	})
 	return r
+}
+
+func rateLimitOptions(client *redis.Client, prefix string, keyFunc httprate.KeyFunc) []httprate.Option {
+	opts := []httprate.Option{
+		httprate.WithKeyFuncs(keyFunc),
+		httprate.WithLimitHandler(writeRateLimited),
+	}
+	if client != nil {
+		opts = append(opts, httprate.WithLimitCounter(newRedisLimitCounter(client, prefix)))
+	}
+	return opts
 }
 
 func writeRateLimited(w http.ResponseWriter, _ *http.Request) {

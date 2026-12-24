@@ -17,6 +17,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/redis/go-redis/v9"
 
 	"zovemse/backend/db"
 	"zovemse/backend/internal/config"
@@ -96,6 +97,26 @@ func connect(ctx context.Context, url string) (*pgxpool.Pool, error) {
 	return pool, nil
 }
 
+func connectRedis(ctx context.Context, rawURL string) (*redis.Client, error) {
+	opts, err := redis.ParseURL(rawURL)
+	if err != nil {
+		return nil, errors.New("ZOVEM_REDIS_URL is not a valid connection string")
+	}
+	opts.DialTimeout = 5 * time.Second
+	opts.ReadTimeout = 2 * time.Second
+	opts.WriteTimeout = 2 * time.Second
+	opts.PoolSize = 5
+
+	client := redis.NewClient(opts)
+	pingCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	defer cancel()
+	if err := client.Ping(pingCtx).Err(); err != nil {
+		_ = client.Close()
+		return nil, fmt.Errorf("connect to redis: %w", err)
+	}
+	return client, nil
+}
+
 func serve(ctx context.Context, cfg config.Config, pool *pgxpool.Pool) error {
 	var voice tts.Provider
 	if cfg.AzureSpeechKey != "" {
@@ -108,6 +129,19 @@ func serve(ctx context.Context, cfg config.Config, pool *pgxpool.Pool) error {
 		slog.Warn("AZURE_SPEECH_KEY is not set: cards are read by recordings or by the voice of each browser")
 	}
 
+	var rdb *redis.Client
+	if cfg.RedisURL != "" {
+		var err error
+		rdb, err = connectRedis(ctx, cfg.RedisURL)
+		if err != nil {
+			return err
+		}
+		defer rdb.Close()
+		slog.Info("connected to redis for rate limiting")
+	} else {
+		slog.Warn("ZOVEM_REDIS_URL is not set: rate limits are kept in memory per instance")
+	}
+
 	srv := &http.Server{
 		Addr: cfg.Addr,
 		Handler: httpapi.New(httpapi.Options{
@@ -117,6 +151,7 @@ func serve(ctx context.Context, cfg config.Config, pool *pgxpool.Pool) error {
 			AuthRateLimit:  20,
 			ClientIPHeader: cfg.ClientIPHeader,
 			Voice:          voice,
+			Redis:          rdb,
 		}),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       30 * time.Second,
