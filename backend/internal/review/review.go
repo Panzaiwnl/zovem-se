@@ -61,14 +61,14 @@ func (s *Service) Queue(ctx context.Context, user uuid.UUID, deck *uuid.UUID, no
 			return Queue{}, err
 		}
 	}
-	info, err := s.q.GetStudyContext(ctx, store.GetStudyContextParams{UserID: user, Day: dayOf(now)})
+	info, err := s.q.GetStudyContext(ctx, user)
 	if err != nil {
 		return Queue{}, err
 	}
 	settings := info.UserSetting
 
 	var due []store.ListDueCardsRow
-	var fresh []store.ListNewCardsRow
+	var fresh []store.Card
 	var nextDue *time.Time
 	g, gctx := errgroup.WithContext(ctx)
 	g.Go(func() (err error) {
@@ -79,7 +79,7 @@ func (s *Service) Queue(ctx context.Context, user uuid.UUID, deck *uuid.UUID, no
 	})
 	g.Go(func() (err error) {
 		fresh, err = s.q.ListNewCards(gctx, store.ListNewCardsParams{
-			UserID: user, Day: dayOf(now), CourseCode: settings.CourseCode, DeckID: deck, ShowProfanity: settings.ShowProfanity,
+			UserID: user, CourseCode: settings.CourseCode, DeckID: deck, ShowProfanity: settings.ShowProfanity,
 		})
 		return err
 	})
@@ -102,8 +102,8 @@ func (s *Service) Queue(ctx context.Context, user uuid.UUID, deck *uuid.UUID, no
 		st := srs.State{Interval: row.ReviewsState.Interval, Ease: row.ReviewsState.Ease, Reps: int(row.ReviewsState.Reps)}
 		out.Items = append(out.Items, Item{Card: row.Card, Delays: srs.Delays(st, now)})
 	}
-	for _, row := range fresh {
-		out.Items = append(out.Items, Item{Card: row.Card, New: true, Delays: srs.Delays(srs.New(now), now)})
+	for _, card := range fresh {
+		out.Items = append(out.Items, Item{Card: card, New: true, Delays: srs.Delays(srs.New(now), now)})
 	}
 	return out, nil
 }
@@ -197,22 +197,17 @@ func (s *Service) Submit(ctx context.Context, user uuid.UUID, answers []Answer, 
 			return err
 		}
 		states := make(map[uuid.UUID]*cardState, len(rows))
-		decks := make(map[uuid.UUID]uuid.UUID, len(rows))
+		exists := make(map[uuid.UUID]bool, len(rows))
 		for _, row := range rows {
-			decks[row.CardID] = row.DeckID
+			exists[row.CardID] = true
 			if st, ok := savedState(row); ok {
 				states[row.CardID] = &st
 			}
 		}
-		unlocked, err := s.unlocks(ctx, q, user, decks)
-		if err != nil {
-			return err
-		}
 
 		batch := &pgx.Batch{}
 		for _, a := range answers {
-			deck, exists := decks[a.CardID]
-			if !exists || done[a.ID] {
+			if !exists[a.CardID] || done[a.ID] {
 				continue
 			}
 			done[a.ID] = true
@@ -225,10 +220,6 @@ func (s *Service) Submit(ctx context.Context, user uuid.UUID, answers []Answer, 
 				if logged, err = json.Marshal(before); err != nil {
 					return err
 				}
-			} else if day := dayOf(a.At); !unlocked[unlock{deck, day.Time}] {
-				batch.Queue(`
-					INSERT INTO daily_counters (user_id, day, new_seen) VALUES ($1, $2, 1)
-					ON CONFLICT (user_id, day) DO UPDATE SET new_seen = daily_counters.new_seen + 1`, user, day)
 			}
 			if after.State, err = srs.Next(after.State, a.Grade, a.At); err != nil {
 				return err
@@ -263,29 +254,6 @@ func (s *Service) Submit(ctx context.Context, user uuid.UUID, answers []Answer, 
 	return results, err
 }
 
-type unlock struct {
-	deck uuid.UUID
-	day  time.Time
-}
-
-func (s *Service) unlocks(ctx context.Context, q *store.Queries, user uuid.UUID, decks map[uuid.UUID]uuid.UUID) (map[unlock]bool, error) {
-	ids := make([]uuid.UUID, 0, len(decks))
-	for _, deck := range decks {
-		if !slices.Contains(ids, deck) {
-			ids = append(ids, deck)
-		}
-	}
-	rows, err := q.ListUnlocks(ctx, store.ListUnlocksParams{UserID: user, DeckIds: ids})
-	if err != nil {
-		return nil, err
-	}
-	out := make(map[unlock]bool, len(rows))
-	for _, row := range rows {
-		out[unlock{row.DeckID, row.Day.Time}] = true
-	}
-	return out, nil
-}
-
 // ResetToday puts every card answered today, in any course, back to how it
 // was before the first answer of the day.
 func (s *Service) ResetToday(ctx context.Context, user uuid.UUID, now time.Time) error {
@@ -301,15 +269,11 @@ func (s *Service) ResetToday(ctx context.Context, user uuid.UUID, now time.Time)
 		if err := q.ForgetCardsFirstSeenBetween(ctx, store.ForgetCardsFirstSeenBetweenParams{UserID: user, Since: since, Until: until}); err != nil {
 			return err
 		}
-		if err := q.DeleteAnswersBetween(ctx, store.DeleteAnswersBetweenParams{UserID: user, Since: since, Until: until}); err != nil {
-			return err
-		}
-		return q.DeleteDailyCounter(ctx, store.DeleteDailyCounterParams{UserID: user, Day: dayOf(now)})
+		return q.DeleteAnswersBetween(ctx, store.DeleteAnswersBetweenParams{UserID: user, Since: since, Until: until})
 	})
 }
 
-// ResetDeck makes every card of the deck new again and lifts the daily limit
-// of new cards for it until the end of the day.
+// ResetDeck makes every card of the deck new again.
 func (s *Service) ResetDeck(ctx context.Context, user, deck uuid.UUID, now time.Time) error {
 	if err := s.checkDeck(ctx, user, deck); err != nil {
 		return err
@@ -324,11 +288,7 @@ func (s *Service) ResetDeck(ctx context.Context, user, deck uuid.UUID, now time.
 			return err
 		}
 		// Otherwise undoing the day would bring back what was just erased.
-		err := q.DeleteDeckAnswersBetween(ctx, store.DeleteDeckAnswersBetweenParams{UserID: user, DeckID: deck, Since: since, Until: until})
-		if err != nil {
-			return err
-		}
-		return q.UnlockDeck(ctx, store.UnlockDeckParams{UserID: user, DeckID: deck, Day: dayOf(now)})
+		return q.DeleteDeckAnswersBetween(ctx, store.DeleteDeckAnswersBetweenParams{UserID: user, DeckID: deck, Since: since, Until: until})
 	})
 }
 
@@ -349,7 +309,6 @@ func (s *Service) checkDeck(ctx context.Context, user, deck uuid.UUID) error {
 	return err
 }
 
-// dayOf returns the calendar day of t in its own time zone.
 func dayOf(t time.Time) pgtype.Date {
 	y, m, d := t.Date()
 	return pgtype.Date{Time: time.Date(y, m, d, 0, 0, 0, 0, time.UTC), Valid: true}

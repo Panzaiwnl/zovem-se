@@ -110,7 +110,7 @@ func TestStudySession(t *testing.T) {
 		t.Errorf("repeated answer was applied twice: %v", again)
 	}
 
-	// "Again" on a new card counts it as seen today and brings it back.
+	// "Again" on a new card removes it from new cards and brings it back.
 	failed := c.submit(newAnswer(queue[1], 1, time.Now()))[0].(map[string]any)
 	if failed["reps"] != 0.0 || failed["ease"] != 2.3 {
 		t.Errorf("unexpected state after failing: %v", failed)

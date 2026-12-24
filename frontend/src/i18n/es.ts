@@ -119,7 +119,7 @@ export const es: Texts = {
   undoToday: 'Deshacer lo que estudié hoy',
   undoTodayHelp: 'Cada tarjeta vuelve a como estaba antes de hoy, en todos los idiomas.',
   resetDeck: 'Reiniciar este mazo',
-  resetDeckHelp: 'Todas sus tarjetas vuelven a ser nuevas y aparecen de una.',
+  resetDeckHelp: 'Todas sus tarjetas vuelven a ser nuevas.',
   resetDeckChoose: 'Elegí un mazo de la lista para poder reiniciarlo.',
   cancel: 'Cancelar',
   confirmUndoToday: '¿Deshacer lo que estudiaste hoy?',

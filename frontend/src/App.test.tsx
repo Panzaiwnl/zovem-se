@@ -14,7 +14,6 @@ const me = {
   email: 'ana@exemplo.com',
   settings: {
     course_code: 'pt-hr',
-    new_per_day: 20,
     show_profanity: false,
     auto_speak: true,
     speech_rate: 1,

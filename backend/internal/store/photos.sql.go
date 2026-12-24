@@ -17,7 +17,7 @@ WITH photo AS (
 )
 UPDATE user_settings SET avatar_photo = NULL
 WHERE user_settings.user_id = $1
-RETURNING user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo, username, username_changed_at, feed_accepted_at, country, bio, languages, interests
+RETURNING user_id, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo, username, username_changed_at, feed_accepted_at, country, bio, languages, interests
 `
 
 func (q *Queries) DeleteAvatarPhoto(ctx context.Context, userID uuid.UUID) (UserSetting, error) {
@@ -25,7 +25,6 @@ func (q *Queries) DeleteAvatarPhoto(ctx context.Context, userID uuid.UUID) (User
 	var i UserSetting
 	err := row.Scan(
 		&i.UserID,
-		&i.NewPerDay,
 		&i.ShowProfanity,
 		&i.AutoSpeak,
 		&i.SpeechRate,
@@ -74,7 +73,7 @@ WITH photo AS (
 )
 UPDATE user_settings SET avatar_photo = gen_random_uuid()
 WHERE user_settings.user_id = $1
-RETURNING user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo, username, username_changed_at, feed_accepted_at, country, bio, languages, interests
+RETURNING user_id, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo, username, username_changed_at, feed_accepted_at, country, bio, languages, interests
 `
 
 type SaveAvatarPhotoParams struct {
@@ -87,7 +86,6 @@ func (q *Queries) SaveAvatarPhoto(ctx context.Context, arg SaveAvatarPhotoParams
 	var i UserSetting
 	err := row.Scan(
 		&i.UserID,
-		&i.NewPerDay,
 		&i.ShowProfanity,
 		&i.AutoSpeak,
 		&i.SpeechRate,

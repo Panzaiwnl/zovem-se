@@ -4,7 +4,6 @@ SELECT * FROM user_settings WHERE user_id = $1;
 -- name: UpdateSettings :one
 UPDATE user_settings SET
     course_code    = coalesce(sqlc.narg(course_code), course_code),
-    new_per_day    = coalesce(sqlc.narg(new_per_day), new_per_day),
     show_profanity = coalesce(sqlc.narg(show_profanity), show_profanity),
     auto_speak     = coalesce(sqlc.narg(auto_speak), auto_speak),
     speech_rate    = coalesce(sqlc.narg(speech_rate), speech_rate),

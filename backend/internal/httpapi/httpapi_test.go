@@ -142,7 +142,7 @@ func TestAccountFlow(t *testing.T) {
 		t.Errorf("email = %v", me["email"])
 	}
 	settings := me["settings"].(map[string]any)
-	if settings["course_code"] != "pt-hr" || settings["new_per_day"] != 20.0 ||
+	if settings["course_code"] != "pt-hr" ||
 		settings["show_profanity"] != false || settings["auto_speak"] != true || settings["speech_rate"] != 1.0 {
 		t.Errorf("unexpected defaults: %v", settings)
 	}
@@ -167,17 +167,16 @@ func TestSettings(t *testing.T) {
 	c := newClient(t, newServer(t, pool, 1000))
 	c.do("POST", "/api/auth/signup", creds(newEmail(t, pool), "Senha-segura1"), 201)
 
-	got := c.do("PATCH", "/api/me/settings", `{"new_per_day": 5, "show_profanity": true}`, 200)
-	if got["new_per_day"] != 5.0 || got["show_profanity"] != true || got["auto_speak"] != true {
+	got := c.do("PATCH", "/api/me/settings", `{"show_profanity": true}`, 200)
+	if got["show_profanity"] != true || got["auto_speak"] != true {
 		t.Errorf("unexpected settings: %v", got)
 	}
-	// false and 0 are values, not "absent".
-	got = c.do("PATCH", "/api/me/settings", `{"new_per_day": 0, "show_profanity": false, "theme": "dark"}`, 200)
-	if got["new_per_day"] != 0.0 || got["show_profanity"] != false || got["theme"] != "dark" {
+	// false is a value, not "absent".
+	got = c.do("PATCH", "/api/me/settings", `{"show_profanity": false, "theme": "dark"}`, 200)
+	if got["show_profanity"] != false || got["theme"] != "dark" {
 		t.Errorf("unexpected settings: %v", got)
 	}
 
-	c.wantError("PATCH", "/api/me/settings", `{"new_per_day": -1}`, 422, "invalid_new_per_day")
 	c.wantError("PATCH", "/api/me/settings", `{"speech_rate": 3}`, 422, "invalid_speech_rate")
 	c.wantError("PATCH", "/api/me/settings", `{"theme": "roxo"}`, 422, "invalid_theme")
 	c.wantError("PATCH", "/api/me/settings", `{"course_code": "xx"}`, 422, "unknown_course")

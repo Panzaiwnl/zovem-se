@@ -123,7 +123,7 @@ export const pt = {
   undoToday: 'Desfazer o que estudei hoje',
   undoTodayHelp: 'Cada ficha volta a ser como era antes de hoje, em todos os idiomas.',
   resetDeck: 'Zerar este baralho',
-  resetDeckHelp: 'Todas as fichas dele voltam a ser novas e aparecem de uma vez.',
+  resetDeckHelp: 'Todas as fichas dele voltam a ser novas.',
   resetDeckChoose: 'Escolha um baralho na lista para poder zerar.',
   cancel: 'Cancelar',
   confirmUndoToday: 'Desfazer o que você estudou hoje?',

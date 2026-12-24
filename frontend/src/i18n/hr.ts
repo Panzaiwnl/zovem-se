@@ -128,7 +128,7 @@ export const hr: Texts = {
   undoToday: 'Poništi današnje učenje',
   undoTodayHelp: 'Svaka kartica vraća se na stanje prije današnjeg dana, u svim jezicima.',
   resetDeck: 'Resetiraj ovaj špil',
-  resetDeckHelp: 'Sve njegove kartice ponovno postaju nove i pojavljuju se odjednom.',
+  resetDeckHelp: 'Sve njegove kartice ponovno postaju nove.',
   resetDeckChoose: 'Za resetiranje prvo odaberi špil s popisa.',
   cancel: 'Odustani',
   confirmUndoToday: 'Poništiti današnje učenje?',

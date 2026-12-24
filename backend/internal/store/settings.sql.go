@@ -12,7 +12,7 @@ import (
 )
 
 const getSettings = `-- name: GetSettings :one
-SELECT user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo, username, username_changed_at, feed_accepted_at, country, bio, languages, interests FROM user_settings WHERE user_id = $1
+SELECT user_id, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo, username, username_changed_at, feed_accepted_at, country, bio, languages, interests FROM user_settings WHERE user_id = $1
 `
 
 func (q *Queries) GetSettings(ctx context.Context, userID uuid.UUID) (UserSetting, error) {
@@ -20,7 +20,6 @@ func (q *Queries) GetSettings(ctx context.Context, userID uuid.UUID) (UserSettin
 	var i UserSetting
 	err := row.Scan(
 		&i.UserID,
-		&i.NewPerDay,
 		&i.ShowProfanity,
 		&i.AutoSpeak,
 		&i.SpeechRate,
@@ -46,27 +45,25 @@ func (q *Queries) GetSettings(ctx context.Context, userID uuid.UUID) (UserSettin
 const updateSettings = `-- name: UpdateSettings :one
 UPDATE user_settings SET
     course_code    = coalesce($1, course_code),
-    new_per_day    = coalesce($2, new_per_day),
-    show_profanity = coalesce($3, show_profanity),
-    auto_speak     = coalesce($4, auto_speak),
-    speech_rate    = coalesce($5, speech_rate),
-    theme          = coalesce($6, theme),
-    display_name   = coalesce($7, display_name),
-    avatar         = coalesce($8, avatar),
-    avatar_color   = coalesce($9, avatar_color),
-    reason         = coalesce($10, reason),
-    daily_goal     = coalesce($11, daily_goal),
-    country        = coalesce($12, country),
-    bio            = coalesce($13, bio),
-    languages      = coalesce($14, languages),
-    interests      = coalesce($15::text[], interests)
-WHERE user_id = $16
-RETURNING user_id, new_per_day, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo, username, username_changed_at, feed_accepted_at, country, bio, languages, interests
+    show_profanity = coalesce($2, show_profanity),
+    auto_speak     = coalesce($3, auto_speak),
+    speech_rate    = coalesce($4, speech_rate),
+    theme          = coalesce($5, theme),
+    display_name   = coalesce($6, display_name),
+    avatar         = coalesce($7, avatar),
+    avatar_color   = coalesce($8, avatar_color),
+    reason         = coalesce($9, reason),
+    daily_goal     = coalesce($10, daily_goal),
+    country        = coalesce($11, country),
+    bio            = coalesce($12, bio),
+    languages      = coalesce($13, languages),
+    interests      = coalesce($14::text[], interests)
+WHERE user_id = $15
+RETURNING user_id, show_profanity, auto_speak, speech_rate, theme, course_code, display_name, avatar, avatar_color, reason, daily_goal, avatar_photo, username, username_changed_at, feed_accepted_at, country, bio, languages, interests
 `
 
 type UpdateSettingsParams struct {
 	CourseCode    *string
-	NewPerDay     *int32
 	ShowProfanity *bool
 	AutoSpeak     *bool
 	SpeechRate    *float64
@@ -86,7 +83,6 @@ type UpdateSettingsParams struct {
 func (q *Queries) UpdateSettings(ctx context.Context, arg UpdateSettingsParams) (UserSetting, error) {
 	row := q.db.QueryRow(ctx, updateSettings,
 		arg.CourseCode,
-		arg.NewPerDay,
 		arg.ShowProfanity,
 		arg.AutoSpeak,
 		arg.SpeechRate,
@@ -105,7 +101,6 @@ func (q *Queries) UpdateSettings(ctx context.Context, arg UpdateSettingsParams) 
 	var i UserSetting
 	err := row.Scan(
 		&i.UserID,
-		&i.NewPerDay,
 		&i.ShowProfanity,
 		&i.AutoSpeak,
 		&i.SpeechRate,
