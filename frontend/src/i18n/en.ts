@@ -136,7 +136,11 @@ export const en: Texts = {
     `Today you gave ${answers === 1 ? '1 answer' : `${answers} answers`} and got ${Math.round((100 * right) / answers)}% right.`,
 
   studyMode: 'How to study',
-  modes: { read: 'Read', listen: 'Listen', speak: 'Speak' },
+  modes: { mixed: 'Mixed', read: 'Read', listen: 'Listen', speak: 'Speak' },
+  memory: ['New', 'Learning', 'Steady', 'Sharp', 'Mastered'],
+  studyStreak: (n) => `${n} in a row`,
+  patternTitle: 'How the phrase works',
+  patternForms: { affirmative: 'Positive', negative: 'Negative', question: 'Question', past: 'Past', future: 'Future' },
   listenPrompt: 'Listen and try to understand.',
   speakPrompt: 'How do you say it?',
 

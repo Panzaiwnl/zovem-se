@@ -8,6 +8,8 @@ import { StudyAnswer, StudyQuestion } from '../../components/FlashCard'
 import { useLead } from '../characters/useLead'
 import { useCourse, useTexts } from '../courses/CourseProvider'
 import { useMe } from '../auth/useAuth'
+import { drillsOf } from '../practice/drills'
+import { playEffect } from '../practice/effects'
 import { Foot, Paper, RoundContext, RoundTop, Scene, Stage } from '../practice/Scene'
 import { useStoryProgress } from '../story/progress'
 import { isLocked, sceneOf, seasonOf } from '../story/story'
@@ -16,9 +18,11 @@ import { Switch } from '../voice/Switch'
 import { useSpeaker, useSpeaking, useVoiceSettings } from '../voice/useVoice'
 import { VoiceNote } from '../voice/VoiceNote'
 import styles from './Session.module.css'
-import { answerFirst, applyResults, readableDelay, type SessionCard } from './cards'
+import { answerFirst, applyResults, memoryLevel, readableDelay, type SessionCard } from './cards'
 import { letterDecks, soundOf } from './sound'
-import type { StudyMode } from './mode'
+import { resolveMode, type StudyMode } from './mode'
+import { PatternBox } from './PatternBox'
+import { patternOf } from './patterns'
 import { useAnswers } from './useAnswers'
 
 const grades: Grade[] = [1, 2, 3, 4]
@@ -42,13 +46,16 @@ export function Session({ queue, decks, mode: chosenMode, settings, onFinish }: 
   const [revealed, setRevealed] = useState(false)
   const card = cards[0]
   const deck = decks?.find((d) => d.id === card?.deck_id)
+  const level = card ? memoryLevel(card) : 0
   // What a letter sounds like cannot be asked the other way around.
-  const mode = deck && letterDecks.includes(deck.situation) ? 'read' : chosenMode
+  const mode = deck && letterDecks.includes(deck.situation) ? 'read' : resolveMode(chosenMode, level)
   // The voice of a letter says an example word, which belongs to the answer.
   const isSound = card ? soundOf(card) !== null : false
   const region = useRef<HTMLDivElement>(null)
   // Counts the cards shown, because the same one may come twice in a row.
   const [turn, setTurn] = useState(0)
+  // Consecutive remembered cards (Good or Easy) in this session.
+  const [run, setRun] = useState(0)
   const lang = queue.target_language
   const voice = useVoiceSettings()
   const speaker = useSpeaker(lang)
@@ -112,6 +119,11 @@ export function Session({ queue, decks, mode: chosenMode, settings, onFinish }: 
 
   function grade(value: Grade) {
     if (!card || !revealed) return
+    const nextRun = value >= 3 ? run + 1 : 0
+    setRun(nextRun)
+    if (value === 1) playEffect('wrong')
+    else if (nextRun > 0 && nextRun % 5 === 0) playEffect('streak')
+    else if (value >= 3) playEffect('right')
     answers.answer(card.id, value)
     setCards(answerFirst(cards, value))
     setRevealed(false)
@@ -143,10 +155,21 @@ export function Session({ queue, decks, mode: chosenMode, settings, onFinish }: 
   const fresh = cards.filter((c) => c.new).length
   const failed = answers.status === 'failed'
   const pose = !card ? (failed ? 'incentivo' : 'estudar') : revealed || speaking ? 'falar' : asks === 'listen' ? 'ouvindo' : 'duvida'
+  const pattern = revealed && card ? patternOf(code, card.front) : undefined
+  const drill = revealed && card ? drillsOf(code)[card.front] : undefined
   const from = card && (
     <span className={styles.counters}>
       <span>{t.toReview(cards.length - fresh)}</span>
       <span>{t.newCards(fresh)}</span>
+      <span className={styles.memory} aria-label={t.memory[level]}>
+        <span className={styles.bars} aria-hidden="true">
+          {[1, 2, 3, 4].map((step) => (
+            <i key={step} data-on={level >= step || undefined} />
+          ))}
+        </span>
+        {t.memory[level]}
+      </span>
+      {run >= 3 && <span className={styles.run}>{t.studyStreak(run)}</span>}
     </span>
   )
   const top = (
@@ -182,6 +205,7 @@ export function Session({ queue, decks, mode: chosenMode, settings, onFinish }: 
           {card && revealed && (
             <div key={turn} className={styles.answer}>
               <StudyAnswer card={card} lang={lang} isOwn={deck?.official === false} onSpeak={() => listen()} />
+              <PatternBox lang={lang} pattern={pattern} drill={drill} />
               {scene && (
                 <Link to={`/historia/${scene.episode.id}?passo=${encodeURIComponent(scene.step.id)}`}>{t.story.seeInStory}</Link>
               )}

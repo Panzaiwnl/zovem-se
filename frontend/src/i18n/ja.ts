@@ -135,7 +135,11 @@ export const ja: Texts = {
   daySummary: (answers, right) => `今日は${answers}回答えて、${Math.round((100 * right) / answers)}%正解しました。`,
 
   studyMode: '学習のしかた',
-  modes: { read: '読む', listen: '聞く', speak: '話す' },
+  modes: { mixed: 'ミックス', read: '読む', listen: '聞く', speak: '話す' },
+  memory: ['新規', '定着中', '安定', 'あと少し', '習得済み'],
+  studyStreak: (n) => `${n}連続`,
+  patternTitle: '文のしくみ',
+  patternForms: { affirmative: '肯定', negative: '否定', question: '疑問', past: '過去', future: '未来' },
   listenPrompt: '聞いて、意味を考えてみよう。',
   speakPrompt: 'なんて言う？',
 

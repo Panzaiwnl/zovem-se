@@ -145,7 +145,11 @@ export const hr: Texts = {
   daySummary: (answers, right) => `Današnji odgovori: ${answers}. Točnih: ${Math.round((100 * right) / answers)} %.`,
 
   studyMode: 'Način učenja',
-  modes: { read: 'Čitanje', listen: 'Slušanje', speak: 'Govor' },
+  modes: { mixed: 'Mješovito', read: 'Čitanje', listen: 'Slušanje', speak: 'Govor' },
+  memory: ['Nova', 'Učenje', 'Sigurno', 'Na vrhu jezika', 'Savladano'],
+  studyStreak: (n) => `${n} zaredom`,
+  patternTitle: 'Kako rečenica radi',
+  patternForms: { affirmative: 'Potvrdna', negative: 'Niječna', question: 'Upitna', past: 'Prošlost', future: 'Budućnost' },
   listenPrompt: 'Poslušaj i pokušaj razumjeti.',
   speakPrompt: 'Kako se to kaže?',
 

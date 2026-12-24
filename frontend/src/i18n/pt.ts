@@ -141,7 +141,11 @@ export const pt = {
     `Hoje você deu ${answers === 1 ? '1 resposta' : `${answers} respostas`} e acertou ${Math.round((100 * right) / answers)}%.`,
 
   studyMode: 'Como estudar',
-  modes: { read: 'Ler', listen: 'Ouvir', speak: 'Falar' },
+  modes: { mixed: 'Misto', read: 'Ler', listen: 'Ouvir', speak: 'Falar' },
+  memory: ['Nova', 'Fixando', 'Firme', 'Na ponta da língua', 'Dominada'] as [string, string, string, string, string],
+  studyStreak: (n: number) => `${n} seguidas`,
+  patternTitle: 'Como a frase funciona',
+  patternForms: { affirmative: 'Afirmativa', negative: 'Negativa', question: 'Pergunta', past: 'Passado', future: 'Futuro' },
   listenPrompt: 'Ouça e tente entender.',
   speakPrompt: 'Como se diz?',
 
